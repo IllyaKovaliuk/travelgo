@@ -14,6 +14,10 @@ struct CrewsView: View {
     @State private var showJoinCode = false
     @State private var rosters: [UUID: [CrewMember]] = [:]
     @State private var trips: [UUID: [Expedition]] = [:]
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    /// One column on a phone, two on an iPad / the Duo's inner display — a single card stretched to 880 pt reads badly.
+    private var columns: [GridItem] { AdaptiveColumns.grid(compact: 1, regular: 2, spacing: 14, sizeClass: sizeClass) }
 
     private var tripsAhead: Int {
         trips.values.flatMap { $0 }.filter { !$0.isPast }.count + adHocTrips.filter { !$0.isPast }.count
@@ -32,9 +36,11 @@ struct CrewsView: View {
                     } else if items.isEmpty {
                         emptyState
                     } else {
-                        ForEach(items) { item in
-                            Button { openCrew = item } label: { crewCard(item) }
-                                .buttonStyle(NTCardPressStyle())
+                        LazyVGrid(columns: columns, alignment: .leading, spacing: 14) {
+                            ForEach(items) { item in
+                                Button { openCrew = item } label: { crewCard(item) }
+                                    .buttonStyle(NTCardPressStyle())
+                            }
                         }
                     }
 
@@ -42,15 +48,17 @@ struct CrewsView: View {
                         Text("MY TRIPS")
                             .font(NTFont.mono(11, .medium)).tracking(0.8).foregroundStyle(NTColor.milk(0.55))
                             .padding(.top, 8)
-                        ForEach(adHocTrips) { trip in
-                            Button { openTrip = trip } label: { tripCard(trip) }
-                                .buttonStyle(NTCardPressStyle())
+                        LazyVGrid(columns: columns, alignment: .leading, spacing: 12) {
+                            ForEach(adHocTrips) { trip in
+                                Button { openTrip = trip } label: { tripCard(trip) }
+                                    .buttonStyle(NTCardPressStyle())
+                            }
                         }
                     }
                 }
-                .padding(.horizontal, 16)
-                .padding(.top, 58)
-                .padding(.bottom, 110)
+                .padding(.horizontal, sizeClass == .regular ? 24 : 16)
+                .padding(.top, sizeClass == .regular ? 32 : 58)
+                .padding(.bottom, sizeClass == .regular ? 40 : 110)
             }
             .refreshable { await load() }
         }

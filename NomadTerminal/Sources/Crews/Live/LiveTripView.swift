@@ -28,6 +28,12 @@ struct LiveTripView: View {
     private var me: UUID? { session.myId }
     private var isRoad: Bool { session.mode == .road }
 
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    /// On an iPad / the Duo's inner display the panels float as a column over the map
+    /// (leading edge, like Maps) instead of stretching across the whole screen.
+    private var panelWidth: CGFloat { sizeClass == .regular ? 460 : .infinity }
+    private var panelAlignment: Alignment { sizeClass == .regular && pane == .map ? .leading : .center }
+
     var body: some View {
         ZStack {
             NTColor.pine.ignoresSafeArea()
@@ -38,7 +44,9 @@ struct LiveTripView: View {
                 if pane == .map, let banner = currentBanner { bannerView(banner) }
                 Spacer(minLength: 0)
             }
-            .padding(.horizontal, 12).padding(.top, 6)
+            .frame(maxWidth: sizeClass == .regular ? (pane == .map ? panelWidth : 720) : .infinity)
+            .frame(maxWidth: .infinity, alignment: panelAlignment)
+            .padding(.horizontal, sizeClass == .regular ? 20 : 12).padding(.top, 6)
 
             if pane == .map {
                 HStack { Spacer(); mapControls }.padding(.trailing, 12).padding(.top, 70)
@@ -50,7 +58,9 @@ struct LiveTripView: View {
                 bottomPanel
                 paneSwitch
             }
-            .padding(.horizontal, 12).padding(.bottom, 8)
+            .frame(maxWidth: sizeClass == .regular ? (pane == .map ? panelWidth : 720) : .infinity)
+            .frame(maxWidth: .infinity, alignment: panelAlignment)
+            .padding(.horizontal, sizeClass == .regular ? 20 : 12).padding(.bottom, 8)
         }
         .foregroundStyle(NTColor.milk)
         .task {
@@ -165,7 +175,10 @@ struct LiveTripView: View {
         withViewportAnimation(.fly(duration: 1.2)) {
             viewport = coords.count == 1
                 ? .camera(center: coords[0], zoom: 14)
-                : .fitting(coords, padding: EdgeInsets(top: 160, leading: 60, bottom: 380, trailing: 60))
+                : .fitting(coords, padding: sizeClass == .regular
+                           // the panels sit down the leading edge on a wide screen
+                           ? EdgeInsets(top: 100, leading: panelWidth + 60, bottom: 100, trailing: 80)
+                           : EdgeInsets(top: 160, leading: 60, bottom: 380, trailing: 60))
         }
     }
 

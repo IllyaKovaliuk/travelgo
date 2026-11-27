@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Create expedition</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Public+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0A}
+.hd{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",system-ui,sans-serif;letter-spacing:-0.025em}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;letter-spacing:0.02em}
+button{font:inherit;color:inherit;cursor:pointer;margin:0}
+input{font:inherit;color:inherit}
+a{color:#E8743B}a:hover{color:#C2551F}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; background: #0A0A0A; color: #F5F5F5; font-family: 'Public Sans', sans-serif; position: relative; overflow: hidden; display: flex; flex-direction: column">
+  <header style="padding: 54px 8px 0; height: 44px; display: flex; align-items: center; justify-content: space-between">
+    <a href="CrewDetail.dc.html" style="min-width: 72px; height: 44px; display: flex; align-items: center; padding: 0 8px; color: #F5F5F5; text-decoration: none; font-size: 16px">Cancel</a>
+    <span class="hd" style="font-size: 17px; font-weight: 600">New expedition</span>
+    <span style="min-width: 72px"></span>
+  </header>
+
+  <div style="padding: 18px 16px 0; display: flex; flex-direction: column; gap: 22px">
+    <span class="mono" style="align-self: flex-start; display: flex; align-items: center; gap: 8px; font-size: 11px; color: #8C8C8C; border: 1px solid #2E2E2E; border-radius: 999px; padding: 6px 10px 6px 6px"><span style="width: 18px; height: 18px; border-radius: 5px; background: #13201A; border: 1px solid #2E2E2E"></span>IN WEEKEND NOMADS</span>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <label for="expname" class="mono" style="font-size: 11px; color: #8C8C8C">NAME</label>
+      <div style="height: 56px; border-radius: 16px; background: #1A1A1A; border: 1px solid #2E2E2E; display: flex; align-items: center; padding: 0 16px">
+        <input id="expname" value="Chornohora Ridge Traverse" style="flex: 1; min-width: 0; background: transparent; border: 0; outline: none; font-size: 17px; font-weight: 500">
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span id="ttype" class="mono" style="font-size: 11px; color: #8C8C8C">TRIP TYPE</span>
+      <div role="radiogroup" aria-labelledby="ttype" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+        <button role="radio" aria-checked="false" style="height: 76px; border-radius: 16px; background: #1A1A1A; border: 1px solid #2E2E2E; color: #F5F5F5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 500; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16V12l2-5h12l2 5v4M4 16h16M4 16v3M20 16v3"/><circle cx="8" cy="13" r="1"/><circle cx="16" cy="13" r="1"/></svg>Road trip</button>
+        <button role="radio" aria-checked="true" style="height: 76px; border-radius: 16px; background: #F5F5F5; border: 1px solid #F5F5F5; color: #0A0A0A; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 600; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l6-11 4 7 2-3 6 7z"/></svg>Hiking</button>
+        <button role="radio" aria-checked="false" style="height: 76px; border-radius: 16px; background: #1A1A1A; border: 1px solid #2E2E2E; color: #F5F5F5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 500; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20h20M12 4L3 20M12 4l9 16M12 13l-3 7M12 13l3 7"/></svg>Camping</button>
+        <button role="radio" aria-checked="false" style="height: 76px; border-radius: 16px; background: #1A1A1A; border: 1px solid #2E2E2E; color: #F5F5F5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 500; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l5-3v15M9 21V3h7v18M16 21V10h4v11M2 21h20"/></svg>City</button>
+        <button role="radio" aria-checked="false" style="height: 76px; border-radius: 16px; background: #1A1A1A; border: 1px solid #2E2E2E; color: #F5F5F5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 500; padding: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg>Ski</button>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between"><span class="mono" style="font-size: 11px; color: #8C8C8C">DATES</span><span class="mono" style="font-size: 11px; color: #F5F5F5">3 DAYS · 2 NIGHTS</span></div>
+      <div style="display: flex; background: #1A1A1A; border: 1px solid #2E2E2E; border-radius: 16px; overflow: hidden">
+        <button style="flex: 1; height: 64px; border: 0; background: transparent; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 0 16px; text-align: left; border-right: 1px solid #2E2E2E"><span style="font-size: 12px; color: #8C8C8C">Start</span><span class="mono" style="font-size: 15px; font-weight: 500">FRI 12 DEC</span></button>
+        <button style="flex: 1; height: 64px; border: 0; background: #262626; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 0 16px; text-align: left; box-shadow: inset 0 -2px 0 #E8743B"><span style="font-size: 12px; color: #8C8C8C">End</span><span class="mono" style="font-size: 15px; font-weight: 500">SUN 14 DEC</span></button>
+      </div>
+    </div>
+
+    <button style="height: 56px; border-radius: 16px; background: #1A1A1A; border: 1px dashed #5A5A5A; display: flex; align-items: center; gap: 12px; padding: 0 16px; font-size: 15px; font-weight: 500; text-align: left">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5F5F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>Add cover<span style="margin-left: auto; font-size: 13px; color: #8C8C8C">Optional</span></button>
+  </div>
+
+  <div style="position: absolute; left: 16px; right: 16px; bottom: 34px">
+    <a href="ItineraryEmpty.dc.html" style="width: 100%; height: 56px; border-radius: 28px; background: #E8743B; color: #231007; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; box-shadow: 0 10px 18px rgba(232,116,59,0.55)">Create expedition</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

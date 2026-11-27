@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Create crew</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Public+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0A}
+.hd{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",system-ui,sans-serif;letter-spacing:-0.025em}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;letter-spacing:0.02em}
+button{font:inherit;color:inherit;cursor:pointer;margin:0}
+input{font:inherit;color:inherit}
+a{color:#E8743B}a:hover{color:#C2551F}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; background: #0A0A0A; color: #F5F5F5; font-family: 'Public Sans', sans-serif; position: relative; overflow: hidden; display: flex; flex-direction: column">
+  <header style="padding: 54px 8px 0; height: 44px; display: flex; align-items: center; justify-content: space-between">
+    <a href="Main.dc.html" style="min-width: 72px; height: 44px; display: flex; align-items: center; padding: 0 8px; color: #F5F5F5; text-decoration: none; font-size: 16px">Cancel</a>
+    <span class="hd" style="font-size: 17px; font-weight: 600">New crew</span>
+    <span style="min-width: 72px"></span>
+  </header>
+
+  <div style="padding: 20px 16px 0; display: flex; flex-direction: column; gap: 24px">
+    <div style="height: 176px; border-radius: 18px; position: relative; overflow: hidden; background: #13201A; border: 1px solid #2E2E2E">
+      <svg viewBox="0 0 358 176" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true"><g fill="none" stroke="#2A4536" stroke-width="1.1"><path d="M-10 150 C50 112 110 160 180 116 S300 66 370 92"/><path d="M-10 128 C52 92 112 140 182 96 S300 46 370 72"/><path d="M-10 106 C56 72 116 120 186 76 S302 26 370 52"/><path d="M-10 84 C60 54 120 100 190 56 S304 8 370 32"/><path d="M-10 62 C62 36 124 80 194 38 S306 -8 370 12"/></g></svg>
+      <div style="position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; flex-direction: column; gap: 4px">
+        <span class="mono" style="font-size: 10px; color: #A8B8AE">PREVIEW</span>
+        <span class="hd" style="font-size: 26px; font-weight: 800">Weekend Nomads</span>
+      </div>
+    </div>
+
+    <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+      <legend class="mono" style="font-size: 11px; color: #8C8C8C; padding: 0; margin-bottom: 10px">COVER · OPTIONAL</legend>
+      <div style="display: flex; gap: 10px">
+        <button aria-label="Pine contours, selected" aria-pressed="true" style="width: 64px; height: 48px; border-radius: 12px; background: #13201A; border: 2px solid #E8743B; padding: 0; position: relative">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5F5F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 4px; top: 4px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </button>
+        <button aria-label="Slate ridges" style="width: 64px; height: 48px; border-radius: 12px; background: #141B24; border: 1px solid #2E2E2E; padding: 0"></button>
+        <button aria-label="Clay basin" style="width: 64px; height: 48px; border-radius: 12px; background: #1E1813; border: 1px solid #2E2E2E; padding: 0"></button>
+        <button style="flex: 1; height: 48px; border-radius: 12px; background: #1A1A1A; border: 1px dashed #5A5A5A; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 500; color: #F5F5F5">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>Photo</button>
+      </div>
+    </fieldset>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <label for="crewname" class="mono" style="font-size: 11px; color: #8C8C8C">CREW NAME</label>
+      <div style="height: 56px; border-radius: 16px; background: #1A1A1A; border: 1px solid #F5F5F5; display: flex; align-items: center; padding: 0 16px; gap: 10px">
+        <input id="crewname" value="Weekend Nomads" style="flex: 1; min-width: 0; background: transparent; border: 0; outline: none; font-size: 17px; font-weight: 500; caret-color: #E8743B">
+        <span class="mono" style="font-size: 11px; color: #8C8C8C">14/32</span>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: #1A1A1A; border: 1px solid #2E2E2E">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5F5F5" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+      <div style="display: flex; flex-direction: column; gap: 3px">
+        <span style="font-size: 14px; font-weight: 600">Private by default</span>
+        <span style="font-size: 13px; line-height: 1.45; color: #8C8C8C">Crews never show up in search. People join only with an invite code you share.</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 16px; right: 16px; bottom: 34px">
+    <button style="width: 100%; height: 56px; border-radius: 28px; border: 0; background: #C2551F; color: #231007; font-size: 16px; font-weight: 600; transform: scale(0.98); box-shadow: 0 4px 8px rgba(232,116,59,0.25)">Create crew</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

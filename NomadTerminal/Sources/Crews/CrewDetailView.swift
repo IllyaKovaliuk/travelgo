@@ -36,6 +36,8 @@ struct CrewDetailView: View {
     @State private var openPoll: Poll?
     @State private var showNewPoll = false
     @State private var tripPrefill: String?
+    @State private var openProfile: ProfileTarget?
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     private var people: [UUID: CrewPerson] { Dictionary(uniqueKeysWithValues: members.map { ($0.person.id, $0.person) }) }
 
@@ -264,16 +266,28 @@ struct CrewDetailView: View {
         .padding(.horizontal, 16).padding(.top, 22)
         .background(NTColor.pineElevated.ignoresSafeArea())
         .foregroundStyle(NTColor.milk)
+        .ntFullScreenCover(item: $openProfile, onDismiss: { Task { await load() } }) { target in
+            AuthorProfileView(userId: target.id.uuidString.lowercased(), onClose: { openProfile = nil })
+        }
     }
 
     private func memberRow(_ member: CrewMember) -> some View {
         HStack(spacing: 12) {
-            PersonAvatar(person: member.person, size: 42)
-            VStack(alignment: .leading, spacing: 3) {
-                Text(member.person.displayName).font(NTFont.body(14.5, .semibold)).lineLimit(1)
-                Text("@\(member.person.username)").font(NTFont.mono(10.5, .medium)).foregroundStyle(NTColor.milk(0.5))
+            // Tap the person to open their profile.
+            Button { openProfile = ProfileTarget(id: member.person.id) } label: {
+                HStack(spacing: 12) {
+                    PersonAvatar(person: member.person, size: 42)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(member.person.displayName).font(NTFont.body(14.5, .semibold)).lineLimit(1)
+                        Text(member.person.id == myId ? String(localized: "You") : "@\(member.person.username)")
+                            .font(NTFont.mono(10.5, .medium)).foregroundStyle(NTColor.milk(0.5))
+                    }
+                    Spacer(minLength: 4)
+                }
+                .contentShape(Rectangle())
             }
-            Spacer()
+            .buttonStyle(.plain)
+            .accessibilityHint(Text("Opens their profile"))
             Text(roleTitle(member.role).uppercased())
                 .font(NTFont.mono(9.5, .semibold)).tracking(0.4)
                 .foregroundStyle(member.role == .owner ? NTColor.accent : NTColor.milk(0.6))
@@ -336,9 +350,10 @@ struct CrewDetailView: View {
             }
             .frame(maxWidth: .infinity).padding(.vertical, 40)
         } else {
-            VStack(spacing: 12) {
+            LazyVGrid(columns: AdaptiveColumns.grid(compact: 1, regular: 2, spacing: 12, sizeClass: sizeClass),
+                      alignment: .leading, spacing: 12) {
                 ForEach(list) { e in
-                    Button { openExpedition = e } label: { expeditionRow(e) }
+                    Button { openExpedition = e } label: { expeditionRow(e).frame(maxHeight: .infinity, alignment: .top) }
                         .buttonStyle(NTCardPressStyle())
                 }
             }

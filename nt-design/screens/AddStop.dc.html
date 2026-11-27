@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add stop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Public+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0A}
+.hd{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",system-ui,sans-serif;letter-spacing:-0.025em}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;letter-spacing:0.02em}
+button{font:inherit;color:inherit;cursor:pointer;margin:0}
+input,textarea{font:inherit;color:inherit}
+a{color:#E8743B}a:hover{color:#C2551F}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; background: #0A0A0A; color: #F5F5F5; font-family: 'Public Sans', sans-serif; position: relative; overflow: hidden; display: flex; flex-direction: column">
+  <header style="padding: 54px 8px 0; height: 44px; display: flex; align-items: center; justify-content: space-between">
+    <a href="Itinerary.dc.html" aria-label="Close" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5F5F5" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    <span class="hd" style="font-size: 17px; font-weight: 600">Add stop</span>
+    <button style="height: 36px; border-radius: 18px; background: #1A1A1A; border: 1px solid #2E2E2E; padding: 0 10px 0 12px; display: flex; align-items: center; gap: 4px; margin-right: 4px" aria-label="Target day: Day 2, change"><span class="mono" style="font-size: 11px; font-weight: 600; color: #E8743B">DAY 2</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8C8C8C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  </header>
+  <div style="padding: 16px 16px 0; display: flex; flex-direction: column; gap: 22px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span id="stype" class="mono" style="font-size: 11px; color: #8C8C8C">TYPE</span>
+      <div role="radiogroup" aria-labelledby="stype" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <button role="radio" aria-checked="false" style="height: 64px; border-radius: 16px; background: #1A1A1A; border: 1px solid #2E2E2E; color: #F5F5F5; display: flex; align-items: center; gap: 12px; padding: 0 14px; text-align: left; font-size: 14px; font-weight: 500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5F5F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 00-3-3h-7v5"/><circle cx="7" cy="11" r="1.5"/></svg>Accommodation</button>
+        <button role="radio" aria-checked="true" style="height: 64px; border-radius: 16px; background: #F5F5F5; border: 1px solid #F5F5F5; color: #0A0A0A; display: flex; align-items: center; gap: 12px; padding: 0 14px; text-align: left; font-size: 14px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8a2 2 0 002 2v8M11 3v8M7 7h4M17 3c-2 2-2 6 0 8v10"/></svg>Food &amp; water</button>
+        <button role="radio" aria-checked="false" style="height: 64px; border-radius: 16px; background: #1A1A1A; border: 1px solid #2E2E2E; color: #F5F5F5; display: flex; align-items: center; gap: 12px; padding: 0 14px; text-align: left; font-size: 14px; font-weight: 500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5F5F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Activity</button>
+        <button role="radio" aria-checked="false" style="height: 64px; border-radius: 16px; background: #1A1A1A; border: 1px solid #2E2E2E; color: #F5F5F5; display: flex; align-items: center; gap: 12px; padding: 0 14px; text-align: left; font-size: 14px; font-weight: 500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB020" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Point of interest</button>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <label for="sname" class="mono" style="font-size: 11px; color: #8C8C8C">NAME</label>
+      <div style="height: 56px; border-radius: 16px; background: #1A1A1A; border: 1px solid #F5F5F5; display: flex; align-items: center; padding: 0 16px">
+        <input id="sname" value="Lunch at Brebeneskul lake" style="flex: 1; min-width: 0; background: transparent; border: 0; outline: none; font-size: 17px; font-weight: 500; caret-color: #E8743B">
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between"><label for="snote" class="mono" style="font-size: 11px; color: #8C8C8C">NOTE · OPTIONAL</label><span class="mono" style="font-size: 11px; color: #8C8C8C">96/280</span></div>
+      <textarea id="snote" rows="3" style="border-radius: 16px; background: #1A1A1A; border: 1px solid #2E2E2E; padding: 14px 16px; font-size: 15px; line-height: 1.5; resize: none; outline: none">Refill at the lake outlet — filter needed. Stove and gas are in Oleh’s pack.</textarea>
+    </div>
+    <div style="display: flex; flex-direction: column; background: #1A1A1A; border: 1px solid #2E2E2E; border-radius: 16px; overflow: hidden">
+      <button style="height: 56px; border: 0; background: transparent; display: flex; align-items: center; gap: 12px; padding: 0 16px; font-size: 15px; text-align: left; border-bottom: 1px solid #2E2E2E">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5F5F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg>
+        <span style="flex: 1">After <span style="color: #8C8C8C">Ridge → Brebeneskul</span></span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8C8C8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <div style="height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 16px; font-size: 15px; color: #8C8C8C">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8C8C8C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+        <span style="flex: 1">Location on map</span>
+        <span class="mono" style="font-size: 10px; border: 1px solid #2E2E2E; border-radius: 999px; padding: 3px 8px">SOON</span>
+      </div>
+    </div>
+  </div>
+  <div style="position: absolute; left: 16px; right: 16px; bottom: 34px">
+    <a href="Itinerary.dc.html" style="height: 56px; border-radius: 28px; background: #E8743B; color: #231007; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; box-shadow: 0 10px 18px rgba(232,116,59,0.55)">Add to Day 2</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

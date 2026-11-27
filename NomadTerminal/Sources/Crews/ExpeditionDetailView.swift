@@ -34,6 +34,7 @@ struct ExpeditionDetailView: View {
     @State private var reportUser: CrewPerson?
     @State private var blockUser: CrewPerson?
     @State private var openRoute: Route?
+    @State private var openProfile: ProfileTarget?
     @State private var errorMessage: String?
 
     struct DayTarget: Identifiable { let day: Int?; var id: Int { day ?? 0 } }
@@ -104,7 +105,7 @@ struct ExpeditionDetailView: View {
                            myId: myId, canManage: canManage || poll.createdBy == myId, onPlanWinner: nil,
                            onChanged: { Task { await load() } }, onClose: { openPoll = nil })
         }
-        .ntFullScreenCover(isPresented: $showLobby, readable: false, onDismiss: { Task { await load() } }) {
+        .ntFullScreenCover(isPresented: $showLobby, onDismiss: { Task { await load() } }) {
             if let expedition {
                 StartLobbyView(expedition: expedition, canStart: canManage, onStarted: { started in
                     self.expedition = started
@@ -139,6 +140,9 @@ struct ExpeditionDetailView: View {
             AddStopSheet(expeditionId: expeditionId, dayOptions: dayOptions, initialDay: target.day) { Task { await load() } }
         }
         .ntFullScreenCover(item: $openRoute) { route in RouteDetailFlow(route: route) }
+        .ntFullScreenCover(item: $openProfile, onDismiss: { Task { await load() } }) { target in
+            AuthorProfileView(userId: target.id.uuidString.lowercased(), onClose: { openProfile = nil })
+        }
         .alert("Delete this trip?", isPresented: $showDeleteConfirm) {
             Button("Delete", role: .destructive) { run({ try await CrewRepository.shared.deleteExpedition(id: expeditionId) }, then: onClose) }
             Button("Cancel", role: .cancel) {}
@@ -464,13 +468,20 @@ struct ExpeditionDetailView: View {
                 ForEach(Array(members.enumerated()), id: \.element.id) { i, m in
                     if i > 0 { Rectangle().fill(NTColor.pineLine).frame(height: 1) }
                     HStack(spacing: 12) {
-                        PersonAvatar(person: m.person, size: 40)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(m.person.displayName).font(NTFont.body(15, .semibold)).lineLimit(1)
-                            Text(m.person.id == myId ? String(localized: "You") : "@\(m.person.username)")
-                                .font(NTFont.body(12.5)).foregroundStyle(NTColor.milk(0.55)).lineLimit(1)
+                        Button { openProfile = ProfileTarget(id: m.person.id) } label: {
+                            HStack(spacing: 12) {
+                                PersonAvatar(person: m.person, size: 40)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(m.person.displayName).font(NTFont.body(15, .semibold)).lineLimit(1)
+                                    Text(m.person.id == myId ? String(localized: "You") : "@\(m.person.username)")
+                                        .font(NTFont.body(12.5)).foregroundStyle(NTColor.milk(0.55)).lineLimit(1)
+                                }
+                                Spacer(minLength: 4)
+                            }
+                            .contentShape(Rectangle())
                         }
-                        Spacer()
+                        .buttonStyle(.plain)
+                        .accessibilityHint(Text("Opens their profile"))
                         let owner = m.role == .organizer && m.person.id == expedition?.organizerId
                         Text((owner ? String(localized: "Organizer") : m.role == .organizer ? String(localized: "Organizer") : String(localized: "Member")).uppercased())
                             .font(NTFont.mono(9.5, .semibold)).tracking(0.4)

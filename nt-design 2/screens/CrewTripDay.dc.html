@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crew detail — trip day</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Public+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0A}
+.hd{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",system-ui,sans-serif;letter-spacing:-0.025em}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;letter-spacing:0.02em}
+button{font:inherit;color:inherit;cursor:pointer;margin:0}
+a{color:#E8743B}a:hover{color:#C2551F}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; background: #0A0A0A; color: #F5F5F5; font-family: 'Public Sans', sans-serif; position: relative; overflow: hidden; display: flex; flex-direction: column">
+  <div style="height: 210px; position: relative; background: #13201A; flex-shrink: 0">
+    <svg viewBox="0 0 390 210" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true"><g fill="none" stroke="#2A4536" stroke-width="1.1"><path d="M-10 190 C60 150 120 200 196 150 S330 92 400 120"/><path d="M-10 166 C62 128 122 176 198 128 S330 70 400 96"/><path d="M-10 142 C64 106 124 152 200 106 S332 48 400 72"/><path d="M-10 118 C66 84 126 128 202 84 S334 26 400 48"/><path d="M-10 94 C68 62 128 104 204 62 S336 4 400 24"/><path d="M-10 70 C70 40 130 80 206 40 S338 -18 400 0"/></g><circle cx="286" cy="66" r="3.5" fill="#E8743B"/></svg>
+    <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(180deg, rgba(10,10,10,0) 0%, #0A0A0A 100%)"></div>
+    <div style="position: absolute; left: 12px; right: 12px; top: 54px; display: flex; justify-content: space-between">
+      <a href="Main.dc.html" aria-label="Back to crews" style="width: 44px; height: 44px; border-radius: 22px; background: rgba(10,10,10,0.6); border: 1px solid #2E2E2E; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5F5F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <a href="CrewMenu.dc.html" aria-label="Crew options" style="width: 44px; height: 44px; border-radius: 22px; background: rgba(10,10,10,0.6); border: 1px solid #2E2E2E; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="#F5F5F5" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></a>
+    </div>
+    <span class="mono" style="position: absolute; right: 16px; bottom: 56px; font-size: 10px; color: #A8B8AE">48.16°N 24.50°E</span>
+  </div>
+
+  <div style="padding: 0 16px; margin-top: -40px; position: relative; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span class="mono" style="align-self: flex-start; display: flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 600; color: #F5F5F5; background: #262626; border: 1px solid #2E2E2E; border-radius: 999px; padding: 4px 9px 4px 7px">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>PRIVATE</span>
+      <h1 class="hd" style="margin: 0; font-size: 34px; font-weight: 800; line-height: 1">Weekend Nomads</h1>
+    </div>
+    <a href="Members.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; min-height: 44px">
+      <div style="display: flex; padding-left: 8px">
+        <span style="width: 30px; height: 30px; border-radius: 50%; background: #4A3426; border: 2px solid #0A0A0A; margin-left: -8px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600">ІК</span>
+        <span style="width: 30px; height: 30px; border-radius: 50%; background: #23394A; border: 2px solid #0A0A0A; margin-left: -8px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600">MS</span>
+        <span style="width: 30px; height: 30px; border-radius: 50%; background: #2D4232; border: 2px solid #0A0A0A; margin-left: -8px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600">OB</span>
+        <span style="width: 30px; height: 30px; border-radius: 50%; background: #433A22; border: 2px solid #0A0A0A; margin-left: -8px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600">ДТ</span>
+        <span style="width: 30px; height: 30px; border-radius: 50%; background: #3B2A3A; border: 2px solid #0A0A0A; margin-left: -8px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600">СЛ</span>
+        <span style="width: 30px; height: 30px; border-radius: 50%; background: #262626; border: 2px solid #0A0A0A; margin-left: -8px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600">AH</span>
+      </div>
+      <span style="font-size: 14px; font-weight: 500">6 members</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8C8C8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </a>
+
+    <div style="background: #1A1A1A; border: 1.5px solid #E8743B; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <span class="mono" style="display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; color: #E8743B"><span style="width: 8px; height: 8px; border-radius: 4px; background: #E8743B; box-shadow: 0 0 0 4px rgba(232,116,59,0.25)"></span>STARTS TODAY · 09:00</span>
+        <span class="mono" style="font-size: 11px; color: #8C8C8C">3/4 READY</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px"><span class="hd" style="font-size: 21px; font-weight: 700">Chornohora Ridge Traverse</span><span style="font-size: 13px; color: #8C8C8C">Convoy to Zaroslyak, then 3 days on foot</span></div>
+      <a href="StartLobby.dc.html" style="height: 52px; border-radius: 26px; background: #E8743B; color: #231007; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 16px; font-weight: 600; box-shadow: 0 10px 18px rgba(232,116,59,0.55)"><span style="width: 10px; height: 10px; border-radius: 5px; background: #231007"></span>Start expedition</a>
+    </div>
+
+    <div role="tablist" aria-label="Expeditions" style="display: flex; padding: 4px; border-radius: 999px; background: #1A1A1A; border: 1px solid #2E2E2E">
+      <button role="tab" aria-selected="true" style="flex: 1; height: 40px; border-radius: 999px; border: 0; background: #F5F5F5; color: #0A0A0A; font-size: 14px; font-weight: 600">Upcoming · 1</button>
+      <a href="CrewPast.dc.html" role="tab" aria-selected="false" style="flex: 1; height: 40px; border-radius: 999px; color: #8C8C8C; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500">Past</a>
+    </div>
+
+    <a href="Itinerary.dc.html" style="text-decoration: none; color: inherit; background: #1A1A1A; border: 1px solid #2E2E2E; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <span class="mono" style="font-size: 11px; color: #8C8C8C">24–27 JAN · 4 DAYS</span>
+        <span class="mono" style="font-size: 10px; font-weight: 600; color: #8C8C8C; border: 1px solid #2E2E2E; border-radius: 999px; padding: 3px 8px">DRAFT</span>
+      </div>
+      <div style="display: flex; gap: 14px; align-items: center">
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+          <span class="hd" style="font-size: 19px; font-weight: 700; line-height: 1.15">Synevyr → Kolochava road trip</span>
+          <span style="font-size: 13px; color: #8C8C8C">Road trip · 312 km · 2 routes · 3 stops</span>
+        </div>
+        <svg width="64" height="44" viewBox="0 0 64 44" aria-hidden="true"><path d="M4 30 C14 10 24 40 34 22 S54 6 60 18" fill="none" stroke="#0AAEFF" stroke-width="2" stroke-linecap="round"/><circle cx="60" cy="18" r="2.5" fill="#F5F5F5"/></svg>
+      </div>
+    </a>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 34px; background: #0A0A0A; border-top: 1px solid #2E2E2E; display: flex; gap: 10px">
+    <a href="CreateExpedition.dc.html" style="flex: 1; height: 52px; border-radius: 26px; background: #E8743B; color: #231007; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 600; box-shadow: 0 10px 18px rgba(232,116,59,0.35)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#231007" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New expedition</a>
+    <a href="InviteSheet.dc.html" style="width: 112px; height: 52px; border-radius: 26px; background: #F5F5F5; color: #0A0A0A; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 15px; font-weight: 600">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M19 8v6M16 11h6"/></svg>Invite</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

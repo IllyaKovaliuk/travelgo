@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Convoy map — car stopped</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Public+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0A}
+.hd{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",system-ui,sans-serif;letter-spacing:-0.025em}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;letter-spacing:0.02em}
+button{font:inherit;color:inherit;cursor:pointer;margin:0}
+a{color:#E8743B}a:hover{color:#C2551F}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; background: #0E120F; color: #F5F5F5; font-family: 'Public Sans', sans-serif; position: relative; overflow: hidden">
+  <svg viewBox="0 0 390 844" width="390" height="844" style="position: absolute; inset: 0" role="img" aria-label="Road map from Tatariv over Yablunytsia pass with the convoy's cars">
+    <rect width="390" height="844" fill="#0E120F"/>
+    <g fill="none" stroke="#1C261F" stroke-width="1">
+      <path d="M-20 100 C80 60 160 140 260 90 S360 40 410 70"/><path d="M-20 200 C70 160 170 240 270 190 S370 140 410 160"/><path d="M-20 320 C80 280 160 360 260 320 S360 260 410 290"/><path d="M-20 440 C60 400 170 480 260 440 S360 380 410 410"/><path d="M-20 560 C80 520 170 600 270 560 S360 500 410 530"/><path d="M-20 680 C60 640 170 720 260 690 S360 620 410 650"/><path d="M-20 800 C80 760 160 840 260 800 S360 750 410 770"/>
+    </g>
+    <path d="M330 0 C310 120 350 260 320 400 S350 640 330 844" fill="none" stroke="#0AAEFF" stroke-opacity="0.35" stroke-width="2"/>
+    <path d="M200 860 C180 780 90 760 110 680 S240 620 210 540 S80 480 120 420 S260 380 240 300 S150 200 200 130 S260 40 250 -20" fill="none" stroke="#262626" stroke-width="12" stroke-linecap="round"/>
+    <path d="M200 860 C180 780 90 760 110 680 S240 620 210 540 S80 480 120 420 S260 380 240 300 S150 200 200 130 S260 40 250 -20" fill="none" stroke="#3A3A3A" stroke-width="6" stroke-linecap="round"/>
+    <path d="M200 860 C180 780 90 760 110 680 S240 620 210 540 S80 480 120 420 S260 380 240 300" fill="none" stroke="#E8743B" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+  <span class="mono" style="position: absolute; left: 248px; top: 128px; font-size: 10px; color: #A8B8AE">VOROKHTA · 18 KM</span>
+  <span class="mono" style="position: absolute; left: 20px; top: 470px; font-size: 10px; color: #A8B8AE">YABLUNYTSIA PASS · 931 M</span>
+  <span class="mono" style="position: absolute; left: 338px; top: 360px; font-size: 10px; color: #7FCFF5; transform: rotate(80deg); transform-origin: left top">PRUT</span>
+
+  <div aria-label="Car 2, stopped 4 minutes" style="position: absolute; left: 128px; top: 482px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+    <span style="width: 44px; height: 44px; border-radius: 14px; background: #2A1412; border: 2.5px solid #FF3B30; box-shadow: 0 0 0 8px rgba(255,59,48,0.2), 0 0 0 16px rgba(255,59,48,0.08); display: flex; align-items: center; justify-content: center; position: relative"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF3B30" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16V12l2-5h12l2 5v4M4 16h16M4 16v3M20 16v3"/><circle cx="8" cy="13" r="1"/><circle cx="16" cy="13" r="1"/></svg><span class="mono" style="position: absolute; right: -6px; top: -6px; width: 18px; height: 18px; border-radius: 9px; background: #FF3B30; color: #0A0A0A; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span></span>
+    <span class="mono" style="font-size: 10px; font-weight: 600; color: #FF3B30; background: rgba(10,10,10,0.85); border-radius: 6px; padding: 2px 6px">STOPPED 4 MIN</span>
+  </div>
+  <div aria-label="Car 1, you, 62 kilometres per hour" style="position: absolute; left: 218px; top: 278px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+    <span style="width: 44px; height: 44px; border-radius: 14px; background: #F5F5F5; border: 2.5px solid #0A0A0A; display: flex; align-items: center; justify-content: center; position: relative"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16V12l2-5h12l2 5v4M4 16h16M4 16v3M20 16v3"/><circle cx="8" cy="13" r="1"/><circle cx="16" cy="13" r="1"/></svg><span class="mono" style="position: absolute; right: -6px; top: -6px; width: 18px; height: 18px; border-radius: 9px; background: #E8743B; color: #231007; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center">1</span></span>
+    <span class="mono" style="font-size: 10px; font-weight: 600; background: rgba(10,10,10,0.85); border-radius: 6px; padding: 2px 6px">YOU · 62 KM/H</span>
+  </div>
+
+  <div style="position: absolute; left: 12px; right: 12px; top: 54px; display: flex; align-items: center; gap: 8px">
+    <a href="StartLobby.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; background: rgba(10,10,10,0.82); border: 1px solid #2E2E2E; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5F5F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <div style="flex: 1; height: 44px; border-radius: 22px; background: rgba(10,10,10,0.82); border: 1px solid #2E2E2E; display: flex; align-items: center; justify-content: center; gap: 10px">
+      <span style="width: 8px; height: 8px; border-radius: 4px; background: #E8743B; box-shadow: 0 0 0 4px rgba(232,116,59,0.25)"></span>
+      <span class="mono" style="font-size: 12px; font-weight: 600">CONVOY · 01:12:40</span>
+      <span class="mono" style="font-size: 12px; color: #8C8C8C">96 KM</span>
+    </div>
+    <button class="mono" style="height: 44px; padding: 0 14px; border-radius: 22px; background: rgba(10,10,10,0.82); border: 1.5px solid #FF3B30; color: #FF3B30; font-size: 13px; font-weight: 700">SOS</button>
+  </div>
+
+  <div role="alert" style="position: absolute; left: 12px; right: 12px; top: 108px; background: #1F1210; border: 1px solid rgba(255,59,48,0.55); border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 16px 30px rgba(5,5,5,0.7)">
+    <div style="display: flex; align-items: flex-start; gap: 12px">
+      <span style="width: 40px; height: 40px; border-radius: 12px; background: #2A1412; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF3B30" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16V12l2-5h12l2 5v4M4 16h16M4 16v3M20 16v3"/><circle cx="8" cy="13" r="1"/><circle cx="16" cy="13" r="1"/></svg></span>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 3px">
+        <span class="hd" style="font-size: 17px; font-weight: 700">Car 2 stopped · 4 min</span>
+        <span style="font-size: 13px; color: #D0D0D0">Oleh &amp; Dmytro · 8.4 km behind you</span>
+        <span class="mono" style="font-size: 10px; color: #8C8C8C">NOT A PLANNED STOP · NO STATUS YET</span>
+      </div>
+    </div>
+    <div style="display: flex; gap: 8px">
+      <button style="flex: 1; height: 44px; border-radius: 22px; border: 0; background: #E8743B; color: #231007; font-size: 14px; font-weight: 600; box-shadow: 0 8px 14px rgba(232,116,59,0.4)">Turn back · 11 min</button>
+      <button style="flex: 1; height: 44px; border-radius: 22px; border: 0; background: #F5F5F5; color: #0A0A0A; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>Call Oleh</button>
+    </div>
+  </div>
+
+  <div role="region" aria-label="Convoy" style="position: absolute; left: 0; right: 0; bottom: 0; background: #1A1A1A; border-top: 1px solid #2E2E2E; border-radius: 28px 28px 0 0; padding: 8px 16px 30px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 -16px 30px rgba(5,5,5,0.6)">
+    <span aria-hidden="true" style="align-self: center; width: 36px; height: 5px; border-radius: 3px; background: #5A5A5A"></span>
+    <div style="display: flex; justify-content: space-between; align-items: baseline"><span class="hd" style="font-size: 18px; font-weight: 700">Convoy</span><span class="mono" style="font-size: 11px; color: #8C8C8C">2 CARS · GAP 8.4 KM</span></div>
+    <div style="display: flex; flex-direction: column">
+      <div style="height: 52px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #2E2E2E">
+        <span class="mono" style="width: 24px; height: 24px; border-radius: 7px; background: #F5F5F5; color: #0A0A0A; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">1</span>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">You, Marta</span><span class="mono" style="font-size: 10px; color: #8C8C8C">LEAD · 62 KM/H</span></span>
+        <span class="mono" style="font-size: 11px; color: #16D97A">MOVING</span>
+      </div>
+      <div style="height: 52px; display: flex; align-items: center; gap: 12px">
+        <span class="mono" style="width: 24px; height: 24px; border-radius: 7px; background: #FF3B30; color: #0A0A0A; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span>
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">Oleh, Dmytro</span><span class="mono" style="font-size: 10px; color: #8C8C8C">8.4 KM BEHIND · YABLUNYTSIA</span></span>
+        <span class="mono" style="font-size: 11px; color: #FF3B30">STOPPED 4 MIN</span>
+      </div>
+    </div>
+    <span class="mono" style="font-size: 11px; color: #8C8C8C">NEXT PLANNED STOP · FUEL, VOROKHTA · 18 KM</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

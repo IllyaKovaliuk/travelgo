@@ -1,5 +1,8 @@
 import SwiftUI
 
+/// Someone on a roster whose public profile is being opened.
+struct ProfileTarget: Identifiable, Hashable { let id: UUID }
+
 /// A roster avatar: the person's photo when they have one, initials otherwise.
 struct PersonAvatar: View {
     let person: CrewPerson

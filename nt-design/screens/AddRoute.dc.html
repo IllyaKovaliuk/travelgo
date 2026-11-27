@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add route to trip</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Public+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0A}
+.hd{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",system-ui,sans-serif;letter-spacing:-0.025em}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;letter-spacing:0.02em}
+button{font:inherit;color:inherit;cursor:pointer;margin:0}
+input{font:inherit;color:inherit}
+a{color:#E8743B}a:hover{color:#C2551F}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; background: #0A0A0A; color: #F5F5F5; font-family: 'Public Sans', sans-serif; position: relative; overflow: hidden; display: flex; flex-direction: column">
+  <header style="padding: 54px 8px 0; height: 44px; display: flex; align-items: center; justify-content: space-between">
+    <a href="Itinerary.dc.html" aria-label="Close" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5F5F5" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    <span class="hd" style="font-size: 17px; font-weight: 600">Add route</span>
+    <button style="height: 36px; border-radius: 18px; background: #1A1A1A; border: 1px solid #2E2E2E; padding: 0 10px 0 12px; display: flex; align-items: center; gap: 4px; margin-right: 4px" aria-label="Target day: Day 2, change"><span class="mono" style="font-size: 11px; font-weight: 600; color: #E8743B">DAY 2</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8C8C8C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  </header>
+  <div style="padding: 14px 16px 0; display: flex; flex-direction: column; gap: 12px">
+    <label style="height: 48px; border-radius: 24px; background: #1A1A1A; border: 1px solid #2E2E2E; display: flex; align-items: center; gap: 10px; padding: 0 16px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C8C8C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input aria-label="Search routes" placeholder="Search your routes" style="flex: 1; min-width: 0; background: transparent; border: 0; outline: none; font-size: 15px">
+    </label>
+    <div style="display: flex; gap: 8px">
+      <button aria-pressed="true" style="height: 36px; border-radius: 18px; border: 0; background: #F5F5F5; color: #0A0A0A; padding: 0 14px; font-size: 13px; font-weight: 600">Near trip</button>
+      <button aria-pressed="false" style="height: 36px; border-radius: 18px; border: 1px solid #2E2E2E; background: #1A1A1A; color: #8C8C8C; padding: 0 14px; font-size: 13px; font-weight: 500">Saved</button>
+      <button aria-pressed="false" style="height: 36px; border-radius: 18px; border: 1px solid #2E2E2E; background: #1A1A1A; color: #8C8C8C; padding: 0 14px; font-size: 13px; font-weight: 500">Recorded</button>
+      <button aria-pressed="false" style="height: 36px; border-radius: 18px; border: 1px solid #2E2E2E; background: #1A1A1A; color: #8C8C8C; padding: 0 14px; font-size: 13px; font-weight: 500">Offline</button>
+    </div>
+    <span class="mono" style="font-size: 11px; color: #8C8C8C; padding: 4px 4px 0">6 ROUTES WITHIN 40 KM OF CHORNOHORA</span>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <button role="checkbox" aria-checked="false" disabled style="min-height: 76px; border-radius: 16px; background: #1A1A1A; border: 1px solid #2E2E2E; display: flex; align-items: center; gap: 12px; padding: 12px 14px; text-align: left; opacity: 0.55">
+        <span style="width: 44px; height: 44px; border-radius: 12px; background: #0A0A0A; border: 1px solid #2E2E2E; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="42" height="24" viewBox="0 0 42 24" aria-hidden="true"><path d="M2 20 L10 14 L16 16 L24 8 L32 10 L40 6" fill="none" stroke="#16D97A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 15px; font-weight: 500">Ridge → Brebeneskul lake</span>
+          <span class="mono" style="font-size: 11px; color: #8C8C8C">CHORNOHORA · 9.1 KM · ↑ 540 M</span>
+          <span class="mono" style="font-size: 10px; font-weight: 600; color: #FFB020">● MODERATE</span>
+        </span>
+        <span class="mono" style="font-size: 10px; color: #8C8C8C">IN TRIP</span>
+      </button>
+      <button role="checkbox" aria-checked="true" style="min-height: 76px; border-radius: 16px; background: #1A1A1A; border: 1.5px solid #E8743B; display: flex; align-items: center; gap: 12px; padding: 12px 14px; text-align: left; opacity: 1">
+        <span style="width: 44px; height: 44px; border-radius: 12px; background: #0A0A0A; border: 1px solid #2E2E2E; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="42" height="24" viewBox="0 0 42 24" aria-hidden="true"><path d="M2 22 L8 18 L14 19 L22 10 L30 12 L40 2" fill="none" stroke="#16D97A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 15px; font-weight: 500">Brebeneskul → Pip Ivan</span>
+          <span class="mono" style="font-size: 11px; color: #8C8C8C">CHORNOHORA · 8.5 KM · ↑ 670 M</span>
+          <span class="mono" style="font-size: 10px; font-weight: 600; color: #FF3B30">● HARD</span>
+        </span>
+        <span style="width: 28px; height: 28px; border-radius: 14px; background: #E8743B; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#231007" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      </button>
+      <button role="checkbox" aria-checked="true" style="min-height: 76px; border-radius: 16px; background: #1A1A1A; border: 1.5px solid #E8743B; display: flex; align-items: center; gap: 12px; padding: 12px 14px; text-align: left; opacity: 1">
+        <span style="width: 44px; height: 44px; border-radius: 12px; background: #0A0A0A; border: 1px solid #2E2E2E; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="42" height="24" viewBox="0 0 42 24" aria-hidden="true"><path d="M2 2 L10 6 L16 5 L24 14 L32 16 L40 22" fill="none" stroke="#16D97A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 15px; font-weight: 500">Pip Ivan → Dzembronya</span>
+          <span class="mono" style="font-size: 11px; color: #8C8C8C">CHORNOHORA · 11.2 KM · ↓ 1 320 M</span>
+          <span class="mono" style="font-size: 10px; font-weight: 600; color: #FF3B30">● HARD</span>
+        </span>
+        <span style="width: 28px; height: 28px; border-radius: 14px; background: #E8743B; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#231007" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      </button>
+      <button role="checkbox" aria-checked="false" style="min-height: 76px; border-radius: 16px; background: #1A1A1A; border: 1px solid #2E2E2E; display: flex; align-items: center; gap: 12px; padding: 12px 14px; text-align: left; opacity: 1">
+        <span style="width: 44px; height: 44px; border-radius: 12px; background: #0A0A0A; border: 1px solid #2E2E2E; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="42" height="24" viewBox="0 0 42 24" aria-hidden="true"><path d="M2 22 L12 12 L20 4 L28 12 L40 20" fill="none" stroke="#16D97A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 15px; font-weight: 500">Petros loop from Kvasy</span>
+          <span class="mono" style="font-size: 11px; color: #8C8C8C">SVYDOVETS · 13.4 KM · ↑ 1 010 M</span>
+          <span class="mono" style="font-size: 10px; font-weight: 600; color: #FFB020">● MODERATE</span>
+        </span>
+        <span style="width: 28px; height: 28px; border-radius: 14px; border: 1.5px solid #5A5A5A; box-sizing: border-box"></span>
+      </button>
+      <button role="checkbox" aria-checked="false" style="min-height: 76px; border-radius: 16px; background: #1A1A1A; border: 1px solid #2E2E2E; display: flex; align-items: center; gap: 12px; padding: 12px 14px; text-align: left; opacity: 1">
+        <span style="width: 44px; height: 44px; border-radius: 12px; background: #0A0A0A; border: 1px solid #2E2E2E; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="42" height="24" viewBox="0 0 42 24" aria-hidden="true"><path d="M2 22 L10 18 L18 16 L26 8 L34 4 L40 2" fill="none" stroke="#A855F7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 15px; font-weight: 500">Morskie Oko → Rysy</span>
+          <span class="mono" style="font-size: 11px; color: #8C8C8C">TATRY · PL · 9.8 KM · ↑ 1 100 M</span>
+          <span class="mono" style="font-size: 10px; font-weight: 600; color: #A855F7">● EXTREME</span>
+        </span>
+        <span style="width: 28px; height: 28px; border-radius: 14px; border: 1.5px solid #5A5A5A; box-sizing: border-box"></span>
+      </button>
+      <button role="checkbox" aria-checked="false" style="min-height: 76px; border-radius: 16px; background: #1A1A1A; border: 1px solid #2E2E2E; display: flex; align-items: center; gap: 12px; padding: 12px 14px; text-align: left; opacity: 1">
+        <span style="width: 44px; height: 44px; border-radius: 12px; background: #0A0A0A; border: 1px solid #2E2E2E; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="42" height="24" viewBox="0 0 42 24" aria-hidden="true"><path d="M2 14 C10 10 16 18 24 13 S36 10 40 13" fill="none" stroke="#0AAEFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 15px; font-weight: 500">Synevyr lake paddle</span>
+          <span class="mono" style="font-size: 11px; color: #8C8C8C">MIZHHIRIA · 4.2 KM · FLAT</span>
+          <span class="mono" style="font-size: 10px; font-weight: 600; color: #16D97A">● EASY</span>
+        </span>
+        <span style="width: 28px; height: 28px; border-radius: 14px; border: 1.5px solid #5A5A5A; box-sizing: border-box"></span>
+      </button>
+    </div>
+  </div>
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 130px; background: linear-gradient(180deg, rgba(10,10,10,0) 0%, #0A0A0A 45%)"></div>
+  <div style="position: absolute; left: 16px; right: 16px; bottom: 34px">
+    <a href="Itinerary.dc.html" style="height: 56px; border-radius: 28px; background: #E8743B; color: #231007; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; font-weight: 600; box-shadow: 0 10px 18px rgba(232,116,59,0.55)">Add 2 routes to Day 2<span class="mono" style="font-size: 12px; font-weight: 500; opacity: 0.8">19.7 KM</span></a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

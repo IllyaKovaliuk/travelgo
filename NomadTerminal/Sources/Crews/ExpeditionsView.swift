@@ -12,6 +12,7 @@ struct ExpeditionsView: View {
     @State private var loadFailed = false
     @State private var showNewTrip = false
     @State private var openTrip: Expedition?
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     private var upcoming: [Expedition] {
         trips.filter { !$0.isPast }.sorted { ($0.startDate ?? .distantFuture) < ($1.startDate ?? .distantFuture) }
@@ -47,7 +48,9 @@ struct ExpeditionsView: View {
 
                     content
                 }
-                .padding(.horizontal, 16).padding(.top, 58).padding(.bottom, 110)
+                .padding(.horizontal, sizeClass == .regular ? 24 : 16)
+                .padding(.top, sizeClass == .regular ? 32 : 58)
+                .padding(.bottom, sizeClass == .regular ? 40 : 110)
             }
             .refreshable { await load() }
         }
@@ -85,9 +88,11 @@ struct ExpeditionsView: View {
             }
             .frame(maxWidth: .infinity).padding(.top, 40)
         } else {
-            VStack(spacing: 12) {
+            LazyVGrid(columns: AdaptiveColumns.grid(compact: 1, regular: 2, spacing: 12, sizeClass: sizeClass),
+                      alignment: .leading, spacing: 12) {
                 ForEach(list) { trip in
-                    Button { openTrip = trip } label: { card(trip) }.buttonStyle(NTCardPressStyle())
+                    Button { openTrip = trip } label: { card(trip).frame(maxHeight: .infinity, alignment: .top) }
+                        .buttonStyle(NTCardPressStyle())
                 }
             }
         }

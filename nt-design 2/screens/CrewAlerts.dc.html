@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crew alerts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Public+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0A}
+.hd{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",system-ui,sans-serif;letter-spacing:-0.025em}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;letter-spacing:0.02em}
+button{font:inherit;color:inherit;cursor:pointer;margin:0}
+input{font:inherit;color:inherit}
+a{color:#E8743B}a:hover{color:#C2551F}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; background: #0A0A0A; color: #F5F5F5; font-family: 'Public Sans', sans-serif; position: relative; overflow: hidden; display: flex; flex-direction: column">
+  <header style="padding: 54px 8px 0; display: flex; align-items: center; justify-content: space-between">
+    <a href="AscentProfile.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5F5F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <span class="hd" style="font-size: 17px; font-weight: 600">Crew alerts</span>
+    <span style="width: 44px"></span>
+  </header>
+  <div style="padding: 10px 16px 0; display: flex; flex-direction: column; gap: 16px">
+    <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #B8B8B8">Everyone on Chornohora Ridge Traverse gets these. Same rules on the road, the trail and the climb — only the thresholds change.</p>
+    <div style="display: flex; gap: 8px"><button style="flex: 1; height: 64px; border-radius: 16px; background: #1A1A1A; border: 1px solid #2E2E2E; display: flex; align-items: center; gap: 10px; padding: 0 12px; text-align: left"><span style="width: 32px; height: 32px; border-radius: 50%; background: #23394A; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600">MS</span><span style="display: flex; flex-direction: column; gap: 2px"><span class="mono" style="font-size: 10px; color: #8C8C8C">LEAD</span><span style="font-size: 14px; font-weight: 600">Marta</span></span></button><button style="flex: 1; height: 64px; border-radius: 16px; background: #1A1A1A; border: 1px solid #2E2E2E; display: flex; align-items: center; gap: 10px; padding: 0 12px; text-align: left"><span style="width: 32px; height: 32px; border-radius: 50%; background: #2D4232; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600">OB</span><span style="display: flex; flex-direction: column; gap: 2px"><span class="mono" style="font-size: 10px; color: #8C8C8C">SWEEP · LAST</span><span style="font-size: 14px; font-weight: 600">Oleh</span></span></button></div>
+    <div role="tablist" aria-label="Mode thresholds" style="display: flex; padding: 4px; border-radius: 999px; background: #1A1A1A; border: 1px solid #2E2E2E">
+      <button role="tab" aria-selected="false" style="flex: 1; height: 38px; border-radius: 999px; border: 0; background: transparent; color: #8C8C8C; font-size: 14px; font-weight: 500">Road</button>
+      <button role="tab" aria-selected="true" style="flex: 1; height: 38px; border-radius: 999px; border: 0; background: #F5F5F5; color: #0A0A0A; font-size: 14px; font-weight: 600">Trail</button>
+      <button role="tab" aria-selected="false" style="flex: 1; height: 38px; border-radius: 999px; border: 0; background: transparent; color: #8C8C8C; font-size: 14px; font-weight: 500">Ascent</button>
+    </div>
+    <div style="background: #1A1A1A; border: 1px solid #2E2E2E; border-radius: 18px; overflow: hidden">
+        <div style="min-height: 58px; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid #2E2E2E;">
+          <span style="width: 8px; height: 8px; border-radius: 4px; background: #FFB020; flex-shrink: 0"></span>
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">Stops off-plan</span><span style="font-size: 12px; color: #8C8C8C">after <span class="mono" style="color: #F5F5F5">5 MIN</span></span></span>
+          <span role="switch" aria-checked="true" style="width: 51px; height: 31px; border-radius: 16px; background: #16D97A; position: relative; flex-shrink: 0"><span style="position: absolute; right: 2px; top: 2px; width: 27px; height: 27px; border-radius: 14px; background: #F5F5F5"></span></span>
+        </div>
+        <div style="min-height: 58px; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid #2E2E2E;">
+          <span style="width: 8px; height: 8px; border-radius: 4px; background: #FFB020; flex-shrink: 0"></span>
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">Falls behind the lead</span><span style="font-size: 12px; color: #8C8C8C">more than <span class="mono" style="color: #F5F5F5">300 M</span></span></span>
+          <span role="switch" aria-checked="true" style="width: 51px; height: 31px; border-radius: 16px; background: #16D97A; position: relative; flex-shrink: 0"><span style="position: absolute; right: 2px; top: 2px; width: 27px; height: 27px; border-radius: 14px; background: #F5F5F5"></span></span>
+        </div>
+        <div style="min-height: 58px; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid #2E2E2E;">
+          <span style="width: 8px; height: 8px; border-radius: 4px; background: #FFB020; flex-shrink: 0"></span>
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">Group spreads out</span><span style="font-size: 12px; color: #8C8C8C">wider than <span class="mono" style="color: #F5F5F5">1 KM</span></span></span>
+          <span role="switch" aria-checked="true" style="width: 51px; height: 31px; border-radius: 16px; background: #16D97A; position: relative; flex-shrink: 0"><span style="position: absolute; right: 2px; top: 2px; width: 27px; height: 27px; border-radius: 14px; background: #F5F5F5"></span></span>
+        </div>
+        <div style="min-height: 58px; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid #2E2E2E;">
+          <span style="width: 8px; height: 8px; border-radius: 4px; background: #FFB020; flex-shrink: 0"></span>
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">Leaves the route</span><span style="font-size: 12px; color: #8C8C8C">by <span class="mono" style="color: #F5F5F5">100 M</span></span></span>
+          <span role="switch" aria-checked="true" style="width: 51px; height: 31px; border-radius: 16px; background: #16D97A; position: relative; flex-shrink: 0"><span style="position: absolute; right: 2px; top: 2px; width: 27px; height: 27px; border-radius: 14px; background: #F5F5F5"></span></span>
+        </div>
+        <div style="min-height: 58px; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid #2E2E2E;">
+          <span style="width: 8px; height: 8px; border-radius: 4px; background: #FF3B30; flex-shrink: 0"></span>
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">Battery low</span><span style="font-size: 12px; color: #8C8C8C">below <span class="mono" style="color: #F5F5F5">20%</span></span></span>
+          <span role="switch" aria-checked="true" style="width: 51px; height: 31px; border-radius: 16px; background: #16D97A; position: relative; flex-shrink: 0"><span style="position: absolute; right: 2px; top: 2px; width: 27px; height: 27px; border-radius: 14px; background: #F5F5F5"></span></span>
+        </div>
+        <div style="min-height: 58px; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid #2E2E2E;">
+          <span style="width: 8px; height: 8px; border-radius: 4px; background: #8C8C8C; flex-shrink: 0"></span>
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">No signal</span><span style="font-size: 12px; color: #8C8C8C">for <span class="mono" style="color: #F5F5F5">30 MIN</span></span></span>
+          <span role="switch" aria-checked="true" style="width: 51px; height: 31px; border-radius: 16px; background: #16D97A; position: relative; flex-shrink: 0"><span style="position: absolute; right: 2px; top: 2px; width: 27px; height: 27px; border-radius: 14px; background: #F5F5F5"></span></span>
+        </div>
+        <div style="min-height: 58px; display: flex; align-items: center; gap: 12px; padding: 0 16px;">
+          <span style="width: 8px; height: 8px; border-radius: 4px; background: #E8743B; flex-shrink: 0"></span>
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">Turnaround reminder</span><span style="font-size: 12px; color: #8C8C8C">at <span class="mono" style="color: #F5F5F5">14:30</span></span></span>
+          <span role="switch" aria-checked="false" style="width: 51px; height: 31px; border-radius: 16px; background: #3A3A3A; position: relative; flex-shrink: 0"><span style="position: absolute; left: 2px; top: 2px; width: 27px; height: 27px; border-radius: 14px; background: #F5F5F5"></span></span>
+        </div>
+    </div>
+    <span class="mono" style="font-size: 10px; line-height: 1.6; color: #8C8C8C">ROAD: STOP 2 MIN · BEHIND 5 KM. ASCENT: VERTICAL GAP 150 M · PACE DROP 40%.<br>ORGANIZERS EDIT · EVERYONE SEES THE SAME RULES.</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

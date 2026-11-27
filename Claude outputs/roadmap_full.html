@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Повний Roadmap до 30</title>
+<style>
+  :root{
+    --bg:#0a0e0c;--card:#111815;--card2:#0e1411;--ink:#eaf2ec;--mut:#92a89b;
+    --line:#1d2a23;--acc:#4ade80;--acc2:#2dd4bf;--gold:#f5c045;--warn:#f5a524;--blue:#60a5fa;
+  }
+  :root:not([data-theme="dark"]){@media(prefers-color-scheme:light){
+    --bg:#f3f7f4;--card:#fff;--card2:#eef3ef;--ink:#10201a;--mut:#4f6358;--line:#dde7e0;
+  }}
+  :root[data-theme="light"]{--bg:#f3f7f4;--card:#fff;--card2:#eef3ef;--ink:#10201a;--mut:#4f6358;--line:#dde7e0;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;padding:0 16px 60px}
+  .wrap{max-width:940px;margin:0 auto}
+  header{padding:44px 0 26px;border-bottom:1px solid var(--line)}
+  h1{font-size:clamp(28px,6vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+  .sub{color:var(--mut);margin-top:12px;font-size:clamp(15px,2.3vw,18px);max-width:660px}
+  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+  h2{font-size:clamp(20px,3.6vw,27px);font-weight:700;letter-spacing:-.01em;margin:44px 0 4px;display:flex;align-items:center;gap:10px}
+  .phase-when{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.04em;margin-bottom:14px}
+  .lead{color:var(--mut);font-size:14.5px;margin:10px 0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-top:14px}
+  .card h3{font-size:16px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .card h3 .ic{font-size:17px}
+  ul{list-style:none}
+  li{padding-left:22px;position:relative;margin-bottom:8px;font-size:14px;color:var(--ink)}
+  li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--acc);opacity:.55}
+  li .m{color:var(--mut)}
+  li b{color:var(--ink)}
+  .res{color:var(--blue);font-weight:600}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+  @media(max-width:620px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .stat .n{font-size:20px;font-weight:800;color:var(--gold)}
+  .stat .l{font-size:11.5px;color:var(--mut);margin-top:3px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr}}
+  .big-quote{font-size:clamp(15px,2.5vw,19px);font-weight:600;color:var(--ink);border-left:3px solid var(--acc);padding-left:16px;margin:22px 0;line-height:1.5}
+  .big-quote span{color:var(--acc)}
+  .milestone{background:linear-gradient(135deg,#1a1410,#0e1411);border:1px solid #3a2e1a;border-radius:14px;padding:16px 18px;margin-top:16px}
+  .milestone .car{font-size:18px;font-weight:800;color:var(--gold)}
+  .milestone .d{color:var(--mut);font-size:13.5px;margin-top:4px}
+  .theme{position:fixed;top:12px;right:12px;background:var(--card);border:1px solid var(--line);color:var(--mut);border-radius:10px;padding:7px 10px;font-size:12px;cursor:pointer;z-index:9}
+  .foot{color:var(--mut);font-size:12px;text-align:center;margin-top:40px}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13.5px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  td .res{color:var(--blue)}
+  .pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:100px;background:var(--card2);border:1px solid var(--line);color:var(--mut);margin:2px 3px 0 0}
+</style>
+</head>
+<body>
+<button class="theme" onclick="var r=document.documentElement;r.setAttribute('data-theme',r.getAttribute('data-theme')==='light'?'dark':'light')">◐</button>
+<div class="wrap">
+
+  <header>
+    <div class="tag">Illya · повний roadmap 21 → 30</div>
+    <h1>Шлях у квант.<br>З книгами й кроками.</h1>
+    <p class="sub">Що вчити, чим користуватись, що будувати — на кожному році. Слідчий → аналітик → квант. Кожна навичка веде в наступну роль. Відкривай, коли не знаєш, що робити далі.</p>
+    <div class="stats">
+      <div class="stat"><div class="n">21 · G30</div><div class="l">офер $2k, літо 2027</div></div>
+      <div class="stat"><div class="n">23-25 · G80</div><div class="l">senior / quant-junior</div></div>
+      <div class="stat"><div class="n">30</div><div class="l">квант / фонд / свій</div></div>
+      <div class="stat"><div class="n">∞</div><div class="l">бонуси без межі</div></div>
+    </div>
+  </header>
+
+  <div class="big-quote">Книги не роблять богом. <span>Закриті задачі й опубліковані кейси роблять.</span> Теорія — паливо для практики, не заміна їй.</div>
+
+  <!-- ФАЗА 0 -->
+  <h2>🎯 Фаза 0 — Офер</h2>
+  <div class="phase-when">ЗАРАЗ → ГРУДЕНЬ 2026 · ціль: junior on-chain analyst, $2k</div>
+  <p class="lead">Головне. Усе інше вторинне. Тут не книги вирішують, а закінчені кейси.</p>
+
+  <div class="card">
+    <h3><span class="ic">🔨</span> Робити (пріоритет)</h3>
+    <ul>
+      <li><b>Добити Bybit-кейс</b> (задачі 18-30): трасування, кластери, атрибуція Lazarus, тред EN</li>
+      <li><b>Polymarket + $TRUMP + Euler</b> — ще 2-3 різнотипні кейси</li>
+      <li><b>CV + LinkedIn + GitHub</b> з кейсами → 15-20 заявок</li>
+      <li><b>Nomad</b> → реліз → перші $100 (доказ моделі)</li>
+      <li><b>Профільний Twitter</b> (анонім-нік) + треди</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="ic">📚</span> Вчити паралельно (під потребу, не наперед)</h3>
+    <table>
+      <tr><th>Навичка</th><th>Ресурс</th></tr>
+      <tr><td>EVM, акаунти, газ, контракти</td><td><span class="res">Mastering Ethereum</span> (Antonopoulos, безкоштовно на GitHub) — розділи по потребі</td></tr>
+      <tr><td>SQL по ончейну</td><td><span class="res">Dune docs + Flipside</span> туторіали; практика на власних кейсах</td></tr>
+      <tr><td>Python для аналізу</td><td><span class="res">pandas</span> (вже вмієш), <span class="res">web3.py</span> docs — на задачі 20</td></tr>
+      <tr><td>Трасування / атрибуція</td><td><span class="res">ZachXBT треди</span>, звіти <span class="res">TRM / Chainalysis / SlowMist</span> — як зразок</td></tr>
+      <tr><td>Англійська B1→B2</td><td><span class="res">English Vocabulary in Use</span> + ведення треду EN; щодня</td></tr>
+    </table>
+  </div>
+
+  <div class="milestone"><div class="car">🚗 Контрольна точка: офер $2k + Nomad у сторі</div><div class="d">~грудень 2026. Перший дохід, перший трек-рекорд. База під усе далі.</div></div>
+
+  <!-- ФАЗА 1 -->
+  <h2>📈 Фаза 1 — Закріплення аналітика</h2>
+  <div class="phase-when">0-12 МІСЯЦІВ НА РОБОТІ · junior → middle</div>
+  <p class="lead">Працюєш, закриваєш реальні задачі, ростеш у ролі. Паралельно — фундамент математики (твій новий щоденний блок).</p>
+
+  <div class="card">
+    <h3><span class="ic">🔨</span> На роботі / у портфоліо</h3>
+    <ul>
+      <li>Закриваєш реальні кейси, стаєш швидшим (конвеєр)</li>
+      <li>Опановуєш <b>Arkham, MetaSleuth, Nansen, Breadcrumbs</b> — атрибуція, графи</li>
+      <li><b>Dune/Flipside на рівні</b>: складні дешборди, метрики, netflow</li>
+      <li>Публічне ім'я: регулярні треди, перші згадки в ніші</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="ic">🧮</span> Фундамент математики (щоденний блок)</h3>
+    <p class="lead" style="margin-top:0">Порядок, щоб вести в квант. У тебе ці книги вже є в бібліотеці.</p>
+    <table>
+      <tr><th>Крок</th><th>Що</th><th>Ресурс</th></tr>
+      <tr><td>1</td><td>Статистика + дата-аналіз</td><td><span class="res">ISLR</span> (Intro to Statistical Learning, Python) — безкоштовно</td></tr>
+      <tr><td>2</td><td>Лінійна алгебра</td><td><span class="res">3Blue1Brown</span> (YouTube, інтуїція) + <span class="res">Mathematics for ML</span> (безкоштовно)</td></tr>
+      <tr><td>3</td><td>Матан / аналіз</td><td><span class="res">Chiang</span> — Fundamental Methods of Mathematical Economics (у тебе є)</td></tr>
+      <tr><td>4</td><td>Теорія ймовірностей</td><td><span class="res">Ross</span> — A First Course in Probability (у тебе є)</td></tr>
+      <tr><td>5</td><td>Економіка (мікро/макро)</td><td><span class="res">Varian</span> (micro), <span class="res">Mankiw</span> (macro) — у тебе є</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3><span class="ic">💹</span> Вхід у квант-мислення</h3>
+    <ul>
+      <li><span class="res">«Options, Futures and Other Derivatives»</span> (Hull) — у тебе є (Халл). Фундамент деривативів</li>
+      <li><span class="res">«Advances in Financial ML»</span> (Lopez de Prado) — квант на практиці</li>
+      <li>Мікроструктура ринку — твій <b>WhaleLens</b> проєкт + <span class="res">Kyle (1985)</span> (у тебе є)</li>
+    </ul>
+  </div>
+
+  <div class="milestone"><div class="car">🚗 Контрольна точка: G30/F30</div><div class="d">Літо 2027, у 21 рік. Дохід $2-4k стабільно + Nomad. Перша беха з власних грошей.</div></div>
+
+  <!-- ФАЗА 2 -->
+  <h2>🚀 Фаза 2 — Senior / поворот у квант</h2>
+  <div class="phase-when">23-25 РОКІВ · $5-10k/міс (+ токени)</div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3><span class="ic">🔧</span> Технічні навички</h3>
+      <ul>
+        <li>Python на рівні: <b>numpy, scipy, statsmodels</b></li>
+        <li><b>Backtesting</b> стратегій, робота з orderbook-даними (стакани)</li>
+        <li>Часові ряди: <span class="res">«Analysis of Financial Time Series»</span> (Tsay)</li>
+        <li>Стохастика: <span class="res">«Stochastic Calculus for Finance»</span> (Shreve I-II)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="ic">🎯</span> Куди</h3>
+      <ul>
+        <li>Senior analyst / research у <b>OKX, Nansen, Chainalysis, TRM</b></li>
+        <li>Quant-junior у крипто-фондах</li>
+        <li>Incrypted спікер, публічне ім'я</li>
+        <li>Релокейт: Дубай / Лісабон / Сінгапур (за бажанням)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="milestone"><div class="car">🚗 Контрольна точка: G80 / M-серія</div><div class="d">23-25 років. Дохід $5-10k, ім'я в ніші. Тебе кличуть на роботу.</div></div>
+
+  <!-- ФАЗА 3 -->
+  <h2>🏛️ Фаза 3 — Еверест</h2>
+  <div class="phase-when">~30 РОКІВ · $15-40k+/міс, бонуси/частка без межі</div>
+
+  <div class="card">
+    <h3><span class="ic">⭐</span> Три шляхи (вибереш свій)</h3>
+    <ul>
+      <li><b>Крипто-квант у топ-фонді</b> — Jump, Wintermute, Jane Street (crypto). Вхід по скілу + трек-рекорду, не дипломах</li>
+      <li><b>Свій фонд / продукт</b> — CEO, Nomad виріс або новий продукт</li>
+      <li><b>TradFi-міст</b> — у великі фінанси через крипто-досвід</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="ic">📘</span> Що відрізняє на цьому рівні</h3>
+    <ul>
+      <li>Глибока математика + роки трек-рекорду</li>
+      <li>Власні опубліковані дослідження / стратегії з результатом</li>
+      <li>Мережа в індустрії (ті самі інсайдери, що в Зака — приходять з репутацією)</li>
+      <li>Англійська C, можливо мова релокейту</li>
+    </ul>
+    <div style="margin-top:10px">
+      <span class="pill">Jump</span><span class="pill">Wintermute</span><span class="pill">Jane Street</span><span class="pill">свій фонд</span><span class="pill">TradFi-quant</span>
+    </div>
+  </div>
+
+  <!-- ПРАВИЛА -->
+  <h2>⚙️ Правила, що тримають весь шлях</h2>
+  <div class="card">
+    <ul>
+      <li><b>Один фокус за раз.</b> Доводь почате. Нові ідеї → список, не робота.</li>
+      <li><b>Вчись під задачу, не списком наперед.</b> Теорія без практики = забудеш.</li>
+      <li><b>Розумій код, навіть якщо пише ШІ.</b> Щоб пояснити на співбесіді.</li>
+      <li><b>Висипайся.</b> Виспаний = аналітик. Виснажений = криві хеші.</li>
+      <li><b>Англійська — головний множник.</b> B1→C = зарплата ×2.</li>
+      <li><b>Дисципліна &gt; натхнення.</b> Бог = найбільше доведених справ, не найсильніша мрія.</li>
+    </ul>
+  </div>
+
+  <div class="big-quote">Різниця між тобою з фондом у 30 і без — не книги, не мрія, не удача.<br><span>Кількість закритих задач. Перша — сьогодні.</span></div>
+
+  <div class="foot">Повний roadmap · оновлюється по ходу · відкривай, коли не знаєш, що далі</div>
+
+</div>
+</body>
+</html>

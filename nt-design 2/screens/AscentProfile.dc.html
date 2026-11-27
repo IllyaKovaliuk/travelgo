@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ascent — crew on elevation profile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Public+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0A0A}
+.hd{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",system-ui,sans-serif;letter-spacing:-0.025em}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;letter-spacing:0.02em}
+button{font:inherit;color:inherit;cursor:pointer;margin:0}
+input{font:inherit;color:inherit}
+a{color:#E8743B}a:hover{color:#C2551F}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; background: #0A0A0A; color: #F5F5F5; font-family: 'Public Sans', sans-serif; position: relative; overflow: hidden; display: flex; flex-direction: column">
+  <header style="padding: 54px 8px 0; display: flex; align-items: center; justify-content: space-between">
+    <a href="LiveMap.dc.html" aria-label="Back to map" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5F5F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <span class="mono" style="display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600"><span style="width: 8px; height: 8px; border-radius: 4px; background: #E8743B; box-shadow: 0 0 0 4px rgba(232,116,59,0.25)"></span>ASCENT · REC 02:51:07</span>
+    <button class="mono" style="height: 40px; padding: 0 12px; margin-right: 4px; border-radius: 20px; background: transparent; border: 1.5px solid #FF3B30; color: #FF3B30; font-size: 12px; font-weight: 700">SOS</button>
+  </header>
+  <div style="padding: 6px 16px 0; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <h1 class="hd" style="margin: 0; font-size: 26px; font-weight: 800; line-height: 1.05">Zaroslyak → Hoverla</h1>
+      <span class="mono" style="font-size: 11px; color: #8C8C8C">SUMMIT 2 061 M · <span style="color: #FFB020">TURNAROUND 14:30 · WIND 48 KM/H AFTER 15:00</span></span>
+    </div>
+    <div style="position: relative; height: 330px; background: #1A1A1A; border: 1px solid #2E2E2E; border-radius: 18px; overflow: hidden">
+      <div style="position: absolute; left: 16px; right: 16px; top: 14px; display: flex; justify-content: space-between"><span class="mono" style="font-size: 11px; font-weight: 600">CREW ON PROFILE</span><span class="mono" style="font-size: 11px; color: #8C8C8C">SPREAD 2.5 KM · ↕ 318 M</span></div>
+      <svg width="358" height="290" viewBox="0 0 358 290" style="position: absolute; left: 16px; top: 60px" role="img" aria-label="Elevation profile from 1300 to 2061 metres with crew positions">
+        <line x1="20" x2="346" y1="221.0" y2="221.0" stroke="#2E2E2E" stroke-dasharray="2 4"/><text x="346" y="217.0" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#8C8C8C">1400 M</text><line x1="20" x2="346" y1="134.0" y2="134.0" stroke="#2E2E2E" stroke-dasharray="2 4"/><text x="346" y="130.0" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#8C8C8C">1700 M</text><line x1="20" x2="346" y1="47.0" y2="47.0" stroke="#2E2E2E" stroke-dasharray="2 4"/><text x="346" y="43.0" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#8C8C8C">2000 M</text>
+        <path d="M20.0 250.0 L64.0 238.4 L108.0 215.2 L152.0 180.4 L196.0 139.8 L240.0 105.0 L284.0 70.2 L328.0 38.3 L345.6 29.3 L345.6 270 L20.0 270 Z" fill="#202020"/>
+        <path d="M20.0 250.0 L64.0 238.4 L108.0 215.2 L152.0 180.4 L196.0 139.8 L240.0 105.0 L284.0 70.2 L328.0 38.3 L345.6 29.3" fill="none" stroke="#5A5A5A" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M20.0 250.0 L64.0 238.4 L108.0 215.2 L152.0 180.4 L196.0 139.8 L235.6 108.5" fill="none" stroke="#E8743B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M339.6 27.3 L345.6 15.3 L351.6 27.3 Z" fill="#F5F5F5"/>
+      </svg>
+      <div style="position: absolute; left: 267px; top: 129px; display: flex; flex-direction: column; align-items: flex-start; gap: 3px"><span style="width: 30px; height: 30px; border-radius: 50%; background: #23394A; border: 2.5px solid #16D97A; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600">MS</span><span class="mono" style="font-size: 9px; font-weight: 600; color: #F5F5F5; background: rgba(10,10,10,0.85); border-radius: 5px; padding: 1px 4px; white-space: nowrap; margin-left: -4px">LEAD · 1 878</span></div>
+      <div style="position: absolute; left: 244px; top: 160px; display: flex; flex-direction: column; align-items: flex-start; gap: 3px"><span style="width: 16px; height: 16px; border-radius: 50%; background: #F5F5F5; border: 3px solid #0A0A0A; box-sizing: border-box"></span><span class="mono" style="font-size: 9px; font-weight: 600; color: #F5F5F5; background: rgba(10,10,10,0.85); border-radius: 5px; padding: 1px 4px; white-space: nowrap; margin-left: -4px">YOU · 1 793</span></div>
+      <div style="position: absolute; left: 219px; top: 167px; display: flex; flex-direction: column; align-items: flex-start; gap: 3px"><span style="width: 30px; height: 30px; border-radius: 50%; background: #2D4232; border: 2.5px solid #16D97A; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600">OB</span><span class="mono" style="font-size: 9px; font-weight: 600; color: #8C8C8C; background: rgba(10,10,10,0.85); border-radius: 5px; padding: 1px 4px; white-space: nowrap; margin-left: -4px">SWEEP</span></div>
+      <div style="position: absolute; left: 157px; top: 221px; display: flex; flex-direction: column; align-items: flex-start; gap: 3px"><span style="width: 30px; height: 30px; border-radius: 50%; background: #433A22; border: 2.5px dashed #FFB020; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600">ДТ</span><span class="mono" style="font-size: 9px; font-weight: 600; color: #FFB020; background: rgba(10,10,10,0.85); border-radius: 5px; padding: 1px 4px; white-space: nowrap; margin-left: -4px">STOPPED 6 MIN</span></div>
+      <div class="mono" style="position: absolute; left: 36px; right: 28px; bottom: 10px; display: flex; justify-content: space-between; font-size: 9px; color: #8C8C8C"><span>0 KM</span><span>2</span><span>4</span><span>6</span><span>7.4</span></div>
+    </div>
+    <div role="alert" style="background: #1F1A0E; border: 1px solid rgba(255,176,32,0.5); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; gap: 12px; align-items: flex-start">
+        <span style="width: 36px; height: 36px; border-radius: 50%; background: #433A22; border: 2px dashed #FFB020; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; flex-shrink: 0">ДТ</span>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span class="hd" style="font-size: 16px; font-weight: 700">Dmytro stopped 6 min</span><span style="font-size: 13px; color: #D0D0D0">233 m below you · 1.8 km back · pace dropped 40%</span></div>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <button style="flex: 1; height: 44px; border-radius: 22px; border: 0; background: #F5F5F5; color: #0A0A0A; font-size: 14px; font-weight: 600">Regroup at 1 800 m</button>
+        <button style="width: 96px; height: 44px; border-radius: 22px; border: 1px solid #2E2E2E; background: #0A0A0A; font-size: 14px; font-weight: 500">Ping</button>
+      </div>
+    </div>
+  </div>
+  <div style="position: absolute; left: 16px; right: 16px; bottom: 34px">
+    <div role="tablist" aria-label="View" style="display: flex; padding: 4px; border-radius: 999px; background: #1A1A1A; border: 1px solid #2E2E2E">
+      <a href="LiveMap.dc.html" role="tab" aria-selected="false" style="flex: 1; height: 40px; border-radius: 999px; color: #8C8C8C; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500">Map</a>
+      <button role="tab" aria-selected="true" style="flex: 1; height: 40px; border-radius: 999px; border: 0; background: #F5F5F5; color: #0A0A0A; font-size: 14px; font-weight: 600">Profile</button>
+      <button role="tab" aria-selected="false" style="flex: 1; height: 40px; border-radius: 999px; border: 0; background: transparent; color: #8C8C8C; font-size: 14px; font-weight: 500">List</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
