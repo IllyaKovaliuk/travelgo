@@ -17,6 +17,14 @@ final class CrewLinksTests: XCTestCase {
         XCTAssertEqual(CrewLinks.inviteCode(fromText: code), code)
     }
 
+    func testTypedCodeAsShownOnScreen() {
+        // The invite sheet shows "A1B2–C3D4–E5F6–0789"; typed back any way, it is the same code.
+        XCTAssertEqual(CrewLinks.inviteCode(fromText: "A1B2–C3D4–E5F6–0789"), code)
+        XCTAssertEqual(CrewLinks.inviteCode(fromText: "a1b2-c3d4-e5f6-0789"), code)
+        XCTAssertEqual(CrewLinks.inviteCode(fromText: "A1B2 C3D4 E5F6 0789"), code)
+        XCTAssertEqual(CrewLinks.inviteCode(from: URL(string: "https://nomad-legal.vercel.app/crew/A1B2C3D4E5F60789")!), code)
+    }
+
     func testRejectsOtherURLsAndBadCodes() {
         XCTAssertNil(CrewLinks.inviteCode(from: URL(string: "https://evil.example/crew/\(code)")!))
         XCTAssertNil(CrewLinks.inviteCode(from: URL(string: "https://nomad-legal.vercel.app/route/\(code)")!))

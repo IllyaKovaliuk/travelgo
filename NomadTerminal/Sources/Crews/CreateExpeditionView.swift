@@ -112,7 +112,11 @@ struct CreateExpeditionView: View {
             if editing == nil, name.isEmpty, let prefillName { name = prefillName }
             guard let e = editing else { return }
             name = e.name; tripType = e.tripType; status = e.status
-            if let s = e.startDate { hasDates = true; start = s; end = e.endDate ?? s }
+            if let s = e.startDate {
+                hasDates = true
+                start = CrewRepository.pickerDate(fromDay: s)
+                end = CrewRepository.pickerDate(fromDay: e.endDate ?? s)
+            }
         }
     }
 

@@ -21,6 +21,8 @@ struct LiveTripView: View {
     @State private var showAlerts = false
     @State private var statusAlert: LiveAlert?
     @State private var dismissedStops: Set<String> = []
+    @State private var dismissedBanners: Set<String> = []
+    @State private var shareError: String?
     @State private var flew = false
 
     private var me: UUID? { session.myId }
@@ -53,7 +55,11 @@ struct LiveTripView: View {
         .foregroundStyle(NTColor.milk)
         .task {
             await session.attach(expedition)
-            if !session.isSharing && !consentAsked { showConsent = true; consentAsked = true }
+            // Offer the consent sheet once per trip per app session, and only to people going.
+            if !session.isSharing, session.isParticipant, !session.consentOffered.contains(expedition.id) {
+                session.consentOffered.insert(expedition.id)
+                showConsent = true
+            }
         }
         .onDisappear { session.detachIfIdle() }
         .ntFullScreenCover(isPresented: $showSOS, readable: false) {
@@ -64,8 +70,11 @@ struct LiveTripView: View {
                 do {
                     try await session.startSharing(until: until, mode: mode, lowPower: low)
                     RouteRepository.shared.logEvent("live_share_started", metadata: ["expedition_id": expedition.id.uuidString])
-                } catch {}
-                showConsent = false
+                    showConsent = false
+                } catch {
+                    showConsent = false
+                    shareError = error.localizedDescription
+                }
             } onNotNow: { showConsent = false }
             .presentationDetents([.large]).presentationCornerRadius(32)
         }
@@ -78,16 +87,19 @@ struct LiveTripView: View {
                 .presentationDetents([.large]).presentationCornerRadius(32)
         }
         .onChange(of: session.alerts) { _, alerts in
-            // my own car stopped: ask what happened, once per stop
-            if let mine = alerts.first(where: { $0.kind == "convoy_stopped" && $0.subject == me }),
-               !dismissedStops.contains(mine.id + "\(mine.since.timeIntervalSince1970)") {
-                dismissedStops.insert(mine.id + "\(mine.since.timeIntervalSince1970)")
+            // my own car stopped: ask the driver what happened, once per stop
+            guard let me else { return }
+            if session.driver(of: me) == me,
+               let mine = alerts.first(where: { $0.kind == "convoy_stopped" && $0.subject == me }),
+               !dismissedStops.contains(mine.id) {
+                dismissedStops.insert(mine.id)
                 statusAlert = mine
             }
         }
+        .alert("Couldn't start sharing", isPresented: Binding(get: { shareError != nil }, set: { if !$0 { shareError = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: { Text(shareError ?? "") }
     }
-
-    @State private var consentAsked = false
 
     // MARK: Map
 
@@ -135,7 +147,7 @@ struct LiveTripView: View {
                 if let person { PersonAvatar(person: person, size: 38) } else { Circle().fill(NTColor.pineRaised).frame(width: 38, height: 38) }
                 Circle().stroke(stopped ? NTColor.hardBright : color, style: StrokeStyle(lineWidth: 3, dash: fresh == .live && !stopped ? [] : [4, 3]))
                     .frame(width: 46, height: 46)
-                if isRoad, let n = carNumber(for: fix.userId) {
+                if isRoad, let n = session.carNumber(for: fix.userId) {
                     Text("\(n)").font(NTFont.mono(10, .semibold)).foregroundStyle(Color(hex: 0x231007))
                         .frame(width: 18, height: 18).background(Circle().fill(NTColor.accent)).offset(x: 18, y: -18)
                 }
@@ -189,7 +201,7 @@ struct LiveTripView: View {
                 Button { showAlerts = true } label: { Label("Crew alerts", systemImage: "bell.badge") }
                 if session.isSharing {
                     Button(role: .destructive) { Task { await session.stopSharing() } } label: { Label("Stop sharing", systemImage: "location.slash") }
-                } else {
+                } else if session.isParticipant {
                     Button { showConsent = true } label: { Label("Share my position", systemImage: "location") }
                 }
             } label: {
@@ -221,7 +233,7 @@ struct LiveTripView: View {
     }
 
     private var currentBanner: LiveAlert? {
-        session.alerts.first { $0.subject != me || $0.kind == "help" }
+        session.alerts.first { ($0.subject != me || $0.kind == "help") && !dismissedBanners.contains($0.id) }
     }
 
     private func bannerView(_ alert: LiveAlert) -> some View {
@@ -232,6 +244,7 @@ struct LiveTripView: View {
             switch alert.kind {
             case "convoy_stopped": return String(localized: "\(carLabel(for: alert.subject)) stopped · \(minutes) min")
             case "help": return String(localized: "\(name) needs help")
+            case "ping": return String(localized: "\(name) pinged you")
             default: return "\(name) · \(kind?.bannerTitle ?? "")"
             }
         }()
@@ -240,7 +253,7 @@ struct LiveTripView: View {
         let distance = coord.flatMap { c in session.myLocation.map { Geo.distance($0.coordinate, c) } }
         return VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 12) {
-                Image(systemName: alert.kind == "help" ? "exclamationmark.triangle.fill" : "car.fill").foregroundStyle(NTColor.hardBright)
+                Image(systemName: bannerIcon(alert.kind)).foregroundStyle(NTColor.hardBright)
                     .frame(width: 40, height: 40).background(Circle().fill(NTColor.hard.opacity(0.2)))
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(NTFont.heading(18, .bold)).lineLimit(2)
@@ -248,6 +261,11 @@ struct LiveTripView: View {
                           alert.status?.title].compactMap { $0 }.joined(separator: " · "))
                         .font(NTFont.body(13)).foregroundStyle(NTColor.milk(0.75)).lineLimit(2)
                 }
+                Spacer(minLength: 0)
+                Button { dismissedBanners.insert(alert.id) } label: {
+                    Image(systemName: "xmark").font(.system(size: 12, weight: .bold)).foregroundStyle(NTColor.milk(0.6))
+                        .frame(width: 32, height: 32)
+                }.buttonStyle(.plain).accessibilityLabel("Dismiss")
             }
             HStack(spacing: 10) {
                 if let coord {
@@ -257,8 +275,8 @@ struct LiveTripView: View {
                             .frame(maxWidth: .infinity).frame(height: 46).background(Capsule().fill(NTColor.accent))
                     }.buttonStyle(.plain)
                 }
-                Button { Task { await session.ping(alert.subject) } } label: {
-                    Text("Ping").font(NTFont.body(15, .semibold)).foregroundStyle(NTColor.pine)
+                Button { Task { await session.ping(alert.subject) }; dismissedBanners.insert(alert.id) } label: {
+                    Text(alert.kind == "ping" ? "Ping back" : "Ping").font(NTFont.body(15, .semibold)).foregroundStyle(NTColor.pine)
                         .padding(.horizontal, 26).frame(height: 46).background(Capsule().fill(NTColor.milk))
                 }.buttonStyle(.plain)
             }
@@ -266,6 +284,18 @@ struct LiveTripView: View {
         .padding(14)
         .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Color(hex: 0x2A1210)))
         .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(NTColor.hard.opacity(0.6), lineWidth: 1))
+    }
+
+    private func bannerIcon(_ kind: String) -> String {
+        switch kind {
+        case "help": return "exclamationmark.triangle.fill"
+        case "convoy_stopped": return "car.fill"
+        case "ping": return "hand.wave.fill"
+        case AlertKind.lowBattery.rawValue: return "battery.25"
+        case AlertKind.noSignal.rawValue: return "antenna.radiowaves.left.and.right.slash"
+        case AlertKind.turnaround.rawValue: return "clock.arrow.circlepath"
+        default: return "person.fill.questionmark"
+        }
     }
 
     private func openDirections(to c: CLLocationCoordinate2D, name: String) {
@@ -327,7 +357,7 @@ struct LiveTripView: View {
                     Label("Set regroup point", systemImage: "mappin.and.ellipse").font(NTFont.body(15, .semibold)).foregroundStyle(NTColor.pine)
                         .frame(maxWidth: .infinity).frame(height: 52).background(Capsule().fill(NTColor.milk))
                 }.buttonStyle(.plain)
-                Button { if session.isSharing { Task { await session.stopSharing() } } else { showConsent = true } } label: {
+                Button { if session.isSharing { Task { await session.stopSharing() } } else if session.isParticipant { showConsent = true } } label: {
                     Image(systemName: session.isSharing ? "location.slash" : "location").font(.system(size: 17, weight: .semibold))
                         .frame(width: 52, height: 52).background(Circle().fill(NTColor.pineRaised)).overlay(Circle().stroke(NTColor.pineLine, lineWidth: 1))
                 }.buttonStyle(.plain).accessibilityLabel(session.isSharing ? "Stop sharing" : "Share my position")
@@ -380,29 +410,9 @@ struct LiveTripView: View {
 
     // MARK: Convoy
 
-    /// Cars, ordered by progress along the route (lead first).
-    private var cars: [(driver: UUID, riders: [UUID])] {
-        var groups: [UUID: [UUID]] = [:]
-        for m in session.members {
-            let d = m.carDriverId ?? m.person.id
-            groups[d, default: []].append(m.person.id)
-        }
-        return groups.map { ($0.key, $0.value) }.sorted { a, b in
-            progress(a.driver) > progress(b.driver)
-        }
-    }
+    private var cars: [(driver: UUID, riders: [UUID])] { session.cars }
 
-    private func progress(_ id: UUID) -> Double {
-        guard let f = session.fixes[id] else { return -1 }
-        return Geo.project(f.coordinate, onto: session.routeLine)?.along ?? 0
-    }
-
-    private func carNumber(for user: UUID) -> Int? {
-        let driver = session.members.first { $0.person.id == user }?.carDriverId ?? user
-        return cars.firstIndex { $0.driver == driver }.map { $0 + 1 }
-    }
-
-    private func carLabel(for user: UUID) -> String { String(localized: "Car \(carNumber(for: user) ?? 1)") }
+    private func carLabel(for user: UUID) -> String { String(localized: "Car \(session.carNumber(for: user) ?? 1)") }
 
     private var convoySheet: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -419,14 +429,13 @@ struct LiveTripView: View {
                         Text("\(i + 1)").font(NTFont.mono(12, .semibold)).foregroundStyle(stopped == nil ? NTColor.pine : .white)
                             .frame(width: 26, height: 26).background(RoundedRectangle(cornerRadius: 8).fill(stopped == nil ? NTColor.milk : NTColor.hard))
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(car.riders.compactMap { session.person[$0]?.displayName.split(separator: " ").first.map(String.init) }
-                                .map { $0 }.joined(separator: " & ").replacingOccurrences(of: "\(session.person[me ?? UUID()]?.displayName.split(separator: " ").first.map(String.init) ?? "—")", with: String(localized: "You")))
+                            Text(car.riders.compactMap(riderName).joined(separator: " & "))
                                 .font(NTFont.body(15, .semibold)).lineLimit(1)
                             Text(convoyMeta(car.driver, index: i)).font(NTFont.mono(10, .medium)).foregroundStyle(NTColor.milk(0.55))
                         }
                         Spacer()
                         Text(stopped != nil ? "STOPPED \(max(1, Int(Date().timeIntervalSince(stopped!.since) / 60))) MIN"
-                             : (session.fixes[car.driver] == nil ? "—" : "MOVING"))
+                             : (session.carFix(car.driver) == nil ? "—" : "MOVING"))
                             .font(NTFont.mono(10.5, .semibold)).foregroundStyle(stopped != nil ? NTColor.hardBright : NTColor.sage)
                     }
                     .padding(.vertical, 11)
@@ -437,12 +446,17 @@ struct LiveTripView: View {
         .background(RoundedRectangle(cornerRadius: 28, style: .continuous).fill(NTColor.pineElevated))
     }
 
+    private func riderName(_ id: UUID) -> String? {
+        if id == me { return String(localized: "You") }
+        return session.person[id]?.displayName.split(separator: " ").first.map(String.init)
+    }
+
     private func convoyMeta(_ driver: UUID, index: Int) -> String {
-        guard let f = session.fixes[driver] else { return String(localized: "NO POSITION") }
+        guard let f = session.carFix(driver) else { return String(localized: "NO POSITION") }
         var parts: [String] = []
         if index == 0 { parts.append("LEAD") }
         if let s = f.speed, s >= 0 { parts.append("\(Int(s * 3.6)) KM/H") }
-        if index > 0, let lead = cars.first?.driver, let a = Geo.project(session.fixes[lead]?.coordinate ?? f.coordinate, onto: session.routeLine),
+        if index > 0, let lead = cars.first?.driver, let a = Geo.project(session.carFix(lead)?.coordinate ?? f.coordinate, onto: session.routeLine),
            let b = Geo.project(f.coordinate, onto: session.routeLine) { parts.append(Geo.distanceLabel(max(0, a.along - b.along)) + " " + String(localized: "BEHIND")) }
         return parts.joined(separator: " · ")
     }

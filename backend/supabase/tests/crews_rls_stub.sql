@@ -15,3 +15,6 @@ alter table storage.objects enable row level security;
 create function storage.foldername(name text) returns text[] language sql as $$ select string_to_array(name, '/') $$;
 grant usage on schema auth, storage, public to anon, authenticated;
 grant execute on function auth.uid() to anon, authenticated;
+-- Supabase grants EXECUTE on every new public function to these roles directly
+-- (not via PUBLIC), so "revoke ... from public" alone does not close a function.
+alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;

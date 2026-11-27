@@ -39,7 +39,12 @@ struct ExpeditionDetailView: View {
     struct DayTarget: Identifiable { let day: Int?; var id: Int { day ?? 0 } }
 
     private var isOrganizer: Bool { expedition?.organizerId == myId }
-    private var canManage: Bool { isOrganizer || (crewRole?.isManager ?? false) }
+    private var isGoing: Bool { members.contains { $0.person.id == myId } }
+    private var canManage: Bool {
+        (isOrganizer && isGoing) || members.contains { $0.person.id == myId && $0.role == .organizer }
+            || (crewRole?.isManager ?? false)
+    }
+    @State private var isJoining = false
 
     /// Days offered for scheduling: the trip's own length, or what's already used.
     private var dayOptions: [Int] {
@@ -95,13 +100,13 @@ struct ExpeditionDetailView: View {
         }
         .ntFullScreenCover(item: $openPoll, onDismiss: { Task { await load() } }) { poll in
             PollDetailView(pollId: poll.id, crewId: poll.crewId, expeditionId: expeditionId, crewName: expedition?.name ?? "",
-                           people: Dictionary(uniqueKeysWithValues: members.map { ($0.person.id, $0.person) }),
+                           people: Dictionary(members.map { ($0.person.id, $0.person) }, uniquingKeysWith: { a, _ in a }),
                            myId: myId, canManage: canManage || poll.createdBy == myId, onPlanWinner: nil,
                            onChanged: { Task { await load() } }, onClose: { openPoll = nil })
         }
         .ntFullScreenCover(isPresented: $showLobby, readable: false, onDismiss: { Task { await load() } }) {
             if let expedition {
-                StartLobbyView(expedition: expedition, onStarted: { started in
+                StartLobbyView(expedition: expedition, canStart: canManage, onStarted: { started in
                     self.expedition = started
                     showLobby = false
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { showLive = true }
@@ -139,8 +144,16 @@ struct ExpeditionDetailView: View {
             Button("Cancel", role: .cancel) {}
         } message: { Text("The itinerary and members' access are removed for everyone.") }
         .alert("Leave this trip?", isPresented: $showLeaveConfirm) {
-            Button("Leave", role: .destructive) { run({ try await CrewRepository.shared.leaveExpedition(id: expeditionId) }, then: onClose) }
+            Button("Leave", role: .destructive) {
+                run({
+                    if LiveSession.shared.expedition?.id == expeditionId { await LiveSession.shared.stopSharing() }
+                    try await CrewRepository.shared.leaveExpedition(id: expeditionId)
+                }, then: expedition?.crewId == nil ? onClose : nil)
+            }
             Button("Cancel", role: .cancel) {}
+        } message: {
+            Text(isOrganizer ? "The trip is handed to another organizer. Your shared position is deleted."
+                             : "Your shared position is deleted. You can join again while the trip isn't over.")
         }
         .confirmationDialog("Why are you reporting this trip?", isPresented: $showReport, titleVisibility: .visible) {
             ForEach(["Spam", "Harassment", "Inappropriate content", "Other"], id: \.self) { reason in
@@ -204,10 +217,11 @@ struct ExpeditionDetailView: View {
                         Label(reported ? "Reported" : "Report trip", systemImage: "flag")
                     }
                     .disabled(reported)
+                    if isGoing {
+                        Button(role: .destructive) { showLeaveConfirm = true } label: { Label("Leave trip", systemImage: "rectangle.portrait.and.arrow.right") }
+                    }
                     if canManage {
                         Button(role: .destructive) { showDeleteConfirm = true } label: { Label("Delete trip", systemImage: "trash") }
-                    } else if !isOrganizer {
-                        Button(role: .destructive) { showLeaveConfirm = true } label: { Label("Leave trip", systemImage: "rectangle.portrait.and.arrow.right") }
                     }
                 } label: {
                     CircleIconButton(icon: "ellipsis", label: "More") {}.glyph
@@ -272,6 +286,14 @@ struct ExpeditionDetailView: View {
     /// already used, and an "unscheduled" bucket only when something is in it.
     private func itineraryTab(_ e: Expedition) -> some View {
         VStack(alignment: .leading, spacing: 18) {
+            let tripPolls = polls.filter { $0.dayIndex == nil }
+            if !tripPolls.isEmpty {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text(String(localized: "TRIP POLLS")).font(NTFont.mono(11, .semibold)).foregroundStyle(NTColor.accent)
+                        .padding(.horizontal, 4)
+                    ForEach(tripPolls) { poll in pollCard(poll) }
+                }
+            }
             ForEach(dayOptions, id: \.self) { d in dayBlock(d, in: e) }
             if hasUnscheduled { dayBlock(nil, in: e) }
         }
@@ -296,11 +318,8 @@ struct ExpeditionDetailView: View {
             }
             .padding(.horizontal, 4)
 
-            ForEach(polls.filter { $0.dayIndex == d && !($0.isClosed && $0.winner != nil && $0.kind == .route) }) { poll in
-                EmbeddedPollCard(poll: poll, myId: myId, people: Dictionary(uniqueKeysWithValues: members.map { ($0.person.id, $0.person) }),
-                                 onVote: { option in
-                                     Task { try? await CrewLiveRepository.shared.vote(pollId: poll.id, optionId: option.id); await load() }
-                                 }, onOpen: { openPoll = poll })
+            ForEach(polls.filter { d != nil && $0.dayIndex == d && !($0.isClosed && $0.winner != nil && $0.kind == .route) }) { poll in
+                pollCard(poll)
             }
 
             if routes.isEmpty && stops.isEmpty {
@@ -330,6 +349,17 @@ struct ExpeditionDetailView: View {
                 }
             }
         }
+    }
+
+    private func pollCard(_ poll: Poll) -> some View {
+        EmbeddedPollCard(poll: poll, myId: myId, people: Dictionary(members.map { ($0.person.id, $0.person) }, uniquingKeysWith: { a, _ in a }),
+                         onVote: { option in
+                             Task {
+                                 do { try await CrewLiveRepository.shared.vote(pollId: poll.id, optionId: option.id) }
+                                 catch { errorMessage = error.localizedDescription }
+                                 await load()
+                             }
+                         }, onOpen: { openPoll = poll })
     }
 
     private func dayTitle(_ d: Int?, in e: Expedition) -> String {
@@ -474,8 +504,14 @@ struct ExpeditionDetailView: View {
         let empty = itinerary.routes.isEmpty && itinerary.stops.isEmpty
         VStack(spacing: 10) {
             switch e.status {
+            case .planning where !isGoing, .active where !isGoing:
+                // In the crew but not going: the live map and sharing are only for people going.
+                NTAccentButton(title: isJoining ? "Joining…" : "I'm going", icon: "person.badge.plus") { join() }
+                    .disabled(isJoining)
             case .active:
                 NTAccentButton(title: "Open live map", icon: "location.fill") { showLive = true }
+            case .planning where !canManage && tab != .members && isTripDay(e):
+                NTAccentButton(title: "Ready check", icon: "checkmark.circle") { showLobby = true }
             case .planning where canManage && tab != .members:
                 if empty && tab == .itinerary {
                     NTAccentButton(title: "Add first route", icon: "plus") { addRouteDay = DayTarget(day: 1) }
@@ -492,6 +528,23 @@ struct ExpeditionDetailView: View {
     }
 
     // MARK: Helpers
+
+    private func isTripDay(_ e: Expedition) -> Bool {
+        guard let s = e.startDate else { return false }
+        return s <= Date() && !e.isPast
+    }
+
+    private func join() {
+        isJoining = true
+        Task {
+            do {
+                try await CrewLiveRepository.shared.joinExpedition(id: expeditionId)
+                UINotificationFeedbackGenerator().notificationOccurred(.success)
+            } catch { errorMessage = error.localizedDescription }
+            await load()
+            isJoining = false
+        }
+    }
 
     private func statusTitle(_ s: ExpeditionStatus) -> String {
         switch s {

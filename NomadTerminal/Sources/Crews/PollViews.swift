@@ -192,7 +192,8 @@ struct PollDetailView: View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 3) {
                 if poll.isClosed {
-                    Text(poll.winner?.label ?? String(localized: "Tied — pick a winner")).font(NTFont.body(14, .semibold)).lineLimit(2)
+                    Text(poll.winner?.label ?? (poll.isTied ? String(localized: "Tied — pick a winner") : String(localized: "No votes — pick a winner")))
+                        .font(NTFont.body(14, .semibold)).lineLimit(2)
                 } else if pending.isEmpty {
                     Text("Everyone voted").font(NTFont.body(14, .semibold))
                 } else {
@@ -205,10 +206,10 @@ struct PollDetailView: View {
                 }
             }
             Spacer(minLength: 4)
-            if poll.isClosed, poll.winner == nil, canManage, poll.isTied {
-                // a tie the organizer has to break
+            if poll.isClosed, poll.winner == nil, canManage {
+                // a tie (or a poll nobody voted in) the organizer has to settle
                 Menu {
-                    ForEach(poll.options.filter { poll.leaderIds.contains($0.id) }) { o in
+                    ForEach(poll.options.filter { poll.leaderIds.isEmpty || poll.leaderIds.contains($0.id) }) { o in
                         Button(o.label) { close(winner: o.id) }
                     }
                 } label: { pill("Pick winner", filled: true) }

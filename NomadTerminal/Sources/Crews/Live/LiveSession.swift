@@ -7,8 +7,8 @@ import Observation
 /// An alert currently worth showing: who it's about, what, since when.
 struct LiveAlert: Identifiable, Hashable {
     let id: String
-    let kind: String          // AlertKind raw value or "convoy_stopped"
-    let subject: UUID
+    let kind: String          // AlertKind raw value, "convoy_stopped", "help" or "ping"
+    let subject: UUID         // who it's about (for a ping: who sent it)
     let since: Date
     let value: Double?
     let lat: Double?
@@ -21,14 +21,20 @@ struct LiveAlert: Identifiable, Hashable {
 /// One live trip on this device: shares my position (only when I opted in),
 /// polls everyone else's latest fix, and evaluates the crew's alert rules.
 ///
-/// Rules are evaluated on device from the fixes received (so they keep
-/// working when some members are out of signal); the server only stores the
-/// resulting events. Polling, not websockets: every 10–30 s is plenty for
+/// Rules are evaluated on device; the server only stores the resulting events
+/// (and dedupes them). Polling, not websockets: every ~12 s is plenty for
 /// "where is everyone" and keeps this simple and cheap.
 @MainActor
 @Observable
 final class LiveSession: NSObject {
     static let shared = LiveSession()
+
+    enum ShareError: LocalizedError {
+        case locationOff
+        var errorDescription: String? {
+            String(localized: "Location access is off for Nomad. Turn it on in Settings to share your position.")
+        }
+    }
 
     // What the UI reads
     private(set) var expedition: Expedition?
@@ -40,25 +46,39 @@ final class LiveSession: NSObject {
     private(set) var regroup: AwarenessEvent?
     private(set) var routeLine: [CLLocationCoordinate2D] = []
     private(set) var myTrack: [CLLocationCoordinate2D] = []
-    /// Elevation profile of the first planned route (normalized 0…1) with its high point and ascent, for the Ascent view.
+    /// Elevation profile of today's first planned route (normalized 0…1) with its high point and ascent, for the Ascent view.
     private(set) var profile: [Double] = []
     private(set) var profileHighM: Double = 0
     private(set) var profileAscentM: Double = 0
     private(set) var routeTitle = ""
     private(set) var myId: UUID?
+    /// I have an active share (on the server and on this device).
     private(set) var isSharing = false
     private(set) var myLocation: CLLocation?
     var mode: AwarenessMode = .trail
+    /// Trips the consent sheet was already offered for in this app session.
+    var consentOffered: Set<UUID> = []
+    /// Set by the track recorder; a "only while I record" share uploads only while this is true.
+    var isRecordingTrack = false {
+        didSet { if oldValue != isRecordingTrack { applyRecordingGate() } }
+    }
 
     // Internals
     private let manager = CLLocationManager()
     private var pollTask: Task<Void, Never>?
+    private var tick = 0
     private var lastUpload = Date.distantPast
     private var pendingUpload = false
     private var stoppedSince: Date?
-    private var raised: Set<String> = []
+    private var stopPosted = false
+    /// Alert conditions currently true, keyed "kind|subject", with when they were last posted.
+    private var activeConditions: [String: Date] = [:]
+    private var notified: Set<String> = []
     private var share: LiveShare?
+    private var routeDay: Int?
     private let defaultsKey = "io.nomadterminal.liveShare"
+    /// A condition that stays true is posted again after this long (a reminder, not a stream).
+    private let repostInterval: TimeInterval = 30 * 60
 
     private override init() {
         super.init()
@@ -70,13 +90,53 @@ final class LiveSession: NSObject {
         UIDevice.current.isBatteryMonitoringEnabled = true
     }
 
-    var person: [UUID: CrewPerson] { Dictionary(uniqueKeysWithValues: members.map { ($0.person.id, $0.person) }) }
+    var person: [UUID: CrewPerson] { Dictionary(members.map { ($0.person.id, $0.person) }, uniquingKeysWith: { a, _ in a }) }
     var lead: UUID? { members.first { $0.awarenessRole == .lead }?.person.id }
     var sweep: UUID? { members.first { $0.awarenessRole == .sweep }?.person.id }
+    var isParticipant: Bool { members.contains { $0.person.id == myId } }
 
     func rule(_ kind: AlertKind) -> AlertRule {
         rules["\(kind.rawValue)|\(mode.rawValue)"]
             ?? AlertRule(kind: kind, mode: mode, threshold: AlertDefaults.threshold(kind, mode), enabled: kind != .turnaround)
+    }
+
+    // MARK: Cars (one ordering for the whole app)
+
+    /// The driver of the car this person is in (themselves when not set).
+    func driver(of user: UUID) -> UUID {
+        members.first { $0.person.id == user }?.carDriverId ?? user
+    }
+
+    /// Cars, ordered by progress along the route (lead car first), ties by id so the numbering is stable.
+    var cars: [(driver: UUID, riders: [UUID])] {
+        var groups: [UUID: [UUID]] = [:]
+        for m in members { groups[m.carDriverId ?? m.person.id, default: []].append(m.person.id) }
+        return groups.map { ($0.key, $0.value) }.sorted { a, b in
+            let pa = carProgress(a.riders), pb = carProgress(b.riders)
+            return pa != pb ? pa > pb : a.driver.uuidString < b.driver.uuidString
+        }
+    }
+
+    func carNumber(for user: UUID) -> Int? {
+        let d = driver(of: user)
+        return cars.firstIndex { $0.driver == d }.map { $0 + 1 }
+    }
+
+    /// The freshest fix of anyone in the car — the driver may not be the one sharing.
+    func carFix(_ driver: UUID) -> LiveFix? {
+        let riders = cars.first { $0.driver == driver }?.riders ?? [driver]
+        return riders.compactMap { fixes[$0] }.max { $0.recordedAt < $1.recordedAt }
+    }
+
+    private func carProgress(_ riders: [UUID]) -> Double {
+        let best = riders.compactMap { fixes[$0] }.max { $0.recordedAt < $1.recordedAt }
+        guard let f = best else { return -1 }
+        return Geo.project(f.coordinate, onto: routeLine)?.along ?? 0
+    }
+
+    private var amDriving: Bool {
+        guard let me = myId else { return true }
+        return driver(of: me) == me
     }
 
     // MARK: Lifecycle
@@ -94,6 +154,9 @@ final class LiveSession: NSObject {
         resumeShareIfNeeded()
     }
 
+    /// Re-reads rules, roles and the roster now (after an organizer changed them on this device).
+    func reloadContext() async { await loadStatic() }
+
     func detachIfIdle() {
         guard !isSharing else { return }
         pollTask?.cancel(); pollTask = nil
@@ -101,25 +164,54 @@ final class LiveSession: NSObject {
 
     private func resetState() {
         pollTask?.cancel(); pollTask = nil
-        fixes = [:]; shares = [:]; alerts = []; regroup = nil; routeLine = []; myTrack = []
-        raised = []; stoppedSince = nil
+        fixes = [:]; shares = [:]; alerts = []; regroup = nil; routeLine = []; myTrack = []; members = []
+        activeConditions = [:]; notified = []; stoppedSince = nil; stopPosted = false; routeDay = nil
+        profile = []; profileHighM = 0; profileAscentM = 0; routeTitle = ""
     }
 
+    /// Roster, roles, rules and the trip itself. Called on attach and about once a minute while live,
+    /// so an organizer's changes (rules, lead / sweep, finishing the trip) reach every phone.
     private func loadStatic() async {
         guard let e = expedition else { return }
+        if let fresh = try? await CrewRepository.shared.fetchExpedition(id: e.id) {
+            expedition = fresh
+            if fresh.status != .active, share != nil { endShareLocally() }
+        }
         members = (try? await CrewRepository.shared.fetchExpeditionMembers(expeditionId: e.id)) ?? members
-        let r = (try? await CrewLiveRepository.shared.fetchRules(expeditionId: e.id)) ?? []
-        rules = Dictionary(r.map { ("\($0.kind.rawValue)|\($0.mode.rawValue)", $0) }, uniquingKeysWith: { $1 })
-        if routeLine.isEmpty { await loadRouteLine() }
+        if let r = try? await CrewLiveRepository.shared.fetchRules(expeditionId: e.id) {
+            rules = Dictionary(r.map { ("\($0.kind.rawValue)|\($0.mode.rawValue)", $0) }, uniquingKeysWith: { $1 })
+        }
+        if routeLine.isEmpty || routeDay != currentDay { await loadRouteLine() }
     }
 
-    /// The planned route (today's, else all) as a polyline, for off-route and the ascent profile.
+    /// Day of the trip today (1-based), from the planned start date, else from when it was started.
+    private var currentDay: Int? {
+        guard let e = expedition else { return nil }
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = TimeZone(identifier: "UTC") ?? .current
+        let today = Calendar.current.dateComponents([.year, .month, .day], from: Date())
+        guard let todayDay = utc.date(from: today) else { return nil }
+        if let s = e.startDate {
+            return (utc.dateComponents([.day], from: s, to: todayDay).day ?? 0) + 1
+        }
+        if let started = e.startedAt {
+            return (Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: started),
+                                                     to: Calendar.current.startOfDay(for: Date())).day ?? 0) + 1
+        }
+        return nil
+    }
+
+    /// Today's planned routes as one polyline (all routes when nothing is planned for today),
+    /// for off-route, "behind the lead" and the ascent profile.
     private func loadRouteLine() async {
         guard let e = expedition,
               let itinerary = try? await CrewRepository.shared.fetchItinerary(expeditionId: e.id) else { return }
+        let day = currentDay
+        routeDay = day
         let sorted = itinerary.routes.sorted { (($0.dayIndex ?? 99), $0.position) < (($1.dayIndex ?? 99), $1.position) }
+        let today = sorted.filter { $0.dayIndex != nil && $0.dayIndex == day }
         var line: [CLLocationCoordinate2D] = []
-        for (n, item) in sorted.prefix(4).enumerated() {
+        for (n, item) in (today.isEmpty ? sorted : today).prefix(4).enumerated() {
             if let dto = try? await RouteRepository.shared.fetchRouteDTO(id: item.routeId.uuidString) {
                 let detail = dto.toRoute().detail
                 line += detail.trackPoints.map(\.coordinate)
@@ -139,34 +231,57 @@ final class LiveSession: NSObject {
     /// Starts (or updates) my location sharing. The caller has already shown the consent screen.
     func startSharing(until: Date, mode shareMode: String, lowPower: Bool) async throws {
         guard let e = expedition else { return }
+        if [.denied, .restricted].contains(manager.authorizationStatus) { throw ShareError.locationOff }
         try await CrewLiveRepository.shared.startShare(expeditionId: e.id, mode: shareMode, until: until, lowPower: lowPower)
         let s = LiveShare(userId: myId ?? UUID(), mode: shareMode, until: until, lowPower: lowPower)
         share = s
+        isSharing = true
         persist(s, expeditionId: e.id)
-        beginLocationUpdates()
+        applyRecordingGate()
         requestNotificationPermission()
         await refresh()
     }
 
     func stopSharing() async {
         guard let e = expedition else { return }
-        manager.stopUpdatingLocation()
-        isSharing = false
-        share = nil
-        UserDefaults.standard.removeObject(forKey: defaultsKey)
+        endShareLocally()
         try? await CrewLiveRepository.shared.stopShare(expeditionId: e.id)
         await refresh()
     }
 
+    /// The share is over (stopped, expired, trip finished, left the trip): GPS off, nothing saved.
+    private func endShareLocally() {
+        manager.stopUpdatingLocation()
+        manager.allowsBackgroundLocationUpdates = false
+        isSharing = false
+        share = nil
+        pendingUpload = false
+        UserDefaults.standard.removeObject(forKey: defaultsKey)
+    }
+
+    /// GPS runs while sharing — except an "only while I record" share, which runs only during a recording.
+    private func applyRecordingGate() {
+        guard let share else { return }
+        if share.mode == "recording" && !isRecordingTrack {
+            manager.stopUpdatingLocation()
+        } else {
+            beginLocationUpdates()
+        }
+    }
+
     private func beginLocationUpdates() {
         switch manager.authorizationStatus {
-        case .notDetermined: manager.requestWhenInUseAuthorization()
+        case .notDetermined: manager.requestWhenInUseAuthorization(); return
         case .denied, .restricted: return
         default: break
         }
         manager.allowsBackgroundLocationUpdates = true
         manager.startUpdatingLocation()
-        isSharing = true
+    }
+
+    private var uploadsAllowed: Bool {
+        guard let share, share.until > Date() else { return false }
+        return share.mode != "recording" || isRecordingTrack
     }
 
     private func persist(_ s: LiveShare, expeditionId: UUID) {
@@ -176,16 +291,17 @@ final class LiveSession: NSObject {
 
     /// After a relaunch the share is still on the server; pick the location updates back up.
     private func resumeShareIfNeeded() {
-        guard !isSharing, let d = UserDefaults.standard.dictionary(forKey: defaultsKey),
+        guard !isSharing, expedition?.status == .active, let d = UserDefaults.standard.dictionary(forKey: defaultsKey),
               let e = d["e"] as? String, e == expedition?.id.uuidString,
               let until = d["until"] as? Double, Date(timeIntervalSince1970: until) > Date() else { return }
         share = LiveShare(userId: myId ?? UUID(), mode: d["mode"] as? String ?? "trip_end",
                           until: Date(timeIntervalSince1970: until), lowPower: d["low"] as? Bool ?? false)
-        beginLocationUpdates()
+        isSharing = true
+        applyRecordingGate()
     }
 
     /// Re-attaches to a share saved before the app was killed, without opening the map first.
-    func resumeSavedShare(loadExpedition: Bool = true) async {
+    func resumeSavedShare() async {
         guard !isSharing, let d = UserDefaults.standard.dictionary(forKey: defaultsKey),
               let e = d["e"] as? String, let id = UUID(uuidString: e),
               let until = d["until"] as? Double, Date(timeIntervalSince1970: until) > Date() else {
@@ -213,15 +329,23 @@ final class LiveSession: NSObject {
 
     func refresh() async {
         guard let e = expedition else { return }
+        tick += 1
+        if tick % 5 == 0 { await loadStatic() }
         async let f = try? CrewLiveRepository.shared.fetchFixes(expeditionId: e.id)
         async let s = try? CrewLiveRepository.shared.fetchShares(expeditionId: e.id)
         async let c = try? CrewLiveRepository.shared.fetchConvoyEvents(expeditionId: e.id, since: Date().addingTimeInterval(-3 * 3600))
         async let a = try? CrewLiveRepository.shared.fetchAwareness(expeditionId: e.id, since: Date().addingTimeInterval(-3 * 3600))
         let (fx, sh, cv, aw) = await (f, s, c, a)
         if let fx { fixes = Dictionary(fx.map { ($0.userId, $0) }, uniquingKeysWith: { $1 }) }
-        if let sh { shares = Dictionary(sh.map { ($0.userId, $0) }, uniquingKeysWith: { $1 }) }
+        if let sh {
+            shares = Dictionary(sh.map { ($0.userId, $0) }, uniquingKeysWith: { $1 })
+            // The server no longer has my share (trip finished, I left, it expired): stop the GPS here too.
+            if share != nil, let me = myId, shares[me] == nil {
+                endShareLocally()
+            }
+        }
         rebuildAlerts(convoy: cv ?? [], awareness: aw ?? [])
-        if share != nil, let until = share?.until, until < Date() { await stopSharing() }
+        if let until = share?.until, until < Date() { await stopSharing() }
         await evaluateRules()
         await flushPendingFix()
     }
@@ -229,94 +353,118 @@ final class LiveSession: NSObject {
     private func rebuildAlerts(convoy: [ConvoyEvent], awareness: [AwarenessEvent]) {
         var out: [LiveAlert] = []
         // convoy: a car is "stopped" until it reports resumed after the stop
-        let byCar = Dictionary(grouping: convoy, by: \.driverId)
-        for (driver, events) in byCar {
+        let byCar = Dictionary(grouping: convoy, by: { driver(of: $0.driverId) })
+        for (car, events) in byCar {
             let sorted = events.sorted { $0.createdAt > $1.createdAt }
             guard let stop = sorted.first(where: { $0.kind == "stopped" || $0.kind == "help" }),
                   !sorted.contains(where: { $0.kind == "resumed" && $0.createdAt > stop.createdAt }) else { continue }
             let status = sorted.first { $0.kind == "status" && $0.createdAt >= stop.createdAt }
-            out.append(LiveAlert(id: "convoy-\(driver)", kind: stop.kind == "help" ? "help" : "convoy_stopped", subject: driver,
+            out.append(LiveAlert(id: "convoy-\(car)-\(Int(stop.createdAt.timeIntervalSince1970))",
+                                 kind: stop.kind == "help" ? "help" : "convoy_stopped", subject: car,
                                  since: stop.createdAt, value: nil, lat: stop.lat, lng: stop.lng,
                                  status: status?.status, etaMin: status?.etaMin, askOthers: status?.askOthers))
         }
-        // awareness alerts from the last 15 minutes, newest per kind+subject
+        // regroup point: the latest one from the last 2 hours
+        regroup = awareness.filter { $0.kind == "regroup" && Date().timeIntervalSince($0.createdAt) < 7_200 }
+            .max { $0.createdAt < $1.createdAt }
+        // awareness alerts from the last 15 minutes, newest per kind+subject; pings to me from the last 5
         var seen = Set<String>()
-        for ev in awareness where Date().timeIntervalSince(ev.createdAt) < 900 {
-            if ev.kind == "regroup" { if regroup == nil || ev.createdAt > regroup!.createdAt { regroup = ev }; continue }
-            guard AlertKind(rawValue: ev.kind) != nil else { continue }
+        for ev in awareness {
+            let age = Date().timeIntervalSince(ev.createdAt)
+            if ev.kind == "ping" {
+                guard age < 300, ev.targetUserId == myId, ev.userId != myId,
+                      seen.insert("ping|\(ev.userId)").inserted else { continue }
+                out.append(LiveAlert(id: ev.id.uuidString, kind: "ping", subject: ev.userId, since: ev.createdAt,
+                                     value: nil, lat: nil, lng: nil))
+                continue
+            }
+            guard age < 900, AlertKind(rawValue: ev.kind) != nil else { continue }
             let subject = ev.targetUserId ?? ev.userId
-            let key = "\(ev.kind)|\(subject)"
-            guard seen.insert(key).inserted else { continue }
+            guard seen.insert("\(ev.kind)|\(subject)").inserted else { continue }
             out.append(LiveAlert(id: ev.id.uuidString, kind: ev.kind, subject: subject, since: ev.createdAt, value: ev.value,
                                  lat: ev.lat, lng: ev.lng))
         }
-        let new = Set(out.map(\.id)).subtracting(alerts.map(\.id))
         alerts = out.sorted { $0.since > $1.since }
-        for a in alerts where new.contains(a.id) && a.subject != myId { notify(a) }
+        for a in alerts where a.subject != myId || a.kind == "turnaround" || a.kind == "group_spread" {
+            guard notified.insert(a.id).inserted else { continue }
+            notify(a)
+        }
     }
 
-    /// Each device checks the rules for *itself* (battery, stops, route, gap to the lead) and for others'
-    /// silence, then posts one event per subject; the server dedupes, so two devices don't double up.
+    /// Each device checks the rules for *itself* (battery, stops, route, gap to the lead); the sweep also
+    /// checks others' silence. A condition is posted when it starts and, if it lasts, every 30 minutes —
+    /// not on every tick. The server dedupes on top of that (group-wide kinds across reporters).
     private func evaluateRules() async {
-        guard let e = expedition, let me = myId, e.status == .active else { return }
+        guard let e = expedition, let me = myId, e.status == .active, isParticipant else { return }
         let myFix = fixes[me]
+        let myCoord = myLocation?.coordinate ?? myFix?.coordinate
 
-        // battery
+        // battery (a little hysteresis so 19 % ↔ 20 % doesn't flap)
         let low = rule(.lowBattery)
-        if low.enabled, let b = myFix?.battery ?? currentBattery(), Double(b) < low.threshold {
-            await post(.lowBattery, value: Double(b), at: myFix?.coordinate)
+        let battery = currentBattery() ?? myFix?.battery
+        if let b = battery {
+            let wasOn = activeConditions["\(AlertKind.lowBattery.rawValue)|me"] != nil
+            let on = low.enabled && Double(b) < (wasOn ? low.threshold + 5 : low.threshold)
+            await condition(.lowBattery, on: on, value: Double(b), at: myCoord)
         }
 
-        guard let myFix else { return }
-        let myCoord = myFix.coordinate
+        guard let myCoord else { return }
 
         // off route
         let off = rule(.offRoute)
-        if off.enabled, let proj = Geo.project(myCoord, onto: routeLine), proj.off > off.threshold, proj.off < 20_000 {
-            await post(.offRoute, value: proj.off, at: myCoord)
-        }
+        let proj = Geo.project(myCoord, onto: routeLine)
+        await condition(.offRoute, on: off.enabled && proj.map { $0.off > off.threshold && $0.off < 20_000 } ?? false,
+                        value: proj?.off ?? 0, at: myCoord)
 
         // behind the lead
         let behind = rule(.fallingBehind)
+        var gap = 0.0
         if behind.enabled, let leadId = lead, leadId != me, let leadFix = fixes[leadId], leadFix.freshness() == .live {
-            let gap: Double
-            if mode == .ascent { gap = abs((leadFix.altitude ?? 0) - (myFix.altitude ?? 0)) }
-            else if let a = Geo.project(leadFix.coordinate, onto: routeLine), let b = Geo.project(myCoord, onto: routeLine) {
-                gap = max(0, a.along - b.along)
-            } else { gap = Geo.distance(leadFix.coordinate, myCoord) }
-            if gap > behind.threshold { await post(.fallingBehind, value: gap, at: myCoord) }
+            if mode == .ascent { gap = max(0, (leadFix.altitude ?? 0) - (myLocation?.altitude ?? myFix?.altitude ?? 0)) }
+            else if let a = Geo.project(leadFix.coordinate, onto: routeLine), let b = proj { gap = max(0, a.along - b.along) }
+            else { gap = Geo.distance(leadFix.coordinate, myCoord) }
         }
+        await condition(.fallingBehind, on: behind.enabled && gap > behind.threshold, value: gap, at: myCoord)
 
-        // spread (reported by whoever sees it first)
+        // spread: group-wide, the server keeps one event whoever reports it
         let spread = rule(.groupSpread)
         let live = fixes.values.filter { $0.freshness() == .live }
+        var widest = 0.0
         if spread.enabled, live.count > 1 {
-            var widest = 0.0
-            for a in live { for b in live where a.userId < b.userId { widest = max(widest, Geo.distance(a.coordinate, b.coordinate)) } }
-            if widest > spread.threshold { await post(.groupSpread, value: widest, at: myCoord) }
+            for a in live { for b in live where a.userId.uuidString < b.userId.uuidString {
+                widest = max(widest, Geo.distance(a.coordinate, b.coordinate))
+            } }
         }
+        await condition(.groupSpread, on: spread.enabled && widest > spread.threshold, value: widest, at: myCoord, groupWide: true)
 
         // other people's silence: only the sweep (or, with no sweep, the lead) reports it
         let silence = rule(.noSignal)
-        if silence.enabled, me == (sweep ?? lead) {
-            for (uid, fix) in fixes where uid != me && Date().timeIntervalSince(fix.recordedAt) > silence.threshold * 60 {
-                await post(.noSignal, value: Date().timeIntervalSince(fix.recordedAt) / 60, at: fix.coordinate, subject: uid)
+        if me == (sweep ?? lead) {
+            for (uid, fix) in fixes where uid != me {
+                let quiet = Date().timeIntervalSince(fix.recordedAt)
+                await condition(.noSignal, on: silence.enabled && quiet > silence.threshold * 60,
+                                value: quiet / 60, at: fix.coordinate, subject: uid)
             }
         }
 
-        // turnaround reminder (minutes since midnight)
+        // turnaround reminder (minutes since midnight), once per trip day
         let t = rule(.turnaround)
         if t.enabled, t.threshold > 0 {
             let c = Calendar.current.dateComponents([.hour, .minute], from: Date())
             let now = Double((c.hour ?? 0) * 60 + (c.minute ?? 0))
-            if now >= t.threshold && now < t.threshold + 30 { await post(.turnaround, value: t.threshold, at: myCoord) }
+            await condition(.turnaround, on: now >= t.threshold && now < t.threshold + 30, value: t.threshold,
+                            at: myCoord, groupWide: true)
         }
     }
 
-    private func post(_ kind: AlertKind, value: Double, at: CLLocationCoordinate2D?, subject: UUID? = nil) async {
+    /// Posts when a condition becomes true (and again every 30 min while it stays true); forgets it once it's false.
+    private func condition(_ kind: AlertKind, on: Bool, value: Double, at: CLLocationCoordinate2D?,
+                           subject: UUID? = nil, groupWide: Bool = false) async {
+        let key = "\(kind.rawValue)|\(groupWide ? "group" : (subject?.uuidString ?? "me"))"
+        guard on else { activeConditions[key] = nil; return }
+        if let last = activeConditions[key], Date().timeIntervalSince(last) < repostInterval { return }
+        activeConditions[key] = Date()
         guard let e = expedition else { return }
-        let key = "\(kind.rawValue)|\(subject?.uuidString ?? "me")|\(Int(Date().timeIntervalSince1970 / 300))"
-        guard raised.insert(key).inserted else { return }
         _ = try? await CrewLiveRepository.shared.postAwareness(
             expeditionId: e.id, kind: kind.rawValue, value: value, lat: at?.latitude, lng: at?.longitude, target: subject)
     }
@@ -329,7 +477,7 @@ final class LiveSession: NSObject {
     }
 
     private func upload(_ loc: CLLocation) async {
-        guard let e = expedition, let share, share.until > Date() else { return }
+        guard let e = expedition, uploadsAllowed else { return }
         do {
             try await CrewLiveRepository.shared.upsertFix(
                 expeditionId: e.id, lat: loc.coordinate.latitude, lng: loc.coordinate.longitude,
@@ -338,8 +486,13 @@ final class LiveSession: NSObject {
                 battery: currentBattery(), recordedAt: loc.timestamp)
             pendingUpload = false
         } catch {
-            // offline: keep only the newest position and retry on the next tick
-            pendingUpload = true
+            if error.localizedDescription.contains("not sharing") {
+                // The server ended the share (trip finished, I left): don't keep the GPS on for nothing.
+                endShareLocally()
+            } else {
+                // offline: keep only the newest position and retry on the next tick
+                pendingUpload = true
+            }
         }
     }
 
@@ -358,22 +511,23 @@ final class LiveSession: NSObject {
         Task { await upload(loc) }
     }
 
-    /// Road mode: below 5 km/h for the rule's minutes, away from any planned stop → a convoy "stopped" event.
+    /// Road mode: below 5 km/h for the rule's minutes → one convoy "stopped" event for the car.
+    /// Only the driver's phone reports, so a car with three phones is still one stop.
     private func detectStop(_ loc: CLLocation) {
-        guard expedition?.startMode == "convoy", let e = expedition else { return }
+        guard expedition?.startMode == "convoy", let e = expedition, amDriving else { return }
         let slow = loc.speed >= 0 && loc.speed < 1.4
         if !slow {
-            if stoppedSince != nil {
-                stoppedSince = nil
+            if stoppedSince != nil, stopPosted {
                 Task { _ = try? await CrewLiveRepository.shared.postConvoyEvent(expeditionId: e.id, kind: "resumed") }
             }
+            stoppedSince = nil
+            stopPosted = false
             return
         }
         if stoppedSince == nil { stoppedSince = Date(); return }
         let r = rule(.stoppedOffPlan)
-        guard r.enabled, Date().timeIntervalSince(stoppedSince!) >= r.threshold * 60 else { return }
-        let key = "stopped|\(Int(stoppedSince!.timeIntervalSince1970))"
-        guard raised.insert(key).inserted else { return }
+        guard r.enabled, !stopPosted, let since = stoppedSince, Date().timeIntervalSince(since) >= r.threshold * 60 else { return }
+        stopPosted = true
         Task {
             _ = try? await CrewLiveRepository.shared.postConvoyEvent(
                 expeditionId: e.id, kind: "stopped", lat: loc.coordinate.latitude, lng: loc.coordinate.longitude)
@@ -399,6 +553,7 @@ final class LiveSession: NSObject {
 
     func reportResumed() async {
         guard let e = expedition else { return }
+        stoppedSince = nil; stopPosted = false
         _ = try? await CrewLiveRepository.shared.postConvoyEvent(expeditionId: e.id, kind: "resumed")
         await refresh()
     }
@@ -414,8 +569,14 @@ final class LiveSession: NSObject {
         let name = person[alert.subject]?.displayName ?? String(localized: "Someone")
         let content = UNMutableNotificationContent()
         content.title = expedition?.name ?? "Nomad"
-        if let kind = AlertKind(rawValue: alert.kind) { content.body = "\(name) · \(kind.bannerTitle)" }
-        else { content.body = "\(name) · " + String(localized: "stopped") }
+        switch alert.kind {
+        case "ping": content.body = String(localized: "\(name) pinged you")
+        case "help": content.body = String(localized: "\(name) needs help")
+        case "convoy_stopped": content.body = "\(name) · " + String(localized: "stopped")
+        case AlertKind.groupSpread.rawValue, AlertKind.turnaround.rawValue:
+            content.body = AlertKind(rawValue: alert.kind)?.bannerTitle.capitalized ?? ""
+        default: content.body = "\(name) · \(AlertKind(rawValue: alert.kind)?.bannerTitle ?? "")"
+        }
         content.sound = .default
         UNUserNotificationCenter.current().add(UNNotificationRequest(
             identifier: alert.id, content: content, trigger: UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false)))
@@ -431,7 +592,7 @@ extension LiveSession: CLLocationManagerDelegate {
     nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         Task { @MainActor in
             let s = LiveSession.shared
-            if s.share != nil, [.authorizedWhenInUse, .authorizedAlways].contains(manager.authorizationStatus) { s.beginLocationUpdates() }
+            if s.share != nil, [.authorizedWhenInUse, .authorizedAlways].contains(manager.authorizationStatus) { s.applyRecordingGate() }
         }
     }
 }

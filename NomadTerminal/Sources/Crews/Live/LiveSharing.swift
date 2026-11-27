@@ -96,6 +96,8 @@ struct LiveConsentSheet: View {
 /// Ready check before the trip starts: first leg, my car, who's ready.
 struct StartLobbyView: View {
     let expedition: Expedition
+    /// Organizers start the trip; everyone else only does the ready check here.
+    var canStart: Bool = true
     var onStarted: (Expedition) -> Void
     var onClose: () -> Void
 
@@ -113,7 +115,6 @@ struct StartLobbyView: View {
     private var cars: [UUID] { Array(Set(members.compactMap(\.carDriverId))) }
     private var firstDayKm: Double { itinerary.routes.filter { ($0.dayIndex ?? 1) == 1 }.reduce(0) { $0 + $1.distanceKm } }
     private var readyCount: Int { members.filter { readiness[$0.person.id]?.ready == true }.count }
-    private var canStart: Bool { expedition.organizerId == myId || true }  // server enforces who may start
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -155,9 +156,12 @@ struct StartLobbyView: View {
                 .padding(.horizontal, 16).padding(.top, 64).padding(.bottom, 150)
             }
             VStack(spacing: 8) {
-                NTAccentButton(title: isStarting ? "Starting…" : "Start expedition", icon: "play.fill") { start() }
-                    .disabled(isStarting)
-                Text("Everyone going sees it start. You choose separately whether to share your position.")
+                if canStart {
+                    NTAccentButton(title: isStarting ? "Starting…" : "Start expedition", icon: "play.fill") { start() }
+                        .disabled(isStarting)
+                }
+                Text(canStart ? "Everyone going sees it start. You choose separately whether to share your position."
+                              : "The organizer starts the trip. You choose separately whether to share your position.")
                     .font(NTFont.body(12)).foregroundStyle(NTColor.milk(0.55)).multilineTextAlignment(.center)
             }
             .padding(.horizontal, 16).padding(.bottom, 8)

@@ -162,12 +162,15 @@ struct RecordTrackView: View {
         .onAppear {
             recordingStartedAt = Date()
             tracker.start()
+            // A crew "share only while I record" picks up from here.
+            LiveSession.shared.isRecordingTrack = true
             LiveActivityManager.shared.startRecording(
                 routeName: nil, transportIcon: transport.icon, transportColorHex: transport.colorHexValue
             )
         }
         .onDisappear {
             tracker.stop()
+            LiveSession.shared.isRecordingTrack = false
             // Covers leaving via the X button (abandoned, never hit
             // Finish) — idempotent with the explicit call in Finish below.
             LiveActivityManager.shared.endRecording()
@@ -547,12 +550,14 @@ struct RecordTrackView: View {
         if isPaused {
             pauseStartedAt = Date()
             tracker.pause()
+            LiveSession.shared.isRecordingTrack = false
         } else {
             if let pauseStartedAt {
                 pausedAccumulated += Date().timeIntervalSince(pauseStartedAt)
             }
             pauseStartedAt = nil
             tracker.resume()
+            LiveSession.shared.isRecordingTrack = true
         }
         // Not on the periodic throttle — the island's PAUSED state and
         // button label shouldn't lag behind a toggle that just happened.
@@ -563,6 +568,7 @@ struct RecordTrackView: View {
     /// button (`FinishRecordingIntent`, via NotificationCenter).
     private func finishRecording() {
         tracker.stop()
+        LiveSession.shared.isRecordingTrack = false
         LiveActivityManager.shared.endRecording()
         onFinish(RecordResult(
             distanceKM: tracker.distanceKM, ascentM: tracker.ascentM, highPointM: tracker.highPointM,

@@ -402,8 +402,9 @@ struct CrewDetailView: View {
         crew = crewResult
         members = memberResult ?? members
         expeditions = expeditionResult ?? expeditions
-        polls = ((try? await CrewLiveRepository.shared.fetchPolls(crewId: crewId, expeditionId: nil)) ?? polls)
-            .sorted { ($0.isClosed ? 1 : 0, $0.id.uuidString) < ($1.isClosed ? 1 : 0, $1.id.uuidString) }
+        // Open polls first; within each group keep the server's newest-first order.
+        let fetched = (try? await CrewLiveRepository.shared.fetchPolls(crewId: crewId, expeditionId: nil)) ?? polls
+        polls = fetched.filter { !$0.isClosed } + fetched.filter(\.isClosed)
         isLoading = false
     }
 

@@ -56,13 +56,24 @@ final class CrewRepository {
         return day.date(from: s)
     }
 
-    nonisolated private static func dayString(_ date: Date?) -> String? {
+    /// A date picked in a `DatePicker` (local time, any time of day) as the
+    /// calendar day the person saw — never shifted by their UTC offset.
+    nonisolated static func dayString(_ date: Date?) -> String? {
         guard let date else { return nil }
-        let f = DateFormatter()
-        f.dateFormat = "yyyy-MM-dd"
-        f.timeZone = TimeZone(identifier: "UTC")
-        f.locale = Locale(identifier: "en_US_POSIX")
-        return f.string(from: date)
+        let c = Calendar.current.dateComponents([.year, .month, .day], from: date)
+        guard let y = c.year, let m = c.month, let d = c.day else { return nil }
+        return String(format: "%04d-%02d-%02d", y, m, d)
+    }
+
+    /// `date` columns are parsed as UTC midnight (and displayed with UTC
+    /// formatters). For a `DatePicker`, turn one into local noon of the same
+    /// calendar day so the picker shows that day in any timezone.
+    nonisolated static func pickerDate(fromDay day: Date) -> Date {
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = TimeZone(identifier: "UTC") ?? .current
+        var c = utc.dateComponents([.year, .month, .day], from: day)
+        c.hour = 12
+        return Calendar.current.date(from: c) ?? day
     }
 
     // MARK: DTOs

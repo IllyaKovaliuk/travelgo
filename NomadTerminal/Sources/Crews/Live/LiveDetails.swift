@@ -87,11 +87,7 @@ struct ConvoyStatusSheet: View {
     @State private var isSending = false
 
     private var minutes: Int { max(1, Int(Date().timeIntervalSince(alert.since) / 60)) }
-    private var carNo: Int {
-        let d = session.members.first { $0.person.id == alert.subject }?.carDriverId ?? alert.subject
-        let ids = Set(session.members.map { $0.carDriverId ?? $0.person.id })
-        return (ids.sorted { $0.uuidString < $1.uuidString }.firstIndex(of: d) ?? 0) + 1
-    }
+    private var carNo: Int { session.carNumber(for: alert.subject) ?? 1 }
 
     var body: some View {
         ScrollView(showsIndicators: false) {
@@ -126,7 +122,7 @@ struct ConvoyStatusSheet: View {
                 MonoLabel("Back on the road in")
                 CrewSegments(items: [(10, "10 min"), (20, "20 min"), (40, "40+ min")], selection: $eta)
 
-                MonoLabel("Car \(max(carNo - 1, 1)) should")
+                MonoLabel(carNo > 1 ? "Cars ahead should" : "Cars behind should")
                 CrewSegments(items: [("keep_going", String(localized: "Keep going")), ("wait", String(localized: "Wait at a safe stop"))], selection: $ask)
 
                 NTAccentButton(title: isSending ? "Sending…" : "Send to convoy") { Task { await send(kind: "status") } }.disabled(isSending)
@@ -311,6 +307,10 @@ struct CrewAlertsView: View {
             await session.attach(expedition)
             let me = session.myId
             canManage = expedition.organizerId == me || session.members.first { $0.person.id == me }?.role == .organizer
+            if !canManage, let crewId = expedition.crewId, let me,
+               let roster = try? await CrewRepository.shared.fetchCrewMembers(crewId: crewId) {
+                canManage = roster.first { $0.person.id == me }?.role.isManager ?? false
+            }
             local = Dictionary(uniqueKeysWithValues: AlertKind.allCases.flatMap { k in AwarenessMode.allCases.map { m -> (String, AlertRule) in
                 let key = "\(k.rawValue)|\(m.rawValue)"
                 return (key, session.rules[key] ?? AlertRule(kind: k, mode: m, threshold: AlertDefaults.threshold(k, m), enabled: k != .turnaround))
@@ -323,9 +323,9 @@ struct CrewAlertsView: View {
         return Menu {
             if canManage {
                 ForEach(session.members) { m in
-                    Button(m.person.displayName) { Task { try? await CrewLiveRepository.shared.setRole(expeditionId: expedition.id, userId: m.person.id, role: role); await session.attach(expedition) } }
+                    Button(m.person.displayName) { Task { try? await CrewLiveRepository.shared.setRole(expeditionId: expedition.id, userId: m.person.id, role: role); await session.reloadContext() } }
                 }
-                if holder != nil { Button("None", role: .destructive) { Task { try? await CrewLiveRepository.shared.setRole(expeditionId: expedition.id, userId: holder!.person.id, role: nil); await session.attach(expedition) } } }
+                if holder != nil { Button("None", role: .destructive) { Task { try? await CrewLiveRepository.shared.setRole(expeditionId: expedition.id, userId: holder!.person.id, role: nil); await session.reloadContext() } } }
             }
         } label: {
             HStack(spacing: 10) {
@@ -356,13 +356,32 @@ struct CrewAlertsView: View {
                 }
             }
             Spacer()
-            if canManage && kind != .turnaround {
+            if canManage && kind == .turnaround {
+                DatePicker("", selection: Binding(get: { turnaroundDate(rule.threshold) },
+                                                  set: { d in update(rule, threshold: minutes(of: d), enabled: true) }),
+                           displayedComponents: .hourAndMinute)
+                    .labelsHidden().fixedSize()
+            } else if canManage {
                 Stepper("", value: Binding(get: { rule.threshold }, set: { v in update(rule, threshold: v) }),
                         in: 1...(AlertDefaults.threshold(kind, mode) * 10), step: step(kind, mode)).labelsHidden().fixedSize()
             }
-            Toggle("", isOn: Binding(get: { rule.enabled }, set: { v in update(rule, enabled: v) })).labelsHidden().tint(NTColor.sage).disabled(!canManage)
+            Toggle("", isOn: Binding(get: { rule.enabled && (kind != .turnaround || rule.threshold > 0) }, set: { v in
+                // turning the reminder on without a time picks 14:00
+                update(rule, threshold: kind == .turnaround && v && rule.threshold <= 0 ? 14 * 60 : nil, enabled: v)
+            })).labelsHidden().tint(NTColor.sage).disabled(!canManage)
         }
         .padding(.horizontal, 14).padding(.vertical, 12)
+    }
+
+    /// Turnaround is stored as minutes since local midnight; nil / 0 shows 14:00 in the picker.
+    private func turnaroundDate(_ minutes: Double) -> Date {
+        let m = minutes > 0 ? Int(minutes) : 14 * 60
+        return Calendar.current.date(bySettingHour: m / 60, minute: m % 60, second: 0, of: Date()) ?? Date()
+    }
+
+    private func minutes(of date: Date) -> Double {
+        let c = Calendar.current.dateComponents([.hour, .minute], from: date)
+        return Double((c.hour ?? 0) * 60 + (c.minute ?? 0))
     }
 
     private func step(_ kind: AlertKind, _ mode: AwarenessMode) -> Double {
@@ -374,6 +393,6 @@ struct CrewAlertsView: View {
         if let threshold { r.threshold = threshold }
         if let enabled { r.enabled = enabled }
         local["\(r.kind.rawValue)|\(r.mode.rawValue)"] = r
-        Task { try? await CrewLiveRepository.shared.setRule(expeditionId: expedition.id, rule: r); await session.attach(expedition) }
+        Task { try? await CrewLiveRepository.shared.setRule(expeditionId: expedition.id, rule: r); await session.reloadContext() }
     }
 }
