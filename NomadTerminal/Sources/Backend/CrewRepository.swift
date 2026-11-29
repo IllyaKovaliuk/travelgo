@@ -12,7 +12,7 @@ final class CrewRepository {
     // MARK: Errors
 
     enum CrewError: LocalizedError {
-        case inviteInvalid, crewFull, crewLimit, transferFirst, notAllowed, routeUnavailable, other(String)
+        case inviteInvalid, crewFull, crewLimit, transferFirst, notAllowed, routeUnavailable, tripOver, handOverTrip, other(String)
 
         var errorDescription: String? {
             switch self {
@@ -22,6 +22,8 @@ final class CrewRepository {
             case .transferFirst: return String(localized: "Hand over ownership before leaving.")
             case .notAllowed: return String(localized: "You don't have permission to do that.")
             case .routeUnavailable: return String(localized: "That route isn't available to add.")
+            case .tripOver: return String(localized: "This trip is already over.")
+            case .handOverTrip: return String(localized: "Hand the trip to someone else first.")
             case .other(let message): return message
             }
         }
@@ -33,6 +35,8 @@ final class CrewRepository {
             else if m.contains("crew limit reached") { self = .crewLimit }
             else if m.contains("transfer ownership before leaving") { self = .transferFirst }
             else if m.contains("route not available") { self = .routeUnavailable }
+            else if m.contains("trip is over") { self = .tripOver }
+            else if m.contains("hand over the trip first") { self = .handOverTrip }
             else if m.contains("not allowed") { self = .notAllowed }
             else { self = .other(m) }
         }
@@ -241,7 +245,32 @@ final class CrewRepository {
         } catch { throw CrewError(error) }
     }
 
-    /// Managers only; for anyone else the server silently does nothing.
+    struct LiveInvite { let code: String; let expiresAt: Date }
+    private struct InviteRow: Decodable {
+        let code: String; let expiresAt: String
+        enum CodingKeys: String, CodingKey { case code, expiresAt = "expires_at" }
+        var model: LiveInvite { LiveInvite(code: code, expiresAt: CrewRepository.parse(expiresAt) ?? Date()) }
+    }
+
+    /// The live code I made for this crew, if any — reused instead of minting one per sheet open.
+    func myInvite(crewId: UUID) async throws -> LiveInvite? {
+        struct Params: Encodable { let p_crew_id: UUID }
+        let rows: [InviteRow] = try await supabase.rpc("my_crew_invite", params: Params(p_crew_id: crewId)).execute().value
+        return rows.first?.model
+    }
+
+    /// A new code with the server's real expiry.
+    func createInviteWithExpiry(crewId: UUID, ttlDays: Int) async throws -> LiveInvite {
+        struct Params: Encodable { let p_crew_id: UUID; let p_ttl_days: Int }
+        do {
+            let rows: [InviteRow] = try await supabase.rpc("create_crew_invite_v2", params: Params(p_crew_id: crewId, p_ttl_days: ttlDays))
+                .execute().value
+            guard let row = rows.first else { throw CrewError.other(String(localized: "Couldn't make an invite.")) }
+            return row.model
+        } catch let e as CrewError { throw e } catch { throw CrewError(error) }
+    }
+
+    /// The person who made the code, or a manager; for anyone else the server silently does nothing.
     func revokeInvite(code: String) async throws {
         struct Params: Encodable { let p_code: String }
         do { try await supabase.rpc("revoke_crew_invite", params: Params(p_code: code)).execute() }
@@ -410,6 +439,22 @@ final class CrewRepository {
     func leaveExpedition(id: UUID) async throws {
         struct Params: Encodable { let p_expedition_id: UUID }
         do { try await supabase.rpc("leave_expedition", params: Params(p_expedition_id: id)).execute() }
+        catch { throw CrewError(error) }
+    }
+
+    /// Organizer / member on one trip (organizers only).
+    func setExpeditionMemberRole(expeditionId: UUID, userId: UUID, role: ExpeditionRole) async throws {
+        struct Params: Encodable { let p_expedition_id: UUID; let p_user_id: UUID; let p_role: String }
+        do {
+            try await supabase.rpc("set_expedition_member_role",
+                                   params: Params(p_expedition_id: expeditionId, p_user_id: userId, p_role: role.rawValue)).execute()
+        } catch { throw CrewError(error) }
+    }
+
+    /// Hands the trip to someone going on it; they become its organizer.
+    func transferExpedition(id: UUID, to userId: UUID) async throws {
+        struct Params: Encodable { let p_expedition_id: UUID; let p_user_id: UUID }
+        do { try await supabase.rpc("transfer_expedition", params: Params(p_expedition_id: id, p_user_id: userId)).execute() }
         catch { throw CrewError(error) }
     }
 

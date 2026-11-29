@@ -176,8 +176,8 @@ struct StartLobbyView: View {
     }
 
     private var todayLine: String {
-        let f = DateFormatter(); f.dateFormat = "EEE d MMM"
-        return (String(localized: "TODAY") + " · " + f.string(from: Date()).uppercased() + (expedition.dayCount.map { " · \($0) DAYS" } ?? ""))
+        let f = DateFormatter(); f.setLocalizedDateFormatFromTemplate("EEE d MMM")
+        return (String(localized: "TODAY") + " · " + f.string(from: Date()).uppercased() + (expedition.dayCount.map { " · " + String(localized: "\($0) DAYS") } ?? ""))
     }
 
     private var driveSummary: some View {
@@ -223,7 +223,8 @@ struct StartLobbyView: View {
             PersonAvatar(person: m.person, size: 40)
             VStack(alignment: .leading, spacing: 3) {
                 Text(m.person.id == myId ? String(localized: "You") : m.person.displayName).font(NTFont.body(15, .semibold)).lineLimit(1)
-                Text(r.map { "MAPS \($0.offlinePct)% · GPS \($0.gpsOn ? "ON" : "OFF")" + ($0.battery.map { " · \($0)%" } ?? "") } ?? "WAITING")
+                Text(r.map { String(localized: "MAPS \($0.offlinePct)%") + " · GPS " + ($0.gpsOn ? String(localized: "ON") : String(localized: "OFF")) + ($0.battery.map { " · \($0)%" } ?? "") }
+                     ?? String(localized: "WAITING"))
                     .font(NTFont.mono(10, .medium)).foregroundStyle(r?.ready == true ? NTColor.milk(0.55) : NTColor.gold).lineLimit(1)
             }
             Spacer()

@@ -31,6 +31,8 @@ final class PendingImportCoordinator {
     var pendingInviteCode: String? {
         didSet { UserDefaults.standard.set(pendingInviteCode, forKey: Self.inviteKey) }
     }
+    /// A crew just joined from an invite: the Crews tab opens it once it's loaded.
+    var pendingOpenCrewId: UUID?
     /// How the invite arrived ('link' or 'code') — analytics only.
     var pendingInviteSource = "link"
     private static let inviteKey = "io.nomadterminal.pendingCrewInvite"

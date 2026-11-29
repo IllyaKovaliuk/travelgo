@@ -1,4 +1,5 @@
 import SwiftUI
+import MapKit
 
 /// One trip: Overview / Itinerary / Members. Itinerary is grouped by day;
 /// routes come from Nomad's own routes, stops are free-form. All changes are
@@ -35,6 +36,9 @@ struct ExpeditionDetailView: View {
     @State private var blockUser: CrewPerson?
     @State private var openRoute: Route?
     @State private var openProfile: ProfileTarget?
+    @State private var handOverTo: CrewPerson?
+    /// Ad-hoc trip organizer leaving: hand over first, then leave.
+    @State private var leaveAfterHandOver = false
     @State private var errorMessage: String?
 
     struct DayTarget: Identifiable { let day: Int?; var id: Int { day ?? 0 } }
@@ -50,9 +54,7 @@ struct ExpeditionDetailView: View {
     /// Days offered for scheduling: the trip's own length, or what's already used.
     private var dayOptions: [Int] {
         var count = 0
-        if let s = expedition?.startDate, let e = expedition?.endDate {
-            count = (Calendar(identifier: .gregorian).dateComponents([.day], from: s, to: e).day ?? 0) + 1
-        }
+        if let n = expedition?.dayCount { count = n }
         let used = (itinerary.routes.compactMap(\.dayIndex) + itinerary.stops.compactMap(\.dayIndex)).max() ?? 0
         return Array(1...max(1, max(count, used + 1)))
     }
@@ -147,6 +149,24 @@ struct ExpeditionDetailView: View {
             Button("Delete", role: .destructive) { run({ try await CrewRepository.shared.deleteExpedition(id: expeditionId) }, then: onClose) }
             Button("Cancel", role: .cancel) {}
         } message: { Text("The itinerary and members' access are removed for everyone.") }
+        .alert("Hand over this trip?", isPresented: Binding(get: { handOverTo != nil }, set: { if !$0 { handOverTo = nil; leaveAfterHandOver = false } })) {
+            Button(leaveAfterHandOver ? "Hand over & leave" : "Hand over") {
+                guard let p = handOverTo else { return }
+                let leave = leaveAfterHandOver
+                handOverTo = nil; leaveAfterHandOver = false
+                run({
+                    try await CrewRepository.shared.transferExpedition(id: expeditionId, to: p.id)
+                    if leave {
+                        if LiveSession.shared.expedition?.id == expeditionId { await LiveSession.shared.stopSharing() }
+                        try await CrewRepository.shared.leaveExpedition(id: expeditionId)
+                    }
+                }, then: leave ? onClose : nil)
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text(String(localized: "\(handOverTo?.displayName ?? "") becomes the trip's organizer.")
+                 + (leaveAfterHandOver ? " " + String(localized: "Then you leave the trip.") : ""))
+        }
         .alert("Leave this trip?", isPresented: $showLeaveConfirm) {
             Button("Leave", role: .destructive) {
                 run({
@@ -222,7 +242,16 @@ struct ExpeditionDetailView: View {
                     }
                     .disabled(reported)
                     if isGoing {
-                        Button(role: .destructive) { showLeaveConfirm = true } label: { Label("Leave trip", systemImage: "rectangle.portrait.and.arrow.right") }
+                        if isOrganizer && expedition?.crewId == nil && members.count > 1 {
+                            // ad hoc: nobody to hand it to automatically — pick who takes over
+                            Menu {
+                                ForEach(members.filter { $0.person.id != myId }) { m in
+                                    Button(m.person.displayName) { leaveAfterHandOver = true; handOverTo = m.person }
+                                }
+                            } label: { Label("Hand over & leave", systemImage: "rectangle.portrait.and.arrow.right") }
+                        } else {
+                            Button(role: .destructive) { showLeaveConfirm = true } label: { Label("Leave trip", systemImage: "rectangle.portrait.and.arrow.right") }
+                        }
                     }
                     if canManage {
                         Button(role: .destructive) { showDeleteConfirm = true } label: { Label("Delete trip", systemImage: "trash") }
@@ -260,13 +289,13 @@ struct ExpeditionDetailView: View {
     private func overview(_ e: Expedition) -> some View {
         VStack(spacing: 12) {
             HStack(spacing: 12) {
-                statTile(value: "\(itinerary.routes.count)", label: "ROUTES")
-                statTile(value: "\(itinerary.stops.count)", label: "STOPS")
-                statTile(value: "\(members.count)", label: "GOING")
+                statTile(value: "\(itinerary.routes.count)", label: String(localized: "ROUTES"))
+                statTile(value: "\(itinerary.stops.count)", label: String(localized: "STOPS"))
+                statTile(value: "\(members.count)", label: String(localized: "GOING"))
             }
             HStack(spacing: 12) {
-                statTile(value: String(format: "%.1f", totalKm), unit: "km", label: "DISTANCE")
-                statTile(value: "\(totalAscent)", unit: "m", label: "ASCENT")
+                statTile(value: String(format: "%.1f", totalKm), unit: "km", label: String(localized: "DISTANCE"))
+                statTile(value: "\(totalAscent)", unit: "m", label: String(localized: "ASCENT"))
             }
             NTAccentButton(title: "Open itinerary", icon: "list.bullet") { withAnimation(NTMotion.spring) { tab = .itinerary } }
                 .padding(.top, 8)
@@ -368,9 +397,9 @@ struct ExpeditionDetailView: View {
 
     private func dayTitle(_ d: Int?, in e: Expedition) -> String {
         guard let d else { return String(localized: "UNSCHEDULED") }
-        var title = "DAY \(d)"
-        if let start = e.startDate, let date = Calendar(identifier: .gregorian).date(byAdding: .day, value: d - 1, to: start) {
-            let f = DateFormatter(); f.timeZone = TimeZone(identifier: "UTC"); f.dateFormat = "EEE d MMM"
+        var title = String(localized: "DAY \(d)")
+        if let date = e.date(ofDay: d) {
+            let f = DateFormatter(); f.timeZone = TimeZone(identifier: "UTC"); f.setLocalizedDateFormatFromTemplate("EEE d MMM")
             title += " · " + f.string(from: date).uppercased()
         }
         return title
@@ -419,29 +448,52 @@ struct ExpeditionDetailView: View {
     }
 
     private func stopRow(_ stop: ExpeditionStop) -> some View {
-        HStack(spacing: 12) {
-            Image(systemName: stop.kind.icon).font(.system(size: 15)).foregroundStyle(NTColor.milk(0.85))
-                .frame(width: 40, height: 40)
-                .background(NTColor.pine, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(NTColor.pineLine, lineWidth: 1))
-            VStack(alignment: .leading, spacing: 3) {
-                Text(stop.title).font(NTFont.body(15, .semibold)).lineLimit(1)
-                Text((stop.kind.title + (stop.notes?.isEmpty == false ? " · \(stop.notes!)" : "")).uppercased())
-                    .font(NTFont.mono(10.5, .medium)).foregroundStyle(NTColor.milk(0.55)).lineLimit(1)
+        let coordinate = stop.lat.flatMap { lat in stop.lng.map { CLLocationCoordinate2D(latitude: lat, longitude: $0) } }
+        return HStack(spacing: 12) {
+            Button { if let coordinate { openInMaps(coordinate, name: stop.title) } } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: stop.kind.icon).font(.system(size: 15)).foregroundStyle(NTColor.milk(0.85))
+                        .frame(width: 40, height: 40)
+                        .background(NTColor.pine, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(NTColor.pineLine, lineWidth: 1))
+                        .overlay(alignment: .bottomTrailing) {
+                            if coordinate != nil {
+                                Image(systemName: "mappin.circle.fill").font(.system(size: 13)).foregroundStyle(NTColor.accent)
+                                    .background(Circle().fill(NTColor.pineElevated)).offset(x: 4, y: 4)
+                            }
+                        }
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(stop.title).font(NTFont.body(15, .semibold)).lineLimit(1)
+                        Text((stop.kind.title + (stop.notes?.isEmpty == false ? " · \(stop.notes!)" : "")).uppercased())
+                            .font(NTFont.mono(10.5, .medium)).foregroundStyle(NTColor.milk(0.55)).lineLimit(1)
+                    }
+                    Spacer(minLength: 4)
+                }
+                .contentShape(Rectangle())
             }
-            Spacer()
+            .buttonStyle(.plain)
+            .disabled(coordinate == nil)
+            .accessibilityHint(coordinate == nil ? Text("") : Text("Opens it in Maps"))
             itemMenu(
                 up: { itinerary.moveStop(stop.id, by: -1); persist() },
                 down: { itinerary.moveStop(stop.id, by: 1); persist() },
                 day: { itinerary.setDay(stopID: stop.id, day: $0); persist() },
+                maps: coordinate.map { c in { openInMaps(c, name: stop.title) } },
                 remove: { run { try await CrewRepository.shared.removeStop(itemId: stop.id) } })
         }
         .padding(.leading, 12).padding(.trailing, 2).padding(.vertical, 10)
     }
 
+    private func openInMaps(_ c: CLLocationCoordinate2D, name: String) {
+        let item = MKMapItem(placemark: MKPlacemark(coordinate: c))
+        item.name = name
+        item.openInMaps()
+    }
+
     private func itemMenu(up: @escaping () -> Void, down: @escaping () -> Void,
-                          day: @escaping (Int?) -> Void, remove: @escaping () -> Void) -> some View {
+                          day: @escaping (Int?) -> Void, maps: (() -> Void)? = nil, remove: @escaping () -> Void) -> some View {
         Menu {
+            if let maps { Button(action: maps) { Label("Open in Maps", systemImage: "map") } }
             Button(action: up) { Label("Move up", systemImage: "arrow.up") }
             Button(action: down) { Label("Move down", systemImage: "arrow.down") }
             Menu("Move to day") {
@@ -482,14 +534,32 @@ struct ExpeditionDetailView: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityHint(Text("Opens their profile"))
-                        let owner = m.role == .organizer && m.person.id == expedition?.organizerId
-                        Text((owner ? String(localized: "Organizer") : m.role == .organizer ? String(localized: "Organizer") : String(localized: "Member")).uppercased())
+                        let lead = m.person.id == expedition?.organizerId
+                        HStack(spacing: 4) {
+                            if lead { Image(systemName: "crown.fill").font(.system(size: 8, weight: .bold)) }
+                            Text((m.role == .organizer ? String(localized: "Organizer") : String(localized: "Member")).uppercased())
+                        }
                             .font(NTFont.mono(9.5, .semibold)).tracking(0.4)
                             .foregroundStyle(m.role == .organizer ? NTColor.accent : NTColor.milk(0.6))
                             .padding(.horizontal, 9).padding(.vertical, 5)
                             .overlay(Capsule().stroke(m.role == .organizer ? NTColor.accent : NTColor.pineLine, lineWidth: 1))
                         if m.person.id != myId {
                             Menu {
+                                if canManage {
+                                    if m.role == .member {
+                                        Button { run { try await CrewRepository.shared.setExpeditionMemberRole(expeditionId: expeditionId, userId: m.person.id, role: .organizer) } } label: {
+                                            Label("Make organizer", systemImage: "star")
+                                        }
+                                    } else if !lead {
+                                        Button { run { try await CrewRepository.shared.setExpeditionMemberRole(expeditionId: expeditionId, userId: m.person.id, role: .member) } } label: {
+                                            Label("Make member", systemImage: "person")
+                                        }
+                                    }
+                                    if !lead {
+                                        Button { handOverTo = m.person } label: { Label("Hand over the trip", systemImage: "crown") }
+                                    }
+                                    Divider()
+                                }
                                 Button(role: .destructive) { reportUser = m.person } label: { Label("Report user", systemImage: "flag") }
                                 Button(role: .destructive) { blockUser = m.person } label: { Label("Block user", systemImage: "hand.raised") }
                             } label: {
@@ -503,7 +573,7 @@ struct ExpeditionDetailView: View {
                 }
             }
             .crewCard()
-            Text("Organizers edit the itinerary and invite. Report or block anyone from their row.")
+            Text("Organizers run the trip and can hand it over. Tap someone to see their profile; report or block from their row.")
                 .font(NTFont.body(12.5)).foregroundStyle(NTColor.milk(0.55)).padding(.horizontal, 4)
         }
     }
@@ -521,7 +591,7 @@ struct ExpeditionDetailView: View {
                     .disabled(isJoining)
             case .active:
                 NTAccentButton(title: "Open live map", icon: "location.fill") { showLive = true }
-            case .planning where !canManage && tab != .members && isTripDay(e):
+            case .planning where !canManage && tab != .members && e.isTripDay:
                 NTAccentButton(title: "Ready check", icon: "checkmark.circle") { showLobby = true }
             case .planning where canManage && tab != .members:
                 if empty && tab == .itinerary {
@@ -539,11 +609,6 @@ struct ExpeditionDetailView: View {
     }
 
     // MARK: Helpers
-
-    private func isTripDay(_ e: Expedition) -> Bool {
-        guard let s = e.startDate else { return false }
-        return s <= Date() && !e.isPast
-    }
 
     private func join() {
         isJoining = true

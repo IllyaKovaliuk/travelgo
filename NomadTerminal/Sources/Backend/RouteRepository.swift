@@ -42,6 +42,26 @@ actor RouteRepository {
         return rows.map { $0.toRoute() }
     }
 
+    /// Routes a trip or a poll can use: published *and public* (what
+    /// `add_route_to_expedition` accepts), newest first, searched on the
+    /// server by title / place, capped so the picker stays fast as Nomad grows.
+    func fetchAddableRoutes(query: String = "", limit: Int = 60) async throws -> [Route] {
+        let q = query.trimmingCharacters(in: .whitespacesAndNewlines)
+            .filter { !",()*%\\".contains($0) }   // PostgREST filter syntax characters
+        var request = supabase
+            .from("routes")
+            .select("*, profiles!routes_author_id_fkey(*), route_segments(*), route_requirements(*), route_points_of_interest(*), likes:route_likes(count), comments:route_comments(count), saves:route_saves(count)")
+            .eq("status", value: "published")
+            .eq("visibility", value: "public")
+        if !q.isEmpty { request = request.or("title.ilike.*\(q)*,place.ilike.*\(q)*") }
+        let rows: [RouteDTO] = try await request
+            .order("created_at", ascending: false)
+            .limit(limit)
+            .execute()
+            .value
+        return rows.map { $0.toRoute() }
+    }
+
     struct PublicProfile {
         let id: String
         let username: String

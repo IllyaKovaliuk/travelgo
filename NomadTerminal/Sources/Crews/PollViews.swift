@@ -3,11 +3,11 @@ import SwiftUI
 /// Shared copy for a poll's status line: "4/6 VOTED · CLOSES FRI 20:00".
 private func pollStatusLine(_ poll: Poll, electorate: Int) -> String {
     let voted = Set(poll.votes.map(\.userId)).count
-    var parts = ["\(voted)/\(max(electorate, voted)) VOTED"]
+    var parts = [String(localized: "\(voted)/\(max(electorate, voted)) VOTED")]
     if poll.isClosed {
         parts.append(String(localized: "CLOSED"))
     } else if let closes = poll.closesAt {
-        parts.append("CLOSES " + closes.formatted(.dateTime.weekday(.abbreviated).hour().minute()).uppercased())
+        parts.append(String(localized: "CLOSES \(closes.formatted(.dateTime.weekday(.abbreviated).hour().minute()).uppercased())"))
     }
     return parts.joined(separator: " · ")
 }
@@ -55,6 +55,7 @@ struct PollDetailView: View {
     @State private var showSuggest = false
     @State private var suggestText = ""
     @State private var showRoutePicker = false
+    @State private var showDatePicker = false
     @State private var errorMessage: String?
     @State private var isWorking = false
 
@@ -67,9 +68,14 @@ struct PollDetailView: View {
                         header(poll)
                         ForEach(poll.options) { option in optionCard(option, in: poll) }
                         if !poll.isClosed && (poll.allowMemberOptions || poll.createdBy == myId) && poll.options.count < 6 {
-                            Button { poll.kind == .route ? (showRoutePicker = true) : (showSuggest = true) } label: {
-                                Label(poll.kind == .route ? "Suggest a route" : (poll.kind == .where ? "Suggest another place" : "Suggest another option"),
-                                      systemImage: "plus")
+                            Button {
+                                switch poll.kind {
+                                case .route: showRoutePicker = true
+                                case .when: showDatePicker = true
+                                default: showSuggest = true
+                                }
+                            } label: {
+                                Label(suggestTitle(poll.kind), systemImage: "plus")
                                     .font(NTFont.body(15, .semibold)).frame(maxWidth: .infinity).frame(height: 54)
                                     .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
                                         .stroke(NTColor.pineLine, style: StrokeStyle(lineWidth: 1, dash: [4, 4])))
@@ -105,6 +111,11 @@ struct PollDetailView: View {
             Button("Add") { addOption(label: suggestText, payload: PollPayload()) }
             Button("Cancel", role: .cancel) { suggestText = "" }
         }
+        .sheet(isPresented: $showDatePicker) {
+            DateRangeSheet { start, end in
+                addOption(label: PollDates.label(start: start, end: end), payload: PollDates.payload(start: start, end: end))
+            }
+        }
         .sheet(isPresented: $showRoutePicker) {
             RoutePickSheet { route in
                 if let id = UUID(uuidString: route.id) {
@@ -112,6 +123,15 @@ struct PollDetailView: View {
                               payload: PollPayload(routeId: id.uuidString))
                 }
             }
+        }
+    }
+
+    private func suggestTitle(_ kind: PollKind) -> LocalizedStringKey {
+        switch kind {
+        case .route: return "Suggest a route"
+        case .where: return "Suggest another place"
+        case .when: return "Suggest other dates"
+        case .other: return "Suggest another option"
         }
     }
 
@@ -142,8 +162,12 @@ struct PollDetailView: View {
         return Button { vote(option, in: poll) } label: {
             VStack(alignment: .leading, spacing: 12) {
                 HStack(spacing: 12) {
-                    CrewCover(id: option.id)
-                        .frame(width: 48, height: 48).clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    if poll.kind == .when, let day = PollDates.start(of: option.payload) {
+                        DateTile(date: day).frame(width: 48, height: 48)
+                    } else {
+                        CrewCover(id: option.id)
+                            .frame(width: 48, height: 48).clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    }
                     VStack(alignment: .leading, spacing: 3) {
                         Text(option.label).font(NTFont.heading(19, .bold)).tracking(-0.3).multilineTextAlignment(.leading).lineLimit(2)
                         if won { Text("WINNER").font(NTFont.mono(10, .semibold)).foregroundStyle(NTColor.sage) }
@@ -213,7 +237,7 @@ struct PollDetailView: View {
                         Button(o.label) { close(winner: o.id) }
                     }
                 } label: { pill("Pick winner", filled: true) }
-            } else if poll.isClosed, let winner = poll.winner, poll.kind == .where, canManage, let onPlanWinner {
+            } else if poll.isClosed, let winner = poll.winner, poll.kind == .where || poll.kind == .when, canManage, let onPlanWinner {
                 Button { onPlanWinner(winner) } label: { pill("Plan winner", filled: true) }.buttonStyle(.plain)
             } else if !poll.isClosed && canManage {
                 Button { close(winner: nil) } label: { pill("Close poll", filled: false) }.buttonStyle(.plain)
@@ -335,7 +359,7 @@ struct EmbeddedPollCard: View {
 
 // MARK: Route picker
 
-/// Pick one published Nomad route (for a "which way?" poll option).
+/// Pick one public Nomad route (for a "which way?" poll option).
 struct RoutePickSheet: View {
     @Environment(\.dismiss) private var dismiss
     var onPick: (Route) -> Void
@@ -344,8 +368,7 @@ struct RoutePickSheet: View {
     @State private var isLoading = true
 
     private var filtered: [Route] {
-        let q = query.trimmingCharacters(in: .whitespaces).lowercased()
-        return q.isEmpty ? routes : routes.filter { $0.title.lowercased().contains(q) || $0.place.lowercased().contains(q) }
+        routes
     }
 
     var body: some View {
@@ -380,10 +403,73 @@ struct RoutePickSheet: View {
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
         }
         .preferredColorScheme(ThemeManager.shared.colorScheme)
-        .task {
-            routes = (try? await RouteRepository.shared.fetchRoutes()) ?? []
+        // Only public routes can win a poll into a trip; searched on the server, debounced.
+        .task(id: query) {
+            if !query.isEmpty { try? await Task.sleep(for: .milliseconds(300)) }
+            guard !Task.isCancelled else { return }
+            if let found = try? await RouteRepository.shared.fetchAddableRoutes(query: query) { routes = found }
             isLoading = false
         }
+    }
+}
+
+// MARK: Dates (for "When" polls)
+
+/// A date range as a poll option: stored as calendar days ("2026-12-12"), shown "12–14 DEC".
+enum PollDates {
+    static func payload(start: Date, end: Date) -> PollPayload {
+        PollPayload(start: CrewRepository.dayString(start), end: CrewRepository.dayString(max(start, end)))
+    }
+
+    static func label(start: Date, end: Date) -> String {
+        let cal = Calendar.current
+        let d = DateFormatter(); d.setLocalizedDateFormatFromTemplate("d")
+        let dm = DateFormatter(); dm.setLocalizedDateFormatFromTemplate("d MMM")
+        if cal.isDate(start, inSameDayAs: end) || end < start { return dm.string(from: start) }
+        let sameMonth = cal.component(.month, from: start) == cal.component(.month, from: end)
+        return (sameMonth ? d.string(from: start) : dm.string(from: start)) + "–" + dm.string(from: end)
+    }
+
+    /// The start day of a "When" option, for the date tile.
+    static func start(of payload: PollPayload) -> Date? { payload.start.flatMap(CrewRepository.parse) }
+}
+
+/// Pick a date range — for a new "When" option or a suggestion on an open poll.
+struct DateRangeSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    var title: LocalizedStringKey = "Suggest dates"
+    var onPick: (Date, Date) -> Void
+
+    @State private var start = Calendar.current.date(byAdding: .day, value: 7, to: Date()) ?? Date()
+    @State private var end = Calendar.current.date(byAdding: .day, value: 9, to: Date()) ?? Date()
+
+    var body: some View {
+        NavigationStack {
+            VStack(alignment: .leading, spacing: 16) {
+                VStack(spacing: 0) {
+                    DatePicker("From", selection: $start, in: Calendar.current.startOfDay(for: Date())..., displayedComponents: .date)
+                        .onChange(of: start) { _, new in if end < new { end = new } }
+                        .padding(14)
+                    Rectangle().fill(NTColor.pineLine).frame(height: 1)
+                    DatePicker("To", selection: $end, in: start..., displayedComponents: .date).padding(14)
+                }
+                .font(NTFont.body(15, .semibold))
+                .crewCard(radius: 16)
+                Text(PollDates.label(start: start, end: end).uppercased())
+                    .font(NTFont.mono(11, .medium)).foregroundStyle(NTColor.milk(0.6))
+                NTAccentButton(title: "Use these dates") { onPick(start, end); dismiss() }
+                Spacer()
+            }
+            .padding(.horizontal, 16).padding(.top, 8)
+            .background(NTColor.pine.ignoresSafeArea())
+            .foregroundStyle(NTColor.milk)
+            .tint(NTColor.accent)
+            .navigationTitle(title).navigationBarTitleDisplayMode(.inline)
+            .toolbarColorScheme(ThemeManager.shared.colorScheme, for: .navigationBar)
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
+        }
+        .presentationDetents([.medium, .large])
+        .preferredColorScheme(ThemeManager.shared.colorScheme)
     }
 }
 
@@ -397,22 +483,33 @@ struct CreatePollView: View {
     var day: Int?
     var onCreated: () -> Void
 
+    /// One option being written. A stable id keeps rows (and their text fields) apart
+    /// when one is removed; the route / dates travel with the row they belong to.
+    private struct Draft: Identifiable, Equatable {
+        let id = UUID()
+        var label = ""
+        var routeId: String?
+        var start: Date?
+        var end: Date?
+    }
+
     @State private var kind: PollKind = .where
     @State private var question = ""
-    @State private var options: [String] = ["", ""]
-    @State private var routeIds: [Int: String] = [:]
+    @State private var drafts: [Draft] = [Draft(), Draft()]
     @State private var hasDeadline = true
     @State private var closes = Calendar.current.date(byAdding: .day, value: 2, to: Date()) ?? Date()
     @State private var allowMembers = true
     @State private var closeWhenAll = true
-    @State private var pickingRouteFor: Int?
+    @State private var pickingRouteFor: UUID?
+    @State private var pickingDatesFor: UUID?
     @State private var isSaving = false
     @State private var errorMessage: String?
 
-    private var cleaned: [(Int, String)] {
-        options.enumerated().compactMap { i, t in
-            let s = t.trimmingCharacters(in: .whitespacesAndNewlines)
-            return s.isEmpty ? nil : (i, s)
+    private var cleaned: [Draft] {
+        drafts.compactMap { d in
+            var d = d
+            d.label = d.label.trimmingCharacters(in: .whitespacesAndNewlines)
+            return d.label.isEmpty ? nil : d
         }
     }
     private var canPost: Bool { !question.trimmingCharacters(in: .whitespaces).isEmpty && cleaned.count >= 2 && !isSaving }
@@ -437,39 +534,22 @@ struct CreatePollView: View {
                     }
                     VStack(alignment: .leading, spacing: 8) {
                         MonoLabel("Question")
-                        TextField(kind == .where ? "Where do we go?" : "Ask the crew…", text: $question)
+                        TextField(placeholder, text: $question)
                             .font(NTFont.body(16, .medium)).padding(.horizontal, 16).frame(height: 54).crewCard(radius: 16)
                             .onChange(of: question) { _, n in if n.count > 200 { question = String(n.prefix(200)) } }
                     }
                     VStack(alignment: .leading, spacing: 8) {
                         MonoLabel("Options · 2–6")
                         VStack(spacing: 0) {
-                            ForEach(options.indices, id: \.self) { i in
-                                if i > 0 { Rectangle().fill(NTColor.pineLine).frame(height: 1) }
-                                HStack(spacing: 10) {
-                                    if kind == .route {
-                                        Button { pickingRouteFor = i } label: {
-                                            Text(options[i].isEmpty ? String(localized: "Pick a route") : options[i])
-                                                .font(NTFont.body(15, .medium)).lineLimit(1)
-                                                .foregroundStyle(options[i].isEmpty ? NTColor.milk(0.5) : NTColor.milk)
-                                                .frame(maxWidth: .infinity, alignment: .leading)
-                                        }.buttonStyle(.plain)
-                                    } else {
-                                        TextField("Option \(i + 1)", text: $options[i]).font(NTFont.body(15, .medium))
-                                    }
-                                    if options.count > 2 {
-                                        Button { options.remove(at: i); routeIds = [:] } label: {
-                                            Image(systemName: "xmark").font(.system(size: 12, weight: .semibold))
-                                                .foregroundStyle(NTColor.milk(0.6)).frame(width: 36, height: 36)
-                                        }.buttonStyle(.plain).accessibilityLabel("Remove")
-                                    }
-                                }
-                                .padding(.horizontal, 16).frame(height: 52)
+                            ForEach($drafts) { $draft in
+                                if draft.id != drafts.first?.id { Rectangle().fill(NTColor.pineLine).frame(height: 1) }
+                                optionRow($draft)
                             }
                         }
                         .crewCard(radius: 16)
-                        if options.count < 6 {
-                            Button { options.append("") } label: {
+                        .animation(NTMotion.spring, value: drafts)
+                        if drafts.count < 6 {
+                            Button { drafts.append(Draft()) } label: {
                                 Label("Add option", systemImage: "plus").font(NTFont.body(14.5, .semibold))
                                     .frame(maxWidth: .infinity).frame(height: 50)
                                     .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
@@ -491,6 +571,10 @@ struct CreatePollView: View {
                         toggleRow("Close when everyone voted", sub: "Or at the deadline, whichever is first", isOn: $closeWhenAll)
                     }
                     .crewCard(radius: 16)
+                    if kind == .when && expeditionId != nil {
+                        Text("THE WINNING DATES BECOME THE TRIP'S DATES.")
+                            .font(NTFont.mono(9.5, .medium)).foregroundStyle(NTColor.milk(0.55))
+                    }
                     if let errorMessage { Text(errorMessage).font(NTFont.body(12.5, .medium)).foregroundStyle(NTColor.hardBright) }
                     NTAccentButton(title: isSaving ? "Posting…" : "Post to \(crewName)") { post() }
                         .opacity(canPost ? 1 : 0.5).disabled(!canPost)
@@ -503,18 +587,74 @@ struct CreatePollView: View {
             .navigationTitle("New poll").navigationBarTitleDisplayMode(.inline)
             .toolbarColorScheme(ThemeManager.shared.colorScheme, for: .navigationBar)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
-            .onChange(of: kind) { _, _ in options = ["", ""]; routeIds = [:] }
-            .sheet(item: Binding(get: { pickingRouteFor.map { Slot(i: $0) } }, set: { if $0 == nil { pickingRouteFor = nil } })) { slot in
+            .onChange(of: kind) { _, _ in drafts = [Draft(), Draft()] }
+            .sheet(item: Binding(get: { pickingRouteFor.map(Slot.init) }, set: { if $0 == nil { pickingRouteFor = nil } })) { slot in
                 RoutePickSheet { route in
-                    options[slot.i] = route.title.replacingOccurrences(of: "\n", with: " ")
-                    routeIds[slot.i] = route.id
+                    update(slot.id) {
+                        $0.label = route.title.replacingOccurrences(of: "\n", with: " ")
+                        $0.routeId = route.id
+                    }
+                }
+            }
+            .sheet(item: Binding(get: { pickingDatesFor.map(Slot.init) }, set: { if $0 == nil { pickingDatesFor = nil } })) { slot in
+                DateRangeSheet(title: "Pick dates") { start, end in
+                    update(slot.id) {
+                        $0.start = start; $0.end = end
+                        $0.label = PollDates.label(start: start, end: end)
+                    }
                 }
             }
         }
         .preferredColorScheme(ThemeManager.shared.colorScheme)
     }
 
-    private struct Slot: Identifiable { let i: Int; var id: Int { i } }
+    private struct Slot: Identifiable { let id: UUID }
+
+    private var placeholder: LocalizedStringKey {
+        switch kind {
+        case .where: return "Where do we go?"
+        case .route: return "Which way?"
+        case .when: return "When do we go?"
+        case .other: return "Ask the crew…"
+        }
+    }
+
+    private func update(_ id: UUID, _ change: (inout Draft) -> Void) {
+        guard let i = drafts.firstIndex(where: { $0.id == id }) else { return }
+        change(&drafts[i])
+    }
+
+    @ViewBuilder
+    private func optionRow(_ draft: Binding<Draft>) -> some View {
+        let d = draft.wrappedValue
+        let n = (drafts.firstIndex { $0.id == d.id } ?? 0) + 1
+        HStack(spacing: 10) {
+            switch kind {
+            case .route, .when:
+                Button { if kind == .route { pickingRouteFor = d.id } else { pickingDatesFor = d.id } } label: {
+                    HStack(spacing: 10) {
+                        Image(systemName: kind == .route ? "point.topleft.down.to.point.bottomright.curvepath" : "calendar")
+                            .font(.system(size: 14)).foregroundStyle(d.label.isEmpty ? NTColor.milk(0.4) : NTColor.accent)
+                        Text(d.label.isEmpty ? (kind == .route ? String(localized: "Pick a route") : String(localized: "Pick dates")) : d.label)
+                            .font(NTFont.body(15, .medium)).lineLimit(1)
+                            .foregroundStyle(d.label.isEmpty ? NTColor.milk(0.5) : NTColor.milk)
+                        Spacer(minLength: 0)
+                    }
+                    .contentShape(Rectangle())
+                }.buttonStyle(.plain)
+            case .where, .other:
+                TextField(String(localized: "Option \(n)"), text: draft.label).font(NTFont.body(15, .medium))
+                    .onChange(of: d.label) { _, new in if new.count > 120 { draft.wrappedValue.label = String(new.prefix(120)) } }
+            }
+            if drafts.count > 2 {
+                Button { drafts.removeAll { $0.id == d.id } } label: {
+                    Image(systemName: "xmark").font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(NTColor.milk(0.6)).frame(width: 36, height: 36)
+                }.buttonStyle(.plain).accessibilityLabel("Remove")
+            }
+        }
+        .padding(.horizontal, 16).frame(height: 52)
+    }
 
     private func toggleRow(_ title: LocalizedStringKey, sub: LocalizedStringKey, isOn: Binding<Bool>) -> some View {
         Toggle(isOn: isOn) {
@@ -525,6 +665,15 @@ struct CreatePollView: View {
         }.tint(NTColor.sage).padding(14)
     }
 
+    private func payload(_ d: Draft) -> PollPayload {
+        switch kind {
+        case .route: return PollPayload(routeId: d.routeId)
+        case .when: return d.start.map { PollDates.payload(start: $0, end: d.end ?? $0) } ?? PollPayload()
+        case .where: return PollPayload(name: d.label)
+        case .other: return PollPayload()
+        }
+    }
+
     private func post() {
         isSaving = true; errorMessage = nil
         Task {
@@ -532,7 +681,7 @@ struct CreatePollView: View {
                 try await CrewLiveRepository.shared.createPoll(
                     crewId: crewId, expeditionId: expeditionId, day: day, kind: kind,
                     question: question.trimmingCharacters(in: .whitespacesAndNewlines),
-                    options: cleaned.map { (i, label) in (label, PollPayload(routeId: routeIds[i], name: kind == .where ? label : nil)) },
+                    options: cleaned.map { ($0.label, payload($0)) },
                     closesAt: hasDeadline ? closes : nil, allowMemberOptions: allowMembers, closeWhenAllVoted: closeWhenAll)
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
                 dismiss(); onCreated()

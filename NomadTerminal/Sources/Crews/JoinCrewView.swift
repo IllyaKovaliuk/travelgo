@@ -8,8 +8,8 @@ struct JoinCrewView: View {
     let code: String
     /// 'link' or 'code' — only for the analytics events.
     var source = "link"
-    /// `true` when the person ended up in the crew (joined now or already was).
-    var onClose: (Bool) -> Void
+    /// The crew's id when the person ended up in it (joined now or already was), nil otherwise.
+    var onClose: (UUID?) -> Void
 
     @State private var preview: CrewInvitePreview?
     @State private var isLoading = true
@@ -27,7 +27,7 @@ struct JoinCrewView: View {
             VStack(alignment: .leading, spacing: 18) {
                 HStack {
                     Spacer()
-                    CircleIconButton(icon: "xmark", label: "Close", filled: true) { onClose(false) }
+                    CircleIconButton(icon: "xmark", label: "Close", filled: true) { onClose(nil) }
                 }
 
                 Spacer(minLength: 0)
@@ -74,18 +74,18 @@ struct JoinCrewView: View {
 
                 if let preview {
                     if preview.alreadyMember {
-                        NTPrimaryButton(title: "Open crew") { onClose(true) }
+                        NTPrimaryButton(title: "Open crew") { onClose(preview.crewId) }
                     } else {
                         NTAccentButton(title: isJoining ? "Joining…" : "Join crew") { join() }
                             .disabled(isJoining)
                     }
-                    NTGhostButton(title: "Not now") { onClose(false) }
+                    NTGhostButton(title: "Not now") { onClose(nil) }
                         .frame(maxWidth: .infinity)
                     Text("CODE \(code.prefix(16).uppercased()) · PRIVATE CREW")
                         .font(NTFont.mono(10, .medium)).foregroundStyle(NTColor.milk(0.4))
                         .frame(maxWidth: .infinity)
                 } else if !isLoading {
-                    NTPrimaryButton(title: "Close") { onClose(false) }
+                    NTPrimaryButton(title: "Close") { onClose(nil) }
                 }
             }
             .padding(.horizontal, 20)
@@ -117,7 +117,7 @@ struct JoinCrewView: View {
                 // Funnel step 3: a person actually joined.
                 RouteRepository.shared.logEvent("crew_join", metadata: ["source": source, "crew_id": crewId.uuidString])
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
-                onClose(true)
+                onClose(crewId)
             } catch {
                 errorMessage = error.localizedDescription
             }

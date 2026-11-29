@@ -1,10 +1,13 @@
 import SwiftUI
 import PhotosUI
 
-/// New crew: a name and an optional cover. `create_crew` makes the crew and
-/// the owner's membership in one transaction.
+/// New crew (or edit one): a name and an optional cover. `create_crew` makes
+/// the crew and the owner's membership in one transaction; the cover is
+/// uploaded after, so a failed create never leaves an orphan photo behind.
 struct CreateCrewView: View {
     @Environment(\.dismiss) private var dismiss
+    /// Set to edit an existing crew's name and cover (managers).
+    var editing: Crew? = nil
     var onCreated: (UUID) -> Void
 
     @State private var name = ""
@@ -34,10 +37,14 @@ struct CreateCrewView: View {
 
                     PhotosPicker(selection: $pickerItem, matching: .images) {
                         ZStack {
-                            CrewCover(id: previewId)
+                            CrewCover(id: editing?.id ?? previewId, url: preview == nil ? editing?.coverImageUrl : nil)
                             if let preview {
-                                Image(uiImage: preview).resizable().aspectRatio(contentMode: .fill)
-                            } else {
+                                // Overlay on a clear base: the photo's own aspect ratio must never widen the form.
+                                Color.clear
+                                    .overlay { Image(uiImage: preview).resizable().scaledToFill() }
+                                    .clipped()
+                            }
+                            if preview == nil && editing?.coverImageUrl == nil {
                                 VStack(alignment: .leading, spacing: 4) {
                                     Spacer()
                                     Text("PREVIEW").font(NTFont.mono(10, .medium)).foregroundStyle(NTColor.milk(0.6))
@@ -49,12 +56,21 @@ struct CreateCrewView: View {
                                     }.foregroundStyle(NTColor.milk(0.6))
                                 }
                                 .frame(maxWidth: .infinity, alignment: .leading).padding(16)
+                            } else {
+                                Label(editing == nil ? "Change photo" : "Change cover", systemImage: "photo")
+                                    .font(NTFont.body(12.5, .semibold)).foregroundStyle(NTColor.milk)
+                                    .padding(.horizontal, 12).frame(height: 32)
+                                    .background(Capsule().fill(Color.black.opacity(0.45)))
+                                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+                                    .padding(12)
                             }
                         }
+                        .frame(maxWidth: .infinity)
                         .frame(height: 150)
                         .clipShape(RoundedRectangle(cornerRadius: NTRadius.card, style: .continuous))
                     }
 
+                    if editing == nil {
                     HStack(alignment: .top, spacing: 12) {
                         Image(systemName: "lock").foregroundStyle(NTColor.milk(0.7))
                         VStack(alignment: .leading, spacing: 3) {
@@ -64,12 +80,13 @@ struct CreateCrewView: View {
                         }
                     }
                     .padding(14).frame(maxWidth: .infinity, alignment: .leading).crewCard(radius: 16)
+                    }
 
                     if let errorMessage {
                         Text(errorMessage).font(NTFont.body(12.5, .medium)).foregroundStyle(NTColor.hardBright)
                     }
 
-                    NTAccentButton(title: isSaving ? "Creating…" : "Create crew") { create() }
+                    NTAccentButton(title: isSaving ? (editing == nil ? "Creating…" : "Saving…") : (editing == nil ? "Create crew" : "Save changes")) { create() }
                         .opacity(trimmed.isEmpty || isSaving ? 0.5 : 1)
                         .disabled(trimmed.isEmpty || isSaving)
                 }
@@ -80,7 +97,7 @@ struct CreateCrewView: View {
             .scrollDismissesKeyboard(.interactively)
             .background(NTColor.pine.ignoresSafeArea())
             .foregroundStyle(NTColor.milk)
-            .navigationTitle("New crew")
+            .navigationTitle(editing == nil ? "New crew" : "Edit crew")
             .navigationBarTitleDisplayMode(.inline)
             .toolbarColorScheme(ThemeManager.shared.colorScheme, for: .navigationBar)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
@@ -90,6 +107,7 @@ struct CreateCrewView: View {
             }
         }
         .preferredColorScheme(ThemeManager.shared.colorScheme)
+        .onAppear { if let editing, name.isEmpty { name = editing.name } }
     }
 
     private func loadCover(_ item: PhotosPickerItem) async {
@@ -108,9 +126,18 @@ struct CreateCrewView: View {
         errorMessage = nil
         Task {
             do {
+                let id: UUID
+                if let editing {
+                    id = editing.id
+                } else {
+                    id = try await CrewRepository.shared.createCrew(name: trimmed)
+                }
+                // Cover after the crew exists: a failed create never uploads a photo for nothing.
                 var coverURL: String?
-                if let coverData { coverURL = try await RouteRepository.shared.uploadCoverImage(coverData) }
-                let id = try await CrewRepository.shared.createCrew(name: trimmed, coverURL: coverURL)
+                if let coverData { coverURL = try? await RouteRepository.shared.uploadCoverImage(coverData) }
+                if editing != nil || coverURL != nil {
+                    try await CrewRepository.shared.updateCrew(id: id, name: trimmed, coverURL: coverURL)
+                }
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
                 dismiss()
                 onCreated(id)

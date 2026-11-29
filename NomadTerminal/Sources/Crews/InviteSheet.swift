@@ -27,6 +27,8 @@ struct InviteSheet: View {
     @State private var copied = false
     @State private var showShare = false
     @State private var errorMessage: String?
+    /// Set while the segment is moved to match a reused code, so that isn't taken as "make a new one".
+    @State private var syncingExpiry = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
@@ -87,8 +89,11 @@ struct InviteSheet: View {
         .padding(.horizontal, 16).padding(.top, 22).padding(.bottom, 10)
         .background(NTColor.pineElevated.ignoresSafeArea())
         .foregroundStyle(NTColor.milk)
-        .task { if code == nil { await make(revokeOld: false) } }
-        .onChange(of: expiry) { _, _ in Task { await make(revokeOld: true) } }
+        .task { if code == nil { await loadOrMake() } }
+        .onChange(of: expiry) { _, _ in
+            if syncingExpiry { syncingExpiry = false; return }
+            Task { await make(revokeOld: true) }
+        }
         .sheet(isPresented: $showShare) {
             if let code {
                 ActivityView(items: [String(localized: "Join my crew on Nomad: \(CrewLinks.url(forInviteCode: code).absoluteString)")]) { completed, activity in
@@ -143,14 +148,27 @@ struct InviteSheet: View {
         Task { try? await Task.sleep(for: .seconds(1.6)); copied = false }
     }
 
+    /// Reuse the code I already shared for this crew; only make one if there's none.
+    private func loadOrMake() async {
+        if let live = try? await CrewRepository.shared.myInvite(crewId: crewId) {
+            code = live.code
+            expiresAt = live.expiresAt
+            let daysLeft = live.expiresAt.timeIntervalSinceNow / 86_400
+            let match = Expiry.allCases.min { abs(Double($0.rawValue) - daysLeft) < abs(Double($1.rawValue) - daysLeft) } ?? .week
+            if match != expiry { syncingExpiry = true; expiry = match }
+        } else {
+            await make(revokeOld: false)
+        }
+    }
+
     private func make(revokeOld: Bool) async {
         isWorking = true
         errorMessage = nil
         let old = code
         do {
-            let new = try await CrewRepository.shared.createInvite(crewId: crewId, ttlDays: expiry.rawValue)
-            code = new
-            expiresAt = Calendar.current.date(byAdding: .day, value: expiry.rawValue, to: Date())
+            let new = try await CrewRepository.shared.createInviteWithExpiry(crewId: crewId, ttlDays: expiry.rawValue)
+            withAnimation(NTMotion.spring) { code = new.code }
+            expiresAt = new.expiresAt
             if revokeOld, let old { try? await CrewRepository.shared.revokeInvite(code: old) }
         } catch {
             errorMessage = error.localizedDescription

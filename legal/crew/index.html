@@ -16,6 +16,11 @@ h1 { font-size:28px; line-height:1.2; margin:18px 0 6px; }
 .meta { color:var(--muted); margin:0 0 28px; }
 a.btn { display:block; text-align:center; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; padding:15px 20px; border-radius:999px; }
 p.note { color:var(--muted); font-size:14px; margin-top:20px; }
+a.btn.secondary { background:transparent; color:var(--fg); border:1px solid var(--line); margin-top:12px; }
+#install { display:none; margin-top:28px; padding-top:20px; border-top:1px solid var(--line); }
+#install h2 { font-size:17px; margin:0 0 6px; }
+#install p { color:var(--muted); font-size:14px; margin:0 0 14px; }
+.code { font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.12em; color:var(--muted); text-align:center; margin-top:14px; }
 nav { margin-top:48px; padding-top:16px; border-top:1px solid var(--line); font-size:14px; }
 nav a { color:var(--muted); margin-right:16px; text-decoration:none; }
 </style>
@@ -26,14 +31,33 @@ nav a { color:var(--muted); margin-right:16px; text-decoration:none; }
   <h1>You're invited to a crew</h1>
   <p class="meta">A private group of friends planning trips together on Nomad.</p>
   <a class="btn" id="open" href="#">Open in Nomad</a>
-  <p class="note">This link opens the invite in the Nomad app on iPhone. If it doesn't open, install Nomad and tap the link again. Crews are private, so the name only shows inside the app.</p>
+  <div class="code" id="code"></div>
+  <p class="note">This link opens the invite in the Nomad app on iPhone and iPad. Crews are private, so the name only shows inside the app.</p>
+  <section id="install">
+    <h2>Don't have Nomad yet?</h2>
+    <p>Install it, then come back and tap this link again — the invite will be waiting. You can also type the code above in Crews → Join with a code.</p>
+    <a class="btn secondary" id="store" href="https://apps.apple.com/search?term=Nomad%20offroad%20routes">Get Nomad on the App Store</a>
+  </section>
   <nav><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a></nav>
 </main>
 <script>
 (function () {
+  // Set this to the app's App Store link (https://apps.apple.com/app/id<APP_ID>) once it's live;
+  // until then the button opens an App Store search.
+  var APP_STORE_URL = "";
+  if (APP_STORE_URL) document.getElementById("store").href = APP_STORE_URL;
+
+  var install = document.getElementById("install");
   var code = location.pathname.split("/").filter(Boolean)[1] || "";
-  if (!/^[A-Za-z0-9]{6,64}$/.test(code)) return;
-  document.getElementById("open").href = "io.nomadterminal.app://crew/" + code;
+  if (!/^[A-Za-z0-9]{6,64}$/.test(code)) { install.style.display = "block"; return; }
+  code = code.toLowerCase();
+  document.getElementById("code").textContent = code.toUpperCase().match(/.{1,4}/g).join(" – ");
+  var open = document.getElementById("open");
+  open.href = "io.nomadterminal.app://crew/" + code;
+  // If the app opened, the page goes to the background; if we're still here, it isn't installed.
+  open.addEventListener("click", function () {
+    setTimeout(function () { if (!document.hidden) install.style.display = "block"; }, 1600);
+  });
 })();
 </script>
 </body>

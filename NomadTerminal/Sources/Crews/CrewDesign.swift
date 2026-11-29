@@ -227,14 +227,40 @@ extension Expedition {
         return "\(head)–\(f.string(from: e)) \(m.string(from: e))".uppercased()
     }
 
-    var dayCount: Int? {
-        guard let s = startDate, let e = endDate else { return nil }
-        return (Calendar(identifier: .gregorian).dateComponents([.day], from: s, to: e).day ?? 0) + 1
+    /// Trip dates are calendar days stored as UTC midnight, so day arithmetic
+    /// happens in UTC — in local time a trip across a DST change loses a day.
+    static let dayCalendar: Calendar = {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "UTC") ?? .current
+        return c
+    }()
+
+    /// Today (the person's local calendar day) on the same UTC-midnight scale as the trip dates.
+    static var today: Date {
+        dayCalendar.date(from: Calendar.current.dateComponents([.year, .month, .day], from: Date())) ?? Date()
     }
 
+    var dayCount: Int? {
+        guard let s = startDate, let e = endDate else { return nil }
+        return (Self.dayCalendar.dateComponents([.day], from: s, to: e).day ?? 0) + 1
+    }
+
+    /// The date of trip day `n` (1-based).
+    func date(ofDay n: Int) -> Date? {
+        startDate.flatMap { Self.dayCalendar.date(byAdding: .day, value: n - 1, to: $0) }
+    }
+
+    /// First day has come and the trip isn't over.
+    var isTripDay: Bool {
+        guard let s = startDate else { return false }
+        return s <= Self.today && !isPast
+    }
+
+    /// Finished, cancelled, or its last day is behind us — but a running trip is never "past".
     var isPast: Bool {
-        guard let e = endDate ?? startDate else { return status == .completed }
-        return status == .completed || e < Calendar.current.startOfDay(for: Date()).addingTimeInterval(-86_400)
+        if status == .active { return false }
+        guard let e = endDate ?? startDate else { return status == .completed || status == .cancelled }
+        return status == .completed || status == .cancelled || e < Self.today
     }
 }
 

@@ -7,6 +7,7 @@ struct CreateExpeditionView: View {
     var crewId: UUID?
     var editing: Expedition?
     var prefillName: String? = nil
+    var prefillDates: (Date, Date)? = nil
     var onSaved: (UUID) -> Void
 
     @State private var name = ""
@@ -110,6 +111,7 @@ struct CreateExpeditionView: View {
         .preferredColorScheme(ThemeManager.shared.colorScheme)
         .onAppear {
             if editing == nil, name.isEmpty, let prefillName { name = prefillName }
+            if editing == nil, let (s, e) = prefillDates { hasDates = true; start = s; end = max(s, e) }
             guard let e = editing else { return }
             name = e.name; tripType = e.tripType; status = e.status
             if let s = e.startDate {

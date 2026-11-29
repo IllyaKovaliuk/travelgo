@@ -16,9 +16,6 @@ struct CrewsView: View {
     @State private var trips: [UUID: [Expedition]] = [:]
     @Environment(\.horizontalSizeClass) private var sizeClass
 
-    /// One column on a phone, two on an iPad / the Duo's inner display — a single card stretched to 880 pt reads badly.
-    private var columns: [GridItem] { AdaptiveColumns.grid(compact: 1, regular: 2, spacing: 14, sizeClass: sizeClass) }
-
     private var tripsAhead: Int {
         trips.values.flatMap { $0 }.filter { !$0.isPast }.count + adHocTrips.filter { !$0.isPast }.count
     }
@@ -36,11 +33,10 @@ struct CrewsView: View {
                     } else if items.isEmpty {
                         emptyState
                     } else {
-                        LazyVGrid(columns: columns, alignment: .leading, spacing: 14) {
-                            ForEach(items) { item in
-                                Button { openCrew = item } label: { crewCard(item) }
-                                    .buttonStyle(NTCardPressStyle())
-                            }
+                        // one column on a phone, two equal-height columns on an iPad / the Duo's inner display
+                        CardGrid(items: items, spacing: 14) { item in
+                            Button { openCrew = item } label: { crewCard(item) }
+                                .buttonStyle(NTCardPressStyle())
                         }
                     }
 
@@ -48,11 +44,9 @@ struct CrewsView: View {
                         Text("MY TRIPS")
                             .font(NTFont.mono(11, .medium)).tracking(0.8).foregroundStyle(NTColor.milk(0.55))
                             .padding(.top, 8)
-                        LazyVGrid(columns: columns, alignment: .leading, spacing: 12) {
-                            ForEach(adHocTrips) { trip in
-                                Button { openTrip = trip } label: { tripCard(trip) }
-                                    .buttonStyle(NTCardPressStyle())
-                            }
+                        CardGrid(items: adHocTrips) { trip in
+                            Button { openTrip = trip } label: { tripCard(trip) }
+                                .buttonStyle(NTCardPressStyle())
                         }
                     }
                 }
@@ -86,6 +80,16 @@ struct CrewsView: View {
                 }
             }
         }
+        // Just joined from an invite: refresh so the crew is there, then open it.
+        .task(id: PendingImportCoordinator.shared.pendingOpenCrewId) {
+            guard let id = PendingImportCoordinator.shared.pendingOpenCrewId else { return }
+            await load()
+            PendingImportCoordinator.shared.pendingOpenCrewId = nil
+            if let item = items.first(where: { $0.id == id }) {
+                try? await Task.sleep(for: .milliseconds(350))   // let the join cover finish dismissing
+                openCrew = item
+            }
+        }
         .ntFullScreenCover(item: $openCrew, onDismiss: { Task { await load() } }) { item in
             CrewDetailView(crewId: item.crew.id, onClose: { openCrew = nil })
         }
@@ -98,8 +102,8 @@ struct CrewsView: View {
         HStack(alignment: .bottom) {
             VStack(alignment: .leading, spacing: 6) {
                 Text(items.isEmpty
-                     ? "NO CREWS YET"
-                     : "\(items.count) CREWS · \(tripsAhead) TRIPS AHEAD")
+                     ? String(localized: "NO CREWS YET")
+                     : String(localized: "\(items.count) CREWS · \(tripsAhead) TRIPS AHEAD"))
                     .font(NTFont.mono(11, .medium)).foregroundStyle(NTColor.milk(0.55))
                 Text("Crews").font(NTFont.heading(36, .extraBold)).tracking(-0.9)
             }
@@ -179,16 +183,17 @@ struct CrewsView: View {
             }
             .padding(.horizontal, 16).padding(.top, 14).padding(.bottom, 16)
         }
+        .frame(maxHeight: .infinity, alignment: .top)
         .crewCard()
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 
     private func nextMeta(_ e: Expedition) -> String {
         var parts: [String] = []
-        if let d = e.dayCount { parts.append("\(d) DAYS") }
+        if let d = e.dayCount { parts.append(String(localized: "\(d) DAYS")) }
         if let s = e.startDate {
-            let days = Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: Date()), to: s).day ?? 0
-            parts.append(days > 0 ? "IN \(days) DAYS" : days == 0 ? "TODAY" : e.tripType.title.uppercased())
+            let days = Expedition.dayCalendar.dateComponents([.day], from: Expedition.today, to: s).day ?? 0
+            parts.append(days > 0 ? String(localized: "IN \(days) DAYS") : days == 0 ? String(localized: "TODAY") : e.tripType.title.uppercased())
         } else { parts.append(e.tripType.title.uppercased()) }
         return parts.joined(separator: " · ")
     }
@@ -218,6 +223,7 @@ struct CrewsView: View {
             Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(NTColor.milk(0.35))
         }
         .padding(14)
+        .frame(maxHeight: .infinity)
         .crewCard()
     }
 

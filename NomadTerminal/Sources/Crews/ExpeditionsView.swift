@@ -88,12 +88,8 @@ struct ExpeditionsView: View {
             }
             .frame(maxWidth: .infinity).padding(.top, 40)
         } else {
-            LazyVGrid(columns: AdaptiveColumns.grid(compact: 1, regular: 2, spacing: 12, sizeClass: sizeClass),
-                      alignment: .leading, spacing: 12) {
-                ForEach(list) { trip in
-                    Button { openTrip = trip } label: { card(trip).frame(maxHeight: .infinity, alignment: .top) }
-                        .buttonStyle(NTCardPressStyle())
-                }
+            CardGrid(items: list) { trip in
+                Button { openTrip = trip } label: { card(trip) }.buttonStyle(NTCardPressStyle())
             }
         }
     }
@@ -101,7 +97,7 @@ struct ExpeditionsView: View {
     private func card(_ e: Expedition) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text(e.shortRange + (e.dayCount.map { " · \($0) DAYS" } ?? ""))
+                Text(e.shortRange + (e.dayCount.map { " · " + String(localized: "\($0) DAYS") } ?? ""))
                     .font(NTFont.mono(11, .medium)).foregroundStyle(NTColor.milk(0.55))
                 Spacer()
                 switch e.status {
@@ -121,7 +117,7 @@ struct ExpeditionsView: View {
             }
             .foregroundStyle(NTColor.milk(0.6))
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(16)
         .crewCard()
     }

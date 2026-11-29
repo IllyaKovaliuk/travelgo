@@ -9,7 +9,6 @@ struct LiveMemberSheet: View {
     let session: LiveSession
     var onClose: () -> Void
 
-    @State private var pinged = false
 
     private var mine: CLLocationCoordinate2D? { session.myLocation?.coordinate }
     private var distance: Double? { mine.map { Geo.distance($0, fix.coordinate) } }
@@ -32,31 +31,42 @@ struct LiveMemberSheet: View {
             }
             HStack(spacing: 10) {
                 stat(distance.map(Geo.distanceLabel) ?? "—", sub: bearing.map { "\(Int($0))° \(Geo.compass($0))" } ?? "")
-                stat(fix.altitude.map { "\(Int($0)) m" } ?? "—", sub: "LAST ALT")
-                stat(fix.battery.map { "\($0)%" } ?? "—", sub: "BATTERY", color: (fix.battery ?? 100) < 20 ? NTColor.hardBright : NTColor.milk)
+                stat(fix.altitude.map { "\(Int($0)) m" } ?? "—", sub: String(localized: "LAST ALT"))
+                stat(fix.battery.map { "\($0)%" } ?? "—", sub: String(localized: "BATTERY"), color: (fix.battery ?? 100) < 20 ? NTColor.hardBright : NTColor.milk)
             }
-            Text(String(format: "LAST FIX %@ · %.4f°N %.4f°E", fix.recordedAt.formatted(.dateTime.hour().minute()), fix.lat, fix.lng)
-                 + (fix.accuracy.map { " · ±\(Int($0)) M" } ?? "")
-                 + (lost ? (fix.speed.map { $0 > 0 ? "\nMOVING \(String(format: "%.1f", $0 * 3.6)) KM/H WHEN SIGNAL DROPPED" : "" } ?? "") : ""))
-                .font(NTFont.mono(10, .medium)).foregroundStyle(NTColor.milk(0.55))
+            Text(fixLine).font(NTFont.mono(10, .medium)).foregroundStyle(NTColor.milk(0.55))
             HStack(spacing: 12) {
                 Button { navigate() } label: {
                     Label("Navigate to last fix", systemImage: "location.north.fill").font(NTFont.body(15, .semibold))
                         .foregroundStyle(Color(hex: 0x231007)).frame(maxWidth: .infinity).frame(height: 54).background(Capsule().fill(NTColor.accent))
                 }.buttonStyle(.plain)
+                // One ping a minute per person (the server enforces the same); the label says so.
+                TimelineView(.periodic(from: .now, by: 5)) { ctx in
+                let canPing = session.canPing(person.id, now: ctx.date)
                 Button {
-                    pinged = true; UINotificationFeedbackGenerator().notificationOccurred(.success)
                     Task { await session.ping(person.id) }
                 } label: {
-                    Text(pinged ? "Pinged" : "Ping").font(NTFont.body(15, .semibold)).foregroundStyle(NTColor.pine)
+                    Text(canPing ? "Ping" : "Pinged").font(NTFont.body(15, .semibold)).foregroundStyle(NTColor.pine)
                         .padding(.horizontal, 28).frame(height: 54).background(Capsule().fill(NTColor.milk))
-                }.buttonStyle(.plain).disabled(pinged)
+                }.buttonStyle(.plain).disabled(!canPing).opacity(canPing ? 1 : 0.6)
+                }
             }
             Spacer(minLength: 0)
         }
         .padding(.horizontal, 16).padding(.top, 20)
         .background(NTColor.pineElevated.ignoresSafeArea())
         .foregroundStyle(NTColor.milk)
+    }
+
+    /// "LAST FIX 14:02 · 48.1234°N 24.5678°E · ±8 M", plus the speed when the signal dropped.
+    private var fixLine: String {
+        var line = String(localized: "LAST FIX \(fix.recordedAt.formatted(.dateTime.hour().minute()))")
+        line += String(format: " · %.4f°N %.4f°E", fix.lat, fix.lng)
+        if let a = fix.accuracy { line += " · ±\(Int(a)) M" }
+        if lost, let v = fix.speed, v > 0 {
+            line += "\n" + String(localized: "MOVING \(String(format: "%.1f", v * 3.6)) KM/H WHEN SIGNAL DROPPED")
+        }
+        return line
     }
 
     private func stat(_ value: String, sub: String, color: Color = NTColor.milk) -> some View {
@@ -283,8 +293,8 @@ struct CrewAlertsView: View {
                     .font(NTFont.body(14)).foregroundStyle(NTColor.milk(0.7))
 
                 HStack(spacing: 10) {
-                    roleCard(.lead, title: "LEAD")
-                    roleCard(.sweep, title: "SWEEP · LAST")
+                    roleCard(.lead, title: String(localized: "LEAD"))
+                    roleCard(.sweep, title: String(localized: "SWEEP · LAST"))
                 }
                 CrewSegments(items: AwarenessMode.allCases.map { ($0, $0.title) }, selection: $mode)
 
@@ -349,7 +359,7 @@ struct CrewAlertsView: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(kind.title).font(NTFont.body(15, .semibold))
                 if kind == .turnaround {
-                    Text(rule.threshold > 0 ? "AT " + String(format: "%02d:%02d", Int(rule.threshold) / 60, Int(rule.threshold) % 60) : "OFF")
+                    Text(rule.threshold > 0 ? String(localized: "AT \(String(format: "%02d:%02d", Int(rule.threshold) / 60, Int(rule.threshold) % 60))") : String(localized: "OFF"))
                         .font(NTFont.mono(10.5, .medium)).foregroundStyle(NTColor.milk(0.55))
                 } else {
                     Text("\(Int(rule.threshold)) \(AlertDefaults.unit(kind, mode))").font(NTFont.mono(10.5, .medium)).foregroundStyle(NTColor.milk(0.55))

@@ -18,14 +18,15 @@ struct AddRouteToTripSheet: View {
     @State private var isAdding = false
     @State private var errorMessage: String?
 
-    private var filtered: [Route] {
-        let q = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        guard !q.isEmpty else { return routes }
-        return routes.filter { $0.title.lowercased().contains(q) || $0.place.lowercased().contains(q) }
-    }
+    /// Picked routes, kept even when a new search no longer lists them.
+    @State private var picked: [String: Route] = [:]
+    /// Added in this sheet already (a partial failure keeps them out of a retry).
+    @State private var addedHere: Set<String> = []
+
+    private var filtered: [Route] { routes }
 
     private var selectedKm: Double {
-        routes.filter { selected.contains($0.id) }.reduce(0) { $0 + $1.distanceKM }
+        selected.compactMap { picked[$0] }.reduce(0) { $0 + $1.distanceKM }
     }
 
     var body: some View {
@@ -47,7 +48,7 @@ struct AddRouteToTripSheet: View {
 
                 HStack(spacing: 10) {
                     Image(systemName: "magnifyingglass").foregroundStyle(NTColor.milk(0.55))
-                    TextField("Search your routes", text: $query)
+                    TextField("Search public routes", text: $query)
                         .font(NTFont.body(16)).textInputAutocapitalization(.never).autocorrectionDisabled()
                 }
                 .padding(.horizontal, 16).frame(height: 50)
@@ -59,7 +60,7 @@ struct AddRouteToTripSheet: View {
                         if isLoading {
                             ProgressView().tint(NTColor.milk).padding(.top, 40)
                         } else if filtered.isEmpty {
-                            Text("No routes found.")
+                            Text(query.isEmpty ? "No public routes yet." : "No public routes match “\(query)”.")
                                 .font(NTFont.body(13.5, .light)).foregroundStyle(NTColor.milk(0.55)).padding(.top, 40)
                         } else {
                             ForEach(filtered) { row($0) }
@@ -90,8 +91,11 @@ struct AddRouteToTripSheet: View {
         }
         .foregroundStyle(NTColor.milk)
         .preferredColorScheme(ThemeManager.shared.colorScheme)
-        .task {
-            routes = (try? await RouteRepository.shared.fetchRoutes()) ?? []
+        // Searched on the server; a short pause so typing doesn't fire a query per letter.
+        .task(id: query) {
+            if !query.isEmpty { try? await Task.sleep(for: .milliseconds(300)) }
+            guard !Task.isCancelled else { return }
+            if let found = try? await RouteRepository.shared.fetchAddableRoutes(query: query) { routes = found }
             isLoading = false
         }
     }
@@ -103,10 +107,10 @@ struct AddRouteToTripSheet: View {
     }
 
     private func row(_ route: Route) -> some View {
-        let added = UUID(uuidString: route.id).map(alreadyAdded.contains) ?? false
+        let added = (UUID(uuidString: route.id).map(alreadyAdded.contains) ?? false) || addedHere.contains(route.id)
         let on = selected.contains(route.id)
         return Button {
-            if on { selected.removeAll { $0 == route.id } } else { selected.append(route.id) }
+            if on { selected.removeAll { $0 == route.id } } else { selected.append(route.id); picked[route.id] = route }
         } label: {
             HStack(spacing: 12) {
                 RouteCoverImage(url: route.coverImageUrl, tint: NTColor.pineRaised)
@@ -144,6 +148,9 @@ struct AddRouteToTripSheet: View {
                 for id in selected {
                     guard let routeId = UUID(uuidString: id) else { continue }
                     try await CrewRepository.shared.addRoute(expeditionId: expeditionId, routeId: routeId, day: day)
+                    // done: out of the selection, marked "in trip", so a retry after an error doesn't add it twice
+                    addedHere.insert(id)
+                    selected.removeAll { $0 == id }
                 }
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
                 dismiss()

@@ -19,8 +19,8 @@ struct CrewDetailView: View {
 
     @State private var showInvite = false
     @State private var showMembers = false
-    @State private var showRename = false
-    @State private var renameText = ""
+    @State private var showEditCrew = false
+    @State private var showAllDecisions = false
     @State private var showLeaveConfirm = false
     @State private var showDeleteConfirm = false
     @State private var showReportCrew = false
@@ -36,8 +36,8 @@ struct CrewDetailView: View {
     @State private var openPoll: Poll?
     @State private var showNewPoll = false
     @State private var tripPrefill: String?
+    @State private var tripPrefillDates: (Date, Date)?
     @State private var openProfile: ProfileTarget?
-    @Environment(\.horizontalSizeClass) private var sizeClass
 
     private var people: [UUID: CrewPerson] { Dictionary(uniqueKeysWithValues: members.map { ($0.person.id, $0.person) }) }
 
@@ -96,14 +96,20 @@ struct CrewDetailView: View {
             PollDetailView(pollId: poll.id, crewId: crewId, expeditionId: nil, crewName: crew?.name ?? "",
                            people: people, myId: myId, canManage: isManager || poll.createdBy == myId,
                            onPlanWinner: { option in
-                               tripPrefill = option.label
+                               // a place names the trip; dates set its dates
+                               if let s = option.payload.start.flatMap(CrewRepository.parse) {
+                                   let e = option.payload.end.flatMap(CrewRepository.parse) ?? s
+                                   tripPrefillDates = (CrewRepository.pickerDate(fromDay: s), CrewRepository.pickerDate(fromDay: e))
+                               } else {
+                                   tripPrefill = option.label
+                               }
                                openPoll = nil
                                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { showNewTrip = true }
                            },
                            onChanged: { Task { await load() } }, onClose: { openPoll = nil })
         }
-        .sheet(isPresented: $showNewTrip, onDismiss: { tripPrefill = nil }) {
-            CreateExpeditionView(crewId: crewId, prefillName: tripPrefill) { id in
+        .sheet(isPresented: $showNewTrip, onDismiss: { tripPrefill = nil; tripPrefillDates = nil }) {
+            CreateExpeditionView(crewId: crewId, prefillName: tripPrefill, prefillDates: tripPrefillDates) { id in
                 Task {
                     await load()
                     openExpedition = expeditions.first { $0.id == id }
@@ -113,10 +119,8 @@ struct CrewDetailView: View {
         .ntFullScreenCover(item: $openExpedition, onDismiss: { Task { await load() } }) { e in
             ExpeditionDetailView(expeditionId: e.id, onClose: { openExpedition = nil })
         }
-        .alert("Rename crew", isPresented: $showRename) {
-            TextField("Crew name", text: $renameText)
-            Button("Save") { rename() }
-            Button("Cancel", role: .cancel) {}
+        .sheet(isPresented: $showEditCrew) {
+            if let crew { CreateCrewView(editing: crew) { _ in Task { await load() } } }
         }
         .alert("Leave this crew?", isPresented: $showLeaveConfirm) {
             Button("Leave", role: .destructive) { leave() }
@@ -182,7 +186,7 @@ struct CrewDetailView: View {
                         Button { showNewPoll = true } label: { Label("New poll", systemImage: "chart.bar") }
                     }
                     if isManager {
-                        Button { renameText = crew?.name ?? ""; showRename = true } label: { Label("Rename crew", systemImage: "pencil") }
+                        Button { showEditCrew = true } label: { Label("Edit name & cover", systemImage: "pencil") }
                     }
                     Button(role: .destructive) { showReportCrew = true } label: {
                         Label(crewReported ? "Reported" : "Report crew", systemImage: "flag")
@@ -327,10 +331,30 @@ struct CrewDetailView: View {
     private var decisions: some View {
         if !polls.isEmpty {
             VStack(alignment: .leading, spacing: 10) {
-                MonoLabel("Decisions")
-                ForEach(polls.prefix(4)) { poll in
+                HStack {
+                    MonoLabel("Decisions")
+                    Spacer()
+                    let open = polls.filter { !$0.isClosed }.count
+                    if open > 0 {
+                        Text("\(open) OPEN").font(NTFont.mono(10.5, .medium)).foregroundStyle(NTColor.gold)
+                    }
+                }
+                // open ones first (see load()); the rest one tap away
+                ForEach(showAllDecisions ? Array(polls) : Array(polls.prefix(3))) { poll in
                     Button { openPoll = poll } label: { PollSummaryCard(poll: poll, electorate: members.count) }
                         .buttonStyle(NTCardPressStyle())
+                }
+                if polls.count > 3 {
+                    Button { withAnimation(NTMotion.spring) { showAllDecisions.toggle() } } label: {
+                        HStack(spacing: 6) {
+                            Text(showAllDecisions ? String(localized: "Show less") : String(localized: "Show all \(polls.count)"))
+                            Image(systemName: showAllDecisions ? "chevron.up" : "chevron.down").font(.system(size: 11, weight: .semibold))
+                        }
+                        .font(NTFont.body(14, .semibold)).foregroundStyle(NTColor.milk(0.8))
+                        .frame(maxWidth: .infinity).frame(height: 44)
+                        .overlay(Capsule().stroke(NTColor.pineLine, lineWidth: 1))
+                    }
+                    .buttonStyle(.plain)
                 }
             }
         }
@@ -350,12 +374,9 @@ struct CrewDetailView: View {
             }
             .frame(maxWidth: .infinity).padding(.vertical, 40)
         } else {
-            LazyVGrid(columns: AdaptiveColumns.grid(compact: 1, regular: 2, spacing: 12, sizeClass: sizeClass),
-                      alignment: .leading, spacing: 12) {
-                ForEach(list) { e in
-                    Button { openExpedition = e } label: { expeditionRow(e).frame(maxHeight: .infinity, alignment: .top) }
-                        .buttonStyle(NTCardPressStyle())
-                }
+            CardGrid(items: list) { e in
+                Button { openExpedition = e } label: { expeditionRow(e) }
+                    .buttonStyle(NTCardPressStyle())
             }
         }
     }
@@ -363,7 +384,7 @@ struct CrewDetailView: View {
     /// Trip day: a planned trip whose first day is today (or earlier), or one already running.
     private func tripDayState(_ e: Expedition) -> String? {
         if e.status == .active { return String(localized: "LIVE NOW") }
-        if e.status == .planning, let s = e.startDate, s <= Date(), !e.isPast { return String(localized: "STARTS TODAY") }
+        if e.status == .planning, e.isTripDay { return String(localized: "STARTS TODAY") }
         return nil
     }
 
@@ -377,7 +398,7 @@ struct CrewDetailView: View {
                 }
             }
             HStack {
-                Text(e.shortRange + (e.dayCount.map { " · \($0) DAYS" } ?? ""))
+                Text(e.shortRange + (e.dayCount.map { " · " + String(localized: "\($0) DAYS") } ?? ""))
                     .font(NTFont.mono(11, .medium)).foregroundStyle(NTColor.milk(0.55))
                 Spacer()
                 switch e.status {
@@ -400,7 +421,7 @@ struct CrewDetailView: View {
                     .padding(.top, 4)
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(16)
         .crewCard()
         .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(live == nil ? .clear : NTColor.accent.opacity(0.8), lineWidth: 1.5))
@@ -435,11 +456,6 @@ struct CrewDetailView: View {
         }
     }
 
-    private func rename() {
-        let name = renameText.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !name.isEmpty else { return }
-        perform { try await CrewRepository.shared.updateCrew(id: crewId, name: name) }
-    }
 
     private func leave() { perform({ try await CrewRepository.shared.leaveCrew(id: crewId) }, then: onClose) }
     private func deleteCrew() { perform({ try await CrewRepository.shared.deleteCrew(id: crewId) }, then: onClose) }

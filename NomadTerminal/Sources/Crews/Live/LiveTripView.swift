@@ -17,6 +17,9 @@ struct LiveTripView: View {
     @State private var satellite = false
     @State private var selected: UUID?
     @State private var showSOS = false
+    @State private var showGuide = false
+    /// An error from the consent sheet, shown once the sheet is gone (an alert raised mid-dismiss can be dropped).
+    @State private var pendingShareError: String?
     @State private var showConsent = false
     @State private var showAlerts = false
     @State private var statusAlert: LiveAlert?
@@ -75,15 +78,18 @@ struct LiveTripView: View {
         .ntFullScreenCover(isPresented: $showSOS, readable: false) {
             SOSView(onClose: { showSOS = false }, lastKnownCoordinate: session.myLocation?.coordinate)
         }
-        .sheet(isPresented: $showConsent) {
+        .sheet(isPresented: $showGuide) { GuideView().preferredColorScheme(ThemeManager.shared.colorScheme) }
+        .sheet(isPresented: $showConsent, onDismiss: {
+            if let e = pendingShareError { pendingShareError = nil; shareError = e }
+        }) {
             LiveConsentSheet(expedition: expedition, people: session.members.map(\.person)) { until, mode, low in
                 do {
                     try await session.startSharing(until: until, mode: mode, lowPower: low)
                     RouteRepository.shared.logEvent("live_share_started", metadata: ["expedition_id": expedition.id.uuidString])
                     showConsent = false
                 } catch {
+                    pendingShareError = error.localizedDescription
                     showConsent = false
-                    shareError = error.localizedDescription
                 }
             } onNotNow: { showConsent = false }
             .presentationDetents([.large]).presentationCornerRadius(32)
@@ -127,6 +133,12 @@ struct LiveTripView: View {
                 LineLayer(id: "live-mine-line", source: "live-mine")
                     .lineColor(UIColor(NTColor.accent)).lineEmissiveStrength(1).lineWidth(6).lineCap(.round).lineJoin(.round)
             }
+            ForEvery(session.plannedStops) { stop in
+                MapViewAnnotation(coordinate: CLLocationCoordinate2D(latitude: stop.lat ?? 0, longitude: stop.lng ?? 0)) {
+                    MapPin(icon: stop.kind.icon, tint: NTColor.milk, size: 26)
+                }
+                .allowOverlap(true)
+            }
             if let r = session.regroup, let lat = r.lat, let lng = r.lng {
                 MapViewAnnotation(coordinate: CLLocationCoordinate2D(latitude: lat, longitude: lng)) {
                     MapPin(icon: "scope", tint: NTColor.gold)
@@ -151,7 +163,9 @@ struct LiveTripView: View {
         let person = session.person[fix.userId]
         let fresh = fix.freshness()
         let color: Color = fresh == .live ? NTColor.sage : (fresh == .stale ? NTColor.gold : NTColor.milk(0.4))
-        let stopped = session.alerts.contains { $0.subject == fix.userId && ($0.kind == "convoy_stopped" || $0.kind == "help") }
+        // a stop is reported for the car (its driver): everyone riding in it shows stopped
+        let car = session.driver(of: fix.userId)
+        let stopped = session.alerts.contains { ($0.subject == car || $0.subject == fix.userId) && ($0.kind == "convoy_stopped" || $0.kind == "help") }
         return VStack(spacing: 3) {
             ZStack {
                 if let person { PersonAvatar(person: person, size: 38) } else { Circle().fill(NTColor.pineRaised).frame(width: 38, height: 38) }
@@ -212,6 +226,8 @@ struct LiveTripView: View {
                     Button { session.mode = m } label: { Label(m.title, systemImage: session.mode == m ? "checkmark" : "") }
                 }
                 Button { showAlerts = true } label: { Label("Crew alerts", systemImage: "bell.badge") }
+                // What to do when something goes wrong — right where it goes wrong.
+                Button { showGuide = true } label: { Label("Field guide", systemImage: "book.closed") }
                 if session.isSharing {
                     Button(role: .destructive) { Task { await session.stopSharing() } } label: { Label("Stop sharing", systemImage: "location.slash") }
                 } else if session.isParticipant {
@@ -289,9 +305,10 @@ struct LiveTripView: View {
                     }.buttonStyle(.plain)
                 }
                 Button { Task { await session.ping(alert.subject) }; dismissedBanners.insert(alert.id) } label: {
-                    Text(alert.kind == "ping" ? "Ping back" : "Ping").font(NTFont.body(15, .semibold)).foregroundStyle(NTColor.pine)
+                    Text(session.canPing(alert.subject) ? (alert.kind == "ping" ? "Ping back" : "Ping") : "Pinged")
+                        .font(NTFont.body(15, .semibold)).foregroundStyle(NTColor.pine)
                         .padding(.horizontal, 26).frame(height: 46).background(Capsule().fill(NTColor.milk))
-                }.buttonStyle(.plain)
+                }.buttonStyle(.plain).disabled(!session.canPing(alert.subject))
             }
         }
         .padding(14)
@@ -354,7 +371,7 @@ struct LiveTripView: View {
             HStack {
                 Text("Crew on map").font(NTFont.heading(20, .bold))
                 Spacer()
-                Text("\(live) LIVE" + (lost > 0 ? " · \(lost) LOST SIGNAL" : "")).font(NTFont.mono(10.5, .medium)).foregroundStyle(NTColor.milk(0.55))
+                Text(String(localized: "\(live) LIVE") + (lost > 0 ? " · " + String(localized: "\(lost) LOST SIGNAL") : "")).font(NTFont.mono(10.5, .medium)).foregroundStyle(NTColor.milk(0.55))
             }
             if session.fixes.isEmpty {
                 Text("Nobody is sharing a position yet.").font(NTFont.body(13.5)).foregroundStyle(NTColor.milk(0.6))
@@ -394,7 +411,7 @@ struct LiveTripView: View {
                 Spacer()
                 if let fix {
                     Text(relative(fix)).font(NTFont.mono(11, .medium))
-                    Text(fix.freshness() == .live ? "LIVE" : fix.ageLabel()).font(NTFont.mono(10.5, .medium))
+                    Text(fix.freshness() == .live ? String(localized: "LIVE") : fix.ageLabel()).font(NTFont.mono(10.5, .medium))
                         .foregroundStyle(fix.freshness() == .live ? NTColor.milk(0.55) : NTColor.gold)
                 } else {
                     Text("NOT SHARING").font(NTFont.mono(10.5, .medium)).foregroundStyle(NTColor.milk(0.45))
@@ -447,8 +464,8 @@ struct LiveTripView: View {
                             Text(convoyMeta(car.driver, index: i)).font(NTFont.mono(10, .medium)).foregroundStyle(NTColor.milk(0.55))
                         }
                         Spacer()
-                        Text(stopped != nil ? "STOPPED \(max(1, Int(Date().timeIntervalSince(stopped!.since) / 60))) MIN"
-                             : (session.carFix(car.driver) == nil ? "—" : "MOVING"))
+                        Text(stopped != nil ? String(localized: "STOPPED \(max(1, Int(Date().timeIntervalSince(stopped!.since) / 60))) MIN")
+                             : (session.carFix(car.driver) == nil ? "—" : String(localized: "MOVING")))
                             .font(NTFont.mono(10.5, .semibold)).foregroundStyle(stopped != nil ? NTColor.hardBright : NTColor.sage)
                     }
                     .padding(.vertical, 11)
@@ -467,8 +484,8 @@ struct LiveTripView: View {
     private func convoyMeta(_ driver: UUID, index: Int) -> String {
         guard let f = session.carFix(driver) else { return String(localized: "NO POSITION") }
         var parts: [String] = []
-        if index == 0 { parts.append("LEAD") }
-        if let s = f.speed, s >= 0 { parts.append("\(Int(s * 3.6)) KM/H") }
+        if index == 0 { parts.append(String(localized: "LEAD")) }
+        if let s = f.speed, s >= 0 { parts.append(String(localized: "\(Int(s * 3.6)) KM/H")) }
         if index > 0, let lead = cars.first?.driver, let a = Geo.project(session.carFix(lead)?.coordinate ?? f.coordinate, onto: session.routeLine),
            let b = Geo.project(f.coordinate, onto: session.routeLine) { parts.append(Geo.distanceLabel(max(0, a.along - b.along)) + " " + String(localized: "BEHIND")) }
         return parts.joined(separator: " · ")

@@ -51,6 +51,8 @@ final class LiveSession: NSObject {
     private(set) var profileHighM: Double = 0
     private(set) var profileAscentM: Double = 0
     private(set) var routeTitle = ""
+    /// Today's planned stops that have a place — shown on the map; stopping near one isn't "off-plan".
+    private(set) var plannedStops: [ExpeditionStop] = []
     private(set) var myId: UUID?
     /// I have an active share (on the server and on this device).
     private(set) var isSharing = false
@@ -166,7 +168,7 @@ final class LiveSession: NSObject {
         pollTask?.cancel(); pollTask = nil
         fixes = [:]; shares = [:]; alerts = []; regroup = nil; routeLine = []; myTrack = []; members = []
         activeConditions = [:]; notified = []; stoppedSince = nil; stopPosted = false; routeDay = nil
-        profile = []; profileHighM = 0; profileAscentM = 0; routeTitle = ""
+        profile = []; profileHighM = 0; profileAscentM = 0; routeTitle = ""; plannedStops = []
     }
 
     /// Roster, roles, rules and the trip itself. Called on attach and about once a minute while live,
@@ -210,6 +212,9 @@ final class LiveSession: NSObject {
         routeDay = day
         let sorted = itinerary.routes.sorted { (($0.dayIndex ?? 99), $0.position) < (($1.dayIndex ?? 99), $1.position) }
         let today = sorted.filter { $0.dayIndex != nil && $0.dayIndex == day }
+        let placed = itinerary.stops.filter { $0.lat != nil && $0.lng != nil }
+        let todayStops = placed.filter { $0.dayIndex != nil && $0.dayIndex == day }
+        plannedStops = todayStops.isEmpty ? placed : todayStops
         var line: [CLLocationCoordinate2D] = []
         for (n, item) in (today.isEmpty ? sorted : today).prefix(4).enumerated() {
             if let dto = try? await RouteRepository.shared.fetchRouteDTO(id: item.routeId.uuidString) {
@@ -527,6 +532,12 @@ final class LiveSession: NSObject {
         if stoppedSince == nil { stoppedSince = Date(); return }
         let r = rule(.stoppedOffPlan)
         guard r.enabled, !stopPosted, let since = stoppedSince, Date().timeIntervalSince(since) >= r.threshold * 60 else { return }
+        // Stopping at a planned stop (the hut, the fuel station on the plan) isn't news.
+        let atPlannedStop = plannedStops.contains { s in
+            guard let lat = s.lat, let lng = s.lng else { return false }
+            return Geo.distance(loc.coordinate, CLLocationCoordinate2D(latitude: lat, longitude: lng)) < 300
+        }
+        guard !atPlannedStop else { return }
         stopPosted = true
         Task {
             _ = try? await CrewLiveRepository.shared.postConvoyEvent(
@@ -546,8 +557,17 @@ final class LiveSession: NSObject {
         await refresh()
     }
 
+    /// When I last pinged each person — the server takes one ping per minute per person, the UI shows the same.
+    private(set) var pingedAt: [UUID: Date] = [:]
+
+    func canPing(_ userId: UUID, now: Date = Date()) -> Bool {
+        userId != myId && (pingedAt[userId].map { now.timeIntervalSince($0) >= 60 } ?? true)
+    }
+
     func ping(_ userId: UUID) async {
-        guard let e = expedition else { return }
+        guard let e = expedition, canPing(userId) else { return }
+        pingedAt[userId] = Date()
+        UINotificationFeedbackGenerator().notificationOccurred(.success)
         _ = try? await CrewLiveRepository.shared.postAwareness(expeditionId: e.id, kind: "ping", target: userId)
     }
 
