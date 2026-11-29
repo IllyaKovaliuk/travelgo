@@ -117,7 +117,7 @@ struct ExpeditionDetailView: View {
             }
         }
         .ntFullScreenCover(isPresented: $showLive, readable: false, edgeSwipeBack: false, onDismiss: { Task { await load() } }) {
-            if let expedition { LiveTripView(expedition: expedition, onClose: { showLive = false }) }
+            if let expedition { LiveTripView(expedition: expedition, canManage: canManage, onClose: { showLive = false }) }
         }
         .sheet(isPresented: $showAlerts) {
             if let expedition {

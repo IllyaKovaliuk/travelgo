@@ -45,7 +45,15 @@ final class LiveSession: NSObject {
     private(set) var rules: [String: AlertRule] = [:]
     private(set) var alerts: [LiveAlert] = []
     private(set) var regroup: AwarenessEvent?
-    private(set) var routeLine: [CLLocationCoordinate2D] = []
+    /// Today's planned route(s), loaded once per day. Not shown or used until the trip is in route mode.
+    private(set) var plannedLine: [CLLocationCoordinate2D] = []
+    /// The route as the live map and the rules see it: nothing while the convoy is still
+    /// getting to the start (a line from home to the trailhead would be wrong), the planned
+    /// route once the organizer has switched to route mode.
+    var routeLine: [CLLocationCoordinate2D] { mapMode == .route ? plannedLine : [] }
+    /// Where the route starts — what the convoy is driving to.
+    var trailhead: CLLocationCoordinate2D? { plannedLine.first }
+    var mapMode: MapMode { expedition?.mapMode ?? .convoy }
     private(set) var myTrack: [CLLocationCoordinate2D] = []
     /// Elevation profile of today's first planned route (normalized 0…1) with its high point and ascent, for the Ascent view.
     private(set) var profile: [Double] = []
@@ -137,8 +145,15 @@ final class LiveSession: NSObject {
 
     private func carProgress(_ riders: [UUID]) -> Double {
         let best = riders.compactMap { fixes[$0] }.max { $0.recordedAt < $1.recordedAt }
-        guard let f = best else { return -1 }
-        return Geo.project(f.coordinate, onto: routeLine)?.along ?? 0
+        guard let f = best else { return -.greatestFiniteMagnitude }
+        return progress(of: f.coordinate) ?? 0
+    }
+
+    /// How far along someone is, in metres (bigger = ahead): along the route in route mode,
+    /// closeness to the trailhead while the convoy is still driving there.
+    func progress(of c: CLLocationCoordinate2D) -> Double? {
+        if mapMode == .route { return Geo.project(c, onto: routeLine)?.along }
+        return trailhead.map { -Geo.distance(c, $0) }
     }
 
     private var amDriving: Bool {
@@ -153,7 +168,7 @@ final class LiveSession: NSObject {
         if self.expedition?.id != expedition.id {
             resetState()
             self.expedition = expedition
-            mode = expedition.startMode == "convoy" ? .road : .trail
+            mode = expedition.mapMode == .convoy ? .road : .trail
         }
         myId = try? await RouteRepository.shared.ensureSession()
         await loadStatic()
@@ -179,7 +194,7 @@ final class LiveSession: NSObject {
         alertsTask?.cancel(); alertsTask = nil
         Task { await realtime.disconnect() }
         lastUploadedCoord = nil
-        fixes = [:]; shares = [:]; alerts = []; regroup = nil; routeLine = []; myTrack = []; members = []
+        fixes = [:]; shares = [:]; alerts = []; regroup = nil; plannedLine = []; myTrack = []; members = []
         activeConditions = [:]; notified = []; stoppedSince = nil; stopPosted = false; routeDay = nil
         profile = []; profileHighM = 0; profileAscentM = 0; routeTitle = ""; plannedStops = []
     }
@@ -189,6 +204,7 @@ final class LiveSession: NSObject {
     private func loadStatic() async {
         guard let e = expedition else { return }
         if let fresh = try? await CrewRepository.shared.fetchExpedition(id: e.id) {
+            adopt(mapMode: fresh.mapMode)
             expedition = fresh
             if fresh.status != .active, share != nil { endShareLocally() }
         }
@@ -196,7 +212,7 @@ final class LiveSession: NSObject {
         if let r = try? await CrewLiveRepository.shared.fetchRules(expeditionId: e.id) {
             rules = Dictionary(r.map { ("\($0.kind.rawValue)|\($0.mode.rawValue)", $0) }, uniquingKeysWith: { $1 })
         }
-        if routeLine.isEmpty || routeDay != currentDay { await loadRouteLine() }
+        if plannedLine.isEmpty || routeDay != currentDay { await loadRouteLine() }
     }
 
     /// Day of the trip today (1-based), from the planned start date, else from when it was started.
@@ -241,7 +257,7 @@ final class LiveSession: NSObject {
                 }
             }
         }
-        routeLine = line
+        plannedLine = line
     }
 
     // MARK: Sharing
@@ -363,7 +379,7 @@ final class LiveSession: NSObject {
                 }
             }
         case .expedition(let mode, let status):
-            if let mode, mode != expedition?.mapMode { expedition?.mapMode = mode }
+            if let mode { adopt(mapMode: mode); expedition?.mapMode = mode }
             if let status, status != e.status.rawValue { Task { await loadStatic() } }
         case .roster:
             Task { await loadStatic() }
@@ -585,7 +601,7 @@ final class LiveSession: NSObject {
     /// Road mode: below 5 km/h for the rule's minutes → one convoy "stopped" event for the car.
     /// Only the driver's phone reports, so a car with three phones is still one stop.
     private func detectStop(_ loc: CLLocation) {
-        guard expedition?.startMode == "convoy", let e = expedition, amDriving else { return }
+        guard mapMode == .convoy, let e = expedition, amDriving else { return }
         let slow = loc.speed >= 0 && loc.speed < 1.4
         if !slow {
             if stoppedSince != nil, stopPosted {
@@ -612,6 +628,27 @@ final class LiveSession: NSObject {
                 expeditionId: e.id, kind: AlertKind.stoppedOffPlan.rawValue, value: r.threshold,
                 lat: loc.coordinate.latitude, lng: loc.coordinate.longitude)
         }
+    }
+
+    // MARK: Map mode
+
+    /// The road / trail rules follow the map mode when it changes (driving to the start vs. on the route).
+    private func adopt(mapMode new: MapMode) {
+        guard let old = expedition?.mapMode, old != new else { return }
+        mode = new == .convoy ? .road : (expedition?.startMode == "convoy" && expedition?.tripType == .roadTrip ? .road : .trail)
+        // A new leg: the old one's "off route" / "behind" conditions don't carry over.
+        activeConditions = activeConditions.filter { !$0.key.hasPrefix(AlertKind.offRoute.rawValue) && !$0.key.hasPrefix(AlertKind.fallingBehind.rawValue) }
+        stoppedSince = nil; stopPosted = false
+    }
+
+    /// Organizer only (the server checks): end the convoy and draw the route, or go back to convoy.
+    func setMapMode(_ new: MapMode) async throws {
+        guard let e = expedition, new != mapMode else { return }
+        try await CrewLiveRepository.shared.setMapMode(expeditionId: e.id, mode: new)
+        adopt(mapMode: new)
+        expedition?.mapMode = new
+        UINotificationFeedbackGenerator().notificationOccurred(.success)
+        RouteRepository.shared.logEvent("expedition_map_mode", metadata: ["expedition_id": e.id.uuidString, "mode": new.rawValue])
     }
 
     // MARK: Actions the UI triggers

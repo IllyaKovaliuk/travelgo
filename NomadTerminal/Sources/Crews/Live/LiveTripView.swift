@@ -7,6 +7,8 @@ import MapKit
 /// ascent profile, or a plain list, plus alert banners and the one-tap convoy status.
 struct LiveTripView: View {
     let expedition: Expedition
+    /// Organizer (or crew manager): may end the convoy and start the route.
+    var canManage: Bool = false
     var onClose: () -> Void
 
     enum Pane: Hashable { case map, profile, list }
@@ -27,6 +29,9 @@ struct LiveTripView: View {
     @State private var dismissedBanners: Set<String> = []
     @State private var shareError: String?
     @State private var flew = false
+    @State private var confirmMode: MapMode?
+    @State private var modeError: String?
+    @State private var switchingMode = false
 
     private var me: UUID? { session.myId }
     private var isRoad: Bool { session.mode == .road }
@@ -112,6 +117,20 @@ struct LiveTripView: View {
                 statusAlert = mine
             }
         }
+        .onChange(of: session.mapMode) { _, mode in frame(for: mode) }
+        .confirmationDialog(confirmMode == .route ? "Start the route?" : "Back to convoy?",
+                            isPresented: Binding(get: { confirmMode != nil }, set: { if !$0 { confirmMode = nil } }),
+                            titleVisibility: .visible, presenting: confirmMode) { mode in
+            Button(mode == .route ? "End convoy · Start route" : "Back to convoy") { Task { await switchMode(to: mode) } }
+            Button("Cancel", role: .cancel) {}
+        } message: { mode in
+            Text(mode == .route
+                 ? "Everyone's map switches to the route from its start. Do it once the group is at the trailhead."
+                 : "The route line is hidden again and the map follows the convoy.")
+        }
+        .alert("Couldn't switch the map", isPresented: Binding(get: { modeError != nil }, set: { if !$0 { modeError = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: { Text(modeError ?? "") }
         .alert("Couldn't start sharing", isPresented: Binding(get: { shareError != nil }, set: { if !$0 { shareError = nil } })) {
             Button("OK", role: .cancel) {}
         } message: { Text(shareError ?? "") }
@@ -122,6 +141,13 @@ struct LiveTripView: View {
     private var mapLayer: some View {
         Map(viewport: $viewport) {
             Puck2D(bearing: .heading)
+            // Convoy: no line at all, just where we're heading.
+            if session.mapMode == .convoy, let start = session.trailhead {
+                MapViewAnnotation(coordinate: start) {
+                    MapPin(icon: "flag.fill", tint: NTColor.accent, size: 30)
+                }
+                .allowOverlap(true)
+            }
             if session.routeLine.count > 1 {
                 GeoJSONSource(id: "live-planned").data(.geometry(.lineString(LineString(session.routeLine))))
                 LineLayer(id: "live-planned-line", source: "live-planned")
@@ -183,17 +209,35 @@ struct LiveTripView: View {
     }
 
     private func fitCrew() {
-        var coords = session.fixes.values.map(\.coordinate)
+        var coords = session.fixes.values.filter { $0.freshness() != .offline }.map(\.coordinate)
         if let l = session.myLocation?.coordinate { coords.append(l) }
         guard !coords.isEmpty else { return }
         withViewportAnimation(.fly(duration: 1.2)) {
             viewport = coords.count == 1
                 ? .camera(center: coords[0], zoom: 14)
-                : .fitting(coords, padding: sizeClass == .regular
-                           // the panels sit down the leading edge on a wide screen
-                           ? EdgeInsets(top: 100, leading: panelWidth + 60, bottom: 100, trailing: 80)
-                           : EdgeInsets(top: 160, leading: 60, bottom: 380, trailing: 60))
+                : .fitting(coords, padding: fitPadding)
         }
+    }
+
+    /// Camera for a map mode: the convoy (and where it's heading), or the route from its start.
+    private func frame(for mode: MapMode) {
+        guard mode == .route, session.routeLine.count > 1 else { fitCrew(); return }
+        withViewportAnimation(.fly(duration: 1.4)) {
+            viewport = .fitting(session.routeLine, padding: fitPadding)
+        }
+    }
+
+    private var fitPadding: SwiftUI.EdgeInsets {
+        sizeClass == .regular
+            // the panels sit down the leading edge on a wide screen
+            ? EdgeInsets(top: 100, leading: panelWidth + 60, bottom: 100, trailing: 80)
+            : EdgeInsets(top: 160, leading: 60, bottom: 380, trailing: 60)
+    }
+
+    private func switchMode(to mode: MapMode) async {
+        switchingMode = true
+        defer { switchingMode = false }
+        do { try await session.setMapMode(mode) } catch { modeError = error.localizedDescription }
     }
 
     private var mapControls: some View {
@@ -224,6 +268,13 @@ struct LiveTripView: View {
             Menu {
                 ForEach(AwarenessMode.allCases) { m in
                     Button { session.mode = m } label: { Label(m.title, systemImage: session.mode == m ? "checkmark" : "") }
+                }
+                if canManage {
+                    if session.mapMode == .convoy {
+                        Button { confirmMode = .route } label: { Label("End convoy · Start route", systemImage: "point.topleft.down.to.point.bottomright.curvepath") }
+                    } else {
+                        Button { confirmMode = .convoy } label: { Label("Back to convoy", systemImage: "car.2") }
+                    }
                 }
                 Button { showAlerts = true } label: { Label("Crew alerts", systemImage: "bell.badge") }
                 // What to do when something goes wrong — right where it goes wrong.
@@ -432,8 +483,8 @@ struct LiveTripView: View {
     private func relative(_ fix: LiveFix) -> String {
         guard let mine = session.myLocation?.coordinate ?? me.flatMap({ session.fixes[$0]?.coordinate }), fix.userId != me else { return "—" }
         let d = Geo.distance(mine, fix.coordinate)
-        if let a = Geo.project(fix.coordinate, onto: session.routeLine), let b = Geo.project(mine, onto: session.routeLine), abs(a.along - b.along) > 30 {
-            return "\(Geo.distanceLabel(d)) \(a.along > b.along ? "↗ " + String(localized: "AHEAD") : "↙ " + String(localized: "BEHIND"))"
+        if let a = session.progress(of: fix.coordinate), let b = session.progress(of: mine), abs(a - b) > 30 {
+            return "\(Geo.distanceLabel(d)) \(a > b ? "↗ " + String(localized: "AHEAD") : "↙ " + String(localized: "BEHIND"))"
         }
         return "\(Geo.distanceLabel(d)) \(Geo.compass(Geo.bearing(from: mine, to: fix.coordinate)))"
     }
@@ -449,7 +500,7 @@ struct LiveTripView: View {
             HStack {
                 Text("Convoy").font(NTFont.heading(20, .bold))
                 Spacer()
-                Text("\(cars.count) CARS").font(NTFont.mono(10.5, .medium)).foregroundStyle(NTColor.milk(0.55))
+                Text(convoyHeadline).font(NTFont.mono(10.5, .medium)).foregroundStyle(NTColor.milk(0.55))
             }
             VStack(spacing: 0) {
                 ForEach(Array(cars.enumerated()), id: \.element.driver) { i, car in
@@ -471,9 +522,35 @@ struct LiveTripView: View {
                     .padding(.vertical, 11)
                 }
             }
+            if session.mapMode == .convoy { routeHandOff }
         }
         .padding(16).frame(maxWidth: .infinity)
         .background(RoundedRectangle(cornerRadius: 28, style: .continuous).fill(NTColor.pineElevated))
+    }
+
+    /// "3 CARS · 12 KM TO START"
+    private var convoyHeadline: String {
+        var parts = [String(localized: "\(cars.count) CARS")]
+        if session.mapMode == .convoy, let start = session.trailhead,
+           let here = session.myLocation?.coordinate ?? me.flatMap({ session.fixes[$0]?.coordinate }) {
+            parts.append(String(localized: "\(Geo.distanceLabel(Geo.distance(here, start))) TO START"))
+        }
+        return parts.joined(separator: " · ")
+    }
+
+    /// In convoy mode: the organizer ends the convoy at the trailhead; everyone else sees who will.
+    @ViewBuilder private var routeHandOff: some View {
+        if canManage {
+            Button { confirmMode = .route } label: {
+                Label(switchingMode ? "Switching…" : "End convoy · Start route", systemImage: "flag.checkered")
+                    .font(NTFont.body(15, .semibold)).foregroundStyle(Color(hex: 0x231007))
+                    .frame(maxWidth: .infinity).frame(height: 50).background(Capsule().fill(NTColor.accent))
+            }
+            .buttonStyle(.plain).disabled(switchingMode)
+        } else {
+            Text("The route appears once the organizer starts it at the trailhead.")
+                .font(NTFont.body(12.5)).foregroundStyle(NTColor.milk(0.55))
+        }
     }
 
     private func riderName(_ id: UUID) -> String? {
@@ -486,8 +563,8 @@ struct LiveTripView: View {
         var parts: [String] = []
         if index == 0 { parts.append(String(localized: "LEAD")) }
         if let s = f.speed, s >= 0 { parts.append(String(localized: "\(Int(s * 3.6)) KM/H")) }
-        if index > 0, let lead = cars.first?.driver, let a = Geo.project(session.carFix(lead)?.coordinate ?? f.coordinate, onto: session.routeLine),
-           let b = Geo.project(f.coordinate, onto: session.routeLine) { parts.append(Geo.distanceLabel(max(0, a.along - b.along)) + " " + String(localized: "BEHIND")) }
+        if index > 0, let lead = cars.first?.driver, let a = session.progress(of: session.carFix(lead)?.coordinate ?? f.coordinate),
+           let b = session.progress(of: f.coordinate) { parts.append(Geo.distanceLabel(max(0, a - b)) + " " + String(localized: "BEHIND")) }
         return parts.joined(separator: " · ")
     }
 }
