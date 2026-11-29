@@ -122,6 +122,14 @@ struct Expedition: Identifiable, Hashable {
     var startedAt: Date? = nil
     /// "convoy" or "foot" — how the first leg started.
     var startMode: String? = nil
+    /// What the live map shows right now; the organizer switches it.
+    var mapMode: MapMode = .convoy
+}
+
+/// Live map mode of a trip. In convoy mode the group is still getting to the start:
+/// everyone is on the map live and no route is drawn. Route mode draws the chosen route.
+enum MapMode: String, Codable, Hashable {
+    case convoy, route
 }
 
 struct ExpeditionMember: Identifiable, Hashable {

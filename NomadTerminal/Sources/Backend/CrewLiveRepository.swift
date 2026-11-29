@@ -129,6 +129,13 @@ final class CrewLiveRepository {
         catch { throw fail(error) }
     }
 
+    /// Organizer only: switch the live map between convoy and route.
+    func setMapMode(expeditionId: UUID, mode: MapMode) async throws {
+        struct Params: Encodable { let p_expedition_id: UUID; let p_mode: String }
+        do { try await supabase.rpc("set_expedition_mode", params: Params(p_expedition_id: expeditionId, p_mode: mode.rawValue)).execute() }
+        catch { throw fail(error) }
+    }
+
     func finishExpedition(id: UUID) async throws {
         do { try await supabase.rpc("finish_expedition", params: ["p_expedition_id": id.uuidString]).execute() }
         catch { throw fail(error) }
