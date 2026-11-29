@@ -23,6 +23,10 @@ struct LiveTripView: View {
     /// An error from the consent sheet, shown once the sheet is gone (an alert raised mid-dismiss can be dropped).
     @State private var pendingShareError: String?
     @State private var showConsent = false
+    @State private var showPrimer = false
+    /// The system prompt was answered "allow" from the primer: offer the sharing choice once it's gone.
+    @State private var consentAfterPrimer = false
+    @State private var showLocationOff = false
     @State private var showAlerts = false
     @State private var statusAlert: LiveAlert?
     @State private var dismissedStops: Set<String> = []
@@ -59,6 +63,7 @@ struct LiveTripView: View {
 
             VStack(spacing: 10) {
                 hud
+                if session.isSharing { sharingPill }
                 if pane == .map, let banner = currentBanner { bannerView(banner) }
                 Spacer(minLength: 0)
             }
@@ -84,9 +89,10 @@ struct LiveTripView: View {
         .task {
             await session.attach(expedition)
             // Offer the consent sheet once per trip per app session, and only to people going.
-            if !session.isSharing, session.isParticipant, !session.consentOffered.contains(expedition.id) {
+            if !session.isSharing, session.isParticipant, !session.consentOffered.contains(expedition.id),
+               session.locationAuthorization != .denied, session.locationAuthorization != .restricted {
                 session.consentOffered.insert(expedition.id)
-                showConsent = true
+                offerSharing()
             }
         }
         .onDisappear { session.detachIfIdle() }
@@ -94,6 +100,26 @@ struct LiveTripView: View {
             SOSView(onClose: { showSOS = false }, lastKnownCoordinate: session.myLocation?.coordinate)
         }
         .sheet(isPresented: $showGuide) { GuideView().preferredColorScheme(ThemeManager.shared.colorScheme) }
+        .sheet(isPresented: $showPrimer, onDismiss: {
+            if consentAfterPrimer { consentAfterPrimer = false; showConsent = true }
+        }) {
+            LocationPrimerSheet { session.requestLocationPermission() }
+                .presentationDetents([.large]).presentationCornerRadius(32)
+                .interactiveDismissDisabled()
+        }
+        .onChange(of: session.locationAuthorization) { _, status in
+            guard showPrimer, status != .notDetermined else { return }
+            consentAfterPrimer = status == .authorizedWhenInUse || status == .authorizedAlways
+            showPrimer = false
+        }
+        .alert("Location is off for Nomad", isPresented: $showLocationOff) {
+            Button("Open Settings") {
+                if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("To share your position with the people on this trip, allow location for Nomad in Settings.")
+        }
         .sheet(isPresented: $showConsent, onDismiss: {
             if let e = pendingShareError { pendingShareError = nil; shareError = e }
         }) {
@@ -324,7 +350,7 @@ struct LiveTripView: View {
                 if session.isSharing {
                     Button(role: .destructive) { Task { await session.stopSharing() } } label: { Label("Stop sharing", systemImage: "location.slash") }
                 } else if session.isParticipant {
-                    Button { showConsent = true } label: { Label("Share my position", systemImage: "location") }
+                    Button { offerSharing() } label: { Label("Share my position", systemImage: "location") }
                 }
             } label: {
                 HStack(spacing: 8) {
@@ -346,6 +372,36 @@ struct LiveTripView: View {
             }
             .buttonStyle(.plain).accessibilityLabel("SOS")
         }
+    }
+
+    /// Location sharing → the system prompt (through the one-button primer) first, if it was never asked.
+    private func offerSharing() {
+        switch session.locationAuthorization {
+        case .notDetermined: showPrimer = true
+        case .denied, .restricted: showLocationOff = true
+        default: showConsent = true
+        }
+    }
+
+    /// Always visible while my position is shared: what's going out, and the way to stop it.
+    private var sharingPill: some View {
+        let paused = session.isSharingPaused
+        return Menu {
+            Button(role: .destructive) { Task { await session.stopSharing() } } label: { Label("Stop sharing", systemImage: "location.slash") }
+        } label: {
+            HStack(spacing: 8) {
+                Image(systemName: paused ? "location.slash.fill" : "location.fill").font(.system(size: 11, weight: .bold))
+                Text(paused ? String(localized: "SHARING PAUSED") : String(localized: "SHARING YOUR LOCATION"))
+                    .font(NTFont.mono(10.5, .semibold))
+                Text("· " + String(localized: "\(max(session.members.count - 1, 0)) ON THIS TRIP SEE IT"))
+                    .font(NTFont.mono(10.5, .medium)).opacity(0.75)
+            }
+            .foregroundStyle(paused ? NTColor.milk : Color(hex: 0x231007))
+            .padding(.horizontal, 12).frame(height: 30)
+            .background(Capsule().fill(paused ? NTColor.pineRaised : NTColor.accent))
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityLabel(paused ? "Location sharing paused" : "You're sharing your location")
     }
 
     private func elapsed(_ now: Date) -> String {
@@ -484,7 +540,7 @@ struct LiveTripView: View {
                     Label("Set regroup point", systemImage: "mappin.and.ellipse").font(NTFont.body(15, .semibold)).foregroundStyle(NTColor.pine)
                         .frame(maxWidth: .infinity).frame(height: 52).background(Capsule().fill(NTColor.milk))
                 }.buttonStyle(.plain)
-                Button { if session.isSharing { Task { await session.stopSharing() } } else if session.isParticipant { showConsent = true } } label: {
+                Button { if session.isSharing { Task { await session.stopSharing() } } else if session.isParticipant { offerSharing() } } label: {
                     Image(systemName: session.isSharing ? "location.slash" : "location").font(.system(size: 17, weight: .semibold))
                         .frame(width: 52, height: 52).background(Circle().fill(NTColor.pineRaised)).overlay(Circle().stroke(NTColor.pineLine, lineWidth: 1))
                 }.buttonStyle(.plain).accessibilityLabel(session.isSharing ? "Stop sharing" : "Share my position")

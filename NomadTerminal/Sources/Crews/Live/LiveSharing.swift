@@ -1,6 +1,42 @@
 import SwiftUI
 import CoreLocation
 
+/// Shown before the system location prompt, and only then. App Review 5.1.1: it has exactly
+/// one way forward — the button that brings up the system dialog. No "not now", no swipe-away;
+/// the choice (allow / don't allow) is the system's dialog itself.
+struct LocationPrimerSheet: View {
+    var onContinue: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Image(systemName: "location.fill").font(.system(size: 22, weight: .semibold)).foregroundStyle(NTColor.water)
+                .frame(width: 52, height: 52).background(Circle().fill(NTColor.water.opacity(0.16)))
+            Text("Location for this trip").font(NTFont.heading(28, .extraBold)).tracking(-0.7)
+            Text("Nomad uses your location to show you on the trip map and, if you choose to share it next, to show the people going on this trip where you are.")
+                .font(NTFont.body(15)).foregroundStyle(NTColor.milk(0.75)).fixedSize(horizontal: false, vertical: true)
+            VStack(alignment: .leading, spacing: 10) {
+                bullet("person.2", "Only people going on this trip — never the whole crew, never anyone outside it.")
+                bullet("clock", "Only while the trip is on. Sharing stops by itself when it ends.")
+                bullet("hand.raised", "Sharing is a separate choice you make on the next screen.")
+            }
+            Text("Next, iOS asks you to allow location. You can change it any time in Settings.")
+                .font(NTFont.body(12.5)).foregroundStyle(NTColor.milk(0.55))
+            NTAccentButton(title: "Continue", action: onContinue)
+        }
+        .padding(.horizontal, 20).padding(.top, 26).padding(.bottom, 8)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(NTColor.pineElevated.ignoresSafeArea())
+        .foregroundStyle(NTColor.milk)
+    }
+
+    private func bullet(_ icon: String, _ text: LocalizedStringKey) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: icon).font(.system(size: 14, weight: .semibold)).foregroundStyle(NTColor.sage).frame(width: 20)
+            Text(text).font(NTFont.body(14)).foregroundStyle(NTColor.milk(0.85)).fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}
+
 /// Opt-in screen shown before anyone's position leaves the phone: who can see it,
 /// until when, and how often it updates.
 struct LiveConsentSheet: View {

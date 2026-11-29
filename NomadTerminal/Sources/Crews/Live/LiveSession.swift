@@ -38,7 +38,12 @@ final class LiveSession: NSObject {
     }
 
     // What the UI reads
-    private(set) var expedition: Expedition?
+    private(set) var expedition: Expedition? {
+        // Route mode changes when location is needed (see `shareActiveNow`).
+        didSet { if oldValue?.mapMode != expedition?.mapMode { applyRecordingGate() } }
+    }
+    /// The system location permission, kept current for the pre-permission screen.
+    private(set) var locationAuthorization: CLAuthorizationStatus = .notDetermined
     private(set) var members: [ExpeditionMember] = []
     private(set) var fixes: [UUID: LiveFix] = [:]
     private(set) var shares: [UUID: LiveShare] = [:]
@@ -109,7 +114,17 @@ final class LiveSession: NSObject {
         manager.pausesLocationUpdatesAutomatically = false
         manager.showsBackgroundLocationIndicator = true
         UIDevice.current.isBatteryMonitoringEnabled = true
+        locationAuthorization = manager.authorizationStatus
     }
+
+    /// Only ever called from the pre-permission screen's one button: shows the system prompt.
+    func requestLocationPermission() {
+        guard manager.authorizationStatus == .notDetermined else { return }
+        manager.requestWhenInUseAuthorization()
+    }
+
+    /// My share exists but location isn't going out right now (recording-only share, or route mode off the map).
+    var isSharingPaused: Bool { isSharing && !shareActiveNow }
 
     var person: [UUID: CrewPerson] { Dictionary(members.map { ($0.person.id, $0.person) }, uniquingKeysWith: { a, _ in a }) }
     var lead: UUID? { members.first { $0.awarenessRole == .lead }?.person.id }
@@ -272,7 +287,7 @@ final class LiveSession: NSObject {
     /// Starts (or updates) my location sharing. The caller has already shown the consent screen.
     func startSharing(until: Date, mode shareMode: String, lowPower: Bool) async throws {
         guard let e = expedition else { return }
-        if [.denied, .restricted].contains(manager.authorizationStatus) { throw ShareError.locationOff }
+        guard [.authorizedWhenInUse, .authorizedAlways].contains(manager.authorizationStatus) else { throw ShareError.locationOff }
         try await CrewLiveRepository.shared.startShare(expeditionId: e.id, mode: shareMode, until: until, lowPower: lowPower)
         let s = LiveShare(userId: myId ?? UUID(), mode: shareMode, until: until, lowPower: lowPower)
         share = s
@@ -293,12 +308,10 @@ final class LiveSession: NSObject {
     /// The live map appeared / went away. Never asks for permission by itself.
     func setViewingMap(_ on: Bool) {
         isViewingMap = on
-        if on {
-            guard [.authorizedWhenInUse, .authorizedAlways].contains(manager.authorizationStatus) else { return }
+        if on, [.authorizedWhenInUse, .authorizedAlways].contains(manager.authorizationStatus) {
             manager.startUpdatingLocation()
-        } else if !isSharing {
-            manager.stopUpdatingLocation()
         }
+        applyRecordingGate()
     }
 
     /// The share is over (stopped, expired, trip finished, left the trip): background GPS off, nothing saved.
@@ -316,30 +329,37 @@ final class LiveSession: NSObject {
         UserDefaults.standard.removeObject(forKey: defaultsKey)
     }
 
-    /// GPS runs while sharing — except an "only while I record" share, which runs only during a recording.
+    /// Location goes out while sharing — except an "only while I record" share (only during a recording),
+    /// and in route mode only while navigating: the live map is open (foreground or background) or a
+    /// track is recording. The convoy leg shares throughout. The share itself stays until it ends.
+    private var shareActiveNow: Bool {
+        guard let share, share.until > Date() else { return false }
+        if share.mode == "recording" && !isRecordingTrack { return false }
+        if mapMode == .route && !(isRecordingTrack || isViewingMap) { return false }
+        return true
+    }
+
     private func applyRecordingGate() {
-        guard let share else { return }
-        if share.mode == "recording" && !isRecordingTrack {
+        guard share != nil else {
             if !isViewingMap { manager.stopUpdatingLocation() }
-        } else {
+            return
+        }
+        if shareActiveNow {
             beginLocationUpdates()
+        } else {
+            manager.allowsBackgroundLocationUpdates = false
+            if !isViewingMap { manager.stopUpdatingLocation() }
         }
     }
 
     private func beginLocationUpdates() {
-        switch manager.authorizationStatus {
-        case .notDetermined: manager.requestWhenInUseAuthorization(); return
-        case .denied, .restricted: return
-        default: break
-        }
+        // Never prompts from here: the pre-permission screen does that, from the user's tap.
+        guard [.authorizedWhenInUse, .authorizedAlways].contains(manager.authorizationStatus) else { return }
         manager.allowsBackgroundLocationUpdates = true
         manager.startUpdatingLocation()
     }
 
-    private var uploadsAllowed: Bool {
-        guard let share, share.until > Date() else { return false }
-        return share.mode != "recording" || isRecordingTrack
-    }
+    private var uploadsAllowed: Bool { shareActiveNow }
 
     private func persist(_ s: LiveShare, expeditionId: UUID) {
         UserDefaults.standard.set(["e": expeditionId.uuidString, "until": s.until.timeIntervalSince1970,
@@ -875,7 +895,10 @@ extension LiveSession: CLLocationManagerDelegate {
     nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         Task { @MainActor in
             let s = LiveSession.shared
-            if s.share != nil, [.authorizedWhenInUse, .authorizedAlways].contains(manager.authorizationStatus) { s.applyRecordingGate() }
+            s.locationAuthorization = manager.authorizationStatus
+            guard [.authorizedWhenInUse, .authorizedAlways].contains(manager.authorizationStatus) else { return }
+            if s.isViewingMap { manager.startUpdatingLocation() }
+            if s.share != nil { s.applyRecordingGate() }
         }
     }
 }

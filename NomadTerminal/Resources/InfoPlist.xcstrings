@@ -1,0 +1,54 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSLocationAlwaysAndWhenInUseUsageDescription" : {
+      "comment" : "Info.plist: background location purpose",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keeps sharing your live location with your crew during a trip, and your live track and SOS position accurate, while the app is in your pocket. Only if you turn on Passive visit detection in Settings, it also notices new places you've stopped for your Journal."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sigue compartiendo tu ubicación en vivo con tu grupo durante un viaje, y mantiene precisos tu recorrido en vivo y tu posición SOS, mientras el teléfono está en tu bolsillo. Solo si activas la detección pasiva de visitas en Ajustes, también detecta lugares nuevos donde te has detenido para tu Diario."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продовжує ділитися твоєю геопозицією з командою під час поїздки та тримає точними живий трек і SOS-позицію, поки телефон у кишені. Лише якщо ти ввімкнеш пасивне виявлення візитів у Налаштуваннях, також помічає нові місця, де ти зупинявся, для Щоденника."
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription" : {
+      "comment" : "Info.plist: location purpose",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share your live location with your crew during a trip, show your position on the map and your track while recording, and keep a last-known position for the SOS screen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparte tu ubicación en vivo con tu grupo durante un viaje, muestra tu posición en el mapa y tu recorrido mientras grabas, y guarda una última posición conocida para la pantalla SOS."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Щоб ти міг ділитися геопозицією з командою під час поїздки, бачив себе на карті й свій трек під час запису, а для екрана SOS зберігалася остання відома позиція."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

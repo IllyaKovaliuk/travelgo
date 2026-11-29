@@ -42,6 +42,7 @@ targets:
       - path: Resources/Fonts
       - path: Resources/Assets.xcassets
       - path: Resources/Localizable.xcstrings
+      - path: Resources/InfoPlist.xcstrings
       - path: Resources/PrivacyInfo.xcprivacy
     dependencies:
       - package: Supabase
@@ -98,8 +99,9 @@ targets:
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
         NSCameraUsageDescription: "Lets you photograph a trail hazard (fallen tree, broken bridge, deep ford) when you report it, so the next person can see what to expect."
-        NSLocationWhenInUseUsageDescription: "Shows your live position on the map and your real track while recording — plus a last-known position for the SOS screen if you ever need it."
-        NSLocationAlwaysAndWhenInUseUsageDescription: "Background location keeps your live track and last-known SOS position accurate while the app is in your pocket, and — only if you turn on Passive visit detection in Settings — quietly notices new places you've stopped for your Journal."
+        # Translated in Resources/InfoPlist.xcstrings (Localizable.xcstrings doesn't reach Info.plist).
+        NSLocationWhenInUseUsageDescription: "Share your live location with your crew during a trip, show your position on the map and your track while recording, and keep a last-known position for the SOS screen."
+        NSLocationAlwaysAndWhenInUseUsageDescription: "Keeps sharing your live location with your crew during a trip, and your live track and SOS position accurate, while the app is in your pocket. Only if you turn on Passive visit detection in Settings, it also notices new places you've stopped for your Journal."
         NSSupportsLiveActivities: true
         UIBackgroundModes:
           - location
