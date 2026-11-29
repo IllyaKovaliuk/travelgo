@@ -19,11 +19,12 @@ struct LiveAlert: Identifiable, Hashable {
 }
 
 /// One live trip on this device: shares my position (only when I opted in),
-/// polls everyone else's latest fix, and evaluates the crew's alert rules.
+/// follows everyone else's latest fix, and evaluates the crew's alert rules.
 ///
 /// Rules are evaluated on device; the server only stores the resulting events
-/// (and dedupes them). Polling, not websockets: every ~12 s is plenty for
-/// "where is everyone" and keeps this simple and cheap.
+/// (and dedupes them). Positions, the map mode and alerts are pushed over the
+/// trip's Realtime channel; a slow poll backs it up (and covers deletes and a
+/// dropped socket).
 @MainActor
 @Observable
 final class LiveSession: NSObject {
@@ -67,7 +68,11 @@ final class LiveSession: NSObject {
 
     // Internals
     private let manager = CLLocationManager()
+    private let realtime = CrewLiveRealtime()
     private var pollTask: Task<Void, Never>?
+    private var alertsTask: Task<Void, Never>?
+    private var lastUploadedCoord: CLLocationCoordinate2D?
+    private var lastGoodFixAt = Date.distantPast
     private var tick = 0
     private var lastUpload = Date.distantPast
     private var pendingUpload = false
@@ -154,7 +159,11 @@ final class LiveSession: NSObject {
         await loadStatic()
         startPolling()
         resumeShareIfNeeded()
+        await realtime.connect(expeditionId: expedition.id) { [weak self] event in self?.apply(event) }
     }
+
+    /// Pushed over the trip's channel (see `CrewLiveRealtime`).
+    var isRealtimeLive: Bool { realtime.isConnected }
 
     /// Re-reads rules, roles and the roster now (after an organizer changed them on this device).
     func reloadContext() async { await loadStatic() }
@@ -162,10 +171,14 @@ final class LiveSession: NSObject {
     func detachIfIdle() {
         guard !isSharing else { return }
         pollTask?.cancel(); pollTask = nil
+        Task { await realtime.disconnect() }
     }
 
     private func resetState() {
         pollTask?.cancel(); pollTask = nil
+        alertsTask?.cancel(); alertsTask = nil
+        Task { await realtime.disconnect() }
+        lastUploadedCoord = nil
         fixes = [:]; shares = [:]; alerts = []; regroup = nil; routeLine = []; myTrack = []; members = []
         activeConditions = [:]; notified = []; stoppedSince = nil; stopPosted = false; routeDay = nil
         profile = []; profileHighM = 0; profileAscentM = 0; routeTitle = ""; plannedStops = []
@@ -261,6 +274,7 @@ final class LiveSession: NSObject {
         isSharing = false
         share = nil
         pendingUpload = false
+        lastUploadedCoord = nil
         UserDefaults.standard.removeObject(forKey: defaultsKey)
     }
 
@@ -327,9 +341,53 @@ final class LiveSession: NSObject {
         pollTask = Task { [weak self] in
             while !Task.isCancelled {
                 await self?.refresh()
-                try? await Task.sleep(for: .seconds(12))
+                // With the channel up, polling is only a safety net.
+                let live = self?.realtime.isConnected ?? false
+                try? await Task.sleep(for: .seconds(live ? 30 : 12))
             }
         }
+    }
+
+    /// A change pushed over the trip's channel.
+    private func apply(_ event: CrewLiveRealtime.Event) {
+        guard let e = expedition else { return }
+        switch event {
+        case .fix(let f):
+            // Out-of-order delivery must never move someone back in time.
+            if let old = fixes[f.userId], old.recordedAt > f.recordedAt { return }
+            fixes[f.userId] = f
+        case .shares:
+            Task {
+                if let sh = try? await CrewLiveRepository.shared.fetchShares(expeditionId: e.id) {
+                    shares = Dictionary(sh.map { ($0.userId, $0) }, uniquingKeysWith: { $1 })
+                }
+            }
+        case .expedition(let mode, let status):
+            if let mode, mode != expedition?.mapMode { expedition?.mapMode = mode }
+            if let status, status != e.status.rawValue { Task { await loadStatic() } }
+        case .roster:
+            Task { await loadStatic() }
+        case .alerts:
+            scheduleAlertsRefresh()
+        }
+    }
+
+    /// Alerts come in bursts (a stop posts a convoy event and an awareness event): fetch once for the burst.
+    private func scheduleAlertsRefresh() {
+        alertsTask?.cancel()
+        alertsTask = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(600))
+            guard !Task.isCancelled else { return }
+            await self?.refreshAlerts()
+        }
+    }
+
+    private func refreshAlerts() async {
+        guard let e = expedition else { return }
+        async let c = try? CrewLiveRepository.shared.fetchConvoyEvents(expeditionId: e.id, since: Date().addingTimeInterval(-3 * 3600))
+        async let a = try? CrewLiveRepository.shared.fetchAwareness(expeditionId: e.id, since: Date().addingTimeInterval(-3 * 3600))
+        let (cv, aw) = await (c, a)
+        rebuildAlerts(convoy: cv ?? [], awareness: aw ?? [])
     }
 
     func refresh() async {
@@ -341,7 +399,12 @@ final class LiveSession: NSObject {
         async let c = try? CrewLiveRepository.shared.fetchConvoyEvents(expeditionId: e.id, since: Date().addingTimeInterval(-3 * 3600))
         async let a = try? CrewLiveRepository.shared.fetchAwareness(expeditionId: e.id, since: Date().addingTimeInterval(-3 * 3600))
         let (fx, sh, cv, aw) = await (f, s, c, a)
-        if let fx { fixes = Dictionary(fx.map { ($0.userId, $0) }, uniquingKeysWith: { $1 }) }
+        if let fx {
+            // Keep a fresher fix the channel delivered while this request was in flight.
+            var next = Dictionary(fx.map { ($0.userId, $0) }, uniquingKeysWith: { $1 })
+            for (id, f) in next { if let pushed = fixes[id], pushed.recordedAt > f.recordedAt { next[id] = pushed } }
+            fixes = next
+        }
         if let sh {
             shares = Dictionary(sh.map { ($0.userId, $0) }, uniquingKeysWith: { $1 })
             // The server no longer has my share (trip finished, I left, it expired): stop the GPS here too.
@@ -490,6 +553,7 @@ final class LiveSession: NSObject {
                 speed: loc.speed >= 0 ? loc.speed : nil, heading: loc.course >= 0 ? loc.course : nil,
                 battery: currentBattery(), recordedAt: loc.timestamp)
             pendingUpload = false
+            lastUploadedCoord = loc.coordinate
         } catch {
             if error.localizedDescription.contains("not sharing") {
                 // The server ended the share (trip finished, I left): don't keep the GPS on for nothing.
@@ -506,12 +570,14 @@ final class LiveSession: NSObject {
     }
 
     fileprivate func handle(_ loc: CLLocation) {
+        guard LivePublishPolicy.accepts(loc, lastGoodFixAt: lastGoodFixAt) else { return }
+        lastGoodFixAt = Date()
         myLocation = loc
         if myTrack.last.map({ Geo.distance($0, loc.coordinate) > 15 }) ?? true { myTrack.append(loc.coordinate) }
         if myTrack.count > 2_000 { myTrack.removeFirst(500) }
         detectStop(loc)
-        let interval: TimeInterval = (share?.lowPower ?? false) ? 120 : 30
-        guard Date().timeIntervalSince(lastUpload) >= interval else { return }
+        guard LivePublishPolicy.shouldPublish(loc, lastAt: lastUpload, lastCoord: lastUploadedCoord,
+                                              lowPower: share?.lowPower ?? false) else { return }
         lastUpload = Date()
         Task { await upload(loc) }
     }
@@ -600,6 +666,42 @@ final class LiveSession: NSObject {
         content.sound = .default
         UNUserNotificationCenter.current().add(UNNotificationRequest(
             identifier: alert.id, content: content, trigger: UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false)))
+    }
+}
+
+/// When a position is good enough to use, and when it's worth sending.
+///
+/// Moving: every ~10 s, or sooner (≥ 5 s) after a big jump. Standing still: once a
+/// minute. Low-power shares: every 2 min. Fixes worse than 50 m are dropped — up to
+/// 100 m is accepted only after a minute without a good one (a canyon, a forest),
+/// so a weak signal shows a rough position rather than none.
+enum LivePublishPolicy {
+    static let movingInterval: TimeInterval = 10
+    static let minInterval: TimeInterval = 5
+    static let stillInterval: TimeInterval = 60
+    static let lowPowerInterval: TimeInterval = 120
+    static let bigMove: CLLocationDistance = 75
+    static let stillSpeed: CLLocationSpeed = 0.6
+    static let stillRadius: CLLocationDistance = 25
+    static let goodAccuracy: CLLocationAccuracy = 50
+    static let fallbackAccuracy: CLLocationAccuracy = 100
+
+    static func accepts(_ loc: CLLocation, lastGoodFixAt: Date, now: Date = Date()) -> Bool {
+        let acc = loc.horizontalAccuracy
+        guard acc >= 0, now.timeIntervalSince(loc.timestamp) < 30 else { return false }
+        if acc <= goodAccuracy { return true }
+        return acc <= fallbackAccuracy && now.timeIntervalSince(lastGoodFixAt) > 60
+    }
+
+    static func shouldPublish(_ loc: CLLocation, lastAt: Date, lastCoord: CLLocationCoordinate2D?,
+                              lowPower: Bool, now: Date = Date()) -> Bool {
+        let since = now.timeIntervalSince(lastAt)
+        guard let lastCoord else { return since >= minInterval }
+        if lowPower { return since >= lowPowerInterval }
+        let moved = Geo.distance(lastCoord, loc.coordinate)
+        let still = (loc.speed < 0 || loc.speed < stillSpeed) && moved < stillRadius
+        if still { return since >= stillInterval }
+        return since >= movingInterval || (moved >= bigMove && since >= minInterval)
     }
 }
 

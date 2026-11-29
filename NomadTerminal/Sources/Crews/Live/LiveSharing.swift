@@ -50,7 +50,7 @@ struct LiveConsentSheet: View {
                     Image(systemName: "battery.50")
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Low-power mode").font(NTFont.body(15, .semibold))
-                        Text("Update every 2 min instead of 30 s").font(NTFont.body(12.5)).foregroundStyle(NTColor.milk(0.55))
+                        Text("Update every 2 min instead of every 10 s").font(NTFont.body(12.5)).foregroundStyle(NTColor.milk(0.55))
                     }
                 }
             }
