@@ -117,6 +117,12 @@ struct LiveTripView: View {
             ConvoyStatusSheet(expedition: expedition, alert: alert, session: session) { statusAlert = nil }
                 .presentationDetents([.large]).presentationCornerRadius(32)
         }
+        .sheet(isPresented: Binding(get: { session.stuckQuestion != nil }, set: { _ in })) {
+            StuckCheckSheet(askedAt: session.stuckQuestion ?? Date()) { fine in session.answerStuck(fine: fine) }
+                .presentationDetents([.height(380)]).presentationCornerRadius(32)
+                // An answer is the point: no swipe-away (no answer still tells the crew, after the window).
+                .interactiveDismissDisabled()
+        }
         .onChange(of: session.alerts) { _, alerts in
             // my own car stopped: ask the driver what happened, once per stop
             guard let me else { return }
@@ -349,7 +355,9 @@ struct LiveTripView: View {
     }
 
     private var currentBanner: LiveAlert? {
-        session.alerts.first { ($0.subject != me || $0.kind == "help") && !dismissedBanners.contains($0.id) }
+        let visible = session.alerts.filter { ($0.subject != me || $0.kind == "help") && !dismissedBanners.contains($0.id) }
+        // Someone in trouble comes before everything else.
+        return visible.first { $0.kind.hasPrefix("stuck") || $0.kind == "help" } ?? visible.first
     }
 
     private func bannerView(_ alert: LiveAlert) -> some View {
@@ -359,7 +367,8 @@ struct LiveTripView: View {
         let title: String = {
             switch alert.kind {
             case "convoy_stopped": return String(localized: "\(carLabel(for: alert.subject)) stopped · \(minutes) min")
-            case "help": return String(localized: "\(name) needs help")
+            case "help", "stuck_help": return String(localized: "\(name) needs help")
+            case "stuck": return String(localized: "\(name) stopped \(Int(alert.value ?? Double(minutes))) min · not responding")
             case "ping": return String(localized: "\(name) pinged you")
             default: return "\(name) · \(kind?.bannerTitle ?? "")"
             }
@@ -405,7 +414,8 @@ struct LiveTripView: View {
 
     private func bannerIcon(_ kind: String) -> String {
         switch kind {
-        case "help": return "exclamationmark.triangle.fill"
+        case "help", "stuck_help": return "exclamationmark.triangle.fill"
+        case "stuck": return "figure.stand"
         case "convoy_stopped": return "car.fill"
         case "ping": return "hand.wave.fill"
         case AlertKind.lowBattery.rawValue: return "battery.25"
@@ -678,10 +688,12 @@ private struct LiveCrewMap: View {
         // a stop is reported for the car (its driver): everyone riding in it shows stopped
         let car = session.driver(of: fix.userId)
         let stopped = session.alerts.contains { ($0.subject == car || $0.subject == fix.userId) && ($0.kind == "convoy_stopped" || $0.kind == "help") }
+        let inTrouble = session.alerts.contains { $0.subject == fix.userId && $0.kind.hasPrefix("stuck") }
         return VStack(spacing: 3) {
             ZStack {
+                if inTrouble { AlarmPulse() }
                 if let person { PersonAvatar(person: person, size: 38) } else { Circle().fill(NTColor.pineRaised).frame(width: 38, height: 38) }
-                Circle().stroke(stopped ? NTColor.hardBright : color, style: StrokeStyle(lineWidth: 3, dash: fresh == .live && !stopped ? [] : [4, 3]))
+                Circle().stroke(stopped || inTrouble ? NTColor.hardBright : color, style: StrokeStyle(lineWidth: 3, dash: fresh == .live && !stopped ? [] : [4, 3]))
                     .frame(width: 46, height: 46)
                 if showsCarNumbers, let n = session.carNumber(for: fix.userId) {
                     Text("\(n)").font(NTFont.mono(10, .semibold)).foregroundStyle(Color(hex: 0x231007))
@@ -692,5 +704,54 @@ private struct LiveCrewMap: View {
             else if let p = person, fix.userId == me { Text("YOU").font(NTFont.mono(9, .semibold)).foregroundStyle(NTColor.milk) }
             else if let p = person { Text(p.displayName.split(separator: " ").first.map { String($0).uppercased() } ?? "").font(NTFont.mono(9, .semibold)) }
         }
+    }
+}
+
+/// A slow red pulse behind the pin of someone who's stuck.
+private struct AlarmPulse: View {
+    @State private var on = false
+    var body: some View {
+        Circle().fill(NTColor.hard.opacity(on ? 0 : 0.45))
+            .frame(width: 46, height: 46).scaleEffect(on ? 1.9 : 1)
+            .onAppear { withAnimation(.easeOut(duration: 1.6).repeatForever(autoreverses: false)) { on = true } }
+            .allowsHitTesting(false)
+    }
+}
+
+/// "Everything ok?" — asked on this phone when its person has been still, away from the group.
+private struct StuckCheckSheet: View {
+    let askedAt: Date
+    var onAnswer: (Bool) -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Image(systemName: "figure.stand").font(.system(size: 22, weight: .semibold)).foregroundStyle(NTColor.gold)
+                .frame(width: 48, height: 48).background(Circle().fill(NTColor.gold.opacity(0.16)))
+            Text("Everything ok?").font(NTFont.heading(28, .extraBold)).tracking(-0.7)
+            Text("You've been stopped for \(Int(StuckConfig.stillFor / 60)) min, away from the group.")
+                .font(NTFont.body(15)).foregroundStyle(NTColor.milk(0.75))
+            TimelineView(.periodic(from: .now, by: 1)) { ctx in
+                let left = max(0, Int(StuckConfig.answerWindow - ctx.date.timeIntervalSince(askedAt)))
+                Text(String(localized: "NO ANSWER: YOUR CREW IS TOLD IN \(String(format: "%d:%02d", left / 60, left % 60))"))
+                    .font(NTFont.mono(10.5, .semibold)).foregroundStyle(NTColor.milk(0.55)).monospacedDigit()
+            }
+            HStack(spacing: 10) {
+                Button { onAnswer(true) } label: {
+                    Text("I'm fine").font(NTFont.body(16, .semibold)).foregroundStyle(NTColor.pine)
+                        .frame(maxWidth: .infinity).frame(height: 54).background(Capsule().fill(NTColor.milk))
+                }
+                .buttonStyle(.plain)
+                Button { onAnswer(false) } label: {
+                    Text("I need help").font(NTFont.body(16, .semibold)).foregroundStyle(.white)
+                        .frame(maxWidth: .infinity).frame(height: 54).background(Capsule().fill(NTColor.hard))
+                }
+                .buttonStyle(.plain)
+            }
+            .padding(.top, 4)
+        }
+        .padding(.horizontal, 20).padding(.top, 24).padding(.bottom, 8)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(NTColor.pineElevated.ignoresSafeArea())
+        .foregroundStyle(NTColor.milk)
     }
 }

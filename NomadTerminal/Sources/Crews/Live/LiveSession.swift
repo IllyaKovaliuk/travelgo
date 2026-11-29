@@ -67,6 +67,8 @@ final class LiveSession: NSObject {
     private(set) var isSharing = false
     private(set) var myLocation: CLLocation?
     var mode: AwarenessMode = .trail
+    /// I've been still, away from the group, and haven't answered "Everything ok?" yet — when it was asked.
+    private(set) var stuckQuestion: Date?
     /// The live map is on screen: GPS runs for the puck even when I'm not sharing (foreground only, nothing uploaded).
     private(set) var isViewingMap = false
     /// Trips the consent sheet was already offered for in this app session.
@@ -83,6 +85,8 @@ final class LiveSession: NSObject {
     private var alertsTask: Task<Void, Never>?
     private var lastUploadedCoord: CLLocationCoordinate2D?
     private var lastGoodFixAt = Date.distantPast
+    private var stuck = StuckDetector()
+    private static let stuckQuestionId = "io.nomadterminal.stuck-check"
     private var tick = 0
     private var lastUpload = Date.distantPast
     private var pendingUpload = false
@@ -198,6 +202,7 @@ final class LiveSession: NSObject {
         lastUploadedCoord = nil
         fixes = [:]; shares = [:]; alerts = []; regroup = nil; plannedLine = []; myTrack = []; members = []
         activeConditions = [:]; notified = []; stoppedSince = nil; stopPosted = false; routeDay = nil
+        stuck = StuckDetector(); withdrawStuckQuestion()
         profile = []; profileHighM = 0; profileAscentM = 0; routeTitle = ""; plannedStops = []
     }
 
@@ -304,6 +309,10 @@ final class LiveSession: NSObject {
         share = nil
         pendingUpload = false
         lastUploadedCoord = nil
+        if case .escalated = stuck.phase, let e = expedition {
+            Task { _ = try? await CrewLiveRepository.shared.postAwareness(expeditionId: e.id, kind: "stuck_clear") }
+        }
+        stuck = StuckDetector(); withdrawStuckQuestion()
         UserDefaults.standard.removeObject(forKey: defaultsKey)
     }
 
@@ -444,6 +453,7 @@ final class LiveSession: NSObject {
         rebuildAlerts(convoy: cv ?? [], awareness: aw ?? [])
         if let until = share?.until, until < Date() { await stopSharing() }
         await evaluateRules()
+        checkStuck()
         await flushPendingFix()
     }
 
@@ -466,7 +476,16 @@ final class LiveSession: NSObject {
             .max { $0.createdAt < $1.createdAt }
         // awareness alerts from the last 15 minutes, newest per kind+subject; pings to me from the last 5
         var seen = Set<String>()
-        for ev in awareness {
+        // Stuck: the newest stuck / help / clear per person decides; it lasts until cleared (3 h at most).
+        var stuckSeen = Set<UUID>()
+        for ev in awareness.sorted(by: { $0.createdAt > $1.createdAt }) where ev.kind.hasPrefix("stuck") {
+            let subject = ev.targetUserId ?? ev.userId
+            guard stuckSeen.insert(subject).inserted, ev.kind != "stuck_clear",
+                  Date().timeIntervalSince(ev.createdAt) < 3 * 3600 else { continue }
+            out.append(LiveAlert(id: ev.id.uuidString, kind: ev.kind, subject: subject, since: ev.createdAt,
+                                 value: ev.value, lat: ev.lat, lng: ev.lng))
+        }
+        for ev in awareness where !ev.kind.hasPrefix("stuck") {
             let age = Date().timeIntervalSince(ev.createdAt)
             if ev.kind == "ping" {
                 guard age < 300, ev.targetUserId == myId, ev.userId != myId,
@@ -484,6 +503,7 @@ final class LiveSession: NSObject {
         alerts = out.sorted { $0.since > $1.since }
         for a in alerts where a.subject != myId || a.kind == "turnaround" || a.kind == "group_spread" {
             guard notified.insert(a.id).inserted else { continue }
+            if a.kind.hasPrefix("stuck"), !shouldNotifyStuck(about: a.subject) { continue }
             notify(a)
         }
     }
@@ -606,6 +626,7 @@ final class LiveSession: NSObject {
         if myTrack.last.map({ Geo.distance($0, loc.coordinate) > 15 }) ?? true { myTrack.append(loc.coordinate) }
         if myTrack.count > 2_000 { myTrack.removeFirst(500) }
         detectStop(loc)
+        checkStuck()
         guard LivePublishPolicy.shouldPublish(loc, lastAt: lastUpload, lastCoord: lastUploadedCoord,
                                               lowPower: share?.lowPower ?? false) else { return }
         lastUpload = Date()
@@ -634,6 +655,8 @@ final class LiveSession: NSObject {
             return Geo.distance(loc.coordinate, CLLocationCoordinate2D(latitude: lat, longitude: lng)) < 300
         }
         guard !atPlannedStop else { return }
+        // The whole convoy pulled over together (fuel, lunch) isn't news either.
+        if let nearest = nearestOtherDistance(from: loc.coordinate), nearest < StuckConfig.apart { return }
         stopPosted = true
         Task {
             _ = try? await CrewLiveRepository.shared.postConvoyEvent(
@@ -663,6 +686,89 @@ final class LiveSession: NSObject {
         expedition?.mapMode = new
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         RouteRepository.shared.logEvent("expedition_map_mode", metadata: ["expedition_id": e.id.uuidString, "mode": new.rawValue])
+    }
+
+    // MARK: Stuck
+
+    /// Distance to the nearest fresh position of someone outside my car — `nil` when nobody else is known.
+    private func nearestOtherDistance(from c: CLLocationCoordinate2D) -> CLLocationDistance? {
+        guard let me = myId else { return nil }
+        let myCar = driver(of: me)
+        return fixes.values
+            .filter { $0.userId != me && driver(of: $0.userId) != myCar
+                && Date().timeIntervalSince($0.recordedAt) < StuckConfig.othersFreshFor }
+            .map { Geo.distance($0.coordinate, c) }
+            .min()
+    }
+
+    /// Runs on every good fix and every tick (the answer window needs a clock, not a new fix).
+    private func checkStuck() {
+        guard isSharing, expedition?.status == .active, isParticipant, let c = myLocation?.coordinate else { return }
+        perform(stuck.update(position: c, nearestOther: nearestOtherDistance(from: c), now: Date()))
+    }
+
+    /// "Everything ok?" — from the sheet or the notification's buttons.
+    func answerStuck(fine: Bool) {
+        perform(stuck.answer(fine: fine, now: Date()))
+        withdrawStuckQuestion()
+        if !fine { UINotificationFeedbackGenerator().notificationOccurred(.warning) }
+    }
+
+    private func perform(_ action: StuckDetector.Action?) {
+        guard let action, let e = expedition else { return }
+        let c = myLocation?.coordinate
+        switch action {
+        case .ask:
+            stuckQuestion = Date()
+            UINotificationFeedbackGenerator().notificationOccurred(.warning)
+            if !isViewingMap || UIApplication.shared.applicationState != .active { askStuckByNotification() }
+        case .cancelAsk:
+            withdrawStuckQuestion()
+        case .escalate(let help, let minutes):
+            withdrawStuckQuestion()
+            Task {
+                _ = try? await CrewLiveRepository.shared.postAwareness(
+                    expeditionId: e.id, kind: help ? "stuck_help" : "stuck", value: Double(minutes),
+                    lat: c?.latitude, lng: c?.longitude)
+                await refreshAlerts()
+            }
+        case .clear:
+            Task {
+                _ = try? await CrewLiveRepository.shared.postAwareness(expeditionId: e.id, kind: "stuck_clear")
+                await refreshAlerts()
+            }
+        }
+    }
+
+    private func withdrawStuckQuestion() {
+        stuckQuestion = nil
+        let center = UNUserNotificationCenter.current()
+        center.removePendingNotificationRequests(withIdentifiers: [Self.stuckQuestionId])
+        center.removeDeliveredNotifications(withIdentifiers: [Self.stuckQuestionId])
+    }
+
+    private func askStuckByNotification() {
+        let content = UNMutableNotificationContent()
+        content.title = String(localized: "Everything ok?")
+        content.body = String(localized: "You've been stopped a while, away from the group. Your crew is told in 5 min unless you answer.")
+        content.categoryIdentifier = LiveNotifications.stuckCategory
+        content.sound = .default
+        content.interruptionLevel = .timeSensitive
+        UNUserNotificationCenter.current().add(UNNotificationRequest(
+            identifier: Self.stuckQuestionId, content: content,
+            trigger: UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false)))
+    }
+
+    /// A stuck alert goes to the organizer, the lead / sweep and the two people nearest to them;
+    /// everyone else sees it on the map without a buzz.
+    private func shouldNotifyStuck(about subject: UUID) -> Bool {
+        guard let me = myId, let e = expedition else { return false }
+        if e.organizerId == me || me == lead || me == sweep { return true }
+        guard let there = fixes[subject]?.coordinate else { return true }
+        let nearest = fixes.values.filter { $0.userId != subject }
+            .sorted { Geo.distance($0.coordinate, there) < Geo.distance($1.coordinate, there) }
+            .prefix(2).map(\.userId)
+        return nearest.contains(me)
     }
 
     // MARK: Actions the UI triggers
@@ -702,19 +808,23 @@ final class LiveSession: NSObject {
     }
 
     private func notify(_ alert: LiveAlert) {
-        guard UIApplication.shared.applicationState != .active else { return }
+        // In the app: the map shows it. Elsewhere in the app, only someone in trouble is worth a banner.
+        let urgent = alert.kind.hasPrefix("stuck") || alert.kind == "help"
+        guard UIApplication.shared.applicationState != .active || (urgent && !isViewingMap) else { return }
         let name = person[alert.subject]?.displayName ?? String(localized: "Someone")
         let content = UNMutableNotificationContent()
         content.title = expedition?.name ?? "Nomad"
         switch alert.kind {
         case "ping": content.body = String(localized: "\(name) pinged you")
-        case "help": content.body = String(localized: "\(name) needs help")
+        case "help", "stuck_help": content.body = String(localized: "\(name) needs help")
+        case "stuck": content.body = String(localized: "\(name) stopped \(Int(alert.value ?? 10)) min, not responding")
         case "convoy_stopped": content.body = "\(name) · " + String(localized: "stopped")
         case AlertKind.groupSpread.rawValue, AlertKind.turnaround.rawValue:
             content.body = AlertKind(rawValue: alert.kind)?.bannerTitle.capitalized ?? ""
         default: content.body = "\(name) · \(AlertKind(rawValue: alert.kind)?.bannerTitle ?? "")"
         }
         content.sound = .default
+        if alert.kind.hasPrefix("stuck") || alert.kind == "help" { content.interruptionLevel = .timeSensitive }
         UNUserNotificationCenter.current().add(UNNotificationRequest(
             identifier: alert.id, content: content, trigger: UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false)))
     }
