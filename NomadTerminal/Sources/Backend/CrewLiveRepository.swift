@@ -82,6 +82,17 @@ final class CrewLiveRepository {
         struct Params: Encodable {
             let p_crew_id: UUID; let p_expedition_id: UUID?; let p_day: Int?; let p_kind: String; let p_question: String
             let p_options: [Opt]; let p_closes_at: String?; let p_allow_member_options: Bool; let p_close_when_all_voted: Bool
+            // p_expedition_id / p_day have no default on the server: send null, don't drop the key.
+            enum CodingKeys: String, CodingKey { case p_crew_id, p_expedition_id, p_day, p_kind, p_question, p_options, p_closes_at, p_allow_member_options, p_close_when_all_voted }
+            func encode(to encoder: Encoder) throws {
+                var c = encoder.container(keyedBy: CodingKeys.self)
+                try c.encode(p_crew_id, forKey: .p_crew_id); try c.encode(p_expedition_id, forKey: .p_expedition_id)
+                try c.encode(p_day, forKey: .p_day); try c.encode(p_kind, forKey: .p_kind)
+                try c.encode(p_question, forKey: .p_question); try c.encode(p_options, forKey: .p_options)
+                try c.encode(p_closes_at, forKey: .p_closes_at)
+                try c.encode(p_allow_member_options, forKey: .p_allow_member_options)
+                try c.encode(p_close_when_all_voted, forKey: .p_close_when_all_voted)
+            }
         }
         do {
             return try await supabase.rpc("create_poll", params: Params(
@@ -129,13 +140,28 @@ final class CrewLiveRepository {
     }
 
     func setRole(expeditionId: UUID, userId: UUID, role: AwarenessRole?) async throws {
-        struct Params: Encodable { let p_expedition_id: UUID; let p_user_id: UUID; let p_role: String? }
+        struct Params: Encodable {
+            let p_expedition_id: UUID; let p_user_id: UUID; let p_role: String?
+            enum CodingKeys: String, CodingKey { case p_expedition_id, p_user_id, p_role }
+            func encode(to encoder: Encoder) throws {  // p_role has no default: nil → null
+                var c = encoder.container(keyedBy: CodingKeys.self)
+                try c.encode(p_expedition_id, forKey: .p_expedition_id); try c.encode(p_user_id, forKey: .p_user_id)
+                try c.encode(p_role, forKey: .p_role)
+            }
+        }
         do { try await supabase.rpc("set_expedition_role", params: Params(p_expedition_id: expeditionId, p_user_id: userId, p_role: role?.rawValue)).execute() }
         catch { throw fail(error) }
     }
 
     func setMyCar(expeditionId: UUID, driverId: UUID?) async throws {
-        struct Params: Encodable { let p_expedition_id: UUID; let p_driver_id: UUID? }
+        struct Params: Encodable {
+            let p_expedition_id: UUID; let p_driver_id: UUID?
+            enum CodingKeys: String, CodingKey { case p_expedition_id, p_driver_id }
+            func encode(to encoder: Encoder) throws {  // p_driver_id has no default: nil → null
+                var c = encoder.container(keyedBy: CodingKeys.self)
+                try c.encode(p_expedition_id, forKey: .p_expedition_id); try c.encode(p_driver_id, forKey: .p_driver_id)
+            }
+        }
         do { try await supabase.rpc("set_my_car", params: Params(p_expedition_id: expeditionId, p_driver_id: driverId)).execute() }
         catch { throw fail(error) }
     }
@@ -143,6 +169,13 @@ final class CrewLiveRepository {
     func setReadiness(expeditionId: UUID, offlinePct: Int, gpsOn: Bool, battery: Int?, ready: Bool) async throws {
         struct Params: Encodable {
             let p_expedition_id: UUID; let p_offline_pct: Int; let p_gps_on: Bool; let p_battery: Int?; let p_ready: Bool
+            enum CodingKeys: String, CodingKey { case p_expedition_id, p_offline_pct, p_gps_on, p_battery, p_ready }
+            func encode(to encoder: Encoder) throws {  // p_battery has no default: nil → null
+                var c = encoder.container(keyedBy: CodingKeys.self)
+                try c.encode(p_expedition_id, forKey: .p_expedition_id); try c.encode(p_offline_pct, forKey: .p_offline_pct)
+                try c.encode(p_gps_on, forKey: .p_gps_on); try c.encode(p_battery, forKey: .p_battery)
+                try c.encode(p_ready, forKey: .p_ready)
+            }
         }
         do {
             try await supabase.rpc("set_readiness", params: Params(
