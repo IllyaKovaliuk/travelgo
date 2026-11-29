@@ -28,7 +28,17 @@ struct LiveTripView: View {
     @State private var dismissedStops: Set<String> = []
     @State private var dismissedBanners: Set<String> = []
     @State private var shareError: String?
-    @State private var flew = false
+    /// Overview (the convoy / the route), following me, or the user is looking around.
+    enum CameraMode { case overview, follow, browsing }
+    @State private var camera: CameraMode = .overview
+    @State private var resumeMode: CameraMode = .overview
+    @State private var framed = false
+    @State private var is3D = false
+    @State private var lastAutoFit = Date.distantPast
+    @State private var mapHeight: CGFloat = 800
+    @State private var motion = PinMotion()
+    @State private var puck = PuckFeed()
+    @State private var routeVisible = false
     @State private var confirmMode: MapMode?
     @State private var modeError: String?
     @State private var switchingMode = false
@@ -139,92 +149,101 @@ struct LiveTripView: View {
     // MARK: Map
 
     private var mapLayer: some View {
-        Map(viewport: $viewport) {
-            Puck2D(bearing: .heading)
-            // Convoy: no line at all, just where we're heading.
-            if session.mapMode == .convoy, let start = session.trailhead {
-                MapViewAnnotation(coordinate: start) {
-                    MapPin(icon: "flag.fill", tint: NTColor.accent, size: 30)
-                }
-                .allowOverlap(true)
-            }
-            if session.routeLine.count > 1 {
-                GeoJSONSource(id: "live-planned").data(.geometry(.lineString(LineString(session.routeLine))))
-                LineLayer(id: "live-planned-line", source: "live-planned")
-                    .lineColor(UIColor(NTColor.milk).withAlphaComponent(0.55))
-                    .lineEmissiveStrength(1).lineWidth(4)
-            }
-            if session.myTrack.count > 1 {
-                GeoJSONSource(id: "live-mine").data(.geometry(.lineString(LineString(session.myTrack))))
-                LineLayer(id: "live-mine-line", source: "live-mine")
-                    .lineColor(UIColor(NTColor.accent)).lineEmissiveStrength(1).lineWidth(6).lineCap(.round).lineJoin(.round)
-            }
-            ForEvery(session.plannedStops) { stop in
-                MapViewAnnotation(coordinate: CLLocationCoordinate2D(latitude: stop.lat ?? 0, longitude: stop.lng ?? 0)) {
-                    MapPin(icon: stop.kind.icon, tint: NTColor.milk, size: 26)
-                }
-                .allowOverlap(true)
-            }
-            if let r = session.regroup, let lat = r.lat, let lng = r.lng {
-                MapViewAnnotation(coordinate: CLLocationCoordinate2D(latitude: lat, longitude: lng)) {
-                    MapPin(icon: "scope", tint: NTColor.gold)
-                }
-            }
-            ForEvery(Array(session.fixes.values)) { fix in
-                MapViewAnnotation(coordinate: fix.coordinate) {
-                    Button { selected = fix.userId } label: { pin(for: fix) }.buttonStyle(.plain)
-                }
-            }
+        LiveCrewMap(session: session, motion: motion, puck: puck, viewport: $viewport, satellite: satellite,
+                    routeVisible: routeVisible, showsCarNumbers: isRoad, height: $mapHeight) { id in
+            selected = id
+            focus(on: id)
         }
-        .mapStyle(NomadMap.style(satellite: satellite))
-        .ignoresSafeArea()
-        .task(id: session.fixes.count) {
-            guard !flew, !session.fixes.isEmpty || session.myLocation != nil else { return }
-            flew = true
-            fitCrew()
+        .onChange(of: session.fixes) { _, fixes in
+            motion.update(fixes)
+            if !framed, !fixes.isEmpty || session.myLocation != nil { framed = true; setCamera(.overview, animation: .fly(duration: 1.2)) }
+            refitIfNeeded()
+        }
+        .onChange(of: session.myLocation) { _, loc in
+            if let loc { puck.send(loc) }
+            if !framed, loc != nil { framed = true; setCamera(.overview, animation: .fly(duration: 1.2)) }
+        }
+        // A pan / pinch / rotate hands the map to the user; Recenter brings the camera back.
+        .onChange(of: viewport.isIdle) { _, idle in
+            guard idle, camera != .browsing else { return }
+            resumeMode = camera
+            withAnimation(.snappy) { camera = .browsing }
+        }
+        .onAppear {
+            motion.update(session.fixes)
+            session.setViewingMap(true)
+            routeVisible = session.mapMode == .route
+        }
+        .onDisappear { session.setViewingMap(false) }
+    }
+
+    // MARK: Camera
+
+    private func setCamera(_ mode: CameraMode, animation: ViewportAnimation? = nil) {
+        withAnimation(.snappy) { camera = mode }
+        switch mode {
+        case .follow:
+            // `.default` is the only transition that keeps up with a moving puck.
+            withViewportAnimation(animation ?? .default(maxDuration: 1.2)) { viewport = followViewport }
+        case .overview:
+            guard let v = overviewViewport else { return }
+            lastAutoFit = Date()
+            withViewportAnimation(animation ?? .easeInOut(duration: 1.1)) { viewport = v }
+        case .browsing:
+            break
         }
     }
 
-    private func pin(for fix: LiveFix) -> some View {
-        let person = session.person[fix.userId]
-        let fresh = fix.freshness()
-        let color: Color = fresh == .live ? NTColor.sage : (fresh == .stale ? NTColor.gold : NTColor.milk(0.4))
-        // a stop is reported for the car (its driver): everyone riding in it shows stopped
-        let car = session.driver(of: fix.userId)
-        let stopped = session.alerts.contains { ($0.subject == car || $0.subject == fix.userId) && ($0.kind == "convoy_stopped" || $0.kind == "help") }
-        return VStack(spacing: 3) {
-            ZStack {
-                if let person { PersonAvatar(person: person, size: 38) } else { Circle().fill(NTColor.pineRaised).frame(width: 38, height: 38) }
-                Circle().stroke(stopped ? NTColor.hardBright : color, style: StrokeStyle(lineWidth: 3, dash: fresh == .live && !stopped ? [] : [4, 3]))
-                    .frame(width: 46, height: 46)
-                if isRoad, let n = session.carNumber(for: fix.userId) {
-                    Text("\(n)").font(NTFont.mono(10, .semibold)).foregroundStyle(Color(hex: 0x231007))
-                        .frame(width: 18, height: 18).background(Circle().fill(NTColor.accent)).offset(x: 18, y: -18)
-                }
-            }
-            if fresh != .live { Text(fix.ageLabel()).font(NTFont.mono(9, .semibold)).foregroundStyle(color) }
-            else if let p = person, fix.userId == me { Text("YOU").font(NTFont.mono(9, .semibold)).foregroundStyle(NTColor.milk) }
-            else if let p = person { Text(p.displayName.split(separator: " ").first.map { String($0).uppercased() } ?? "").font(NTFont.mono(9, .semibold)) }
+    /// Me in the lower third, course-up while moving (north-up when standing still).
+    private var followViewport: Viewport {
+        let moving = (session.myLocation?.speed ?? 0) >= CourseFilter.minSpeed && puck.course != nil
+        return Viewport.followPuck(zoom: isRoad ? 15 : 16, bearing: moving ? .course : .constant(0), pitch: is3D ? 55 : 0)
+            .padding(.top, mapHeight * 0.38)
+    }
+
+    /// The convoy (everyone with a recent position) — or, in route mode, the route.
+    private var overviewViewport: Viewport? {
+        let pitch: CGFloat = is3D ? 45 : 0
+        if session.mapMode == .route, session.routeLine.count > 1 {
+            return .overview(geometry: LineString(session.routeLine), pitch: pitch, geometryPadding: fitPadding, maxZoom: 16)
+        }
+        var coords = session.fixes.values.filter { $0.freshness() != .offline && $0.userId != me }.map(\.coordinate)
+        if let l = session.myLocation?.coordinate ?? me.flatMap({ session.fixes[$0]?.coordinate }) { coords.append(l) }
+        guard let first = coords.first else { return nil }
+        if coords.count == 1 { return .camera(center: first, zoom: isRoad ? 13 : 15, bearing: 0, pitch: pitch) }
+        return .overview(geometry: MultiPoint(coords), pitch: pitch, geometryPadding: fitPadding, maxZoom: 16)
+    }
+
+    /// The convoy overview follows the cars as they move — gently, and not on every fix.
+    private func refitIfNeeded() {
+        guard camera == .overview, session.mapMode == .convoy, Date().timeIntervalSince(lastAutoFit) > 10,
+              let v = overviewViewport else { return }
+        lastAutoFit = Date()
+        withViewportAnimation(.easeInOut(duration: 2)) { viewport = v }
+    }
+
+    /// Tapping a pin flies to them; the camera is then the user's until Recenter.
+    private func focus(on id: UUID) {
+        guard let c = motion.coordinate(of: id) ?? session.fixes[id]?.coordinate else { return }
+        if camera != .browsing { resumeMode = camera }
+        withAnimation(.snappy) { camera = .browsing }
+        withViewportAnimation(.fly(duration: 0.9)) {
+            viewport = .camera(center: c, zoom: max(isRoad ? 14 : 15.5, 14), pitch: is3D ? 45 : 0)
         }
     }
 
-    private func fitCrew() {
-        var coords = session.fixes.values.filter { $0.freshness() != .offline }.map(\.coordinate)
-        if let l = session.myLocation?.coordinate { coords.append(l) }
-        guard !coords.isEmpty else { return }
-        withViewportAnimation(.fly(duration: 1.2)) {
-            viewport = coords.count == 1
-                ? .camera(center: coords[0], zoom: 14)
-                : .fitting(coords, padding: fitPadding)
-        }
+    private func toggle3D() {
+        is3D.toggle()
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        setCamera(camera == .browsing ? resumeMode : camera, animation: .easeInOut(duration: 0.7))
     }
 
-    /// Camera for a map mode: the convoy (and where it's heading), or the route from its start.
+    /// Convoy ↔ route: one fly-to the new overview, then the route line fades in (once).
     private func frame(for mode: MapMode) {
-        guard mode == .route, session.routeLine.count > 1 else { fitCrew(); return }
-        withViewportAnimation(.fly(duration: 1.4)) {
-            viewport = .fitting(session.routeLine, padding: fitPadding)
-        }
+        routeVisible = false
+        setCamera(.overview, animation: .fly(duration: 1.6))
+        guard mode == .route else { return }
+        Task { try? await Task.sleep(for: .milliseconds(700)); routeVisible = true }
     }
 
     private var fitPadding: SwiftUI.EdgeInsets {
@@ -241,11 +260,28 @@ struct LiveTripView: View {
     }
 
     private var mapControls: some View {
-        VStack(spacing: 10) {
+        VStack(alignment: .trailing, spacing: 10) {
             control("square.3.layers.3d", label: "Map style") { satellite.toggle() }
-            control("person.2.fill", label: "Fit the crew", on: true) { fitCrew() }
-            control("location.fill", label: "My position") {
-                if let l = session.myLocation?.coordinate { withViewportAnimation(.fly(duration: 0.8)) { viewport = .camera(center: l, zoom: 15.5) } }
+            Button(action: toggle3D) {
+                Text(is3D ? "2D" : "3D").font(NTFont.mono(12, .semibold)).foregroundStyle(NTColor.milk).frame(width: 44, height: 44)
+                    .background(Circle().fill(NTColor.pine.opacity(0.85))).overlay(Circle().stroke(NTColor.pineLine, lineWidth: 1))
+            }
+            .buttonStyle(.plain).accessibilityLabel(is3D ? "Flat map" : "3D map")
+            control(session.mapMode == .route ? "point.topleft.down.to.point.bottomright.curvepath" : "person.2.fill",
+                    label: session.mapMode == .route ? "Show the route" : "Fit the crew", on: camera == .overview) { setCamera(.overview) }
+            control(camera == .follow ? "location.north.line.fill" : "location.fill", label: "Follow me", on: camera == .follow) {
+                guard session.myLocation != nil else { return }
+                setCamera(.follow)
+            }
+            .opacity(session.myLocation == nil ? 0.45 : 1)
+            if camera == .browsing {
+                Button { setCamera(resumeMode) } label: {
+                    Label("Recenter", systemImage: "scope").font(NTFont.body(14, .semibold)).foregroundStyle(NTColor.pine)
+                        .padding(.horizontal, 14).frame(height: 40).background(Capsule().fill(NTColor.milk))
+                        .shadow(color: .black.opacity(0.25), radius: 8, y: 3)
+                }
+                .buttonStyle(.plain)
+                .transition(.move(edge: .trailing).combined(with: .opacity))
             }
         }
     }
@@ -566,5 +602,95 @@ struct LiveTripView: View {
         if index > 0, let lead = cars.first?.driver, let a = session.progress(of: session.carFix(lead)?.coordinate ?? f.coordinate),
            let b = session.progress(of: f.coordinate) { parts.append(Geo.distanceLabel(max(0, a - b)) + " " + String(localized: "BEHIND")) }
         return parts.joined(separator: " · ")
+    }
+}
+
+/// The map itself, split out so the pins' per-frame motion redraws only the map, not the panels.
+private struct LiveCrewMap: View {
+    let session: LiveSession
+    let motion: PinMotion
+    let puck: PuckFeed
+    @Binding var viewport: Viewport
+    let satellite: Bool
+    let routeVisible: Bool
+    let showsCarNumbers: Bool
+    @Binding var height: CGFloat
+    var onSelect: (UUID) -> Void
+
+    private var me: UUID? { session.myId }
+
+    var body: some View {
+        GeometryReader { geo in
+            Map(viewport: $viewport) {
+                Puck2D(bearing: .course).showsAccuracyRing(true)
+                // Convoy: no line at all, just where we're heading.
+                if session.mapMode == .convoy, let start = session.trailhead {
+                    MapViewAnnotation(coordinate: start) {
+                        MapPin(icon: "flag.fill", tint: NTColor.accent, size: 30)
+                    }
+                    .allowOverlap(true)
+                }
+                // Route mode only; drawn once, fades in.
+                if session.routeLine.count > 1 {
+                    GeoJSONSource(id: "live-planned").data(.geometry(.lineString(LineString(session.routeLine))))
+                    LineLayer(id: "live-planned-line", source: "live-planned")
+                        .lineColor(UIColor(NTColor.milk)).lineOpacity(routeVisible ? 0.6 : 0)
+                        .lineOpacityTransition(StyleTransition(duration: 0.9, delay: 0))
+                        .lineEmissiveStrength(1).lineWidth(4).lineCap(.round).lineJoin(.round)
+                }
+                if session.myTrack.count > 1 {
+                    GeoJSONSource(id: "live-mine").data(.geometry(.lineString(LineString(session.myTrack))))
+                    LineLayer(id: "live-mine-line", source: "live-mine")
+                        .lineColor(UIColor(NTColor.accent)).lineEmissiveStrength(1).lineWidth(6).lineCap(.round).lineJoin(.round)
+                }
+                ForEvery(session.plannedStops) { stop in
+                    MapViewAnnotation(coordinate: CLLocationCoordinate2D(latitude: stop.lat ?? 0, longitude: stop.lng ?? 0)) {
+                        MapPin(icon: stop.kind.icon, tint: NTColor.milk, size: 26)
+                    }
+                    .allowOverlap(true)
+                }
+                if let r = session.regroup, let lat = r.lat, let lng = r.lng {
+                    MapViewAnnotation(coordinate: CLLocationCoordinate2D(latitude: lat, longitude: lng)) {
+                        MapPin(icon: "scope", tint: NTColor.gold)
+                    }
+                }
+                // My own pin is the puck while this phone has GPS; everyone else glides.
+                ForEvery(Array(session.fixes.values).filter { $0.userId != me || session.myLocation == nil }) { fix in
+                    MapViewAnnotation(coordinate: motion.coordinate(of: fix.userId) ?? fix.coordinate) {
+                        Button { onSelect(fix.userId) } label: { pin(for: fix) }.buttonStyle(.plain)
+                    }
+                    .allowOverlap(true)
+                }
+            }
+            .locationDataModel(puck.model)
+            .mapStyle(NomadMap.style(satellite: satellite))
+            .ignoresSafeArea()
+            .onAppear { height = geo.size.height }
+            .onChange(of: geo.size.height) { _, h in height = h }
+        }
+        .ignoresSafeArea()
+    }
+
+    private func pin(for fix: LiveFix) -> some View {
+        let person = session.person[fix.userId]
+        let fresh = fix.freshness()
+        let color: Color = fresh == .live ? NTColor.sage : (fresh == .stale ? NTColor.gold : NTColor.milk(0.4))
+        // a stop is reported for the car (its driver): everyone riding in it shows stopped
+        let car = session.driver(of: fix.userId)
+        let stopped = session.alerts.contains { ($0.subject == car || $0.subject == fix.userId) && ($0.kind == "convoy_stopped" || $0.kind == "help") }
+        return VStack(spacing: 3) {
+            ZStack {
+                if let person { PersonAvatar(person: person, size: 38) } else { Circle().fill(NTColor.pineRaised).frame(width: 38, height: 38) }
+                Circle().stroke(stopped ? NTColor.hardBright : color, style: StrokeStyle(lineWidth: 3, dash: fresh == .live && !stopped ? [] : [4, 3]))
+                    .frame(width: 46, height: 46)
+                if showsCarNumbers, let n = session.carNumber(for: fix.userId) {
+                    Text("\(n)").font(NTFont.mono(10, .semibold)).foregroundStyle(Color(hex: 0x231007))
+                        .frame(width: 18, height: 18).background(Circle().fill(NTColor.accent)).offset(x: 18, y: -18)
+                }
+            }
+            if fresh != .live { Text(fix.ageLabel()).font(NTFont.mono(9, .semibold)).foregroundStyle(color) }
+            else if let p = person, fix.userId == me { Text("YOU").font(NTFont.mono(9, .semibold)).foregroundStyle(NTColor.milk) }
+            else if let p = person { Text(p.displayName.split(separator: " ").first.map { String($0).uppercased() } ?? "").font(NTFont.mono(9, .semibold)) }
+        }
     }
 }

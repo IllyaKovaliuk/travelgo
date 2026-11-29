@@ -67,6 +67,8 @@ final class LiveSession: NSObject {
     private(set) var isSharing = false
     private(set) var myLocation: CLLocation?
     var mode: AwarenessMode = .trail
+    /// The live map is on screen: GPS runs for the puck even when I'm not sharing (foreground only, nothing uploaded).
+    private(set) var isViewingMap = false
     /// Trips the consent sheet was already offered for in this app session.
     var consentOffered: Set<UUID> = []
     /// Set by the track recorder; a "only while I record" share uploads only while this is true.
@@ -283,9 +285,20 @@ final class LiveSession: NSObject {
         await refresh()
     }
 
-    /// The share is over (stopped, expired, trip finished, left the trip): GPS off, nothing saved.
+    /// The live map appeared / went away. Never asks for permission by itself.
+    func setViewingMap(_ on: Bool) {
+        isViewingMap = on
+        if on {
+            guard [.authorizedWhenInUse, .authorizedAlways].contains(manager.authorizationStatus) else { return }
+            manager.startUpdatingLocation()
+        } else if !isSharing {
+            manager.stopUpdatingLocation()
+        }
+    }
+
+    /// The share is over (stopped, expired, trip finished, left the trip): background GPS off, nothing saved.
     private func endShareLocally() {
-        manager.stopUpdatingLocation()
+        if !isViewingMap { manager.stopUpdatingLocation() }
         manager.allowsBackgroundLocationUpdates = false
         isSharing = false
         share = nil
@@ -298,7 +311,7 @@ final class LiveSession: NSObject {
     private func applyRecordingGate() {
         guard let share else { return }
         if share.mode == "recording" && !isRecordingTrack {
-            manager.stopUpdatingLocation()
+            if !isViewingMap { manager.stopUpdatingLocation() }
         } else {
             beginLocationUpdates()
         }
@@ -481,7 +494,8 @@ final class LiveSession: NSObject {
     private func evaluateRules() async {
         guard let e = expedition, let me = myId, e.status == .active, isParticipant else { return }
         let myFix = fixes[me]
-        let myCoord = myLocation?.coordinate ?? myFix?.coordinate
+        // Only a sharer's position goes into alerts: the map's own GPS (puck while viewing) stays on the phone.
+        let myCoord = isSharing ? (myLocation?.coordinate ?? myFix?.coordinate) : nil
 
         // battery (a little hysteresis so 19 % ↔ 20 % doesn't flap)
         let low = rule(.lowBattery)
@@ -601,7 +615,7 @@ final class LiveSession: NSObject {
     /// Road mode: below 5 km/h for the rule's minutes → one convoy "stopped" event for the car.
     /// Only the driver's phone reports, so a car with three phones is still one stop.
     private func detectStop(_ loc: CLLocation) {
-        guard mapMode == .convoy, let e = expedition, amDriving else { return }
+        guard mapMode == .convoy, isSharing, let e = expedition, amDriving else { return }
         let slow = loc.speed >= 0 && loc.speed < 1.4
         if !slow {
             if stoppedSince != nil, stopPosted {
