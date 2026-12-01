@@ -40,13 +40,52 @@ struct DrawRouteView: View {
     @State private var pendingPhotoUrl: String?
     private let drawSessionId = UUID().uuidString
 
-    private var distanceKM: Double { TrackMath.distanceKM(points) }
+    /// Each leg between two taps follows real roads / trails (Mapbox Directions) unless
+    /// turned off for genuinely off-trail ground. Keyed by the leg and the router.
+    @State private var snapToPaths = true
+    @State private var legs: [String: [CLLocationCoordinate2D]] = [:]
+    @State private var routingLegs = 0
+
+    private var profile: RoadSnapper.Profile? { snapToPaths ? RoadSnapper.Profile(transport: transport) : nil }
+
+    private func legKey(_ a: CLLocationCoordinate2D, _ b: CLLocationCoordinate2D, _ p: RoadSnapper.Profile) -> String {
+        String(format: "%.6f,%.6f>%.6f,%.6f|%@", a.latitude, a.longitude, b.latitude, b.longitude, p.rawValue)
+    }
+
+    /// The line as it will be saved: routed legs where they're ready, straight otherwise.
+    private var path: [CLLocationCoordinate2D] {
+        guard points.count > 1 else { return points }
+        guard let profile else { return points }
+        var out: [CLLocationCoordinate2D] = [points[0]]
+        for (a, b) in zip(points, points.dropFirst()) {
+            let leg = legs[legKey(a, b, profile)] ?? [a, b]
+            out += leg.dropFirst()
+        }
+        return out
+    }
+
+    private func routeMissingLegs() {
+        guard let profile, points.count > 1 else { return }
+        for (a, b) in zip(points, points.dropFirst()) {
+            let key = legKey(a, b, profile)
+            guard legs[key] == nil else { continue }
+            legs[key] = [a, b]   // straight until the router answers
+            routingLegs += 1
+            Task {
+                let line = (try? await RoadSnapper.shared.route(through: [a, b], profile: profile, keepOffTrail: true))?.line
+                if let line, line.count > 1 { withAnimation(.easeInOut(duration: 0.25)) { legs[key] = line } }
+                routingLegs -= 1
+            }
+        }
+    }
+
+    private var distanceKM: Double { TrackMath.distanceKM(path) }
 
     var body: some View {
         ZStack(alignment: .top) {
             Map(viewport: $viewport) {
                 if points.count > 1 {
-                    GeoJSONSource(id: "draw-track").data(.geometry(.lineString(LineString(points))))
+                    GeoJSONSource(id: "draw-track").data(.geometry(.lineString(LineString(path))))
                     LineLayer(id: "draw-track-line", source: "draw-track")
                         .lineColor(UIColor(NTColor.accent))
                         .lineEmissiveStrength(1)
@@ -80,6 +119,7 @@ struct DrawRouteView: View {
                 } else {
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
                     withAnimation(NTMotion.spring) { points.append(context.coordinate) }
+                    routeMissingLegs()
                 }
             }
             .ignoresSafeArea()
@@ -173,6 +213,23 @@ struct DrawRouteView: View {
             }
 
             TransportPicker(selection: $transport)
+                .onChange(of: transport) { _, _ in routeMissingLegs() }
+
+            if RoadSnapper.Profile(transport: transport) != nil {
+                Toggle(isOn: $snapToPaths) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        HStack(spacing: 6) {
+                            Text("Follow roads & trails").font(NTFont.body(14.5, .semibold))
+                            if routingLegs > 0 { ProgressView().controlSize(.mini).tint(NTColor.milk) }
+                        }
+                        Text(snapToPaths ? "Each leg follows the real road or path between your taps."
+                                         : "Straight lines — only for open ground with no path.")
+                            .font(NTFont.body(12)).foregroundStyle(NTColor.milk(0.55))
+                    }
+                }
+                .tint(NTColor.sage)
+                .onChange(of: snapToPaths) { _, _ in routeMissingLegs() }
+            }
 
             if let photoUploadError {
                 HStack(spacing: 8) {
@@ -288,7 +345,7 @@ struct DrawRouteView: View {
     }
 
     private func finish() {
-        let trackPoints = points.map { TrackPoint(lat: $0.latitude, lng: $0.longitude) }
+        let trackPoints = path.map { TrackPoint(lat: $0.latitude, lng: $0.longitude) }
         onFinish(RecordResult(distanceKM: distanceKM, ascentM: 0, highPointM: 0, points: trackPoints, pois: [], photos: photos, transport: transport))
     }
 }

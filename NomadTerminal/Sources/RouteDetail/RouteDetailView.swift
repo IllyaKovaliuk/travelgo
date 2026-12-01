@@ -63,7 +63,7 @@ struct RouteDetailView: View {
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 0) {
                     RouteMapHeader(
-                        segments: detail.segments, trackPoints: detail.trackPoints, pois: detail.pois,
+                        segments: detail.segments, trackPoints: detail.trackPoints, transport: route.transport, pois: detail.pois,
                         cachedSnapshot: cachedSnapshot, viewport: $mapViewport, onBack: { dismiss() },
                         onOpenFullMap: { showFullMap = true }
                     )

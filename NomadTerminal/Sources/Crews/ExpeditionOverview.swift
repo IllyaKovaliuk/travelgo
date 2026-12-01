@@ -218,7 +218,9 @@ struct ExpeditionOverview: View {
         for item in itinerary.routes.prefix(8) {
             if let existing = lines[item.routeId] { out[item.routeId] = existing; continue }
             guard let dto = try? await RouteRepository.shared.fetchRouteDTO(id: item.routeId.uuidString) else { continue }
-            let pts = dto.toRoute().detail.trackPoints.map(\.coordinate)
+            let route = dto.toRoute()
+            // Drawn / thin routes follow the real roads and trails on the thumbnail too.
+            let pts = await RoadSnapper.shared.geometry(for: route.detail.trackPoints.map(\.coordinate), transport: route.transport)
             let step = max(1, pts.count / 300)
             out[item.routeId] = stride(from: 0, to: pts.count, by: step).map { pts[$0] } + (pts.last.map { [$0] } ?? [])
         }

@@ -44,7 +44,10 @@ struct MapSegmentStretch: Identifiable {
     let transport: Transport?
     let distanceKM: Double
 
-    static func compute(trackPoints: [TrackPoint], segments: [RouteDetailInfo.Segment]) -> [MapSegmentStretch] {
+    /// `smooth`: Catmull-Rom only rounds a dense recorded line; a routed (road-snapped)
+    /// line already has its real corners, and smoothing a sparse one invents curves
+    /// through buildings — both are drawn as they are.
+    static func compute(trackPoints: [TrackPoint], segments: [RouteDetailInfo.Segment], smooth: Bool? = nil) -> [MapSegmentStretch] {
         guard trackPoints.count > 1, !segments.isEmpty else { return [] }
         let coords = trackPoints.map(\.coordinate)
         let totalKM = segments.reduce(0) { $0 + $1.distanceKM }
@@ -63,6 +66,7 @@ struct MapSegmentStretch: Identifiable {
         // an honest "split evenly since nobody said otherwise" fallback,
         // not a silent failure.
         let useEqualSplit = totalKM <= 0
+        let isDense = zip(coords, coords.dropFirst()).allSatisfy { Geo.distance($0.0, $0.1) < 120 }
 
         let lastIndex = coords.count - 1
         var stretches: [MapSegmentStretch] = []
@@ -85,7 +89,7 @@ struct MapSegmentStretch: Identifiable {
             guard clampedEnd > startIdx else { continue }
             let rawSlice = Array(coords[startIdx...clampedEnd])
             let simplified = MapSegmentStretch.simplified(rawSlice)
-            let smoothed = MapSegmentStretch.smoothed(simplified)
+            let smoothed = (smooth ?? isDense) ? MapSegmentStretch.smoothed(simplified) : simplified
             stretches.append(MapSegmentStretch(
                 id: "\(i)", coordinates: smoothed, tint: seg.tint, icon: seg.icon, label: seg.name,
                 midpoint: smoothed[smoothed.count / 2], transport: seg.transport, distanceKM: seg.distanceKM

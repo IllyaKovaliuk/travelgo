@@ -49,6 +49,9 @@ struct RouteFullMapView: View {
     /// and a computed property would silently redo the full Douglas-Peucker
     /// + Catmull-Rom pipeline every single one of those, on every render.
     @State private var segmentStretches: [MapSegmentStretch]
+    /// Road / trail-snapped line when the recorded one is too sparse to draw honestly.
+    @State private var snapped: [TrackPoint]?
+    private var line: [TrackPoint] { snapped ?? trackPoints }
 
     init(route: Route, onClose: @escaping () -> Void, focusStretchID: MapSegmentStretch.ID? = nil) {
         self.route = route
@@ -94,9 +97,9 @@ struct RouteFullMapView: View {
                     // drawn by MeteoMapContent below
                 } else if !segmentStretches.isEmpty {
                     RouteSegmentMapContent(stretches: segmentStretches, flowStep: flowStep)
-                } else if trackPoints.count > 1 {
+                } else if line.count > 1 {
                     let sourceId = "route-plain-full"
-                    GeoJSONSource(id: sourceId).data(.geometry(.lineString(LineString(trackPoints.map(\.coordinate)))))
+                    GeoJSONSource(id: sourceId).data(.geometry(.lineString(LineString(line.map(\.coordinate)))))
                     LineLayer(id: "\(sourceId)-line", source: sourceId)
                         .lineColor(UIColor(NTColor.accent))
                         .lineEmissiveStrength(1)  // Standard style's lighting would otherwise darken the line at dusk/night
@@ -180,6 +183,11 @@ struct RouteFullMapView: View {
                 }
             }
             .task { await hazardStore.loadAlongRoute(trackPoints) }
+            .task {
+                guard let s = await RouteGeometry.snapped(trackPoints, transport: route.transport) else { return }
+                snapped = s
+                segmentStretches = MapSegmentStretch.compute(trackPoints: s, segments: route.detail.segments, smooth: false)
+            }
             .task(id: meteo != nil) {
                 // Radar loop: step frames while Meteo-Terminal is open.
                 while meteo != nil && SubscriptionManager.shared.isPro && !Task.isCancelled {

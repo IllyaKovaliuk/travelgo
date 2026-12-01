@@ -25,6 +25,8 @@ import CoreLocation
 struct RouteMapHeader: View {
     let segments: [RouteDetailInfo.Segment]
     var trackPoints: [TrackPoint] = []
+    /// The route's way of travel — decides whether a sparse line is routed along roads or trails.
+    var transport: Transport? = nil
     var pois: [RouteDetailInfo.POI] = []
     /// A pre-rendered snapshot from `OfflineRouteStore` — shown instead of a
     /// live `Map` when present, since a live map still needs network for
@@ -126,8 +128,12 @@ struct RouteMapHeader: View {
     /// real point counts — correctness here matters more than the redundant
     /// recompute across the couple of places this gets read per render.
     private var segmentStretches: [MapSegmentStretch] {
-        MapSegmentStretch.compute(trackPoints: trackPoints, segments: segments)
+        MapSegmentStretch.compute(trackPoints: line, segments: segments, smooth: snapped == nil ? nil : false)
     }
+
+    /// Road / trail-snapped line when the recorded one is too sparse to draw honestly.
+    @State private var snapped: [TrackPoint]?
+    private var line: [TrackPoint] { snapped ?? trackPoints }
 
     private var fullRouteTarget: Viewport {
         .fitting(trackPoints.map(\.coordinate), padding: EdgeInsets(top: 40, leading: 40, bottom: 40, trailing: 40))
@@ -137,9 +143,9 @@ struct RouteMapHeader: View {
         Map(viewport: $viewport) {
             if !segmentStretches.isEmpty {
                 RouteSegmentMapContent(stretches: segmentStretches, flowStep: flowStep)
-            } else if trackPoints.count > 1 {
+            } else if line.count > 1 {
                 let sourceId = "route-plain"
-                GeoJSONSource(id: sourceId).data(.geometry(.lineString(LineString(trackPoints.map(\.coordinate)))))
+                GeoJSONSource(id: sourceId).data(.geometry(.lineString(LineString(line.map(\.coordinate)))))
                 LineLayer(id: "\(sourceId)-line", source: sourceId)
                     .lineColor(UIColor(NTColor.accent))
                     .lineEmissiveStrength(1)  // Standard style's lighting would otherwise darken the line at dusk/night
@@ -174,6 +180,10 @@ struct RouteMapHeader: View {
             }
         }
         .mapStyle(NomadMap.style(satellite: false))
+        .task(id: trackPoints) {
+            guard let transport else { return }
+            snapped = await RouteGeometry.snapped(trackPoints, transport: transport)
+        }
         .allowsHitTesting(false) // header preview only — not for interactive panning inside a ScrollView
         .task {
             // Flyover on first appearance, not a hard cut — starts from

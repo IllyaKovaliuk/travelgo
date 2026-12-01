@@ -48,6 +48,7 @@ struct LiveTripView: View {
     @State private var switchingMode = false
     /// "Route started" toast after convoy → route.
     @State private var showRouteStarted = false
+    @State private var showTurns = false
 
     private var me: UUID? { session.myId }
     private var isRoad: Bool { session.mode == .road }
@@ -145,6 +146,10 @@ struct LiveTripView: View {
         .sheet(item: $statusAlert) { alert in
             ConvoyStatusSheet(expedition: expedition, alert: alert, session: session) { statusAlert = nil }
                 .presentationDetents([.large]).presentationCornerRadius(32)
+        }
+        .sheet(isPresented: $showTurns) {
+            DriveTurnsSheet(session: session, onNavigate: { showTurns = false; navigateToStart() })
+                .presentationDetents([.medium, .large]).presentationCornerRadius(32)
         }
         .sheet(item: Binding(get: { session.justFinished }, set: { session.justFinished = $0 })) { finished in
             RouteCompleteSheet(finished: finished) { session.justFinished = nil }
@@ -703,6 +708,36 @@ struct LiveTripView: View {
                     }
                 }
             }
+            if !here, let turn = session.nextTurn {
+                HStack(spacing: 12) {
+                    Image(systemName: TurnIcon.symbol(turn.maneuver, turn.modifier)).font(.system(size: 18, weight: .bold))
+                        .foregroundStyle(NTColor.water).frame(width: 38, height: 38)
+                        .background(NTColor.water.opacity(0.15), in: RoundedRectangle(cornerRadius: 11, style: .continuous))
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(Geo.distanceLabel(turn.distance)).font(NTFont.mono(11, .semibold)).foregroundStyle(NTColor.water)
+                        Text(turn.instruction).font(NTFont.body(14, .semibold)).lineLimit(2)
+                    }
+                    Spacer(minLength: 0)
+                }
+            }
+            if !here, session.trailhead != nil {
+                HStack(spacing: 10) {
+                    if session.driveRoute != nil {
+                        Button { showTurns = true } label: {
+                            Label("Turns", systemImage: "list.bullet").font(NTFont.body(14, .semibold))
+                                .frame(maxWidth: .infinity).frame(height: 42)
+                                .overlay(Capsule().stroke(NTColor.pineLine, lineWidth: 1))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    Button { navigateToStart() } label: {
+                        Label("Navigate", systemImage: "arrow.triangle.turn.up.right.diamond.fill").font(NTFont.body(14, .semibold))
+                            .foregroundStyle(NTColor.pine).frame(maxWidth: .infinity).frame(height: 42)
+                            .background(Capsule().fill(NTColor.milk))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
             if here && canManage {
                 Button { Task { await startRouteNow() } } label: {
                     Label(switchingMode ? "Starting…" : "Start route", systemImage: "play.fill")
@@ -727,6 +762,14 @@ struct LiveTripView: View {
         .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(NTColor.pineElevated))
         .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).stroke(here ? NTColor.accent.opacity(0.7) : .clear, lineWidth: 1.5))
         .animation(.spring(duration: 0.4), value: here)
+    }
+
+    /// Voice turn-by-turn in Apple Maps, by road, to the start of the route.
+    private func navigateToStart() {
+        guard let start = session.trailhead else { return }
+        let item = MKMapItem(placemark: MKPlacemark(coordinate: start))
+        item.name = session.routeTitle.isEmpty ? String(localized: "Start of the route") : session.routeTitle
+        item.openInMaps(launchOptions: [MKLaunchOptionsDirectionsModeKey: MKLaunchOptionsDirectionsModeDriving])
     }
 
     private func startRouteNow() async {
@@ -837,8 +880,18 @@ private struct LiveCrewMap: View {
                         .lineOpacityTransition(StyleTransition(duration: 0.9, delay: 0))
                         .lineEmissiveStrength(1).lineWidth(4).lineCap(.round).lineJoin(.round)
                 }
-                // Route mode: where everyone has walked since the start (convoy draws no lines).
-                ForEvery(session.trails.filter { $0.value.count > 1 }.map { TrailLine(id: $0.key, coords: $0.value) }) { t in
+                // Convoy: the road way to the start, turn by turn — never a straight line.
+                if session.driveLine.count > 1 {
+                    GeoJSONSource(id: "drive-to-start").data(.geometry(.lineString(LineString(session.driveLine))))
+                    LineLayer(id: "drive-to-start-casing", source: "drive-to-start")
+                        .lineColor(UIColor(NTColor.pine)).lineWidth(9).lineOpacity(0.55)
+                        .lineCap(.round).lineJoin(.round).lineEmissiveStrength(1)
+                    LineLayer(id: "drive-to-start-line", source: "drive-to-start")
+                        .lineColor(UIColor(NTColor.water)).lineWidth(5)
+                        .lineCap(.round).lineJoin(.round).lineEmissiveStrength(1)
+                }
+                // Route mode: where everyone has walked since the start (road trails are road-matched).
+                ForEvery(session.trails.keys.map { TrailLine(id: $0, coords: session.displayTrail($0)) }.filter { $0.coords.count > 1 }) { t in
                     GeoJSONSource(id: "trail-\(t.id)").data(.geometry(.lineString(LineString(t.coords))))
                     LineLayer(id: "trail-line-\(t.id)", source: "trail-\(t.id)")
                         .lineColor(UIColor(session.person[t.id]?.tint ?? NTColor.sage)).lineOpacity(0.75)
@@ -1073,5 +1126,71 @@ private struct RouteCompleteSheet: View {
             .background(NTColor.pineRaised, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         }
         .buttonStyle(.plain)
+    }
+}
+
+/// SF Symbol for a Mapbox manoeuvre.
+enum TurnIcon {
+    static func symbol(_ maneuver: String, _ modifier: String?) -> String {
+        switch maneuver {
+        case "arrive": return "flag.checkered"
+        case "roundabout", "rotary", "roundabout turn", "exit roundabout", "exit rotary": return "arrow.triangle.turn.up.right.circle"
+        case "merge": return "arrow.merge"
+        case "fork", "off ramp", "on ramp":
+            return modifier?.contains("left") == true ? "arrow.up.left" : "arrow.up.right"
+        default: break
+        }
+        switch modifier {
+        case "left", "sharp left": return "arrow.turn.up.left"
+        case "right", "sharp right": return "arrow.turn.up.right"
+        case "slight left": return "arrow.up.left"
+        case "slight right": return "arrow.up.right"
+        case "uturn": return "arrow.uturn.down"
+        default: return "arrow.up"
+        }
+    }
+}
+
+/// Every turn on the road to the start of the route.
+private struct DriveTurnsSheet: View {
+    let session: LiveSession
+    var onNavigate: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("To the start").font(NTFont.heading(24, .extraBold)).tracking(-0.5)
+                Spacer()
+                if let r = session.driveRoute {
+                    Text("\(Geo.distanceLabel(r.distance)) · \(Self.duration(r.duration))")
+                        .font(NTFont.mono(11, .semibold)).foregroundStyle(NTColor.water)
+                }
+            }
+            ScrollView(showsIndicators: false) {
+                VStack(spacing: 0) {
+                    ForEach(Array((session.driveRoute?.steps ?? []).enumerated()), id: \.offset) { i, step in
+                        if i > 0 { Rectangle().fill(NTColor.pineLine).frame(height: 1).padding(.leading, 52) }
+                        HStack(spacing: 14) {
+                            Image(systemName: TurnIcon.symbol(step.maneuver, step.modifier)).font(.system(size: 16, weight: .bold))
+                                .foregroundStyle(NTColor.water).frame(width: 38)
+                            Text(step.instruction).font(NTFont.body(14.5, .medium)).frame(maxWidth: .infinity, alignment: .leading)
+                            if step.distance > 0 {
+                                Text(Geo.distanceLabel(step.distance)).font(NTFont.mono(10.5, .medium)).foregroundStyle(NTColor.milk(0.55))
+                            }
+                        }
+                        .padding(.vertical, 11)
+                    }
+                }
+            }
+            NTAccentButton(title: "Navigate in Maps", icon: "arrow.triangle.turn.up.right.diamond.fill", action: onNavigate)
+        }
+        .padding(.horizontal, 20).padding(.top, 22).padding(.bottom, 8)
+        .background(NTColor.pineElevated.ignoresSafeArea())
+        .foregroundStyle(NTColor.milk)
+    }
+
+    private static func duration(_ s: Double) -> String {
+        let m = Int(s / 60)
+        return m >= 60 ? "\(m / 60) H \(m % 60) MIN" : "\(m) MIN"
     }
 }

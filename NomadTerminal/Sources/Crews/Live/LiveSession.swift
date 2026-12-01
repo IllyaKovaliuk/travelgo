@@ -74,6 +74,88 @@ final class LiveSession: NSObject {
     /// Trips I was already told "you're at the start" for.
     private var arrivalNotified: Set<UUID> = []
 
+    // MARK: Driving to the start (convoy)
+
+    /// The road route from me to the trailhead, with its turns. Convoy only — it's how the
+    /// convoy gets there, not the route; it's never a straight line.
+    private(set) var driveRoute: RoadSnapper.Directions?
+    private var driveStepAlong: [Double] = []
+    private var driveOrigin: CLLocationCoordinate2D?
+    private var driveFetchedAt = Date.distantPast
+    private var driveFetching = false
+
+    var driveLine: [CLLocationCoordinate2D] { mapMode == .convoy ? (driveRoute?.line ?? []) : [] }
+
+    struct NextTurn: Hashable {
+        let instruction: String
+        let distance: CLLocationDistance
+        let maneuver: String
+        let modifier: String?
+    }
+
+    /// The next manoeuvre ahead of me on the road route, and how far it is.
+    var nextTurn: NextTurn? {
+        guard mapMode == .convoy, let r = driveRoute, let here = myCoordinate,
+              let me = Geo.project(here, onto: r.line), me.off < 300 else { return nil }
+        for (i, along) in driveStepAlong.enumerated() where along > me.along + 15 && i < r.steps.count {
+            let s = r.steps[i]
+            guard s.maneuver != "depart" else { continue }
+            return NextTurn(instruction: s.instruction, distance: along - me.along, maneuver: s.maneuver, modifier: s.modifier)
+        }
+        return nil
+    }
+
+    /// Re-routes when there's no route yet, I've left it (> 300 m off) or moved far from where
+    /// it was asked; at most once a minute.
+    private func refreshDriveRoute() {
+        guard mapMode == .convoy, !driveFetching, let start = trailhead, let here = myCoordinate,
+              Geo.distance(here, start) > Self.trailheadRadius else { return }
+        let off = driveRoute.flatMap { Geo.project(here, onto: $0.line)?.off } ?? .infinity
+        let moved = driveOrigin.map { Geo.distance($0, here) } ?? .infinity
+        guard driveRoute == nil || off > 300 || moved > 25_000 else { return }
+        guard Date().timeIntervalSince(driveFetchedAt) > 60 else { return }
+        driveFetching = true; driveFetchedAt = Date()
+        Task {
+            defer { driveFetching = false }
+            guard let r = try? await RoadSnapper.shared.route(through: [here, start], profile: .driving) else { return }
+            driveRoute = r
+            driveOrigin = here
+            driveStepAlong = r.steps.map { Geo.project($0.coordinate, onto: r.line)?.along ?? 0 }
+        }
+    }
+
+    // MARK: Road-matched trails
+
+    /// Others' breadcrumbs on the road are fixes ~10 s apart — straight joins would cut through
+    /// blocks. Every dozen new points the fresh stretch is snapped to the roads (Map Matching).
+    private var trailChunks: [UUID: [[CLLocationCoordinate2D]]] = [:]
+    private var trailMatchedUpTo: [UUID: Int] = [:]
+    private var trailMatching: Set<UUID> = []
+
+    /// What to draw for someone's trail: matched stretches, then the raw tail.
+    func displayTrail(_ id: UUID) -> [CLLocationCoordinate2D] {
+        let raw = trails[id] ?? []
+        let upTo = min(trailMatchedUpTo[id] ?? 0, raw.count)
+        let matched = (trailChunks[id] ?? []).flatMap { $0 }
+        return matched + (upTo > 0 ? Array(raw[(upTo - 1)...]) : raw)
+    }
+
+    private func matchTrailIfNeeded(_ id: UUID) {
+        guard mode == .road, !trailMatching.contains(id), let raw = trails[id] else { return }
+        let from = max((trailMatchedUpTo[id] ?? 0) - 1, 0)
+        guard raw.count - from >= 12 else { return }
+        let chunk = Array(raw[from..<min(raw.count, from + 100)])
+        let end = from + chunk.count
+        trailMatching.insert(id)
+        Task {
+            defer { trailMatching.remove(id) }
+            let line = (try? await RoadSnapper.shared.match(chunk, profile: .driving)) ?? chunk
+            guard trails[id]?.count ?? 0 >= end else { return }   // trimmed meanwhile
+            trailChunks[id, default: []].append(trailChunks[id]?.isEmpty == false ? Array(line.dropFirst()) : line)
+            trailMatchedUpTo[id] = end
+        }
+    }
+
     // MARK: Finishing a route
 
     /// One of today's routes, with points every ~50 m to measure how much of it I've covered.
@@ -249,8 +331,12 @@ final class LiveSession: NSObject {
         guard mapMode == .route, f.userId != myId, f.freshness() == .live else { return }
         var t = trails[f.userId] ?? []
         if t.last.map({ Geo.distance($0, f.coordinate) > 15 }) ?? true { t.append(f.coordinate) }
-        if t.count > 1_500 { t.removeFirst(300) }
+        if t.count > 1_500 {
+            t.removeFirst(300)
+            trailChunks[f.userId] = nil; trailMatchedUpTo[f.userId] = nil
+        }
         trails[f.userId] = t
+        matchTrailIfNeeded(f.userId)
     }
 
     private var trackKey: String? { expedition.map { "io.nomadterminal.liveTrack.\($0.id.uuidString)" } }
@@ -429,6 +515,7 @@ final class LiveSession: NSObject {
         stuck = StuckDetector(); withdrawStuckQuestion()
         profile = []; profileHighM = 0; profileAscentM = 0; routeTitle = ""; plannedStops = []
         trails = [:]; plannedLength = 0
+        trailChunks = [:]; trailMatchedUpTo = [:]; driveRoute = nil; driveOrigin = nil; driveFetchedAt = .distantPast
         plannedRoutes = []; coverage = [:]; covered = [:]; finishedRoutes = []; justFinished = nil; finishAttemptAt = [:]
     }
 
@@ -481,8 +568,10 @@ final class LiveSession: NSObject {
         var routes: [PlannedRoute] = []
         for (n, item) in (today.isEmpty ? sorted : today).prefix(4).enumerated() {
             if let dto = try? await RouteRepository.shared.fetchRouteDTO(id: item.routeId.uuidString) {
-                let detail = dto.toRoute().detail
-                let own = detail.trackPoints.map(\.coordinate)
+                let route = dto.toRoute()
+                let detail = route.detail
+                // Drawn / thin routes follow the real roads and trails, never straight cuts.
+                let own = await RoadSnapper.shared.geometry(for: detail.trackPoints.map(\.coordinate), transport: route.transport)
                 line += own
                 if own.count > 1 {
                     routes.append(PlannedRoute(routeId: item.routeId, title: item.title.replacingOccurrences(of: "\n", with: " "),
@@ -698,6 +787,7 @@ final class LiveSession: NSObject {
         if let until = share?.until, until < Date() { await stopSharing() }
         await evaluateRules()
         checkStuck()
+        refreshDriveRoute()
         await flushPendingFix()
     }
 
@@ -875,6 +965,7 @@ final class LiveSession: NSObject {
         }
         if mapMode == .route { checkFinish(at: loc.coordinate) }
         checkArrival()
+        refreshDriveRoute()
         detectStop(loc)
         checkStuck()
         guard LivePublishPolicy.shouldPublish(loc, lastAt: lastUpload, lastCoord: lastUploadedCoord,
@@ -926,6 +1017,7 @@ final class LiveSession: NSObject {
             // The walk starts here: fresh lines for everyone.
             myTrack = []; trails = [:]; saveTrack()
             covered = [:]; coverage = [:]
+            trailChunks = [:]; trailMatchedUpTo = [:]; driveRoute = nil
             if !switchedHere { routeStartedElsewhere() }
         }
         switchedHere = false
