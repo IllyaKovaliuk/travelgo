@@ -328,6 +328,28 @@
         }
       }
     },
+    "%@ · +%lld NomadPoints" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · +%2$lld NomadPoints"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · +%lld NomadPoints"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · +%lld NomadPoints"
+          }
+        }
+      }
+    },
     "%@ · by %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3576,6 +3598,22 @@
         }
       }
     },
+    "Add your photos" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añade tus fotos"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Додай свої фото"
+          }
+        }
+      }
+    },
     "Added a cover photo" : {
       "localizations" : {
         "es" : {
@@ -3636,6 +3674,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Додано спорядження / вимогу"
+          }
+        }
+      }
+    },
+    "Added to your profile and the leaderboard." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añadido a tu perfil y a la clasificación."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Додано до твого профілю та лідерборду."
           }
         }
       }
@@ -4711,6 +4765,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Стань першим, хто залишить відгук про цей маршрут."
+          }
+        }
+      }
+    },
+    "Be the first — finish or publish a route to appear here." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sé el primero: termina o publica una ruta para aparecer aquí."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Будь першим: пройди чи опублікуй маршрут, щоб зʼявитися тут."
           }
         }
       }
@@ -9076,6 +9146,22 @@
         }
       }
     },
+    "Finished a route" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminó una ruta"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пройшов маршрут"
+          }
+        }
+      }
+    },
     "FINISHED" : {
       "localizations" : {
         "es" : {
@@ -10765,6 +10851,22 @@
         }
       }
     },
+    "How it went, what's changed on the way." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cómo fue y qué ha cambiado en el camino."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Як усе пройшло, що змінилося на маршруті."
+          }
+        }
+      }
+    },
     "How you earn them" : {
       "localizations" : {
         "es" : {
@@ -11926,6 +12028,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Виходьте %1$@ – %2$@, завершите до %3$@"
+          }
+        }
+      }
+    },
+    "Leave a note for the author" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deja una nota al autor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Залиш відгук автору"
           }
         }
       }
@@ -19447,6 +19565,22 @@
         }
       }
     },
+    "Route complete" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruta completada"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Маршрут пройдено"
+          }
+        }
+      }
+    },
     "ROUTE" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -19466,6 +19600,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "МАРШРУТ"
+          }
+        }
+      }
+    },
+    "ROUTE COMPLETE" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RUTA COMPLETADA"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "МАРШРУТ ПРОЙДЕНО"
           }
         }
       }
@@ -23012,6 +23162,22 @@
         }
       }
     },
+    "TIME" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TIEMPO"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ЧАС"
+          }
+        }
+      }
+    },
     "Their routes, comments and photos will be hidden from you everywhere in Nomad. You can unblock them any time in Settings." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -23093,6 +23259,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вони стануть власником. Ви лишитесь у команді організатором."
+          }
+        }
+      }
+    },
+    "They show up on the route for the next people." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aparecen en la ruta para los siguientes."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вони зʼявляться на маршруті для наступних мандрівників."
           }
         }
       }
@@ -23392,6 +23574,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Цей маршрут недоступний"
+          }
+        }
+      }
+    },
+    "This route was already credited on this trip." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta ruta ya se acreditó en este viaje."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Цей маршрут уже зараховано в цій поїздці."
           }
         }
       }

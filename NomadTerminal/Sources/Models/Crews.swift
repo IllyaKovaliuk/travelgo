@@ -124,6 +124,8 @@ struct Expedition: Identifiable, Hashable {
     var startMode: String? = nil
     /// What the live map shows right now; the organizer switches it.
     var mapMode: MapMode = .convoy
+    /// When the map mode last changed — for a running route, when it started.
+    var mapModeChangedAt: Date? = nil
 }
 
 /// Live map mode of a trip. In convoy mode the group is still getting to the start:

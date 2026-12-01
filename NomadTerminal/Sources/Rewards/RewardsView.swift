@@ -228,6 +228,7 @@ struct RewardsView: View {
     private func label(for reason: String) -> String {
         switch reason {
         case "route_published": return "Route published"
+        case "route_completed": return "Route finished"
         case "segment_added": return "Segment added"
         case "requirement_added": return "Gear/requirement added"
         case "poi_added": return "Pin dropped"

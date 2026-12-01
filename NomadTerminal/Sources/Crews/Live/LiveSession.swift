@@ -74,6 +74,106 @@ final class LiveSession: NSObject {
     /// Trips I was already told "you're at the start" for.
     private var arrivalNotified: Set<UUID> = []
 
+    // MARK: Finishing a route
+
+    /// One of today's routes, with points every ~50 m to measure how much of it I've covered.
+    struct PlannedRoute {
+        let routeId: UUID
+        let title: String
+        let distanceKm: Double
+        let line: [CLLocationCoordinate2D]
+        let samples: [CLLocationCoordinate2D]
+        init(routeId: UUID, title: String, distanceKm: Double, line: [CLLocationCoordinate2D]) {
+            self.routeId = routeId; self.title = title; self.distanceKm = distanceKm; self.line = line
+            self.samples = Geo.resample(line, every: 50)
+        }
+    }
+
+    /// Shown once, when a route is credited.
+    struct Finished: Identifiable, Hashable {
+        let routeId: UUID
+        let title: String
+        let points: Int
+        let distanceKm: Double
+        let duration: TimeInterval?
+        var id: UUID { routeId }
+    }
+
+    /// A route counts as finished when this much of it was covered and I'm at its end.
+    static let finishCoverage = 0.8
+    static let finishRadius: CLLocationDistance = 250
+
+    private(set) var plannedRoutes: [PlannedRoute] = []
+    /// Fraction of each route covered by my track.
+    private(set) var coverage: [UUID: Double] = [:]
+    private var covered: [UUID: Set<Int>] = [:]
+    /// Routes already credited on this trip (kept on the phone so it never asks twice).
+    private(set) var finishedRoutes: Set<UUID> = []
+    /// The latest credit, for the "Route complete" sheet.
+    var justFinished: Finished?
+    private var finishAttemptAt: [UUID: Date] = [:]
+
+    /// How close my track has to pass to a route point to count it as walked.
+    private var coverRadius: CLLocationDistance { mode == .road ? 150 : 80 }
+
+    private var doneKey: String? { expedition.map { "io.nomadterminal.liveDone.\($0.id.uuidString)" } }
+
+    private func rebuildCoverage() {
+        covered = [:]; coverage = [:]
+        if let key = doneKey, let ids = UserDefaults.standard.stringArray(forKey: key) {
+            finishedRoutes = Set(ids.compactMap(UUID.init(uuidString:)))
+        }
+        for c in myTrack { cover(c) }
+    }
+
+    /// Marks the route points near this track point as walked.
+    private func cover(_ c: CLLocationCoordinate2D) {
+        let r = coverRadius
+        for route in plannedRoutes where !finishedRoutes.contains(route.routeId) && !route.samples.isEmpty {
+            var set = covered[route.routeId] ?? []
+            for (i, p) in route.samples.enumerated() where !set.contains(i) && Geo.distance(p, c) <= r { set.insert(i) }
+            covered[route.routeId] = set
+            coverage[route.routeId] = Double(set.count) / Double(route.samples.count)
+        }
+    }
+
+    /// Covered enough of it and standing at its end → credit it (the server re-checks).
+    private func checkFinish(at c: CLLocationCoordinate2D) {
+        guard mapMode == .route, let e = expedition, isParticipant else { return }
+        for route in plannedRoutes where !finishedRoutes.contains(route.routeId) {
+            guard (coverage[route.routeId] ?? 0) >= Self.finishCoverage, let end = route.line.last,
+                  Geo.distance(c, end) <= Self.finishRadius else { continue }
+            // A refused attempt (too fast, a gap in the track) is retried at most every 2 minutes.
+            if let last = finishAttemptAt[route.routeId], Date().timeIntervalSince(last) < 120 { continue }
+            finishAttemptAt[route.routeId] = Date()
+            let walked = zip(myTrack, myTrack.dropFirst()).reduce(0) { $0 + Geo.distance($1.0, $1.1) } / 1000
+            let cov = coverage[route.routeId] ?? 0
+            Task {
+                guard let r = try? await RouteRepository.shared.completeRoute(
+                    expeditionId: e.id, routeId: route.routeId, walkedKm: walked, coverage: cov) else { return }
+                finishedRoutes.insert(route.routeId)
+                if let key = doneKey { UserDefaults.standard.set(finishedRoutes.map(\.uuidString), forKey: key) }
+                let started = expedition?.mapModeChangedAt
+                justFinished = Finished(routeId: route.routeId, title: route.title, points: r.already ? 0 : r.points,
+                                        distanceKm: r.distanceKm, duration: started.map { Date().timeIntervalSince($0) })
+                UINotificationFeedbackGenerator().notificationOccurred(.success)
+                RouteRepository.shared.logEvent("route_completed", metadata: ["route_id": route.routeId.uuidString, "expedition_id": e.id.uuidString])
+                notifyFinished(route.title, points: r.points)
+            }
+        }
+    }
+
+    private func notifyFinished(_ title: String, points: Int) {
+        guard UIApplication.shared.applicationState != .active || !isViewingMap else { return }
+        let content = UNMutableNotificationContent()
+        content.title = String(localized: "Route complete")
+        content.body = String(localized: "\(title) · +\(points) NomadPoints")
+        content.sound = .default
+        UNUserNotificationCenter.current().add(UNNotificationRequest(
+            identifier: "finished-\(title)", content: content,
+            trigger: UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false)))
+    }
+
     /// My position as best known: this phone's GPS, else my last shared fix.
     var myCoordinate: CLLocationCoordinate2D? {
         myLocation?.coordinate ?? myId.flatMap { fixes[$0]?.coordinate }
@@ -165,6 +265,7 @@ final class LiveSession: NSObject {
         guard let key = trackKey, mapMode == .route, myTrack.isEmpty,
               let flat = UserDefaults.standard.array(forKey: key) as? [Double], flat.count >= 4 else { return }
         myTrack = stride(from: 0, to: flat.count - 1, by: 2).map { CLLocationCoordinate2D(latitude: flat[$0], longitude: flat[$0 + 1]) }
+        rebuildCoverage()
     }
     private(set) var myTrack: [CLLocationCoordinate2D] = []
     /// Elevation profile of today's first planned route (normalized 0…1) with its high point and ascent, for the Ascent view.
@@ -328,6 +429,7 @@ final class LiveSession: NSObject {
         stuck = StuckDetector(); withdrawStuckQuestion()
         profile = []; profileHighM = 0; profileAscentM = 0; routeTitle = ""; plannedStops = []
         trails = [:]; plannedLength = 0
+        plannedRoutes = []; coverage = [:]; covered = [:]; finishedRoutes = []; justFinished = nil; finishAttemptAt = [:]
     }
 
     /// Roster, roles, rules and the trip itself. Called on attach and about once a minute while live,
@@ -376,10 +478,16 @@ final class LiveSession: NSObject {
         let todayStops = placed.filter { $0.dayIndex != nil && $0.dayIndex == day }
         plannedStops = todayStops.isEmpty ? placed : todayStops
         var line: [CLLocationCoordinate2D] = []
+        var routes: [PlannedRoute] = []
         for (n, item) in (today.isEmpty ? sorted : today).prefix(4).enumerated() {
             if let dto = try? await RouteRepository.shared.fetchRouteDTO(id: item.routeId.uuidString) {
                 let detail = dto.toRoute().detail
-                line += detail.trackPoints.map(\.coordinate)
+                let own = detail.trackPoints.map(\.coordinate)
+                line += own
+                if own.count > 1 {
+                    routes.append(PlannedRoute(routeId: item.routeId, title: item.title.replacingOccurrences(of: "\n", with: " "),
+                                               distanceKm: item.distanceKm, line: own))
+                }
                 if n == 0 {
                     profile = detail.elevationProfile
                     profileHighM = Double(detail.highPointM)
@@ -389,6 +497,8 @@ final class LiveSession: NSObject {
             }
         }
         plannedLine = line
+        plannedRoutes = routes
+        rebuildCoverage()
         plannedLength = zip(line, line.dropFirst()).reduce(0) { $0 + Geo.distance($1.0, $1.1) }
     }
 
@@ -532,7 +642,9 @@ final class LiveSession: NSObject {
                 }
             }
         case .expedition(let mode, let status):
-            if let mode { adopt(mapMode: mode); expedition?.mapMode = mode }
+            if let mode, mode != expedition?.mapMode {
+                adopt(mapMode: mode); expedition?.mapMode = mode; expedition?.mapModeChangedAt = Date()
+            }
             if let status, status != e.status.rawValue { Task { await loadStatic() } }
         case .roster:
             Task { await loadStatic() }
@@ -759,7 +871,9 @@ final class LiveSession: NSObject {
             myTrack.append(loc.coordinate)
             if myTrack.count > 4_000 { myTrack.removeFirst(1_000) }
             if myTrack.count % 10 == 0 { saveTrack() }
+            cover(loc.coordinate)
         }
+        if mapMode == .route { checkFinish(at: loc.coordinate) }
         checkArrival()
         detectStop(loc)
         checkStuck()
@@ -811,6 +925,7 @@ final class LiveSession: NSObject {
         if new == .route {
             // The walk starts here: fresh lines for everyone.
             myTrack = []; trails = [:]; saveTrack()
+            covered = [:]; coverage = [:]
             if !switchedHere { routeStartedElsewhere() }
         }
         switchedHere = false
@@ -828,6 +943,7 @@ final class LiveSession: NSObject {
         catch { switchedHere = false; throw error }
         adopt(mapMode: new)
         expedition?.mapMode = new
+        expedition?.mapModeChangedAt = Date()
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         RouteRepository.shared.logEvent("expedition_map_mode", metadata: ["expedition_id": e.id.uuidString, "mode": new.rawValue])
     }

@@ -146,6 +146,10 @@ struct LiveTripView: View {
             ConvoyStatusSheet(expedition: expedition, alert: alert, session: session) { statusAlert = nil }
                 .presentationDetents([.large]).presentationCornerRadius(32)
         }
+        .sheet(item: Binding(get: { session.justFinished }, set: { session.justFinished = $0 })) { finished in
+            RouteCompleteSheet(finished: finished) { session.justFinished = nil }
+                .presentationDetents([.large]).presentationCornerRadius(32)
+        }
         .sheet(isPresented: Binding(get: { session.stuckQuestion != nil }, set: { _ in })) {
             StuckCheckSheet(askedAt: session.stuckQuestion ?? Date()) { fine in session.answerStuck(fine: fine) }
                 .presentationDetents([.height(380)]).presentationCornerRadius(32)
@@ -961,5 +965,113 @@ private struct TrailheadPulse: View {
             .frame(width: 42, height: 42).scaleEffect(on ? 1.7 : 1).opacity(on ? 0 : 0.8)
             .onAppear { withAnimation(.easeOut(duration: 1.5).repeatForever(autoreverses: false)) { on = true } }
             .allowsHitTesting(false)
+    }
+}
+
+/// "Route complete": what it earned, and — while it's fresh — a note for whoever made
+/// the route and the photos from the way.
+private struct RouteCompleteSheet: View {
+    let finished: LiveSession.Finished
+    var onClose: () -> Void
+
+    @State private var route: Route?
+    @State private var myId: String?
+    @State private var showComments = false
+    @State private var showPhotos = false
+    @State private var appeared = false
+
+    var body: some View {
+        ScrollView(showsIndicators: false) {
+            VStack(alignment: .leading, spacing: 18) {
+                ZStack {
+                    Circle().fill(NTColor.accent.opacity(0.18)).frame(width: 88, height: 88).scaleEffect(appeared ? 1 : 0.6)
+                    Image(systemName: "flag.checkered").font(.system(size: 34, weight: .bold)).foregroundStyle(NTColor.accent)
+                        .rotationEffect(.degrees(appeared ? 0 : -20))
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.top, 8)
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("ROUTE COMPLETE").font(NTFont.mono(11, .semibold)).foregroundStyle(NTColor.accent)
+                    Text(finished.title).font(NTFont.heading(30, .extraBold)).tracking(-0.8).fixedSize(horizontal: false, vertical: true)
+                }
+
+                HStack(spacing: 0) {
+                    stat(String(format: "%.1f", finished.distanceKm), "KM")
+                    Rectangle().fill(NTColor.pineLine).frame(width: 1, height: 34)
+                    stat(durationText, String(localized: "TIME"))
+                    Rectangle().fill(NTColor.pineLine).frame(width: 1, height: 34)
+                    stat(finished.points > 0 ? "+\(finished.points)" : "—", String(localized: "POINTS"))
+                }
+                .padding(.vertical, 14)
+                .background(NTColor.pineRaised, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+
+                Text(finished.points > 0 ? "Added to your profile and the leaderboard." : "This route was already credited on this trip.")
+                    .font(NTFont.body(13.5)).foregroundStyle(NTColor.milk(0.65))
+
+                VStack(spacing: 10) {
+                    action("bubble.left.and.bubble.right.fill", "Leave a note for the author",
+                           "How it went, what's changed on the way.") { showComments = true }
+                    action("camera.fill", "Add your photos", "They show up on the route for the next people.") { showPhotos = true }
+                }
+                .disabled(route == nil)
+                .opacity(route == nil ? 0.5 : 1)
+
+                NTAccentButton(title: "Done", action: onClose).padding(.top, 6)
+            }
+            .padding(.horizontal, 20).padding(.top, 20).padding(.bottom, 12)
+        }
+        .background(NTColor.pineElevated.ignoresSafeArea())
+        .foregroundStyle(NTColor.milk)
+        .task {
+            withAnimation(.spring(duration: 0.6, bounce: 0.45)) { appeared = true }
+            myId = try? await RouteRepository.shared.ensureSession().uuidString
+            route = try? await RouteRepository.shared.fetchRouteDTO(id: finished.routeId.uuidString).toRoute()
+        }
+        .sheet(isPresented: $showComments) {
+            if let route { CommentsView(route: route).preferredColorScheme(ThemeManager.shared.colorScheme) }
+        }
+        .sheet(isPresented: $showPhotos) {
+            if let route {
+                ScrollView {
+                    RoutePhotosSection(routeId: route.id, currentUserId: myId, isOwner: true)
+                        .padding(20)
+                }
+                .background(NTColor.pine.ignoresSafeArea())
+                .presentationDetents([.medium, .large])
+            }
+        }
+    }
+
+    private var durationText: String {
+        guard let d = finished.duration, d > 0 else { return "—" }
+        let m = Int(d / 60)
+        return m >= 60 ? "\(m / 60)h \(m % 60)m" : "\(m)m"
+    }
+
+    private func stat(_ value: String, _ label: String) -> some View {
+        VStack(spacing: 3) {
+            Text(value).font(NTFont.heading(22, .extraBold)).monospacedDigit()
+            Text(label).font(NTFont.mono(9.5, .medium)).foregroundStyle(NTColor.milk(0.55))
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    private func action(_ icon: String, _ title: LocalizedStringKey, _ sub: LocalizedStringKey, _ run: @escaping () -> Void) -> some View {
+        Button(action: run) {
+            HStack(spacing: 12) {
+                Image(systemName: icon).font(.system(size: 15, weight: .semibold)).foregroundStyle(NTColor.accent)
+                    .frame(width: 42, height: 42).background(NTColor.accent.opacity(0.14), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(NTFont.body(15.5, .semibold))
+                    Text(sub).font(NTFont.body(12.5)).foregroundStyle(NTColor.milk(0.6))
+                }
+                Spacer()
+                Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(NTColor.milk(0.4))
+            }
+            .padding(12)
+            .background(NTColor.pineRaised, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        }
+        .buttonStyle(.plain)
     }
 }

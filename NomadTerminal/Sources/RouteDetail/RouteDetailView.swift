@@ -32,6 +32,7 @@ struct RouteDetailView: View {
     /// author id) — the Edit entry point below only shows for the actual
     /// author, not decided by anything client-fakeable.
     @State private var isOwner = false
+    @State private var canAddPhotos = false
     @State private var currentUserId: String?
     // Route Detail had zero way to like or open comments — only the Home
     // feed card did. Same real actions, same real counts, just reachable
@@ -129,7 +130,7 @@ struct RouteDetailView: View {
 
                         itineraryPanel.padding(.top, 26)
 
-                        RoutePhotosSection(routeId: route.id, currentUserId: currentUserId, isOwner: isOwner)
+                        RoutePhotosSection(routeId: route.id, currentUserId: currentUserId, isOwner: isOwner || canAddPhotos)
                             .padding(.top, 26)
                     }
                     .padding(.horizontal, 24)
@@ -191,6 +192,10 @@ struct RouteDetailView: View {
             if let session = try? await supabase.auth.session {
                 currentUserId = session.user.id.uuidString
                 isOwner = session.user.id.uuidString == route.author.id
+            }
+            // Finishing a route on a trip lets you add your photos to it, like its author.
+            if !isOwner, let mine = try? await RouteRepository.shared.fetchMyCompletions() {
+                canAddPhotos = mine.contains { $0.routeId.uuidString.lowercased() == route.id.lowercased() }
             }
         }
     }

@@ -112,9 +112,10 @@ final class CrewRepository {
         let startedAt: String?
         let startMode: String?
         let mapMode: MapMode?
+        let mapModeChangedAt: String?
         enum CodingKeys: String, CodingKey {
             case id, name, status
-            case startedAt = "started_at", startMode = "start_mode", mapMode = "map_mode"
+            case startedAt = "started_at", startMode = "start_mode", mapMode = "map_mode", mapModeChangedAt = "map_mode_changed_at"
             case crewId = "crew_id", coverImageUrl = "cover_image_url", tripType = "trip_type"
             case startDate = "start_date", endDate = "end_date", organizerId = "organizer_id", createdAt = "created_at"
         }
@@ -124,7 +125,7 @@ final class CrewRepository {
                        startDate: startDate.flatMap(CrewRepository.parse), endDate: endDate.flatMap(CrewRepository.parse),
                        status: status, organizerId: organizerId, createdAt: CrewRepository.parse(createdAt) ?? Date(),
                        startedAt: startedAt.flatMap(CrewRepository.parse), startMode: startMode,
-                       mapMode: mapMode ?? .convoy)
+                       mapMode: mapMode ?? .convoy, mapModeChangedAt: mapModeChangedAt.flatMap(CrewRepository.parse))
         }
     }
 

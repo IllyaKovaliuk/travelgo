@@ -41,6 +41,10 @@ struct ProfileView: View {
     /// `place_name` of this session's own `kept` visits only — see
     /// `countriesVisited`.
     @State private var keptVisitPlaces: [String] = []
+    /// Routes I finished on trips (someone else's routes, credited by the server).
+    @State private var completions: [RouteRepository.MyCompletion] = []
+    /// The leaderboard's finished-route km for the current window.
+    @State private var completionLeaders: [RouteRepository.CompletionLeader] = []
     @State private var followerCount = 0
     @State private var referralCount = 0
     @State private var isLoading = true
@@ -168,12 +172,14 @@ struct ProfileView: View {
         // Only `kept` visits — see `countriesVisited`'s doc comment on why
         // a pending/unconfirmed passive detection must never inflate this.
         async let keptVisitPlacesResult = (try? RouteRepository.shared.fetchKeptVisitPlaces()) ?? []
+        async let completionsResult = (try? RouteRepository.shared.fetchMyCompletions()) ?? []
         let resolvedProfile = await profileResult
         let resolvedBadges = await badgesResult
         let resolvedRoutes = await routesResult
         let resolvedAllRoutes = await allRoutesResult
         let resolvedActivity = await activityResult
         let resolvedKeptVisitPlaces = await keptVisitPlacesResult
+        let resolvedCompletions = await completionsResult
         // Needs the real user id, which only exists once `profile` itself
         // resolved — can't run alongside the `async let`s above.
         let session = try? await supabase.auth.session
@@ -185,6 +191,8 @@ struct ProfileView: View {
         allRoutes = resolvedAllRoutes
         activity = resolvedActivity
         keptVisitPlaces = resolvedKeptVisitPlaces
+        completions = resolvedCompletions
+        await loadCompletionLeaders()
         followerCount = resolvedFollowers
         myUserId = session?.user.id.uuidString
         isLoading = false
@@ -447,6 +455,7 @@ struct ProfileView: View {
     private var secondaryCounters: some View {
         HStack(spacing: 18) {
             secondaryCounter("\(followerCount)", "FOLLOWERS")
+            if !completions.isEmpty { secondaryCounter("\(completions.count)", "FINISHED") }
             secondaryCounter(formatCount(totalLikes), "LIKES")
             Spacer()
         }
@@ -460,7 +469,16 @@ struct ProfileView: View {
         }
     }
 
-    private var totalKM: Double { myRoutes.reduce(0) { $0 + $1.distanceKM } }
+    /// Routes I logged plus routes I finished on trips.
+    private var totalKM: Double {
+        myRoutes.reduce(0) { $0 + $1.distanceKM } + completions.reduce(0) { $0 + $1.distanceKm }
+    }
+
+    private func loadCompletionLeaders() async {
+        let days = leaderboardWindow == .week ? -7 : -30
+        let since = Calendar.current.date(byAdding: .day, value: days, to: Date()) ?? Date()
+        completionLeaders = (try? await RouteRepository.shared.fetchCompletionLeaderboard(since: since)) ?? []
+    }
 
     /// Real recorded routes, unioned with `kept` Visits (Part 3) —
     /// `keptVisitPlaces` only ever contains entries the user explicitly
@@ -470,7 +488,8 @@ struct ProfileView: View {
     private var countriesVisited: Int {
         let fromRoutes = myRoutes.map { Self.countryTag(from: $0.place) }
         let fromVisits = keptVisitPlaces.map { Self.countryTag(from: $0) }
-        return Set(fromRoutes + fromVisits).count
+        let fromFinished = completions.map { Self.countryTag(from: $0.place) }.filter { !$0.isEmpty }
+        return Set(fromRoutes + fromVisits + fromFinished).count
     }
 
     /// Consecutive weeks, walking back from the current week, with at least
@@ -479,7 +498,7 @@ struct ProfileView: View {
     /// alive — same "grace on today" convention most streak counters use —
     /// but a genuinely broken chain (a week fully skipped) stops the count.
     private var currentStreak: Int {
-        Self.computeStreak(myRoutes.compactMap { $0.createdAt })
+        Self.computeStreak(myRoutes.compactMap { $0.createdAt } + completions.map(\.finishedAt))
     }
 
     static func computeStreak(_ dates: [Date], now: Date = Date()) -> Int {
@@ -722,6 +741,15 @@ struct ProfileView: View {
             entry.count += 1
             byAuthor[route.author.id] = entry
         }
+        // Plus the km people finished on trips (already windowed by the server).
+        for leader in completionLeaders {
+            if leaderboardScope == .region, let myCountry, leader.country != myCountry { continue }
+            let id = leader.userId.uuidString
+            var entry = byAuthor[id] ?? (author: leader.author, km: 0, count: 0)
+            entry.km += leader.km
+            entry.count += leader.routes
+            byAuthor[id] = entry
+        }
         return byAuthor.values
             .map { LeaderboardEntry(id: $0.author.id, author: $0.author, km: $0.km, routeCount: $0.count) }
             .sorted { $0.km > $1.km }
@@ -731,13 +759,14 @@ struct ProfileView: View {
         VStack(alignment: .leading, spacing: 16) {
             HStack(spacing: 8) {
                 segmentedPicker(LeaderboardWindow.allCases, selection: $leaderboardWindow) { $0.rawValue }
+                    .onChange(of: leaderboardWindow) { _, _ in Task { await loadCompletionLeaders() } }
                 segmentedPicker(LeaderboardScope.allCases, selection: $leaderboardScope) { $0.rawValue }
             }
 
             if leaderboardScope == .region && profile?.homeLocation == nil {
                 emptyState("No home location set", "Set one in Edit Profile to see your regional ranking.")
             } else if leaderboardEntries.isEmpty && !isLoading {
-                emptyState("Nothing logged in this window", "Be the first — publish a route to appear here.")
+                emptyState("Nothing logged in this window", "Be the first — finish or publish a route to appear here.")
             } else {
                 VStack(spacing: 0) {
                     ForEach(Array(leaderboardEntries.enumerated()), id: \.element.id) { index, entry in
@@ -843,7 +872,7 @@ struct ProfileView: View {
         guard let startOfThisWeek = cal.date(from: cal.dateComponents([.yearForWeekOfYear, .weekOfYear], from: today)) else { return [] }
 
         var counts: [Date: Int] = [:]
-        for date in myRoutes.compactMap({ $0.createdAt }) {
+        for date in myRoutes.compactMap({ $0.createdAt }) + completions.map(\.finishedAt) {
             counts[cal.startOfDay(for: date), default: 0] += 1
         }
 
@@ -901,6 +930,7 @@ struct ProfileView: View {
     private func iconAndTint(for reason: String) -> (String, Color) {
         switch reason {
         case "route_published": return ("checkmark", NTColor.accent)
+        case "route_completed": return ("flag.checkered", NTColor.accent)
         case "new_follower": return ("person.badge.plus", NTColor.sage)
         case "route_liked": return ("heart.fill", NTColor.hardBright)
         case "route_saved": return ("bookmark.fill", NTColor.sage)
@@ -914,6 +944,7 @@ struct ProfileView: View {
     private func activityLabel(_ reason: String) -> LocalizedStringKey {
         switch reason {
         case "route_published": return "Published a route"
+        case "route_completed": return "Finished a route"
         case "segment_added": return "Added a segment"
         case "requirement_added": return "Added gear/requirement"
         case "poi_added": return "Dropped a pin"

@@ -283,6 +283,27 @@ enum Geo {
         return names[Int(((bearing + 22.5).truncatingRemainder(dividingBy: 360)) / 45)]
     }
 
+    /// Points every `step` metres along a line (its first and last point included).
+    static func resample(_ line: [CLLocationCoordinate2D], every step: Double) -> [CLLocationCoordinate2D] {
+        guard let first = line.first else { return [] }
+        var out = [first]
+        var carry = 0.0
+        for (a, b) in zip(line, line.dropFirst()) {
+            let seg = distance(a, b)
+            guard seg > 0 else { continue }
+            var t = step - carry
+            while t <= seg {
+                let f = t / seg
+                out.append(CLLocationCoordinate2D(latitude: a.latitude + (b.latitude - a.latitude) * f,
+                                                  longitude: a.longitude + (b.longitude - a.longitude) * f))
+                t += step
+            }
+            carry = seg - (t - step)
+        }
+        if let last = line.last, distance(out.last!, last) > step * 0.3 { out.append(last) }
+        return out
+    }
+
     static func distanceLabel(_ meters: Double) -> String {
         meters >= 1_000 ? String(format: "%.1f KM", meters / 1_000) : "\(Int(meters.rounded())) M"
     }
