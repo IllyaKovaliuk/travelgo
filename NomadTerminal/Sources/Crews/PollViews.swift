@@ -17,11 +17,16 @@ private func pollStatusLine(_ poll: Poll, electorate: Int) -> String {
 struct PollSummaryCard: View {
     let poll: Poll
     let electorate: Int
+    /// Where it belongs when it isn't the crew's own poll (a trip's name).
+    var context: String? = nil
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Label(poll.kind.title, systemImage: poll.kind.icon)
                     .font(NTFont.mono(10.5, .semibold)).foregroundStyle(NTColor.milk(0.6))
+                if let context {
+                    Text("· " + context.uppercased()).font(NTFont.mono(10.5, .semibold)).foregroundStyle(NTColor.accent).lineLimit(1)
+                }
                 Spacer()
                 if poll.isClosed { StatusChip(text: String(localized: "Decided"), color: NTColor.sage) }
                 else { StatusChip(text: String(localized: "Open"), color: NTColor.gold) }

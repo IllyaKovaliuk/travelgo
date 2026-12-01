@@ -15,7 +15,8 @@ final class CrewLiveRepository {
 
     // MARK: Polls
 
-    func fetchPolls(crewId: UUID, expeditionId: UUID?) async throws -> [Poll] {
+    /// Polls of a crew: its own (`expeditionId == nil`), one trip's, or — `includeTrips` — both kinds.
+    func fetchPolls(crewId: UUID, expeditionId: UUID?, includeTrips: Bool = false) async throws -> [Poll] {
         try await session()
         // Deadlines are enforced lazily: opening the list closes what expired.
         try? await supabase.rpc("settle_polls", params: ["p_crew_id": crewId.uuidString]).execute()
@@ -57,10 +58,12 @@ final class CrewLiveRepository {
             }
         }
         var query = supabase.from("polls")
-            .select("id, crew_id, expedition_id, day_index, kind, question, created_by, closes_at, allow_member_options, close_when_all_voted, status, winner_option_id, poll_options(id, label, payload, added_by, position), poll_votes(user_id, option_id)")
+            .select("id, crew_id, expedition_id, day_index, kind, question, created_by, closes_at, allow_member_options, close_when_all_voted, status, winner_option_id, poll_options!poll_options_poll_id_fkey(id, label, payload, added_by, position), poll_votes(user_id, option_id)")
             .eq("crew_id", value: crewId.uuidString)
+        // polls ↔ poll_options are linked twice (options' poll_id, the poll's winner_option_id):
+        // the embed above must name its foreign key, or PostgREST refuses the whole query (PGRST201).
         if let expeditionId { query = query.eq("expedition_id", value: expeditionId.uuidString) }
-        else { query = query.is("expedition_id", value: nil) }
+        else if !includeTrips { query = query.is("expedition_id", value: nil) }
         let rows: [Row] = try await query.order("created_at", ascending: false).execute().value
         return rows.map { r in
             Poll(id: r.id, crewId: r.crewId, expeditionId: r.expeditionId, dayIndex: r.dayIndex, kind: r.kind,

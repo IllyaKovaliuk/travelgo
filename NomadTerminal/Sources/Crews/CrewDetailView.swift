@@ -93,9 +93,10 @@ struct CrewDetailView: View {
             CreatePollView(crewId: crewId, crewName: crew?.name ?? "") { Task { await load() } }
         }
         .ntFullScreenCover(item: $openPoll, onDismiss: { Task { await load() } }) { poll in
-            PollDetailView(pollId: poll.id, crewId: crewId, expeditionId: nil, crewName: crew?.name ?? "",
+            PollDetailView(pollId: poll.id, crewId: crewId, expeditionId: poll.expeditionId, crewName: crew?.name ?? "",
                            people: people, myId: myId, canManage: isManager || poll.createdBy == myId,
-                           onPlanWinner: { option in
+                           // a trip's poll already plans its trip; only crew polls start a new one
+                           onPlanWinner: poll.expeditionId != nil ? nil : { option in
                                // a place names the trip; dates set its dates
                                if let s = option.payload.start.flatMap(CrewRepository.parse) {
                                    let e = option.payload.end.flatMap(CrewRepository.parse) ?? s
@@ -341,7 +342,10 @@ struct CrewDetailView: View {
                 }
                 // open ones first (see load()); the rest one tap away
                 ForEach(showAllDecisions ? Array(polls) : Array(polls.prefix(3))) { poll in
-                    Button { openPoll = poll } label: { PollSummaryCard(poll: poll, electorate: members.count) }
+                    Button { openPoll = poll } label: {
+                        PollSummaryCard(poll: poll, electorate: members.count,
+                                        context: poll.expeditionId.flatMap { id in expeditions.first { $0.id == id }?.name })
+                    }
                         .buttonStyle(NTCardPressStyle())
                 }
                 if polls.count > 3 {
@@ -438,8 +442,11 @@ struct CrewDetailView: View {
         crew = crewResult
         members = memberResult ?? members
         expeditions = expeditionResult ?? expeditions
-        // Open polls first; within each group keep the server's newest-first order.
-        let fetched = (try? await CrewLiveRepository.shared.fetchPolls(crewId: crewId, expeditionId: nil)) ?? polls
+        // Crew polls and the trips' polls (labelled with the trip); open first, otherwise newest first.
+        // Decided polls of finished trips are history — they stay on the trip, not here.
+        let live = Set(expeditions.filter { !$0.isPast }.map(\.id))
+        let fetched = ((try? await CrewLiveRepository.shared.fetchPolls(crewId: crewId, expeditionId: nil, includeTrips: true)) ?? polls)
+            .filter { $0.expeditionId == nil || live.contains($0.expeditionId!) || !$0.isClosed }
         polls = fetched.filter { !$0.isClosed } + fetched.filter(\.isClosed)
         isLoading = false
     }

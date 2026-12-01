@@ -15,6 +15,7 @@ struct ExpeditionDetailView: View {
     @State private var members: [ExpeditionMember] = []
     @State private var myId: UUID?
     @State private var crewRole: CrewRole?
+    @State private var crewSize: Int?
     @State private var tab: Tab = .overview
     @State private var isLoading = true
 
@@ -73,7 +74,25 @@ struct ExpeditionDetailView: View {
                             (Tab.members, String(localized: "Members") + (tab == .members ? " · \(members.count)" : "")),
                         ], selection: $tab)
                         switch tab {
-                        case .overview: overview(expedition)
+                        case .overview:
+                            ExpeditionOverview(
+                                expedition: expedition, itinerary: itinerary, members: members, crewSize: crewSize,
+                                polls: polls, myId: myId, canManage: canManage, isGoing: isGoing,
+                                onVote: { poll, option in
+                                    Task {
+                                        do {
+                                            try await CrewLiveRepository.shared.vote(pollId: poll.id, optionId: option.id)
+                                            UISelectionFeedbackGenerator().selectionChanged()
+                                        } catch { errorMessage = error.localizedDescription }
+                                        await load()
+                                    }
+                                },
+                                onOpenPoll: { openPoll = $0 },
+                                onNewPoll: { newPollDay = DayTarget(day: nil) },
+                                onShowItinerary: { withAnimation(NTMotion.spring) { tab = .itinerary } },
+                                onShowMembers: { withAnimation(NTMotion.spring) { tab = .members } },
+                                onEdit: { showEdit = true },
+                                onAddRoute: { addRouteDay = DayTarget(day: 1) })
                         case .itinerary: itineraryTab(expedition)
                         case .members: membersTab
                         }
@@ -285,35 +304,6 @@ struct ExpeditionDetailView: View {
     }
 
     // MARK: Tabs
-
-    private func overview(_ e: Expedition) -> some View {
-        VStack(spacing: 12) {
-            HStack(spacing: 12) {
-                statTile(value: "\(itinerary.routes.count)", label: String(localized: "ROUTES"))
-                statTile(value: "\(itinerary.stops.count)", label: String(localized: "STOPS"))
-                statTile(value: "\(members.count)", label: String(localized: "GOING"))
-            }
-            HStack(spacing: 12) {
-                statTile(value: String(format: "%.1f", totalKm), unit: "km", label: String(localized: "DISTANCE"))
-                statTile(value: "\(totalAscent)", unit: "m", label: String(localized: "ASCENT"))
-            }
-            NTAccentButton(title: "Open itinerary", icon: "list.bullet") { withAnimation(NTMotion.spring) { tab = .itinerary } }
-                .padding(.top, 8)
-        }
-    }
-
-    private func statTile(value: String, unit: String? = nil, label: String) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack(alignment: .firstTextBaseline, spacing: 3) {
-                Text(value).font(NTFont.heading(26, .extraBold)).tracking(-0.5)
-                if let unit { Text(unit).font(NTFont.body(13, .medium)).foregroundStyle(NTColor.milk(0.55)) }
-            }
-            Text(label).font(NTFont.mono(10, .medium)).foregroundStyle(NTColor.milk(0.55))
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(14)
-        .crewCard(radius: 16)
-    }
 
     /// Days shown: the trip's own length (pre-created from the dates), anything
     /// already used, and an "unscheduled" bucket only when something is in it.
@@ -643,6 +633,7 @@ struct ExpeditionDetailView: View {
         if let crewId = exp?.crewId, let me = myId,
            let roster = try? await CrewRepository.shared.fetchCrewMembers(crewId: crewId) {
             crewRole = roster.first { $0.person.id == me }?.role
+            crewSize = roster.count
         }
         if let crewId = exp?.crewId {
             polls = ((try? await CrewLiveRepository.shared.fetchPolls(crewId: crewId, expeditionId: expeditionId)) ?? polls)
