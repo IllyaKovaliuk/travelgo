@@ -46,6 +46,8 @@ struct LiveTripView: View {
     @State private var confirmMode: MapMode?
     @State private var modeError: String?
     @State private var switchingMode = false
+    /// "Route started" toast after convoy → route.
+    @State private var showRouteStarted = false
 
     private var me: UUID? { session.myId }
     private var isRoad: Bool { session.mode == .road }
@@ -64,6 +66,7 @@ struct LiveTripView: View {
             VStack(spacing: 10) {
                 hud
                 if session.isSharing { sharingPill }
+                if showRouteStarted, pane == .map { routeStartedToast.transition(.move(edge: .top).combined(with: .opacity)) }
                 if pane == .map, let banner = currentBanner { bannerView(banner) }
                 Spacer(minLength: 0)
             }
@@ -159,16 +162,30 @@ struct LiveTripView: View {
                 statusAlert = mine
             }
         }
-        .onChange(of: session.mapMode) { _, mode in frame(for: mode) }
-        .confirmationDialog(confirmMode == .route ? "Start the route?" : "Back to convoy?",
+        .onChange(of: session.mapMode) { _, mode in
+            frame(for: mode)
+            guard mode == .route else { return }
+            withAnimation(.spring(duration: 0.45)) { showRouteStarted = true }
+            Task {
+                try? await Task.sleep(for: .seconds(4))
+                withAnimation(.easeOut(duration: 0.3)) { showRouteStarted = false }
+            }
+        }
+        .confirmationDialog(confirmMode == .route ? "Start the route for everyone?" : "Back to convoy?",
                             isPresented: Binding(get: { confirmMode != nil }, set: { if !$0 { confirmMode = nil } }),
                             titleVisibility: .visible, presenting: confirmMode) { mode in
-            Button(mode == .route ? "End convoy · Start route" : "Back to convoy") { Task { await switchMode(to: mode) } }
+            Button(mode == .route ? "Start route" : "Back to convoy") { Task { await switchMode(to: mode) } }
             Button("Cancel", role: .cancel) {}
         } message: { mode in
-            Text(mode == .route
-                 ? "Everyone's map switches to the route from its start. Do it once the group is at the trailhead."
-                 : "The route line is hidden again and the map follows the convoy.")
+            if mode == .route {
+                if let d = session.distanceToTrailhead, d > LiveSession.trailheadRadius {
+                    Text("You're \(Geo.distanceLabel(d).lowercased()) from the start of the route. Everyone's map switches to the route now.")
+                } else {
+                    Text("Everyone's map switches to the route from its start.")
+                }
+            } else {
+                Text("The route line is hidden again and the map follows the convoy.")
+            }
         }
         .alert("Couldn't switch the map", isPresented: Binding(get: { modeError != nil }, set: { if !$0 { modeError = nil } })) {
             Button("OK", role: .cancel) {}
@@ -288,7 +305,9 @@ struct LiveTripView: View {
     private func switchMode(to mode: MapMode) async {
         switchingMode = true
         defer { switchingMode = false }
-        do { try await session.setMapMode(mode) } catch { modeError = error.localizedDescription }
+        do {
+            if mode == .route { try await session.startRoute(force: true) } else { try await session.setMapMode(mode) }
+        } catch { modeError = error.localizedDescription }
     }
 
     private var mapControls: some View {
@@ -497,6 +516,8 @@ struct LiveTripView: View {
     @ViewBuilder private var bottomPanel: some View {
         switch pane {
         case .map:
+            if session.mapMode == .convoy, session.trailhead != nil { trailheadCard }
+            if session.mapMode == .route, let p = session.myRouteProgress { routeProgressCard(p) }
             if isRoad { convoySheet } else { crewSheet }
         case .profile:
             AscentProfileView(session: session, onFocus: { selected = $0 })
@@ -624,7 +645,6 @@ struct LiveTripView: View {
                     .padding(.vertical, 11)
                 }
             }
-            if session.mapMode == .convoy { routeHandOff }
         }
         .padding(16).frame(maxWidth: .infinity)
         .background(RoundedRectangle(cornerRadius: 28, style: .continuous).fill(NTColor.pineElevated))
@@ -640,19 +660,128 @@ struct LiveTripView: View {
         return parts.joined(separator: " · ")
     }
 
-    /// In convoy mode: the organizer ends the convoy at the trailhead; everyone else sees who will.
-    @ViewBuilder private var routeHandOff: some View {
-        if canManage {
-            Button { confirmMode = .route } label: {
-                Label(switchingMode ? "Switching…" : "End convoy · Start route", systemImage: "flag.checkered")
-                    .font(NTFont.body(15, .semibold)).foregroundStyle(Color(hex: 0x231007))
-                    .frame(maxWidth: .infinity).frame(height: 50).background(Capsule().fill(NTColor.accent))
+    // MARK: Trailhead / progress
+
+    private var organizerFirstName: String {
+        session.person[expedition.organizerId]?.displayName.split(separator: " ").first.map(String.init) ?? String(localized: "the organizer")
+    }
+
+    /// Convoy: how far the start is, who's already there, and — once I'm within a kilometre —
+    /// the button that starts the route for everyone (organizer) or who we're waiting for.
+    private var trailheadCard: some View {
+        let d = session.distanceToTrailhead
+        let here = session.isAtTrailhead
+        let there = session.atTrailhead.count
+        return VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 12) {
+                ZStack {
+                    if here { TrailheadPulse() }
+                    Image(systemName: here ? "flag.checkered" : "flag.fill").font(.system(size: 16, weight: .bold))
+                        .foregroundStyle(here ? Color(hex: 0x231007) : NTColor.accent)
+                        .frame(width: 42, height: 42)
+                        .background(Circle().fill(here ? NTColor.accent : NTColor.accent.opacity(0.16)))
+                }
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(here ? String(localized: "YOU'RE AT THE START") : String(localized: "START OF THE ROUTE"))
+                        .font(NTFont.mono(10.5, .semibold)).foregroundStyle(here ? NTColor.accent : NTColor.milk(0.55))
+                    Text(session.routeTitle.isEmpty ? String(localized: "The route") : session.routeTitle)
+                        .font(NTFont.body(16, .semibold)).lineLimit(1)
+                    if there > 0 {
+                        Text(String(localized: "\(there) of \(session.members.count) at the start"))
+                            .font(NTFont.mono(10, .medium)).foregroundStyle(NTColor.sage)
+                    }
+                }
+                Spacer(minLength: 4)
+                if let d, !here {
+                    VStack(alignment: .trailing, spacing: 0) {
+                        Text(Geo.distanceLabel(d)).font(NTFont.heading(20, .extraBold)).monospacedDigit()
+                        Text("TO GO").font(NTFont.mono(9.5, .medium)).foregroundStyle(NTColor.milk(0.5))
+                    }
+                }
             }
-            .buttonStyle(.plain).disabled(switchingMode)
-        } else {
-            Text("The route appears once the organizer starts it at the trailhead.")
-                .font(NTFont.body(12.5)).foregroundStyle(NTColor.milk(0.55))
+            if here && canManage {
+                Button { Task { await startRouteNow() } } label: {
+                    Label(switchingMode ? "Starting…" : "Start route", systemImage: "play.fill")
+                        .font(NTFont.body(16, .semibold)).foregroundStyle(Color(hex: 0x231007))
+                        .frame(maxWidth: .infinity).frame(height: 52).background(Capsule().fill(NTColor.accent))
+                }
+                .buttonStyle(.plain).disabled(switchingMode)
+                Text(session.members.count > 1 ? "Starts on everyone's phone." : "Starts tracking your walk on the route.")
+                    .font(NTFont.body(12)).foregroundStyle(NTColor.milk(0.55)).frame(maxWidth: .infinity)
+            } else if here {
+                Text("Waiting for \(organizerFirstName) to start the route.")
+                    .font(NTFont.body(13)).foregroundStyle(NTColor.milk(0.7))
+            } else if d == nil {
+                Text("Turn on location to see when you reach the start.")
+                    .font(NTFont.body(12.5)).foregroundStyle(NTColor.milk(0.55))
+            } else if canManage {
+                Text("The Start button appears within 1 km of the start.")
+                    .font(NTFont.body(12.5)).foregroundStyle(NTColor.milk(0.55))
+            }
         }
+        .padding(14)
+        .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(NTColor.pineElevated))
+        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).stroke(here ? NTColor.accent.opacity(0.7) : .clear, lineWidth: 1.5))
+        .animation(.spring(duration: 0.4), value: here)
+    }
+
+    private func startRouteNow() async {
+        switchingMode = true
+        defer { switchingMode = false }
+        do { try await session.startRoute() } catch { modeError = error.localizedDescription }
+    }
+
+    /// Route mode: where I am on it.
+    private func routeProgressCard(_ p: (done: Double, total: Double, off: Double)) -> some View {
+        let f = p.total > 0 ? p.done / p.total : 0
+        let finished = p.total - p.done < 150
+        return VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text(session.routeTitle.isEmpty ? String(localized: "ROUTE") : session.routeTitle.uppercased())
+                    .font(NTFont.mono(10.5, .semibold)).foregroundStyle(NTColor.milk(0.6)).lineLimit(1)
+                Spacer()
+                Text("\(Int((f * 100).rounded()))%").font(NTFont.heading(18, .extraBold)).monospacedDigit()
+            }
+            GeometryReader { g in
+                Capsule().fill(NTColor.pineLine)
+                    .overlay(alignment: .leading) {
+                        Capsule().fill(LinearGradient(colors: [NTColor.accent, NTColor.gold], startPoint: .leading, endPoint: .trailing))
+                            .frame(width: max(8, g.size.width * f))
+                    }
+            }
+            .frame(height: 8)
+            .animation(.easeInOut(duration: 0.8), value: f)
+            HStack(spacing: 6) {
+                Text(String(localized: "\(Geo.distanceLabel(p.done)) DONE"))
+                Text("·")
+                Text(finished ? String(localized: "AT THE FINISH") : String(localized: "\(Geo.distanceLabel(p.total - p.done)) TO FINISH"))
+                    .foregroundStyle(finished ? NTColor.sage : NTColor.milk(0.55))
+                if p.off > 100 {
+                    Text("·")
+                    Text(String(localized: "\(Geo.distanceLabel(p.off)) OFF ROUTE")).foregroundStyle(NTColor.gold)
+                }
+            }
+            .font(NTFont.mono(10, .medium)).foregroundStyle(NTColor.milk(0.55))
+        }
+        .padding(14)
+        .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(NTColor.pineElevated))
+    }
+
+    private var routeStartedToast: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "flag.checkered").font(.system(size: 14, weight: .bold))
+            VStack(alignment: .leading, spacing: 1) {
+                Text("Route started").font(NTFont.body(15, .semibold))
+                if !session.routeTitle.isEmpty {
+                    Text(session.routeTitle).font(NTFont.body(12.5)).opacity(0.8).lineLimit(1)
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .foregroundStyle(Color(hex: 0x231007))
+        .padding(.horizontal, 16).padding(.vertical, 12)
+        .background(Capsule().fill(NTColor.accent))
+        .shadow(color: .black.opacity(0.25), radius: 10, y: 4)
     }
 
     private func riderName(_ id: UUID) -> String? {
@@ -703,6 +832,13 @@ private struct LiveCrewMap: View {
                         .lineColor(UIColor(NTColor.milk)).lineOpacity(routeVisible ? 0.6 : 0)
                         .lineOpacityTransition(StyleTransition(duration: 0.9, delay: 0))
                         .lineEmissiveStrength(1).lineWidth(4).lineCap(.round).lineJoin(.round)
+                }
+                // Route mode: where everyone has walked since the start (convoy draws no lines).
+                ForEvery(session.trails.filter { $0.value.count > 1 }.map { TrailLine(id: $0.key, coords: $0.value) }) { t in
+                    GeoJSONSource(id: "trail-\(t.id)").data(.geometry(.lineString(LineString(t.coords))))
+                    LineLayer(id: "trail-line-\(t.id)", source: "trail-\(t.id)")
+                        .lineColor(UIColor(session.person[t.id]?.tint ?? NTColor.sage)).lineOpacity(0.75)
+                        .lineWidth(3.5).lineCap(.round).lineJoin(.round).lineEmissiveStrength(1)
                 }
                 if session.myTrack.count > 1 {
                     GeoJSONSource(id: "live-mine").data(.geometry(.lineString(LineString(session.myTrack))))
@@ -809,5 +945,21 @@ private struct StuckCheckSheet: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(NTColor.pineElevated.ignoresSafeArea())
         .foregroundStyle(NTColor.milk)
+    }
+}
+
+private struct TrailLine: Identifiable {
+    let id: UUID
+    let coords: [CLLocationCoordinate2D]
+}
+
+/// Rings rippling out of the flag when you're at the start.
+private struct TrailheadPulse: View {
+    @State private var on = false
+    var body: some View {
+        Circle().stroke(NTColor.accent, lineWidth: 2)
+            .frame(width: 42, height: 42).scaleEffect(on ? 1.7 : 1).opacity(on ? 0 : 0.8)
+            .onAppear { withAnimation(.easeOut(duration: 1.5).repeatForever(autoreverses: false)) { on = true } }
+            .allowsHitTesting(false)
     }
 }

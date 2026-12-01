@@ -59,6 +59,113 @@ final class LiveSession: NSObject {
     /// Where the route starts — what the convoy is driving to.
     var trailhead: CLLocationCoordinate2D? { plannedLine.first }
     var mapMode: MapMode { expedition?.mapMode ?? .convoy }
+
+    // MARK: Trailhead + route progress
+
+    /// "At the start": within this of the route's first point, the route can be started.
+    static let trailheadRadius: CLLocationDistance = 1_000
+    /// Length of the planned route(s), metres.
+    private(set) var plannedLength: CLLocationDistance = 0
+    /// Breadcrumbs of everyone else since the route started (built from the fixes this phone
+    /// received — the server keeps only the latest position, never a history).
+    private(set) var trails: [UUID: [CLLocationCoordinate2D]] = [:]
+    /// I flipped convoy → route on this phone (so I don't notify myself).
+    private var switchedHere = false
+    /// Trips I was already told "you're at the start" for.
+    private var arrivalNotified: Set<UUID> = []
+
+    /// My position as best known: this phone's GPS, else my last shared fix.
+    var myCoordinate: CLLocationCoordinate2D? {
+        myLocation?.coordinate ?? myId.flatMap { fixes[$0]?.coordinate }
+    }
+
+    var distanceToTrailhead: CLLocationDistance? {
+        guard let start = trailhead, let here = myCoordinate else { return nil }
+        return Geo.distance(here, start)
+    }
+
+    /// Convoy mode, and I'm within a kilometre of where the route begins.
+    var isAtTrailhead: Bool {
+        mapMode == .convoy && (distanceToTrailhead ?? .infinity) <= Self.trailheadRadius
+    }
+
+    /// People whose recent position is at the start (cars count everyone riding in them).
+    var atTrailhead: [UUID] {
+        guard let start = trailhead else { return [] }
+        return members.map(\.person.id).filter { id in
+            let c = id == myId ? myCoordinate : carFix(driver(of: id)).flatMap { $0.freshness() == .offline ? nil : $0.coordinate }
+            return c.map { Geo.distance($0, start) <= Self.trailheadRadius } ?? false
+        }
+    }
+
+    /// How far I am along the route (route mode): metres done and the total.
+    var myRouteProgress: (done: Double, total: Double, off: Double)? {
+        guard mapMode == .route, plannedLength > 0, let here = myCoordinate,
+              let p = Geo.project(here, onto: routeLine) else { return nil }
+        return (min(p.along, plannedLength), plannedLength, p.off)
+    }
+
+    /// The organizer (or a crew manager) starts the route for everyone once at the start.
+    /// The server is the gate for who; this is the gate for where — `force` skips it
+    /// (dead GPS at the trailhead), from a confirmation the UI shows.
+    func startRoute(force: Bool = false) async throws {
+        guard mapMode == .convoy, force || isAtTrailhead else { return }
+        try await setMapMode(.route)
+    }
+
+    private func checkArrival() {
+        guard let e = expedition, isAtTrailhead, isParticipant, !arrivalNotified.contains(e.id) else { return }
+        arrivalNotified.insert(e.id)
+        UINotificationFeedbackGenerator().notificationOccurred(.success)
+        guard UIApplication.shared.applicationState != .active || !isViewingMap else { return }
+        let content = UNMutableNotificationContent()
+        content.title = e.name
+        let organizer = person[e.organizerId]?.displayName.split(separator: " ").first.map(String.init) ?? String(localized: "The organizer")
+        content.body = e.organizerId == myId
+            ? String(localized: "You're at the start of the route. Open the map to start it for everyone.")
+            : String(localized: "You're at the start of the route. \(organizer) starts it for everyone.")
+        content.sound = .default
+        UNUserNotificationCenter.current().add(UNNotificationRequest(
+            identifier: "arrived-\(e.id)", content: content,
+            trigger: UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false)))
+    }
+
+    private func routeStartedElsewhere() {
+        guard let e = expedition else { return }
+        UINotificationFeedbackGenerator().notificationOccurred(.success)
+        guard UIApplication.shared.applicationState != .active || !isViewingMap else { return }
+        let content = UNMutableNotificationContent()
+        content.title = e.name
+        content.body = routeTitle.isEmpty ? String(localized: "The route has started.")
+                                          : String(localized: "The route has started: \(routeTitle)")
+        content.sound = .default
+        UNUserNotificationCenter.current().add(UNNotificationRequest(
+            identifier: "route-started-\(e.id)", content: content,
+            trigger: UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false)))
+    }
+
+    /// Others' breadcrumbs grow only in route mode (no lines while the convoy drives).
+    private func extendTrail(with f: LiveFix) {
+        guard mapMode == .route, f.userId != myId, f.freshness() == .live else { return }
+        var t = trails[f.userId] ?? []
+        if t.last.map({ Geo.distance($0, f.coordinate) > 15 }) ?? true { t.append(f.coordinate) }
+        if t.count > 1_500 { t.removeFirst(300) }
+        trails[f.userId] = t
+    }
+
+    private var trackKey: String? { expedition.map { "io.nomadterminal.liveTrack.\($0.id.uuidString)" } }
+
+    /// My own walked line survives a relaunch (it's only on this phone).
+    private func saveTrack() {
+        guard let key = trackKey else { return }
+        UserDefaults.standard.set(myTrack.flatMap { [$0.latitude, $0.longitude] }, forKey: key)
+    }
+
+    private func restoreTrack() {
+        guard let key = trackKey, mapMode == .route, myTrack.isEmpty,
+              let flat = UserDefaults.standard.array(forKey: key) as? [Double], flat.count >= 4 else { return }
+        myTrack = stride(from: 0, to: flat.count - 1, by: 2).map { CLLocationCoordinate2D(latitude: flat[$0], longitude: flat[$0 + 1]) }
+    }
     private(set) var myTrack: [CLLocationCoordinate2D] = []
     /// Elevation profile of today's first planned route (normalized 0…1) with its high point and ascent, for the Ascent view.
     private(set) var profile: [Double] = []
@@ -193,6 +300,7 @@ final class LiveSession: NSObject {
         }
         myId = try? await RouteRepository.shared.ensureSession()
         await loadStatic()
+        restoreTrack()
         startPolling()
         resumeShareIfNeeded()
         await realtime.connect(expeditionId: expedition.id) { [weak self] event in self?.apply(event) }
@@ -219,6 +327,7 @@ final class LiveSession: NSObject {
         activeConditions = [:]; notified = []; stoppedSince = nil; stopPosted = false; routeDay = nil
         stuck = StuckDetector(); withdrawStuckQuestion()
         profile = []; profileHighM = 0; profileAscentM = 0; routeTitle = ""; plannedStops = []
+        trails = [:]; plannedLength = 0
     }
 
     /// Roster, roles, rules and the trip itself. Called on attach and about once a minute while live,
@@ -280,6 +389,7 @@ final class LiveSession: NSObject {
             }
         }
         plannedLine = line
+        plannedLength = zip(line, line.dropFirst()).reduce(0) { $0 + Geo.distance($1.0, $1.1) }
     }
 
     // MARK: Sharing
@@ -414,6 +524,7 @@ final class LiveSession: NSObject {
             // Out-of-order delivery must never move someone back in time.
             if let old = fixes[f.userId], old.recordedAt > f.recordedAt { return }
             fixes[f.userId] = f
+            extendTrail(with: f)
         case .shares:
             Task {
                 if let sh = try? await CrewLiveRepository.shared.fetchShares(expeditionId: e.id) {
@@ -462,6 +573,7 @@ final class LiveSession: NSObject {
             var next = Dictionary(fx.map { ($0.userId, $0) }, uniquingKeysWith: { $1 })
             for (id, f) in next { if let pushed = fixes[id], pushed.recordedAt > f.recordedAt { next[id] = pushed } }
             fixes = next
+            next.values.forEach(extendTrail)
         }
         if let sh {
             shares = Dictionary(sh.map { ($0.userId, $0) }, uniquingKeysWith: { $1 })
@@ -643,8 +755,12 @@ final class LiveSession: NSObject {
         guard LivePublishPolicy.accepts(loc, lastGoodFixAt: lastGoodFixAt) else { return }
         lastGoodFixAt = Date()
         myLocation = loc
-        if myTrack.last.map({ Geo.distance($0, loc.coordinate) > 15 }) ?? true { myTrack.append(loc.coordinate) }
-        if myTrack.count > 2_000 { myTrack.removeFirst(500) }
+        if mapMode == .route, myTrack.last.map({ Geo.distance($0, loc.coordinate) > 15 }) ?? true {
+            myTrack.append(loc.coordinate)
+            if myTrack.count > 4_000 { myTrack.removeFirst(1_000) }
+            if myTrack.count % 10 == 0 { saveTrack() }
+        }
+        checkArrival()
         detectStop(loc)
         checkStuck()
         guard LivePublishPolicy.shouldPublish(loc, lastAt: lastUpload, lastCoord: lastUploadedCoord,
@@ -692,6 +808,12 @@ final class LiveSession: NSObject {
     /// The road / trail rules follow the map mode when it changes (driving to the start vs. on the route).
     private func adopt(mapMode new: MapMode) {
         guard let old = expedition?.mapMode, old != new else { return }
+        if new == .route {
+            // The walk starts here: fresh lines for everyone.
+            myTrack = []; trails = [:]; saveTrack()
+            if !switchedHere { routeStartedElsewhere() }
+        }
+        switchedHere = false
         mode = new == .convoy ? .road : (expedition?.startMode == "convoy" && expedition?.tripType == .roadTrip ? .road : .trail)
         // A new leg: the old one's "off route" / "behind" conditions don't carry over.
         activeConditions = activeConditions.filter { !$0.key.hasPrefix(AlertKind.offRoute.rawValue) && !$0.key.hasPrefix(AlertKind.fallingBehind.rawValue) }
@@ -701,7 +823,9 @@ final class LiveSession: NSObject {
     /// Organizer only (the server checks): end the convoy and draw the route, or go back to convoy.
     func setMapMode(_ new: MapMode) async throws {
         guard let e = expedition, new != mapMode else { return }
-        try await CrewLiveRepository.shared.setMapMode(expeditionId: e.id, mode: new)
+        switchedHere = true
+        do { try await CrewLiveRepository.shared.setMapMode(expeditionId: e.id, mode: new) }
+        catch { switchedHere = false; throw error }
         adopt(mapMode: new)
         expedition?.mapMode = new
         UINotificationFeedbackGenerator().notificationOccurred(.success)
