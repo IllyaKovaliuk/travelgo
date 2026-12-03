@@ -151,7 +151,7 @@ struct RegionMapPickerView: View {
     private var statusCard: some View {
         VStack(alignment: .leading, spacing: 12) {
             if let pin = selectedCountryPin {
-                Text("\(pin.id.uppercased()) · \(pin.totalCount) ROUTE\(pin.totalCount == 1 ? "" : "S")")
+                Text(pin.totalCount == 1 ? "\(pin.id.uppercased()) · 1 ROUTE" : "\(pin.id.uppercased()) · \(pin.totalCount) ROUTES")
                     .font(NTFont.mono(11, .semibold)).tracking(0.6).foregroundStyle(NTColor.milk(0.6))
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {

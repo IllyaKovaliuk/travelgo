@@ -83,6 +83,10 @@ targets:
           - en
           - uk
           - es
+          - de
+          - fr
+          - it
+          - pl
         UILaunchScreen: {}
         # No UIUserInterfaceStyle / UIStatusBarStyle lock, and
         # UIViewControllerBasedStatusBarAppearance defaults to true — both
@@ -185,6 +189,10 @@ targets:
           - en
           - uk
           - es
+          - de
+          - fr
+          - it
+          - pl
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
 

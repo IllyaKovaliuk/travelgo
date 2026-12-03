@@ -25,9 +25,7 @@
         }
       }
     },
-    "GPS Exchange Format" : {
-
-    },
+    "GPS Exchange Format" : {},
     "NSCameraUsageDescription" : {
       "comment" : "Privacy - Camera Usage Description",
       "extractionState" : "extracted_with_value",
@@ -36,6 +34,42 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Lets you photograph a trail hazard (fallen tree, broken bridge, deep ford) when you report it, so the next person can see what to expect."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дає змогу сфотографувати небезпеку на стежці (повалене дерево, зруйнований міст, глибокий брід), коли ти про неї повідомляєш, щоб наступні люди знали, чого чекати."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te permite fotografiar un peligro en el sendero (árbol caído, puente roto, vado profundo) al reportarlo, para que el siguiente sepa qué esperar."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ermöglicht dir, eine Gefahr auf dem Weg (umgestürzter Baum, kaputte Brücke, tiefe Furt) beim Melden zu fotografieren, damit die Nächsten wissen, was sie erwartet."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te permet de photographier un danger sur le sentier (arbre tombé, pont cassé, gué profond) quand tu le signales, pour que les suivants sachent à quoi s’attendre."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ti permette di fotografare un pericolo sul sentiero (albero caduto, ponte rotto, guado profondo) quando lo segnali, così chi passa dopo sa cosa aspettarsi."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pozwala sfotografować zagrożenie na szlaku (powalone drzewo, zniszczony most, głęboki bród) przy zgłoszeniu, by kolejne osoby wiedziały, czego się spodziewać."
           }
         }
       }
@@ -61,6 +95,30 @@
             "state" : "translated",
             "value" : "Продовжує ділитися твоєю геопозицією з командою під час поїздки та тримає точними живий трек і SOS-позицію, поки телефон у кишені. Лише якщо ти ввімкнеш пасивне виявлення візитів у Налаштуваннях, також помічає нові місця, де ти зупинявся, для Щоденника."
           }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teilt deinen Live-Standort während einer Tour weiter mit deiner Crew und hält deinen Live-Track und deine SOS-Position genau, während das Handy in der Tasche ist. Nur wenn du in den Einstellungen die passive Besuchserkennung aktivierst, bemerkt es auch neue Orte, an denen du angehalten hast, für dein Journal."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue de partager ta position en direct avec ton équipe pendant un voyage et garde précises ta trace en direct et ta position SOS, téléphone en poche. Seulement si tu actives la détection passive des visites dans les Réglages, repère aussi les nouveaux lieux où tu t’es arrêté pour ton journal."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continua a condividere la tua posizione in tempo reale con la crew durante un viaggio e mantiene precise la traccia dal vivo e la posizione SOS con il telefono in tasca. Solo se attivi il rilevamento passivo delle visite nelle Impostazioni, nota anche i nuovi luoghi in cui ti sei fermato per il tuo diario."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nadal udostępnia Twoją lokalizację na żywo ekipie podczas wyjazdu i utrzymuje dokładność śladu na żywo oraz pozycji SOS, gdy telefon jest w kieszeni. Tylko jeśli włączysz pasywne wykrywanie wizyt w Ustawieniach, zapisuje też nowe miejsca postoju w Twoim dzienniku."
+          }
         }
       }
     },
@@ -84,6 +142,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Щоб ти міг ділитися геопозицією з командою під час поїздки, бачив себе на карті й свій трек під час запису, а для екрана SOS зберігалася остання відома позиція."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teile deinen Live-Standort während einer Tour mit deiner Crew, sieh deine Position auf der Karte und deinen Track beim Aufzeichnen, und behalte eine letzte bekannte Position für den SOS-Bildschirm."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partage ta position en direct avec ton équipe pendant un voyage, vois ta position sur la carte et ta trace pendant l’enregistrement, et garde une dernière position connue pour l’écran SOS."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condividi la tua posizione in tempo reale con la tua crew durante un viaggio, vedi la tua posizione sulla mappa e la traccia durante la registrazione, e conserva un’ultima posizione nota per la schermata SOS."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Udostępniaj swoją lokalizację na żywo ekipie podczas wyjazdu, widź swoją pozycję na mapie i ślad podczas nagrywania oraz zachowaj ostatnią znaną pozycję dla ekranu SOS."
           }
         }
       }

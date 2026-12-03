@@ -315,6 +315,10 @@ struct SettingsView: View {
         case "en": return "English"
         case "uk": return "Українська"
         case "es": return "Español"
+        case "de": return "Deutsch"
+        case "fr": return "Français"
+        case "it": return "Italiano"
+        case "pl": return "Polski"
         default: return code
         }
     }

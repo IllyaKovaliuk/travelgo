@@ -160,7 +160,7 @@ struct ImportRouteView: View {
                     .font(NTFont.mono(11, .medium)).tracking(0.4)
                     .foregroundStyle(NTColor.milk(0.5))
                 if !parsed.waypoints.isEmpty {
-                    Text("\(parsed.waypoints.count) waypoint\(parsed.waypoints.count == 1 ? "" : "s") → pins")
+                    Text(parsed.waypoints.count == 1 ? "1 waypoint → pin" : "\(parsed.waypoints.count) waypoints → pins")
                         .font(NTFont.mono(11, .medium)).tracking(0.4)
                         .foregroundStyle(NTColor.water)
                 }

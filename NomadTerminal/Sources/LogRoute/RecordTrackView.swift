@@ -217,14 +217,14 @@ struct RecordTrackView: View {
             if !droppedPOIs.isEmpty {
                 HStack(spacing: 8) {
                     Image(systemName: "mappin.circle.fill").font(.system(size: 14)).foregroundStyle(NTColor.sage)
-                    Text("\(droppedPOIs.count) PIN\(droppedPOIs.count == 1 ? "" : "S") DROPPED")
+                    Text(droppedPOIs.count == 1 ? "1 PIN DROPPED" : "\(droppedPOIs.count) PINS DROPPED")
                         .font(NTFont.mono(10.5, .semibold)).tracking(0.6).foregroundStyle(NTColor.milk(0.6))
                 }
             }
             if !droppedPhotos.isEmpty {
                 HStack(spacing: 8) {
                     Image(systemName: "photo.fill").font(.system(size: 13)).foregroundStyle(NTColor.water)
-                    Text("\(droppedPhotos.count) PHOTO\(droppedPhotos.count == 1 ? "" : "S")")
+                    Text(droppedPhotos.count == 1 ? "1 PHOTO" : "\(droppedPhotos.count) PHOTOS")
                         .font(NTFont.mono(10.5, .semibold)).tracking(0.6).foregroundStyle(NTColor.milk(0.6))
                 }
             }

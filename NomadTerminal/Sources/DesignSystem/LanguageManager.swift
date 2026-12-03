@@ -25,7 +25,7 @@ final class LanguageManager {
 
     /// Only the languages this app actually ships translations for (see
     /// Resources/Localizable.xcstrings) — not every locale iOS supports.
-    static let supportedCodes = ["en", "uk", "es"]
+    static let supportedCodes = ["en", "uk", "es", "de", "fr", "it", "pl"]
 
     private let defaultsKey = "io.nomadterminal.appLanguage"
 
