@@ -47,6 +47,9 @@ struct SOSView: View {
     /// regardless of whether anyone had ever set up a real contact.
     @State private var contacts: [RouteRepository.EmergencyContact] = []
     @State private var showMessageCompose = false
+    /// Local emergency number for where this phone is (911 / 112 / 999 / …).
+    @State private var emergencyNumber = EmergencyNumber.number(forCountry: Locale.current.region?.identifier)
+    @Environment(\.openURL) private var openURL
 
     /// Contacts we can actually text — `MFMessageComposeViewController`
     /// needs a phone number, an email-only contact can't receive an SMS.
@@ -103,6 +106,7 @@ struct SOSView: View {
                 Spacer()
                 dial
                 Spacer()
+                callButton
                 willSendCard
                 contactsRow
                 cancelButton
@@ -114,6 +118,7 @@ struct SOSView: View {
         .task {
             contacts = (try? await RouteRepository.shared.fetchEmergencyContacts()) ?? []
         }
+        .task { emergencyNumber = await EmergencyNumber.resolve(near: lastKnownCoordinate).number }
         .sheet(isPresented: $showMessageCompose) {
             MessageComposeView(
                 recipients: textableContacts.compactMap { $0.phone },
@@ -215,6 +220,29 @@ struct SOSView: View {
         }
     }
 
+    /// Calls the real emergency service. iOS asks to confirm before dialing, so a stray
+    /// tap never places a call; this is the one action here that reaches rescuers.
+    private var callButton: some View {
+        Button {
+            UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
+            RouteRepository.shared.logEvent("sos_call_emergency", metadata: ["number": emergencyNumber])
+            if let url = URL(string: "tel://\(emergencyNumber)") { openURL(url) }
+        } label: {
+            HStack(spacing: 10) {
+                Image(systemName: "phone.fill").font(.system(size: 17, weight: .bold))
+                Text("Call \(emergencyNumber)").font(NTFont.body(17, .semibold))
+                Text("EMERGENCY SERVICES").font(NTFont.mono(9.5, .semibold)).opacity(0.75)
+            }
+            .foregroundStyle(.white)
+            .frame(maxWidth: .infinity).frame(height: 58)
+            .background(Capsule().fill(Color(hex: 0xD24C36)))
+            .overlay(Capsule().stroke(.white.opacity(0.25), lineWidth: 1))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Call \(emergencyNumber), emergency services")
+        .padding(.horizontal, 24)
+    }
+
     private var willSendCard: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("WILL SEND").font(NTFont.mono(10, .medium)).tracking(1.2).foregroundStyle(NTColor.milk(0.5))
@@ -224,7 +252,7 @@ struct SOSView: View {
                 .fixedSize(horizontal: false, vertical: true)
             // Real, not boilerplate — this is the one place someone about
             // to rely on this screen actually reads it.
-            Text("Not a satellite beacon. Nothing here is monitored — only your contacts will see this if they open the message. Call local emergency services directly when you have signal.")
+            Text("Not a satellite beacon. Nothing here is monitored — only your contacts will see this if they open the message. To reach rescuers, call \(emergencyNumber) above when you have signal.")
                 .font(NTFont.body(11, .medium))
                 .foregroundStyle(NTColor.milk(0.55))
                 .fixedSize(horizontal: false, vertical: true)
