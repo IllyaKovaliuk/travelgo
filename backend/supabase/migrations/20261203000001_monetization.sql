@@ -12,8 +12,8 @@
 -- guide to the start stay free for every crew.
 --
 -- Partners: listed businesses near routes (rentals, lodges, gear, cafés). They
--- pay for featured placement and per redeemed voucher (invoiced outside the
--- app — B2B, not an in-app purchase); the app logs impressions / clicks /
+-- pay for featured placement and per redeemed voucher, in their own currency
+-- (invoiced outside the app — B2B, not an in-app purchase); the app logs impressions / clicks /
 -- vouchers so the invoice is backed by real numbers.
 
 -- ── Subscriptions ───────────────────────────────────────────────────────
@@ -250,9 +250,10 @@ alter table public.partners
     add column booking_url text,
     add column plan text not null default 'basic' check (plan in ('basic', 'featured')),
     add column featured_until timestamptz,
-    -- What they're invoiced, in UAH (set per contract).
-    add column monthly_fee_uah integer not null default 0 check (monthly_fee_uah >= 0),
-    add column voucher_fee_uah integer not null default 0 check (voucher_fee_uah >= 0);
+    -- What they're invoiced (per contract), in minor units (cents) of `currency`.
+    add column currency text not null default 'EUR' check (currency in ('EUR', 'USD', 'GBP', 'CHF', 'PLN', 'CZK', 'SEK', 'NOK', 'DKK', 'UAH')),
+    add column monthly_fee_cents integer not null default 0 check (monthly_fee_cents >= 0),
+    add column voucher_fee_cents integer not null default 0 check (voucher_fee_cents >= 0);
 
 alter table public.partners drop constraint if exists partners_category_check;
 alter table public.partners add constraint partners_category_check
@@ -320,23 +321,23 @@ create trigger user_vouchers_partner_event
 
 -- The invoice: per partner, for a period. Admins only.
 create or replace function public.partner_report(p_from timestamptz, p_to timestamptz)
-returns table (partner_id uuid, name text, plan text, impressions integer, clicks integer, vouchers integer,
-               monthly_fee_uah integer, voucher_fees_uah integer, total_uah integer)
+returns table (partner_id uuid, name text, plan text, currency text, impressions integer, clicks integer, vouchers integer,
+               monthly_fee_cents integer, voucher_fees_cents integer, total_cents integer)
 language plpgsql stable security definer set search_path = public as $$
 begin
   if not exists (select 1 from profiles where id = auth.uid() and is_admin) then raise exception 'not allowed'; end if;
   return query
-    select p.id, p.name, p.plan,
+    select p.id, p.name, p.plan, p.currency,
            count(*) filter (where e.kind = 'impression')::int,
            count(*) filter (where e.kind in ('click', 'call', 'website', 'booking'))::int,
            count(*) filter (where e.kind = 'voucher')::int,
-           p.monthly_fee_uah,
-           (count(*) filter (where e.kind = 'voucher') * p.voucher_fee_uah)::int,
-           (p.monthly_fee_uah + count(*) filter (where e.kind = 'voucher') * p.voucher_fee_uah)::int
+           p.monthly_fee_cents,
+           (count(*) filter (where e.kind = 'voucher') * p.voucher_fee_cents)::int,
+           (p.monthly_fee_cents + count(*) filter (where e.kind = 'voucher') * p.voucher_fee_cents)::int
       from partners p
       left join partner_events e on e.partner_id = p.id and e.created_at >= p_from and e.created_at < p_to
      group by p.id
-     order by 9 desc;
+     order by p.currency, 10 desc;
 end;
 $$;
 

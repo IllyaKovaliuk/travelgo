@@ -78,11 +78,11 @@ select points as pts_EXPECT_53 from complete_route((select id from expeditions w
 reset role;
 
 \echo === partners: nearby (featured first), events, invoice
-insert into partners(id, name, category, latitude, longitude, is_verified, plan, monthly_fee_uah, voucher_fee_uah) values
-  ('a0000000-0000-0000-0000-000000000001', 'Quads', 'quad_rental', 49.90, 28.60, true, 'basic', 0, 50),
-  ('a0000000-0000-0000-0000-000000000002', 'Lodge', 'hotel', 49.95, 28.65, true, 'featured', 1500, 30),
-  ('a0000000-0000-0000-0000-000000000003', 'Hidden', 'cafe', 49.90, 28.60, false, 'featured', 0, 0),
-  ('a0000000-0000-0000-0000-000000000004', 'Far away', 'cafe', 48.10, 24.50, true, 'basic', 0, 0);
+insert into partners(id, name, category, latitude, longitude, is_verified, plan, monthly_fee_cents, voucher_fee_cents, currency) values
+  ('a0000000-0000-0000-0000-000000000001', 'Quads', 'quad_rental', 49.90, 28.60, true, 'basic', 0, 500, 'EUR'),
+  ('a0000000-0000-0000-0000-000000000002', 'Lodge', 'hotel', 49.95, 28.65, true, 'featured', 4900, 300, 'USD'),
+  ('a0000000-0000-0000-0000-000000000003', 'Hidden', 'cafe', 49.90, 28.60, false, 'featured', 0, 0, 'EUR'),
+  ('a0000000-0000-0000-0000-000000000004', 'Far away', 'cafe', 48.10, 24.50, true, 'basic', 0, 0, 'EUR');
 update profiles set points_balance = 500 where id = :'a';
 insert into rewards(id, partner_id, title, points_cost, stock) values ('b0000000-0000-0000-0000-000000000001', 'a0000000-0000-0000-0000-000000000001', 'Coffee', 10, 5);
 select set_config('request.jwt.claim.sub', :'a', false); set role authenticated;
@@ -95,5 +95,5 @@ select partner_report(now() - interval '1 day', now() + interval '1 day') as non
 select count(*) as cannot_read_events_EXPECT_ERROR from partner_events;
 reset role;
 select set_config('request.jwt.claim.sub', :'c', false); set role authenticated;
-select name, impressions, clicks, vouchers, total_uah from partner_report(now() - interval '1 day', now() + interval '1 day') where name in ('Lodge','Quads') order by name;
+select name, currency, impressions, clicks, vouchers, total_cents from partner_report(now() - interval '1 day', now() + interval '1 day') where name in ('Lodge','Quads') order by name;
 reset role;
