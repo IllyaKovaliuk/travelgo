@@ -1,4 +1,5 @@
 import SwiftUI
+import os
 
 /// 19 · Route detail — Comments. Real thread, backed by `route_comments`.
 struct CommentsView: View {
@@ -206,7 +207,7 @@ struct CommentsView: View {
         do {
             comments = try await RouteRepository.shared.fetchComments(routeId: route.id)
         } catch {
-            print("Comments fetch failed: \(error)")
+            Logger(subsystem: "io.nomadterminal.app", category: "comments").error("Comments fetch failed: \(error.localizedDescription, privacy: .public)")
         }
         withAnimation { isLoading = false }
     }
@@ -222,7 +223,7 @@ struct CommentsView: View {
                 draft = ""
                 comments = try await RouteRepository.shared.fetchComments(routeId: route.id)
             } catch {
-                print("Post comment failed: \(error)")
+                Logger(subsystem: "io.nomadterminal.app", category: "comments").error("Post comment failed: \(error.localizedDescription, privacy: .public)")
             }
             isSending = false
         }

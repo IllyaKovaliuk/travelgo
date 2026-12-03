@@ -60,7 +60,7 @@ extension RouteRepository {
     /// What partners are invoiced on: impressions (once a day per person), taps, calls, bookings.
     func logPartnerEvent(_ partner: UUID, kind: String, routeId: UUID? = nil) {
         struct Params: Encodable { let p_partner_id: UUID; let p_kind: String; let p_route_id: UUID? }
-        Task { try? await supabase.rpc("log_partner_event", params: Params(p_partner_id: partner, p_kind: kind, p_route_id: routeId)).execute() }
+        Task { _ = try? await supabase.rpc("log_partner_event", params: Params(p_partner_id: partner, p_kind: kind, p_route_id: routeId)).execute() }
     }
 }
 
@@ -75,6 +75,10 @@ struct PartnersNearbySection: View {
     @State private var logged: Set<UUID> = []
 
     var body: some View {
+        if Features.partners { content }
+    }
+
+    private var content: some View {
         Group {
             if !partners.isEmpty {
                 VStack(alignment: .leading, spacing: 10) {
@@ -172,7 +176,7 @@ struct PartnerSheet: View {
                     }
                     action("map.fill", "Directions") {
                         log("click")
-                        if let url = URL(string: "http://maps.apple.com/?daddr=\(partner.latitude),\(partner.longitude)&dirflg=d") { openURL(url) }
+                        if let url = URL(string: "https://maps.apple.com/?daddr=\(partner.latitude),\(partner.longitude)&dirflg=d") { openURL(url) }
                     }
                     if partner.offers > 0 {
                         action("star.fill", "Offers for NomadPoints") { showStore = true }

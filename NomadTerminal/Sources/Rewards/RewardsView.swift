@@ -24,21 +24,7 @@ struct RewardsView: View {
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 22) {
                     balanceCard
-                    Button { showStore = true } label: {
-                        HStack(spacing: 12) {
-                            Image(systemName: "storefront.fill").foregroundStyle(NTColor.gold)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("Nomad Store").font(NTFont.body(14.5, .semibold))
-                                Text("Trade points for partner perks — rentals, hotels, gear").font(NTFont.body(11.5, .light)).foregroundStyle(NTColor.milk(0.55))
-                            }
-                            Spacer()
-                            Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(NTColor.milk(0.4))
-                        }
-                        .padding(14)
-                        .background(NTColor.milk(0.07), in: RoundedRectangle(cornerRadius: NTRadius.card, style: .continuous))
-                        .overlay(RoundedRectangle(cornerRadius: NTRadius.card, style: .continuous).stroke(NTColor.gold.opacity(0.4), lineWidth: 1))
-                    }
-                    .buttonStyle(.plain)
+                    if Features.partners { storeButton }
                     aboutCard
                     if !catalog.isEmpty {
                         sectionLabel("REDEEM")
@@ -95,6 +81,24 @@ struct RewardsView: View {
         ledger = await ledgerRows
         catalog = await catalogRows
         isLoading = false
+    }
+
+    private var storeButton: some View {
+        Button { showStore = true } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "storefront.fill").foregroundStyle(NTColor.gold)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Nomad Store").font(NTFont.body(14.5, .semibold))
+                    Text("Trade points for partner perks — rentals, hotels, gear").font(NTFont.body(11.5, .light)).foregroundStyle(NTColor.milk(0.55))
+                }
+                Spacer()
+                Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(NTColor.milk(0.4))
+            }
+            .padding(14)
+            .background(NTColor.milk(0.07), in: RoundedRectangle(cornerRadius: NTRadius.card, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: NTRadius.card, style: .continuous).stroke(NTColor.gold.opacity(0.4), lineWidth: 1))
+        }
+        .buttonStyle(.plain)
     }
 
     private var balanceCard: some View {

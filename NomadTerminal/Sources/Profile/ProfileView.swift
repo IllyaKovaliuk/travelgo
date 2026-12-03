@@ -281,7 +281,7 @@ struct ProfileView: View {
                 Text(profile?.isAnonymous == true ? "Anonymous nomad" : (profile?.displayName ?? "—"))
                     .font(NTFont.heading(20, .extraBold)).foregroundStyle(NTColor.milk)
                 if profile?.isAnonymous != true {
-                    Text("@\(profile?.username ?? "") · \((profile?.homeLocation ?? "NO HOME SET").uppercased())")
+                    Text("@\(profile?.username ?? "") · \((profile?.homeLocation ?? String(localized: "NO HOME SET")).uppercased())")
                         .font(NTFont.mono(10.5, .medium)).tracking(0.4).foregroundStyle(NTColor.milk(0.55))
                 }
             }

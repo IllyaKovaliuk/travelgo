@@ -54,7 +54,7 @@ final class HazardStore {
     func refresh(near center: CLLocationCoordinate2D) async {
         lastCenter = center
         async let h = try? repo.fetchHazards(near: center)
-        async let p = try? repo.fetchPartners(near: center)
+        async let p = Features.partners ? try? repo.fetchPartners(near: center) : []
         if let h = await h { hazards = h }
         if let p = await p { partners = p }
     }

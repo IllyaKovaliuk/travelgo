@@ -562,7 +562,7 @@ struct SettingsView: View {
         Rectangle().fill(NTColor.milk(0.1)).frame(height: 1)
     }
 
-    private func toggleRow(icon: String, tint: Color, title: String, isOn: Binding<Bool>) -> some View {
+    private func toggleRow(icon: String, tint: Color, title: LocalizedStringKey, isOn: Binding<Bool>) -> some View {
         HStack(spacing: 14) {
             Image(systemName: icon).font(.system(size: 17)).foregroundStyle(tint).frame(width: 20)
             Text(title).font(NTFont.body(15, .medium))

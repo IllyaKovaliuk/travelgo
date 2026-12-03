@@ -183,7 +183,7 @@ struct AuthorProfileView: View {
 
             VStack(alignment: .leading, spacing: 6) {
                 Text(profile.displayName).font(NTFont.heading(26, .extraBold)).foregroundStyle(NTColor.milk)
-                Text("@\(profile.username) · \((profile.homeLocation ?? "NO HOME SET").uppercased())")
+                Text("@\(profile.username) · \((profile.homeLocation ?? String(localized: "NO HOME SET")).uppercased())")
                     .font(NTFont.mono(11.5, .medium)).tracking(0.4).foregroundStyle(NTColor.milk(0.55))
             }
         }

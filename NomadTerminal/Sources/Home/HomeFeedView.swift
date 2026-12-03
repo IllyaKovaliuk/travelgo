@@ -1,4 +1,5 @@
 import SwiftUI
+import os
 
 /// 04 · Home feed — a dense, scannable list, not a one-at-a-time swipe.
 /// Used to page full-screen through routes Reels-style, which physically
@@ -96,21 +97,37 @@ struct HomeFeedView: View {
 
     private var emptyTabState: some View {
         VStack(spacing: 10) {
-            Image(systemName: feedTab == .following ? "person.2" : "location.slash")
+            Image(systemName: isOffline ? "wifi.slash" : feedTab == .following ? "person.2" : feedTab == .wild ? "map" : "location.slash")
                 .font(.system(size: 30, weight: .light))
                 .foregroundStyle(NTColor.milk(0.4))
-            Text(feedTab == .following ? "Not following anyone yet" : "Nothing near you yet")
+            Text(emptyTitle)
                 .font(NTFont.body(15, .semibold))
                 .foregroundStyle(NTColor.milk(0.8))
-            Text(feedTab == .following
-                 ? "Follow someone from a route you like and their routes show up here."
-                 : "\"All\" still means routes near you — it needs your location and a real recorded track nearby. Check Wild for everything published so far.")
+            Text(emptyMessage)
                 .font(NTFont.body(12.5, .light))
                 .foregroundStyle(NTColor.milk(0.5))
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 40)
         }
         .frame(maxWidth: .infinity)
+    }
+
+    private var emptyTitle: LocalizedStringKey {
+        if isOffline { return "No signal" }
+        switch feedTab {
+        case .following: return "Not following anyone yet"
+        case .wild: return "No routes yet"
+        default: return "Nothing near you yet"
+        }
+    }
+
+    private var emptyMessage: LocalizedStringKey {
+        if isOffline { return "Routes load when you're back online. Routes you saved for offline stay in Saved." }
+        switch feedTab {
+        case .following: return "Follow someone from a route you like and their routes show up here."
+        case .wild: return "Be the first: record or draw a route and publish it."
+        default: return "\"All\" still means routes near you — it needs your location and a real recorded track nearby. Check Wild for everything published so far."
+        }
     }
 
     private func loadRoutes() async {
@@ -140,19 +157,16 @@ struct HomeFeedView: View {
             }
             if myToken != loadToken { return } // a newer tab switch already superseded this fetch
             withAnimation(NTMotion.spring) {
-                routes = feedTab == .wild && live.isEmpty ? Route.mock : live
+                routes = live
             }
             isOffline = false
         } catch {
-            // Offline or backend hiccup — fall back to the mock feed so the
-            // app stays usable, matching the "cache tiles… survives four
-            // days without a bar of service" promise from onboarding.
-            print("Route fetch failed, falling back to mock feed: \(error)")
+            // Offline or backend hiccup: keep whatever real routes are already on
+            // screen and say so. Never fill in made-up routes — a shipped app
+            // showing fake content is worse than an honest empty state.
+            Logger(subsystem: "io.nomadterminal.app", category: "feed").error("Route fetch failed: \(error.localizedDescription, privacy: .public)")
             if myToken != loadToken { return }
-            withAnimation(NTMotion.spring) {
-                routes = feedTab == .wild ? Route.mock : []
-            }
-            isOffline = feedTab == .wild
+            isOffline = true
         }
         if myToken == loadToken { withAnimation(NTMotion.spring) { isLoading = false } }
     }
