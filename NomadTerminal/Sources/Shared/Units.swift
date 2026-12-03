@@ -4,35 +4,58 @@ import Observation
 /// Metric or imperial, everywhere a number has a unit (app, widgets, Live Activity).
 ///
 /// Data stays metric (km, m, km/h, °C) in the database and the models; only what's
-/// shown changes. The default follows the phone's region (US → imperial; the UK and
-/// the rest of the world → metric, as their trail maps are); Settings can override.
+/// shown changes. Distance (km / mi — elevation and speed follow it) and temperature
+/// (°C / °F) are set separately; each defaults to the phone and can be overridden in Settings.
 enum UnitSystem: String, CaseIterable, Identifiable {
     case metric, imperial
     var id: String { rawValue }
 }
 
-/// The chosen system, observable: any view that formats a number through `Units` reads
-/// this while rendering, so switching it in Settings redraws every number at once.
+/// Temperature scale, chosen separately from distance — plenty of people want miles
+/// with °C, or km with °F.
+enum TemperatureUnit: String, CaseIterable, Identifiable {
+    case celsius, fahrenheit
+    var id: String { rawValue }
+}
+
+/// The chosen units, observable: any view that formats a number through `Units` reads
+/// these while rendering, so switching them in Settings redraws every number at once.
 @Observable
 final class UnitSettings {
     static let shared = UnitSettings()
-    private static let key = "io.nomadterminal.unitSystem"
+    private static let distanceKey = "io.nomadterminal.unitSystem"
+    private static let temperatureKey = "io.nomadterminal.temperatureUnit"
     private static var defaults: UserDefaults { UserDefaults(suiteName: SharedDefaults.appGroupID) ?? .standard }
 
-    /// nil = follow the phone's region.
+    /// Distance (and with it elevation and speed); nil = follow the phone's region.
     var choice: UnitSystem? {
-        didSet { Self.defaults.set(choice?.rawValue, forKey: Self.key) }
+        didSet { Self.defaults.set(choice?.rawValue, forKey: Self.distanceKey) }
+    }
+
+    /// Temperature; nil = follow the phone (Settings › General › Language & Region › Temperature).
+    var temperatureChoice: TemperatureUnit? {
+        didSet { Self.defaults.set(temperatureChoice?.rawValue, forKey: Self.temperatureKey) }
     }
 
     var system: UnitSystem { choice ?? (Locale.current.measurementSystem == .us ? .imperial : .metric) }
+    var temperature: TemperatureUnit { temperatureChoice ?? Self.phoneTemperature }
+
+    /// What iOS itself shows temperatures in — the formatter applies the user's own setting.
+    static var phoneTemperature: TemperatureUnit {
+        let f = MeasurementFormatter()
+        f.locale = .current
+        return f.string(from: Measurement(value: 0, unit: UnitTemperature.celsius)).contains("F") ? .fahrenheit : .celsius
+    }
 
     private init() {
-        choice = Self.defaults.string(forKey: Self.key).flatMap(UnitSystem.init(rawValue:))
+        choice = Self.defaults.string(forKey: Self.distanceKey).flatMap(UnitSystem.init(rawValue:))
+        temperatureChoice = Self.defaults.string(forKey: Self.temperatureKey).flatMap(TemperatureUnit.init(rawValue:))
     }
 }
 
 enum Units {
     static var system: UnitSystem { UnitSettings.shared.system }
+    static var usesFahrenheit: Bool { UnitSettings.shared.temperature == .fahrenheit }
 
     static var isImperial: Bool { system == .imperial }
 
@@ -95,9 +118,9 @@ enum Units {
 
     // MARK: Temperature
 
-    static var temperatureUnit: String { isImperial ? "°F" : "°C" }
+    static var temperatureUnit: String { usesFahrenheit ? "°F" : "°C" }
 
-    static func temperatureAmount(c: Double) -> Double { isImperial ? c * 9 / 5 + 32 : c }
+    static func temperatureAmount(c: Double) -> Double { usesFahrenheit ? c * 9 / 5 + 32 : c }
 
     /// "12°" — in the user's scale, no letter (for tight tiles).
     static func degrees(c: Double) -> String { "\(Int(temperatureAmount(c: c).rounded()))°" }

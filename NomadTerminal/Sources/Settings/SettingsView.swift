@@ -59,7 +59,9 @@ struct SettingsView: View {
                     cardGroup {
                         languageRow
                         divider
-                        unitsRow
+                        distanceUnitRow
+                        divider
+                        temperatureUnitRow
                         divider
                         toggleRow(icon: "arrow.down.circle.fill", tint: NTColor.sage, title: "Download over Wi-Fi only", isOn: Binding(
                             get: { wifiOnly },
@@ -279,35 +281,56 @@ struct SettingsView: View {
         }
     }
 
-    /// Metric / imperial for every distance, height, speed and temperature (app, widgets, Live Activity).
-    private var unitsRow: some View {
+    /// Kilometres or miles — elevation (m / ft) and speed (km/h / mph) follow it.
+    private var distanceUnitRow: some View {
         Menu {
-            Button { setUnits(nil) } label: {
-                if UnitSettings.shared.choice == nil { Label("Automatic", systemImage: "checkmark") } else { Text("Automatic") }
-            }
-            Button { setUnits(.metric) } label: {
-                if UnitSettings.shared.choice == .metric { Label("Metric (km, m, °C)", systemImage: "checkmark") } else { Text("Metric (km, m, °C)") }
-            }
-            Button { setUnits(.imperial) } label: {
-                if UnitSettings.shared.choice == .imperial { Label("Imperial (mi, ft, °F)", systemImage: "checkmark") } else { Text("Imperial (mi, ft, °F)") }
-            }
+            pick("Automatic", UnitSettings.shared.choice == nil) { setDistance(nil) }
+            pick("Kilometres (km, m, km/h)", UnitSettings.shared.choice == .metric) { setDistance(.metric) }
+            pick("Miles (mi, ft, mph)", UnitSettings.shared.choice == .imperial) { setDistance(.imperial) }
         } label: {
-            HStack(spacing: 14) {
-                Image(systemName: "ruler").font(.system(size: 17)).foregroundStyle(NTColor.gold).frame(width: 20)
-                Text("Units").font(NTFont.body(15, .medium)).foregroundStyle(NTColor.milk)
-                Spacer()
-                Text(Units.isImperial ? String(localized: "Imperial") : String(localized: "Metric"))
-                    .font(NTFont.mono(12, .semibold)).foregroundStyle(NTColor.milk(0.6))
-                Image(systemName: "chevron.up.chevron.down").font(.system(size: 11, weight: .semibold)).foregroundStyle(NTColor.milk(0.4))
-            }
-            .padding(.vertical, 15)
+            settingsMenuLabel(icon: "ruler", tint: NTColor.gold, title: "Distance",
+                              value: Units.isImperial ? String(localized: "Miles") : String(localized: "Kilometres"))
         }
     }
 
-    private func setUnits(_ system: UnitSystem?) {
+    /// °C or °F, independent of distance.
+    private var temperatureUnitRow: some View {
+        Menu {
+            pick("Automatic", UnitSettings.shared.temperatureChoice == nil) { setTemperature(nil) }
+            pick("Celsius (°C)", UnitSettings.shared.temperatureChoice == .celsius) { setTemperature(.celsius) }
+            pick("Fahrenheit (°F)", UnitSettings.shared.temperatureChoice == .fahrenheit) { setTemperature(.fahrenheit) }
+        } label: {
+            settingsMenuLabel(icon: "thermometer.medium", tint: NTColor.hardBright, title: "Temperature",
+                              value: Units.temperatureUnit)
+        }
+    }
+
+    private func pick(_ title: LocalizedStringKey, _ on: Bool, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            if on { Label(title, systemImage: "checkmark") } else { Text(title) }
+        }
+    }
+
+    private func settingsMenuLabel(icon: String, tint: Color, title: LocalizedStringKey, value: String) -> some View {
+        HStack(spacing: 14) {
+            Image(systemName: icon).font(.system(size: 17)).foregroundStyle(tint).frame(width: 20)
+            Text(title).font(NTFont.body(15, .medium)).foregroundStyle(NTColor.milk)
+            Spacer()
+            Text(value).font(NTFont.mono(12, .semibold)).foregroundStyle(NTColor.milk(0.6))
+            Image(systemName: "chevron.up.chevron.down").font(.system(size: 11, weight: .semibold)).foregroundStyle(NTColor.milk(0.4))
+        }
+        .padding(.vertical, 15)
+    }
+
+    private func setDistance(_ system: UnitSystem?) {
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
         withAnimation { UnitSettings.shared.choice = system }
         WidgetCenter.shared.reloadAllTimelines()
+    }
+
+    private func setTemperature(_ unit: TemperatureUnit?) {
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        withAnimation { UnitSettings.shared.temperatureChoice = unit }
     }
 
     private func languageName(_ code: String) -> String {
