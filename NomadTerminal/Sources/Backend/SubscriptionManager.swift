@@ -3,9 +3,14 @@ import StoreKit
 import Observation
 import Supabase
 
-/// Real StoreKit 2 subscription handling for Nomad Pro. Product
+/// Real StoreKit 2 subscription handling for Nomad Pro and Crews Pro. Product
 /// IDs match `Configuration.storekit` (local testing) and must be created
-/// to match exactly in App Store Connect before shipping.
+/// to match exactly in App Store Connect before shipping — one subscription
+/// group, Crews Pro one level above Pro, a 7-day free trial on all four.
+///
+/// Every active transaction is also sent (Apple-signed JWS) to the
+/// `verify-subscription` Edge Function, so the server knows — that's what
+/// lets one person's Crews Pro lift the limits for their whole crew.
 @MainActor
 @Observable
 final class SubscriptionManager {
@@ -13,10 +18,27 @@ final class SubscriptionManager {
 
     static let monthlyID = "io.nomadterminal.pro.monthly"
     static let annualID = "io.nomadterminal.pro.annual"
-    static let productIDs = [monthlyID, annualID]
+    static let crewsMonthlyID = "io.nomadterminal.crews.monthly"
+    static let crewsAnnualID = "io.nomadterminal.crews.annual"
+    static let proIDs: Set<String> = [monthlyID, annualID]
+    static let crewsIDs: Set<String> = [crewsMonthlyID, crewsAnnualID]
+    static let productIDs = [monthlyID, annualID, crewsMonthlyID, crewsAnnualID]
+
+    enum Tier: Int, Comparable {
+        case free, pro, crews
+        static func < (a: Tier, b: Tier) -> Bool { a.rawValue < b.rawValue }
+    }
+
+    /// Which paywall plan is being looked at.
+    enum Plan: Hashable { case pro, crews }
 
     private(set) var products: [Product] = []
-    private(set) var isPro = false
+    /// Best plan this account has right now (Crews Pro includes everything in Pro).
+    private(set) var tier: Tier = .free
+    var isPro: Bool { tier >= .pro }
+    var isCrewsPro: Bool { tier == .crews }
+    /// Whether this Apple ID can still get the free trial (one per subscription group).
+    private(set) var isTrialEligible = false
     private(set) var isLoadingProducts = false
     /// Set when points were redeemed for temporary Pro (see NomadPoints'
     /// `redeem_reward` → `profiles.bonus_pro_until`). `isPro` is true while
@@ -24,7 +46,9 @@ final class SubscriptionManager {
     private(set) var bonusProUntil: Date?
     var purchaseError: String?
 
-    private var hasRealSubscription = false
+    private var storeTier: Tier = .free
+    /// Transactions already sent to the server this launch.
+    private var synced: Set<UInt64> = []
 
     private init() {
         // Fire-and-forget: `shared` is a singleton that lives for the app's
@@ -43,7 +67,7 @@ final class SubscriptionManager {
                 guard let self else { return }
                 switch change.event {
                 case .signedOut:
-                    self.hasRealSubscription = false
+                    self.storeTier = .free
                     self.bonusProUntil = nil
                     self.recomputeIsPro()
                 case .signedIn, .userUpdated:
@@ -76,20 +100,38 @@ final class SubscriptionManager {
 
     private func recomputeIsPro() {
         let bonusActive = (bonusProUntil ?? .distantPast) > .now
-        isPro = hasRealSubscription || bonusActive
+        tier = max(storeTier, bonusActive ? .pro : .free)
     }
 
-    /// Fetches the two subscription `Product`s from StoreKit, sorted cheapest first.
+    /// Fetches the subscription `Product`s from StoreKit, sorted cheapest first.
     func loadProducts() async {
-        guard products.isEmpty else { return }
+        guard products.isEmpty else { await refreshTrialEligibility(); return }
         isLoadingProducts = true
         defer { isLoadingProducts = false }
         do {
             let fetched = try await Product.products(for: Self.productIDs)
             products = fetched.sorted { $0.price < $1.price }
+            await refreshTrialEligibility()
         } catch {
             purchaseError = "Couldn't load subscription options — check your connection."
         }
+    }
+
+    func products(for plan: Plan) -> [Product] {
+        let ids = plan == .crews ? Self.crewsIDs : Self.proIDs
+        return products.filter { ids.contains($0.id) }
+    }
+
+    /// The free trial is shown only to someone who can still get it (Guideline 3.1.2).
+    private func refreshTrialEligibility() async {
+        guard let sub = products.first?.subscription else { isTrialEligible = false; return }
+        isTrialEligible = await sub.isEligibleForIntroOffer
+    }
+
+    /// The free-trial offer of a product, when this Apple ID is eligible for it.
+    func trialOffer(for product: Product) -> Product.SubscriptionOffer? {
+        guard isTrialEligible, let offer = product.subscription?.introductoryOffer, offer.paymentMode == .freeTrial else { return nil }
+        return offer
     }
 
     /// Runs the native purchase sheet for a product and updates `isPro` on success.
@@ -102,6 +144,7 @@ final class SubscriptionManager {
             switch result {
             case .success(let verification):
                 if case .verified(let transaction) = verification {
+                    await sync(jws: verification.jwsRepresentation, id: transaction.id)
                     await transaction.finish()
                     await refreshEntitlements()
                     RouteRepository.shared.logEvent("subscription_purchased", metadata: ["product_id": product.id])
@@ -136,23 +179,39 @@ final class SubscriptionManager {
     /// unlocked Pro for every account that signed in on the device.
     func refreshEntitlements() async {
         let token = await currentAccountToken()
-        var active = false
+        var best: Tier = .free
         for await result in Transaction.currentEntitlements {
             guard case .verified(let transaction) = result else { continue }
-            if Self.productIDs.contains(transaction.productID), transaction.revocationDate == nil,
-               let token, transaction.appAccountToken == token {
-                active = true
-            }
+            guard transaction.revocationDate == nil, let token, transaction.appAccountToken == token else { continue }
+            if Self.crewsIDs.contains(transaction.productID) { best = .crews }
+            else if Self.proIDs.contains(transaction.productID) { best = max(best, .pro) }
+            else { continue }
+            await sync(jws: result.jwsRepresentation, id: transaction.id)
         }
-        hasRealSubscription = active
+        storeTier = best
         recomputeIsPro()
     }
 
     private func observeTransactionUpdates() async {
         for await update in Transaction.updates {
             guard case .verified(let transaction) = update else { continue }
+            await sync(jws: update.jwsRepresentation, id: transaction.id)
             await transaction.finish()
             await refreshEntitlements()
+        }
+    }
+
+    /// Hands Apple's signed transaction to the server (renewals, upgrades, refunds included).
+    /// Best effort: the app's own StoreKit check already unlocked this phone; this is what
+    /// the server — and so the rest of the crew — goes by.
+    private func sync(jws: String, id: UInt64) async {
+        guard !synced.contains(id), (try? await supabase.auth.session) != nil else { return }
+        struct Body: Encodable { let jws: String }
+        do {
+            try await supabase.functions.invoke("verify-subscription", options: FunctionInvokeOptions(body: Body(jws: jws)))
+            synced.insert(id)
+        } catch {
+            // Retried on the next entitlement refresh (launch, sign-in, any transaction update).
         }
     }
 }

@@ -279,7 +279,11 @@ struct CrewAlertsView: View {
     private let session = LiveSession.shared
     @State private var mode: AwarenessMode = LiveSession.shared.mode
     @State private var canManage = false
+    /// Custom thresholds are Crews Pro; without it the defaults run and the controls are locked.
+    @State private var isPro = true
+    @State private var showPaywall = false
     @State private var local: [String: AlertRule] = [:]
+    private var canEdit: Bool { canManage && isPro }
 
     var body: some View {
         ScrollView(showsIndicators: false) {
@@ -306,6 +310,24 @@ struct CrewAlertsView: View {
                 }
                 .crewCard()
 
+                if canManage && !isPro {
+                    Button { showPaywall = true } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: "slider.horizontal.3").foregroundStyle(NTColor.accent)
+                                .frame(width: 38, height: 38).background(NTColor.accent.opacity(0.14), in: RoundedRectangle(cornerRadius: 11, style: .continuous))
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Tune the rules with Crews Pro").font(NTFont.body(14.5, .semibold))
+                                Text("The defaults above are on for everyone — no alert is ever turned off without it.")
+                                    .font(NTFont.body(12)).foregroundStyle(NTColor.milk(0.6))
+                            }
+                            Spacer(minLength: 0)
+                            Image(systemName: "chevron.right").font(.system(size: 12, weight: .semibold)).foregroundStyle(NTColor.milk(0.4))
+                        }
+                        .padding(12).crewCard(radius: 16)
+                    }
+                    .buttonStyle(.plain)
+                }
+
                 Text(canManage ? "ORGANIZERS EDIT · EVERYONE SEES THE SAME RULES." : "ONLY ORGANIZERS EDIT THE RULES.")
                     .font(NTFont.mono(9.5, .medium)).foregroundStyle(NTColor.milk(0.55))
             }
@@ -313,8 +335,14 @@ struct CrewAlertsView: View {
         }
         .background(NTColor.pineElevated.ignoresSafeArea())
         .foregroundStyle(NTColor.milk)
+        .ntFullScreenCover(isPresented: $showPaywall, onDismiss: {
+            Task { isPro = (try? await CrewRepository.shared.fetchExpeditionPro(id: expedition.id)) ?? isPro }
+        }) {
+            PaywallView(initialPlan: .crews, onClose: { showPaywall = false })
+        }
         .task {
             await session.attach(expedition)
+            isPro = (try? await CrewRepository.shared.fetchExpeditionPro(id: expedition.id)) ?? true
             let me = session.myId
             canManage = expedition.organizerId == me || session.members.first { $0.person.id == me }?.role == .organizer
             if !canManage, let crewId = expedition.crewId, let me,
@@ -366,19 +394,19 @@ struct CrewAlertsView: View {
                 }
             }
             Spacer()
-            if canManage && kind == .turnaround {
+            if canEdit && kind == .turnaround {
                 DatePicker("", selection: Binding(get: { turnaroundDate(rule.threshold) },
                                                   set: { d in update(rule, threshold: minutes(of: d), enabled: true) }),
                            displayedComponents: .hourAndMinute)
                     .labelsHidden().fixedSize()
-            } else if canManage {
+            } else if canEdit {
                 Stepper("", value: Binding(get: { rule.threshold }, set: { v in update(rule, threshold: v) }),
                         in: 1...(AlertDefaults.threshold(kind, mode) * 10), step: step(kind, mode)).labelsHidden().fixedSize()
             }
             Toggle("", isOn: Binding(get: { rule.enabled && (kind != .turnaround || rule.threshold > 0) }, set: { v in
                 // turning the reminder on without a time picks 14:00
                 update(rule, threshold: kind == .turnaround && v && rule.threshold <= 0 ? 14 * 60 : nil, enabled: v)
-            })).labelsHidden().tint(NTColor.sage).disabled(!canManage)
+            })).labelsHidden().tint(NTColor.sage).disabled(!canEdit)
         }
         .padding(.horizontal, 14).padding(.vertical, 12)
     }

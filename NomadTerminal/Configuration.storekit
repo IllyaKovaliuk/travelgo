@@ -64,12 +64,12 @@
           "codeOffers" : [],
           "displayPrice" : "6.99",
           "familyShareable" : false,
-          "groupNumber" : 1,
+          "groupNumber" : 2,
           "internalID" : "70B0633B-68F2-4A8D-8F79-EB0FB2EA9C48",
           "localizations" : [
             {
               "description" : "Everything you need where there's no signal at all.",
-              "displayName" : "Nomad Pro \u2014 Monthly",
+              "displayName" : "Nomad Pro — Monthly",
               "locale" : "en_US"
             }
           ],
@@ -77,19 +77,25 @@
           "recurringSubscriptionPeriod" : "P1M",
           "referenceName" : "Pro Monthly",
           "subscriptionGroupID" : "9F3CF0D4-BDE6-4259-AFC7-BA0E40C1ECB8",
-          "type" : "RecurringSubscription"
+          "type" : "RecurringSubscription",
+          "introductoryOffer" : {
+            "internalID" : "6E962FF5-2C3B-4E08-B7F1-E4007E2D6ED6",
+            "numberOfPeriods" : 1,
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1W"
+          }
         },
         {
           "adHocOffers" : [],
           "codeOffers" : [],
           "displayPrice" : "49.99",
           "familyShareable" : false,
-          "groupNumber" : 1,
+          "groupNumber" : 2,
           "internalID" : "606D37A3-DD5C-40E8-BD5D-243920366C31",
           "localizations" : [
             {
               "description" : "Everything you need where there's no signal at all. Best value.",
-              "displayName" : "Nomad Pro \u2014 Annual",
+              "displayName" : "Nomad Pro — Annual",
               "locale" : "en_US"
             }
           ],
@@ -97,7 +103,65 @@
           "recurringSubscriptionPeriod" : "P1Y",
           "referenceName" : "Pro Annual",
           "subscriptionGroupID" : "9F3CF0D4-BDE6-4259-AFC7-BA0E40C1ECB8",
-          "type" : "RecurringSubscription"
+          "type" : "RecurringSubscription",
+          "introductoryOffer" : {
+            "internalID" : "50A329FA-F64E-4C5A-80A5-CB76FDEA6F17",
+            "numberOfPeriods" : 1,
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1W"
+          }
+        },
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "9.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "D59C0DD4-6212-4E2C-BF6B-8186D826CD70",
+          "localizations" : [
+            {
+              "description" : "Everything in Pro, plus bigger crews and unlimited trips for your whole crew.",
+              "displayName" : "Nomad Crews Pro — Monthly",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "io.nomadterminal.crews.monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Crews Pro Monthly",
+          "subscriptionGroupID" : "9F3CF0D4-BDE6-4259-AFC7-BA0E40C1ECB8",
+          "type" : "RecurringSubscription",
+          "introductoryOffer" : {
+            "internalID" : "76CAD310-610C-4CFB-AAA3-476FF6FA5080",
+            "numberOfPeriods" : 1,
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1W"
+          }
+        },
+        {
+          "adHocOffers" : [],
+          "codeOffers" : [],
+          "displayPrice" : "69.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "7839C0E6-BC32-4277-8A39-6B802CE1CA5C",
+          "localizations" : [
+            {
+              "description" : "Everything in Pro, plus bigger crews and unlimited trips for your whole crew. Best value.",
+              "displayName" : "Nomad Crews Pro — Annual",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "io.nomadterminal.crews.annual",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Crews Pro Annual",
+          "subscriptionGroupID" : "9F3CF0D4-BDE6-4259-AFC7-BA0E40C1ECB8",
+          "type" : "RecurringSubscription",
+          "introductoryOffer" : {
+            "internalID" : "C8C4BB2B-5465-419E-83F5-5A9C79746C4F",
+            "numberOfPeriods" : 1,
+            "paymentMode" : "free",
+            "subscriptionPeriod" : "P1W"
+          }
         }
       ]
     }

@@ -41,6 +41,9 @@ struct ExpeditionOverview: View {
             if !lines.isEmpty || !placedStops.isEmpty { mapCard }
             decisions
             if !forecast.isEmpty { forecastStrip }
+            if !expedition.isPast, let start = forecastPoint {
+                PartnersNearbySection(center: start, routeId: itinerary.routes.first?.routeId)
+            }
             daysCard
             crewCard
             if expedition.status == .planning { checklist }

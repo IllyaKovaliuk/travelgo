@@ -130,6 +130,11 @@ struct RouteDetailView: View {
 
                         itineraryPanel.padding(.top, 26)
 
+                        if let start = detail.trackPoints.first {
+                            PartnersNearbySection(center: start.coordinate, routeId: UUID(uuidString: route.id))
+                                .padding(.top, 26)
+                        }
+
                         RoutePhotosSection(routeId: route.id, currentUserId: currentUserId, isOwner: isOwner || canAddPhotos)
                             .padding(.top, 26)
                     }

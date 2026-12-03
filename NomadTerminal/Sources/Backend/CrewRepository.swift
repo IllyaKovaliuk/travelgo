@@ -11,13 +11,20 @@ final class CrewRepository {
 
     // MARK: Errors
 
-    enum CrewError: LocalizedError {
-        case inviteInvalid, crewFull, crewLimit, transferFirst, notAllowed, routeUnavailable, tripOver, handOverTrip, other(String)
+    enum CrewError: LocalizedError, Equatable {
+        case inviteInvalid, crewFull, crewLimit, transferFirst, notAllowed, routeUnavailable, tripOver, handOverTrip
+        case tripLimit, crewsProRequired
+        case other(String)
+
+        /// Lifted by Crews Pro (the paywall is the answer, for whoever can buy it for the crew).
+        var needsCrewsPro: Bool { self == .crewFull || self == .tripLimit || self == .crewsProRequired }
 
         var errorDescription: String? {
             switch self {
             case .inviteInvalid: return String(localized: "This invite is invalid or has expired.")
-            case .crewFull: return String(localized: "This crew is full.")
+            case .crewFull: return String(localized: "This crew is full. Its owner can make room for up to 50 people with Crews Pro.")
+            case .tripLimit: return String(localized: "Free crews plan two trips at a time. Finish one, or get Crews Pro for unlimited trips.")
+            case .crewsProRequired: return String(localized: "Custom alert rules come with Crews Pro. The default rules keep working.")
             case .crewLimit: return String(localized: "You've reached the limit of crews you can own.")
             case .transferFirst: return String(localized: "Hand over ownership before leaving.")
             case .notAllowed: return String(localized: "You don't have permission to do that.")
@@ -32,6 +39,8 @@ final class CrewRepository {
             let m = error.localizedDescription
             if m.contains("invite invalid or expired") { self = .inviteInvalid }
             else if m.contains("crew is full") { self = .crewFull }
+            else if m.contains("trip limit reached") { self = .tripLimit }
+            else if m.contains("crews pro required") { self = .crewsProRequired }
             else if m.contains("crew limit reached") { self = .crewLimit }
             else if m.contains("transfer ownership before leaving") { self = .transferFirst }
             else if m.contains("route not available") { self = .routeUnavailable }
@@ -40,6 +49,32 @@ final class CrewRepository {
             else if m.contains("not allowed") { self = .notAllowed }
             else { self = .other(m) }
         }
+    }
+
+    // MARK: Plan (free / Crews Pro)
+
+    struct CrewPlan: Hashable {
+        let isPro: Bool
+        let memberLimit: Int
+        let members: Int
+        let openTripLimit: Int
+        let openTrips: Int
+        var canAddTrip: Bool { openTrips < openTripLimit }
+        var isFull: Bool { members >= memberLimit }
+    }
+
+    func fetchCrewPlan(crewId: UUID) async throws -> CrewPlan {
+        struct Row: Decodable {
+            let is_pro: Bool; let member_limit: Int; let members: Int; let open_trip_limit: Int; let open_trips: Int
+        }
+        let rows: [Row] = try await supabase.rpc("crew_plan", params: ["p_crew_id": crewId.uuidString]).execute().value
+        guard let r = rows.first else { throw CrewError.notAllowed }
+        return CrewPlan(isPro: r.is_pro, memberLimit: r.member_limit, members: r.members,
+                        openTripLimit: r.open_trip_limit, openTrips: r.open_trips)
+    }
+
+    func fetchExpeditionPro(id: UUID) async throws -> Bool {
+        try await supabase.rpc("expedition_pro", params: ["p_expedition_id": id.uuidString]).execute().value
     }
 
     private func session() async throws -> UUID {

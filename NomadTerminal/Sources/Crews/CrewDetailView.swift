@@ -31,6 +31,9 @@ struct CrewDetailView: View {
     @State private var transferUser: CrewPerson?
     @State private var errorMessage: String?
     @State private var showNewTrip = false
+    @State private var plan: CrewRepository.CrewPlan?
+    @State private var showPaywall = false
+    @State private var limitMessage: String?
     @State private var openExpedition: Expedition?
     @State private var polls: [Poll] = []
     @State private var openPoll: Poll?
@@ -89,6 +92,12 @@ struct CrewDetailView: View {
         .sheet(isPresented: $showMembers) {
             membersSheet.presentationDetents([.large]).presentationCornerRadius(32)
         }
+        .ntFullScreenCover(isPresented: $showPaywall, onDismiss: { Task { await load() } }) {
+            PaywallView(initialPlan: .crews, onClose: { showPaywall = false })
+        }
+        .alert("Crews Pro", isPresented: Binding(get: { limitMessage != nil }, set: { if !$0 { limitMessage = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: { Text(limitMessage ?? "") }
         .sheet(isPresented: $showNewPoll) {
             CreatePollView(crewId: crewId, crewName: crew?.name ?? "") { Task { await load() } }
         }
@@ -105,7 +114,7 @@ struct CrewDetailView: View {
                                    tripPrefill = option.label
                                }
                                openPoll = nil
-                               DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { showNewTrip = true }
+                               DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { newTrip() }
                            },
                            onChanged: { Task { await load() } }, onClose: { openPoll = nil })
         }
@@ -223,14 +232,43 @@ struct CrewDetailView: View {
                     }
                 }
                 .buttonStyle(.plain)
+                if let plan { planStrip(plan) }
             }
             .padding(.horizontal, 16)
         }
     }
 
+    /// FREE · 4/6 PEOPLE · 1/2 TRIPS — and the way past it for whoever can buy it for the crew.
+    @ViewBuilder private func planStrip(_ plan: CrewRepository.CrewPlan) -> some View {
+        if plan.isPro {
+            StatusChip(text: String(localized: "Crews Pro"), color: NTColor.accent, icon: "person.3.fill")
+        } else {
+            HStack(spacing: 10) {
+                Text(String(localized: "FREE · \(plan.members)/\(plan.memberLimit) PEOPLE · \(plan.openTrips)/\(plan.openTripLimit) TRIPS"))
+                    .font(NTFont.mono(10, .semibold))
+                    .foregroundStyle(plan.isFull || !plan.canAddTrip ? NTColor.gold : NTColor.milk(0.6))
+                if isManager {
+                    Button { showPaywall = true } label: {
+                        Text("Crews Pro").font(NTFont.body(12.5, .semibold)).foregroundStyle(Color(hex: 0x231007))
+                            .padding(.horizontal, 11).frame(height: 26).background(Capsule().fill(NTColor.accent))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
+    private func newTrip() {
+        if let plan, !plan.canAddTrip {
+            if isManager { showPaywall = true } else { limitMessage = CrewRepository.CrewError.tripLimit.localizedDescription }
+        } else {
+            showNewTrip = true
+        }
+    }
+
     private var bottomBar: some View {
         HStack(spacing: 12) {
-            Button { showNewTrip = true } label: {
+            Button { newTrip() } label: {
                 Label("New expedition", systemImage: "plus")
                     .font(NTFont.body(16, .semibold)).foregroundStyle(Color(hex: 0x231007))
                     .frame(maxWidth: .infinity).frame(height: 60)
@@ -442,6 +480,7 @@ struct CrewDetailView: View {
         crew = crewResult
         members = memberResult ?? members
         expeditions = expeditionResult ?? expeditions
+        plan = (try? await CrewRepository.shared.fetchCrewPlan(crewId: crewId)) ?? plan
         // Crew polls and the trips' polls (labelled with the trip); open first, otherwise newest first.
         // Decided polls of finished trips are history — they stay on the trip, not here.
         let live = Set(expeditions.filter { !$0.isPast }.map(\.id))

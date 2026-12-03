@@ -5,11 +5,20 @@ import StoreKit
 /// by `SubscriptionManager` and the two products in `Configuration.storekit`
 /// (must be mirrored exactly in App Store Connect before shipping).
 struct PaywallView: View {
+    /// Which plan to show first (Crews Pro when opened from a crew limit).
+    var initialPlan: SubscriptionManager.Plan = .pro
     var onClose: () -> Void
 
     @State private var manager = SubscriptionManager.shared
+    @State private var plan: SubscriptionManager.Plan = .pro
     @State private var selectedProductID = SubscriptionManager.annualID
     @State private var isPurchasing = false
+
+    private var planProducts: [Product] { manager.products(for: plan) }
+    private var annualID: String { plan == .crews ? SubscriptionManager.crewsAnnualID : SubscriptionManager.annualID }
+    private var monthlyID: String { plan == .crews ? SubscriptionManager.crewsMonthlyID : SubscriptionManager.monthlyID }
+    /// Already on this plan (or above it) — nothing to sell here.
+    private var hasPlan: Bool { plan == .crews ? manager.isCrewsPro : manager.isPro }
 
     private var selectedProduct: Product? {
         manager.products.first { $0.id == selectedProductID }
@@ -39,22 +48,27 @@ struct PaywallView: View {
                 // them (App Review 4, iPad Air).
                 ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 0) {
-                if manager.isPro {
+                CrewSegments(items: [(SubscriptionManager.Plan.pro, String(localized: "Pro")),
+                                     (SubscriptionManager.Plan.crews, String(localized: "Crews Pro"))], selection: $plan)
+                    .padding(.top, 8)
+                if hasPlan {
                     proActiveState
                 } else {
                     ZStack {
-                        Circle().fill(NTColor.gold.opacity(0.2))
-                        Image(systemName: "crown.fill").font(.system(size: 24)).foregroundStyle(NTColor.gold)
+                        Circle().fill((plan == .crews ? NTColor.accent : NTColor.gold).opacity(0.2))
+                        Image(systemName: plan == .crews ? "person.3.fill" : "crown.fill").font(.system(size: 22))
+                            .foregroundStyle(plan == .crews ? NTColor.accent : NTColor.gold)
                     }
                     .frame(width: 56, height: 56)
                     .padding(.top, 20)
 
-                    Text("Go further\noff grid.")
+                    Text(plan == .crews ? "One pays,\nthe whole crew rides." : "Go further\noff grid.")
                         .font(NTFont.heading(32, .extraBold))
                         .foregroundStyle(NTColor.milk)
                         .padding(.top, 18)
 
-                    Text("Nomad Pro — route weather, offline maps and full itineraries.")
+                    Text(plan == .crews ? "Crews Pro — everything in Pro for you, and no limits for your crew."
+                                        : "Nomad Pro — route weather, offline maps and full itineraries.")
                         .font(NTFont.body(14.5, .light))
                         .foregroundStyle(NTColor.milk(0.62))
                         .padding(.top, 8)
@@ -70,12 +84,27 @@ struct PaywallView: View {
                     // app rejected or worse, trusted wrongly in an
                     // emergency.
                     VStack(alignment: .leading, spacing: 13) {
-                        feature("Meteo-Terminal — weather timeline, storm risk on the route, radar and the best time to leave")
-                        feature("Real offline maps — the whole route downloaded, not just the data")
-                        feature("Full leg-by-leg itinerary with estimated timing on every route")
-                        feature("Supports Nomad's development")
+                        if plan == .crews {
+                            feature("Everything in Pro for you — weather, offline maps, full itineraries")
+                            feature("Crews of up to 50 people (6 on the free plan)")
+                            feature("Unlimited trips at once (2 on the free plan)")
+                            feature("Your own alert rules for the crew — how far behind, how long stopped")
+                            feature("+50% NomadPoints for everyone who finishes a route on your trips")
+                            feature("Covers the whole crew — they don't need to pay")
+                        } else {
+                            feature("Meteo-Terminal — weather timeline, storm risk on the route, radar and the best time to leave")
+                            feature("Real offline maps — the whole route downloaded, not just the data")
+                            feature("Full leg-by-leg itinerary with estimated timing on every route")
+                            feature("Supports Nomad's development")
+                        }
                     }
                     .padding(.top, 22)
+                    if plan == .crews {
+                        Text("Live location, stuck alerts, SOS and the road guide to the start are free for every crew, always.")
+                            .font(NTFont.body(12.5)).foregroundStyle(NTColor.milk(0.55))
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding(.top, 12)
+                    }
 
                     Spacer(minLength: 20)
 
@@ -91,14 +120,14 @@ struct PaywallView: View {
 
                     if manager.isLoadingProducts {
                         ProgressView().tint(NTColor.milk).frame(maxWidth: .infinity).padding(.vertical, 20)
-                    } else if manager.products.isEmpty {
+                    } else if planProducts.isEmpty {
                         Text("Subscription options unavailable right now.")
                             .font(NTFont.body(13, .medium))
                             .foregroundStyle(NTColor.milk(0.55))
                             .padding(.vertical, 20)
                     } else {
                         HStack(spacing: 10) {
-                            ForEach(manager.products) { product in
+                            ForEach(planProducts) { product in
                                 planCard(product)
                             }
                         }
@@ -179,21 +208,25 @@ struct PaywallView: View {
         .foregroundStyle(NTColor.milk)
         .readableColumn(maxWidth: 560)
         .task {
+            plan = initialPlan
+            selectedProductID = annualID
             await manager.loadProducts()
-            if selectedProduct == nil { selectedProductID = manager.products.first?.id ?? SubscriptionManager.annualID }
         }
+        .onChange(of: plan) { _, _ in selectedProductID = annualID }
     }
 
     private var trialCopy: LocalizedStringKey {
-        selectedProduct?.subscription?.introductoryOffer != nil ? "Start 7-day free trial" : "Subscribe"
+        if let p = selectedProduct, manager.trialOffer(for: p) != nil { return "Start 7-day free trial" }
+        if plan == .crews && manager.isPro { return "Upgrade to Crews Pro" }
+        return "Subscribe"
     }
 
     /// Real saving of annual vs 12 × monthly, from the live StoreKit prices
     /// (rounded down so the badge never overpromises). Nil if either product
     /// is missing or annual isn't actually cheaper.
     private var annualSavingsPercent: Int? {
-        guard let monthly = manager.products.first(where: { $0.id == SubscriptionManager.monthlyID }),
-              let annual = manager.products.first(where: { $0.id == SubscriptionManager.annualID }),
+        guard let monthly = manager.products.first(where: { $0.id == monthlyID }),
+              let annual = manager.products.first(where: { $0.id == annualID }),
               monthly.price > 0 else { return nil }
         let ratio = (annual.price / (monthly.price * 12) as NSDecimalNumber).doubleValue
         let percent = Int(((1 - ratio) * 100).rounded(.down))
@@ -212,7 +245,7 @@ struct PaywallView: View {
         default: length = ""
         }
         var parts: [String] = []
-        if let offer = product.subscription?.introductoryOffer, offer.paymentMode == .freeTrial {
+        if let offer = manager.trialOffer(for: product) {
             let days: Int
             switch offer.period.unit {
             case .day: days = offer.period.value
@@ -248,8 +281,9 @@ struct PaywallView: View {
             .frame(width: 64, height: 64)
             .padding(.top, 30)
 
-            Text("You're Pro.").font(NTFont.heading(28, .extraBold))
-            Text("Route weather, offline maps and full itineraries are unlocked.")
+            Text(manager.isCrewsPro ? "You're on Crews Pro." : "You're Pro.").font(NTFont.heading(28, .extraBold))
+            Text(manager.isCrewsPro ? "Pro features are unlocked, and your crews have no limits."
+                                    : "Route weather, offline maps and full itineraries are unlocked.")
                 .font(NTFont.body(14, .light))
                 .foregroundStyle(NTColor.milk(0.62))
                 .multilineTextAlignment(.center)
@@ -285,9 +319,12 @@ struct PaywallView: View {
     }
 
     private func planCard(_ product: Product) -> some View {
-        let isAnnual = product.id == SubscriptionManager.annualID
+        let isAnnual = product.id == annualID
         return Button { selectedProductID = product.id } label: {
             VStack(alignment: .leading, spacing: 8) {
+                if manager.trialOffer(for: product) != nil {
+                    Text("7 DAYS FREE").font(NTFont.mono(9, .semibold)).tracking(0.4).foregroundStyle(NTColor.sage)
+                }
                 if isAnnual, let percent = annualSavingsPercent {
                     Text("SAVE \(percent)%")
                         .font(NTFont.mono(9, .semibold)).tracking(0.4)
@@ -313,7 +350,7 @@ struct PaywallView: View {
         Task {
             await manager.purchase(product)
             isPurchasing = false
-            if manager.isPro {
+            if hasPlan {
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
             }
         }
