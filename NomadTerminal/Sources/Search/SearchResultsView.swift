@@ -87,7 +87,7 @@ struct SearchResultsView: View {
                         .foregroundStyle(route.difficulty == .moderate ? Color(hex: 0x2B1B05) : NTColor.milk)
                         .padding(.horizontal, 8).padding(.vertical, 3)
                         .background(Capsule().fill(route.difficulty.color))
-                    Text(String(format: "%.1f KM", route.distanceKM))
+                    Text(Units.distance(km: route.distanceKM))
                         .font(NTFont.mono(9.5, .medium))
                         .foregroundStyle(NTColor.milk(0.55))
                 }

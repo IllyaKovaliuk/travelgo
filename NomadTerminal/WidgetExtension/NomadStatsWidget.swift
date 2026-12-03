@@ -78,7 +78,8 @@ struct StatsWidgetEntryView: View {
 // MARK: - Shared bits
 
 private func formatKM(_ km: Double) -> String {
-    km >= 1000 ? String(format: "%.0f", km) : String(format: "%.1f", km)
+    let v = Units.distanceAmount(km: km)
+    return v >= 1000 ? String(format: "%.0f", v) : String(format: "%.1f", v)
 }
 
 /// A real, honest empty state — a fresh install or a session that's never
@@ -153,7 +154,7 @@ private struct SmallStatsView: View {
             if let snapshot, snapshot.lastUpdated != .distantPast {
                 VStack(alignment: .leading, spacing: 12) {
                     heroStat("\(snapshot.streakWeeks)W", "STREAK")
-                    heroStat(formatKM(snapshot.totalKM), "KM LOGGED")
+                    heroStat(formatKM(snapshot.totalKM), "\(Units.distanceUnit) LOGGED")
                 }
             } else {
                 Spacer()
@@ -176,7 +177,7 @@ private struct MediumStatsView: View {
         HStack(alignment: .top, spacing: 20) {
             if let snapshot, snapshot.lastUpdated != .distantPast {
                 VStack(alignment: .leading, spacing: 14) {
-                    heroStat(formatKM(snapshot.totalKM), "KM LOGGED", size: 20)
+                    heroStat(formatKM(snapshot.totalKM), "\(Units.distanceUnit) LOGGED", size: 20)
                     heroStat("\(snapshot.countriesVisited)", "COUNTRIES", size: 20)
                 }
                 .frame(width: 92, alignment: .leading)
@@ -210,7 +211,7 @@ private struct RectangularStatsView: View {
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 1) {
                     Text(formatKM(snapshot.totalKM)).font(.system(size: 16, weight: .semibold, design: .monospaced))
-                    Text("KM LOGGED").font(.system(size: 7, weight: .medium))
+                    Text("\(Units.distanceUnit) LOGGED").font(.system(size: 7, weight: .medium))
                 }
                 VStack(alignment: .leading, spacing: 1) {
                     Text("\(snapshot.streakWeeks)W").font(.system(size: 16, weight: .semibold, design: .monospaced))

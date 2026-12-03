@@ -1,4 +1,5 @@
 import SwiftUI
+import WidgetKit
 import CoreLocation
 
 /// 10/11 · Settings — Pine/Milk appearance is real now: picking a tile
@@ -57,6 +58,8 @@ struct SettingsView: View {
 
                     cardGroup {
                         languageRow
+                        divider
+                        unitsRow
                         divider
                         toggleRow(icon: "arrow.down.circle.fill", tint: NTColor.sage, title: "Download over Wi-Fi only", isOn: Binding(
                             get: { wifiOnly },
@@ -274,6 +277,37 @@ struct SettingsView: View {
             }
             .padding(.vertical, 15)
         }
+    }
+
+    /// Metric / imperial for every distance, height, speed and temperature (app, widgets, Live Activity).
+    private var unitsRow: some View {
+        Menu {
+            Button { setUnits(nil) } label: {
+                if UnitSettings.shared.choice == nil { Label("Automatic", systemImage: "checkmark") } else { Text("Automatic") }
+            }
+            Button { setUnits(.metric) } label: {
+                if UnitSettings.shared.choice == .metric { Label("Metric (km, m, °C)", systemImage: "checkmark") } else { Text("Metric (km, m, °C)") }
+            }
+            Button { setUnits(.imperial) } label: {
+                if UnitSettings.shared.choice == .imperial { Label("Imperial (mi, ft, °F)", systemImage: "checkmark") } else { Text("Imperial (mi, ft, °F)") }
+            }
+        } label: {
+            HStack(spacing: 14) {
+                Image(systemName: "ruler").font(.system(size: 17)).foregroundStyle(NTColor.gold).frame(width: 20)
+                Text("Units").font(NTFont.body(15, .medium)).foregroundStyle(NTColor.milk)
+                Spacer()
+                Text(Units.isImperial ? String(localized: "Imperial") : String(localized: "Metric"))
+                    .font(NTFont.mono(12, .semibold)).foregroundStyle(NTColor.milk(0.6))
+                Image(systemName: "chevron.up.chevron.down").font(.system(size: 11, weight: .semibold)).foregroundStyle(NTColor.milk(0.4))
+            }
+            .padding(.vertical, 15)
+        }
+    }
+
+    private func setUnits(_ system: UnitSystem?) {
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        withAnimation { UnitSettings.shared.choice = system }
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     private func languageName(_ code: String) -> String {

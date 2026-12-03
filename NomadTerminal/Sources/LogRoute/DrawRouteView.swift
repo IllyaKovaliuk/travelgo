@@ -208,7 +208,7 @@ struct DrawRouteView: View {
     private var bottomPanel: some View {
         VStack(alignment: .leading, spacing: 16) {
             HStack(spacing: 0) {
-                stat(String(format: "%.2f", distanceKM), "KM", "DISTANCE")
+                stat(Units.distanceValue(km: distanceKM, decimals: 2), Units.distanceUnit, "DISTANCE")
                 stat("\(points.count)", "", "POINTS")
             }
 

@@ -111,7 +111,7 @@ struct RouteUploadDetailsView: View {
                     }
                     .padding(.top, 18)
 
-                    field(label: "DISTANCE (KM)") {
+                    field(label: "DISTANCE (\(Units.distanceUnit))") {
                         TextField("", text: $draft.distanceKM, prompt: Text("62.4").foregroundStyle(NTColor.milk(0.3)))
                             .keyboardType(.decimalPad)
                             .font(NTFont.mono(14, .semibold))
@@ -336,7 +336,7 @@ struct RouteUploadDetailsView: View {
                     TextField("", text: $segment.name, prompt: Text("Segment name").foregroundStyle(NTColor.milk(0.3)))
                         .font(NTFont.body(13.5, .medium))
                         .foregroundStyle(NTColor.milk)
-                    TextField("", text: $segment.distanceKM, prompt: Text("KM").foregroundStyle(NTColor.milk(0.3)))
+                    TextField("", text: $segment.distanceKM, prompt: Text(Units.distanceUnit).foregroundStyle(NTColor.milk(0.3)))
                         .keyboardType(.decimalPad)
                         .font(NTFont.mono(12.5, .semibold))
                         .foregroundStyle(NTColor.milk)

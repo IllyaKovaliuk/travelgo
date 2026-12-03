@@ -732,14 +732,14 @@ struct CompassView: View {
             HStack(alignment: .lastTextBaseline, spacing: 18) {
                 if hasTarget, let distanceKM {
                     HStack(alignment: .lastTextBaseline, spacing: 5) {
-                        Text(String(format: "%.2f", distanceKM)).font(NTFont.mono(30, .semibold))
-                        Text("KM").font(NTFont.mono(12, .medium)).foregroundStyle(NTColor.milk(0.55))
+                        Text(Units.distanceValue(km: distanceKM, decimals: 2)).font(NTFont.mono(30, .semibold))
+                        Text(Units.distanceUnit).font(NTFont.mono(12, .medium)).foregroundStyle(NTColor.milk(0.55))
                     }
                 } else {
                     Text(String(format: "%03d°", Int(tracker.headingDegrees.rounded()))).font(NTFont.mono(28, .semibold))
                 }
                 Rectangle().fill(NTColor.milk(0.16)).frame(width: 1, height: 26)
-                readoutStat(String(format: "%.1f", tracker.speedKMH), "KM/H")
+                readoutStat(Units.speedValue(kmh: tracker.speedKMH, decimals: 1), "\(Units.speedUnit)")
                 readoutStat(etaMinutes.map { "\($0)m" } ?? "—", "ETA")
                 Spacer(minLength: 0)
             }
@@ -759,8 +759,8 @@ struct CompassView: View {
                     }
                     .frame(height: 4)
                     HStack(spacing: 4) {
-                        Text(String(format: "%.1f", remainingMeters / 1000)).font(NTFont.mono(11, .semibold))
-                        Text("KM REMAINING").font(NTFont.mono(9, .medium)).tracking(0.4).foregroundStyle(NTColor.milk(0.5))
+                        Text(Units.distanceValue(km: remainingMeters / 1000)).font(NTFont.mono(11, .semibold))
+                        Text("\(Units.distanceUnit) REMAINING").font(NTFont.mono(9, .medium)).tracking(0.4).foregroundStyle(NTColor.milk(0.5))
                     }
                 }
                 .padding(.top, 2)
@@ -838,10 +838,10 @@ struct CompassView: View {
 
                 if hasTarget, let distanceKM {
                     HStack(alignment: .lastTextBaseline, spacing: 6) {
-                        Text(String(format: "%.2f", distanceKM))
+                        Text(Units.distanceValue(km: distanceKM, decimals: 2))
                             .font(NTFont.mono(58, .semibold))
                             .contentTransition(.numericText())
-                        Text("KM").font(NTFont.mono(16, .medium)).foregroundStyle(NTColor.milk(0.55))
+                        Text(Units.distanceUnit).font(NTFont.mono(16, .medium)).foregroundStyle(NTColor.milk(0.55))
                     }
                 } else {
                     Text(String(format: "%03d°", Int(tracker.headingDegrees.rounded())))
@@ -857,9 +857,9 @@ struct CompassView: View {
                     .overlay(Capsule().stroke(NTColor.accent.opacity(0.4), lineWidth: 1))
 
                 HStack(spacing: 16) {
-                    readoutStat(tracker.altitudeM > 0 ? "\(Int(tracker.altitudeM))" : "—", "ALT M")
+                    readoutStat(tracker.altitudeM > 0 ? Units.elevationValue(m: tracker.altitudeM) : "—", "ALT \(Units.elevationUnit)")
                     Rectangle().fill(NTColor.milk(0.14)).frame(width: 1, height: 26)
-                    readoutStat(String(format: "%.1f", tracker.speedKMH), "KM/H")
+                    readoutStat(Units.speedValue(kmh: tracker.speedKMH, decimals: 1), "\(Units.speedUnit)")
                     Rectangle().fill(NTColor.milk(0.14)).frame(width: 1, height: 26)
                     readoutStat(etaMinutes.map { "\($0)m" } ?? "—", "ETA")
                 }
@@ -872,7 +872,7 @@ struct CompassView: View {
     private var gpsStatusText: LocalizedStringKey {
         if tracker.authorizationDenied { return "LOCATION ACCESS DENIED — ENABLE IN SETTINGS" }
         if tracker.horizontalAccuracyM < 0 { return "ACQUIRING GPS FIX…" }
-        return "GPS FIX \(Int(tracker.horizontalAccuracyM.rounded())) M"
+        return "GPS FIX \(Units.distance(meters: tracker.horizontalAccuracyM))"
     }
 
     private var gpsStatusColor: Color {

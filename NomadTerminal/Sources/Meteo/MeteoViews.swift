@@ -134,11 +134,11 @@ struct MeteoHUDWidget: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 8) {
                 Image(systemName: weather?.symbol ?? "cloud.fill").foregroundStyle(NTColor.milk(0.85))
-                Text(weather.map { String(format: "%+.0f°C", $0.temperature) } ?? "--")
+                Text(weather.map { Units.temperature(c: $0.temperature, signed: true) } ?? "--")
                     .font(NTFont.mono(20, .semibold))
             }
             row("ALT", weather.map { String(localized: "\(Int($0.elevationM)) m") } ?? "--")
-            row("WIND", weather.map { String(localized: "\(Int($0.wind.rounded())) · G\(Int($0.gust.rounded())) km/h") } ?? "--")
+            row("WIND", weather.map { "\(Units.speedValue(kmh: $0.wind)) · G\(Units.speed(kmh: $0.gust).lowercased())" } ?? "--")
             if showRadar {
                 TimelineView(.periodic(from: .now, by: 30)) { context in
                     let status = radarStatus(now: context.date)
@@ -251,7 +251,7 @@ struct MeteoTimelinePanel: View {
                     HStack {
                         Text("ROUTE").font(NTFont.mono(9, .medium)).tracking(1).foregroundStyle(NTColor.milk(0.5))
                         Spacer()
-                        Text("KM \(String(format: "%.1f", model.scrubKM)) · ETA \(model.scrubDate.formatted(.dateTime.hour().minute()))")
+                        Text("\(Units.distanceUnit) \(Units.distanceValue(km: model.scrubKM)) · ETA \(model.scrubDate.formatted(.dateTime.hour().minute()))")
                             .font(NTFont.mono(11, .semibold))
                     }
                     RiskTrack(risks: model.routeRisks, value: $model.progress)
@@ -260,10 +260,10 @@ struct MeteoTimelinePanel: View {
 
                 if let w = model.currentWeather {
                     HStack(spacing: 8) {
-                        readout("TEMP", String(format: "%+.0f°", w.temperature), unit: " ", icon: "thermometer.medium")
-                        readout("WIND", "\(Int(w.wind.rounded()))", unit: "gusts \(Int(w.gust.rounded())) km/h", icon: "wind", warn: w.gust >= 30)
+                        readout("TEMP", String(format: "%+.0f°", Units.temperatureAmount(c: w.temperature)), unit: " ", icon: "thermometer.medium")
+                        readout("WIND", Units.speedValue(kmh: w.wind), unit: "gusts \(Units.speed(kmh: w.gust).lowercased())", icon: "wind", warn: w.gust >= 30)
                         readout("RAIN", "\(Int(w.probability.rounded()))%", unit: "\(String(format: "%.1f", w.precip)) mm/h", icon: "cloud.rain.fill", warn: w.precip >= 1)
-                        readout("ALT", "\(Int(w.elevationM))", unit: "m", icon: "mountain.2.fill")
+                        readout("ALT", Units.elevationValue(m: w.elevationM), unit: "\(Units.elevationUnit.lowercased())", icon: "mountain.2.fill")
                     }
                     HStack(alignment: .center, spacing: 8) {
                         Circle().fill(w.risk.color).frame(width: 8, height: 8)

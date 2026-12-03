@@ -88,10 +88,10 @@ final class MeteoViewModel {
         }
         durationHours = max(0.25, min(Self.maxDurationHours, hours))
         let avg = km > 0 ? km / durationHours : 0
-        let avgText = String(format: "%.1f", avg)
+        let avgText = Units.speed(kmh: avg, decimals: 1).lowercased()
         paceNote = climbs
-            ? String(localized: "ETA assumes ~\(avgText) km/h average, including climbing")
-            : String(localized: "ETA assumes ~\(avgText) km/h average")
+            ? String(localized: "ETA assumes ~\(avgText) average, including climbing")
+            : String(localized: "ETA assumes ~\(avgText) average")
     }
 
     func load() async {

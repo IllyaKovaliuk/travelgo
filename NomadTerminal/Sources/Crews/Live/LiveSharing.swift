@@ -222,7 +222,7 @@ struct StartLobbyView: View {
                 .frame(width: 40, height: 40).background(NTColor.water.opacity(0.14), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             VStack(alignment: .leading, spacing: 3) {
                 Text("Day 1 drive").font(NTFont.body(15, .semibold))
-                Text("\(max(cars.count, 1)) CARS · \(String(format: "%.0f", firstDayKm)) KM").font(NTFont.mono(10.5, .medium)).foregroundStyle(NTColor.milk(0.55))
+                Text("\(max(cars.count, 1)) CARS · \(Units.distance(km: firstDayKm, decimals: 0))").font(NTFont.mono(10.5, .medium)).foregroundStyle(NTColor.milk(0.55))
             }
             Spacer()
         }

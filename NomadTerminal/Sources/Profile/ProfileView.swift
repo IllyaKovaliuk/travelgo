@@ -426,7 +426,7 @@ struct ProfileView: View {
     private var statsHero: some View {
         VStack(spacing: 0) {
             HStack(spacing: 0) {
-                heroStat(formatKM(totalKM), "KM LOGGED")
+                heroStat(formatKM(totalKM), "\(Units.distanceUnit) LOGGED")
                 heroStat("\(countriesVisited)", "COUNTRIES")
             }
             HStack(spacing: 0) {
@@ -618,7 +618,8 @@ struct ProfileView: View {
     }
 
     private func formatKM(_ km: Double) -> String {
-        km >= 1000 ? String(format: "%.0f", km) : String(format: "%.1f", km)
+        let v = Units.distanceAmount(km: km)
+        return v >= 1000 ? String(format: "%.0f", v) : String(format: "%.1f", v)
     }
 
     // MARK: - Badges tab (unchanged)
@@ -690,7 +691,7 @@ struct ProfileView: View {
                 .frame(width: 74, height: 74)
             VStack(alignment: .leading, spacing: 8) {
                 Text(route.title.replacingOccurrences(of: "\n", with: " ")).font(NTFont.heading(16, .bold))
-                (Text("\(String(format: "%.1f", route.distanceKM)) KM · ") + Text(LocalizedStringKey(route.transportLabel)))
+                (Text("\(Units.distance(km: route.distanceKM)) · ") + Text(LocalizedStringKey(route.transportLabel)))
                     .font(NTFont.mono(10.5, .medium)).tracking(0.4).foregroundStyle(NTColor.milk(0.55))
                 verifiedBadge(route)
                 HStack(spacing: 14) {
@@ -813,7 +814,7 @@ struct ProfileView: View {
                 .font(NTFont.mono(11, .medium))
                 .foregroundStyle(NTColor.milk(0.45))
                 .frame(width: 26, alignment: .trailing)
-            Text(formatKM(entry.km) + " KM")
+            Text(formatKM(entry.km) + " " + Units.distanceUnit)
                 .font(NTFont.mono(12.5, .semibold))
                 .foregroundStyle(isMe ? NTColor.accent : NTColor.milk(0.85))
                 .frame(width: 78, alignment: .trailing)

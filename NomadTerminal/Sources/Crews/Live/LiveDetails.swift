@@ -62,9 +62,9 @@ struct LiveMemberSheet: View {
     private var fixLine: String {
         var line = String(localized: "LAST FIX \(fix.recordedAt.formatted(.dateTime.hour().minute()))")
         line += String(format: " · %.4f°N %.4f°E", fix.lat, fix.lng)
-        if let a = fix.accuracy { line += " · ±\(Int(a)) M" }
+        if let a = fix.accuracy { line += " · ±\(Units.distance(meters: a))" }
         if lost, let v = fix.speed, v > 0 {
-            line += "\n" + String(localized: "MOVING \(String(format: "%.1f", v * 3.6)) KM/H WHEN SIGNAL DROPPED")
+            line += "\n" + String(localized: "MOVING \(Units.speed(kmh: v * 3.6, decimals: 1)) WHEN SIGNAL DROPPED")
         }
         return line
     }
@@ -186,7 +186,7 @@ struct AscentProfileView: View {
                 HStack {
                     Text("CREW ON PROFILE").font(NTFont.mono(10.5, .semibold))
                     Spacer()
-                    if let spread { Text("SPREAD \(Geo.distanceLabel(spread.0)) · ↕ \(Int(spread.1)) M").font(NTFont.mono(10, .medium)).foregroundStyle(NTColor.milk(0.55)) }
+                    if let spread { Text("SPREAD \(Geo.distanceLabel(spread.0)) · ↕ \(Units.elevation(m: spread.1))").font(NTFont.mono(10, .medium)).foregroundStyle(NTColor.milk(0.55)) }
                 }
                 GeometryReader { geo in
                     ZStack(alignment: .topLeading) {
@@ -216,7 +216,7 @@ struct AscentProfileView: View {
                     Text("\(lag.name) · \(lag.line)").font(NTFont.heading(17, .bold)).lineLimit(2)
                     HStack(spacing: 10) {
                         Button { Task { await session.setRegroup(at: lag.leadCoordinate) } } label: {
-                            Text("Regroup at \(Int(lag.leadAlt)) m").font(NTFont.body(15, .semibold)).foregroundStyle(NTColor.pine)
+                            Text("Regroup at \(Units.elevation(m: lag.leadAlt).lowercased())").font(NTFont.body(15, .semibold)).foregroundStyle(NTColor.pine)
                                 .frame(maxWidth: .infinity).frame(height: 48).background(Capsule().fill(NTColor.milk))
                         }.buttonStyle(.plain)
                         Button { Task { await session.ping(lag.id) } } label: {
@@ -266,7 +266,7 @@ struct AscentProfileView: View {
         guard gap > 100 else { return nil }
         let name = session.person[last.id]?.displayName.split(separator: " ").first.map(String.init) ?? "—"
         let fresh = last.fix.freshness() == .live ? "" : " " + String(localized: "· last seen \(last.fix.ageLabel().lowercased()) ago")
-        return (last.id, name, "\(Int(lead.alt - last.alt)) m " + String(localized: "below the lead") + " · \(Geo.distanceLabel(gap)) " + String(localized: "back") + fresh,
+        return (last.id, name, "\(Units.elevation(m: lead.alt - last.alt).lowercased()) " + String(localized: "below the lead") + " · \(Geo.distanceLabel(gap)) " + String(localized: "back") + fresh,
                 lead.alt, lead.fix.coordinate)
     }
 }
@@ -390,7 +390,7 @@ struct CrewAlertsView: View {
                     Text(rule.threshold > 0 ? String(localized: "AT \(String(format: "%02d:%02d", Int(rule.threshold) / 60, Int(rule.threshold) % 60))") : String(localized: "OFF"))
                         .font(NTFont.mono(10.5, .medium)).foregroundStyle(NTColor.milk(0.55))
                 } else {
-                    Text("\(Int(rule.threshold)) \(AlertDefaults.unit(kind, mode))").font(NTFont.mono(10.5, .medium)).foregroundStyle(NTColor.milk(0.55))
+                    Text(AlertDefaults.display(rule.threshold, kind, mode)).font(NTFont.mono(10.5, .medium)).foregroundStyle(NTColor.milk(0.55))
                 }
             }
             Spacer()

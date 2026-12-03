@@ -401,7 +401,7 @@ struct SearchView: View {
         VStack(alignment: .leading, spacing: 22) {
             rangeRow(
                 label: "DISTANCE",
-                value: "\(Int(minDistanceKM)) – \(Int(maxDistanceKM)) KM",
+                value: "\(Units.distanceValue(km: minDistanceKM, decimals: 0)) – \(Units.distanceValue(km: maxDistanceKM, decimals: 0)) \(Units.distanceUnit)",
                 low: $minDistanceKM, high: $maxDistanceKM, bounds: Self.distanceBounds, tint: NTColor.sage
             )
             rangeRow(

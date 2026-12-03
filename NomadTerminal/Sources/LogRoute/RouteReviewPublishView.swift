@@ -18,7 +18,8 @@ struct RouteReviewPublishView: View {
     @State private var errorMessage: String?
     @State private var published: Route?
 
-    private var distance: Double { Double(draft.distanceKM.replacingOccurrences(of: ",", with: ".")) ?? 0 }
+    /// Typed in the user's unit (km or mi); stored in km.
+    private var distance: Double { Units.km(fromDisplayed: Double(draft.distanceKM.replacingOccurrences(of: ",", with: ".")) ?? 0) }
 
     /// The real "what transport is this route" — used for both the tag
     /// shown on this screen and the published row's `transport`/
@@ -35,7 +36,7 @@ struct RouteReviewPublishView: View {
     private var effectiveTransport: Transport {
         guard !draft.segments.isEmpty else { return draft.transport }
         let withDistance = draft.segments.map { seg -> (Transport, Double) in
-            (seg.transport, Double(seg.distanceKM.replacingOccurrences(of: ",", with: ".")) ?? 0)
+            (seg.transport, Units.km(fromDisplayed: Double(seg.distanceKM.replacingOccurrences(of: ",", with: ".")) ?? 0))
         }
         let totalKM = withDistance.reduce(0) { $0 + $1.1 }
         if totalKM > 0, let dominant = withDistance.max(by: { $0.1 < $1.1 }) {
@@ -68,7 +69,7 @@ struct RouteReviewPublishView: View {
                     HStack(spacing: 8) {
                         tag(draft.difficulty.rawValue, filled: draft.difficulty.color)
                         tag(effectiveTransport.rawValue, filled: nil)
-                        tag(String(format: "%.1f KM", distance), filled: nil)
+                        tag(Units.distance(km: distance), filled: nil)
                     }
                     .padding(.top, 16)
 
@@ -223,7 +224,7 @@ struct RouteReviewPublishView: View {
                         .filter { !$0.name.trimmingCharacters(in: .whitespaces).isEmpty }
                         .map {
                             .init(icon: $0.transport.icon, name: $0.name,
-                                  distanceKM: Double($0.distanceKM.replacingOccurrences(of: ",", with: ".")) ?? 0,
+                                  distanceKM: Units.km(fromDisplayed: Double($0.distanceKM.replacingOccurrences(of: ",", with: ".")) ?? 0),
                                   tint: $0.transport.dbHex)
                         },
                     requirements: draft.requirements

@@ -240,7 +240,7 @@ struct PlaceExploreView: View {
         guard let current = searcher.currentLocation else { return nil }
         let distanceM = current.distance(from: CLLocation(latitude: item.placemark.coordinate.latitude, longitude: item.placemark.coordinate.longitude))
         if distanceM < 1000 { return "\(Int(distanceM)) M AWAY" }
-        return String(format: "%.1f KM AWAY", distanceM / 1000)
+        return String(localized: "\(Units.distance(meters: distanceM)) AWAY")
     }
 
     /// Real bounding-box fit over whatever's currently on screen — a single

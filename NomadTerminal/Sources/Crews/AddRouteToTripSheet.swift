@@ -78,7 +78,7 @@ struct AddRouteToTripSheet: View {
                 Button { addSelected() } label: {
                     HStack(spacing: 10) {
                         Text(isAdding ? "Adding…" : addTitle).font(NTFont.body(16, .semibold))
-                        Text(String(format: "%.1f KM", selectedKm)).font(NTFont.mono(11, .medium)).opacity(0.75)
+                        Text(Units.distance(km: selectedKm)).font(NTFont.mono(11, .medium)).opacity(0.75)
                     }
                     .foregroundStyle(Color(hex: 0x231007))
                     .frame(maxWidth: .infinity).frame(height: 60)
@@ -118,7 +118,7 @@ struct AddRouteToTripSheet: View {
                     .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                 VStack(alignment: .leading, spacing: 3) {
                     Text(route.title.replacingOccurrences(of: "\n", with: " ")).font(NTFont.body(15, .semibold)).lineLimit(1)
-                    Text("\(route.place) · \(String(format: "%.1f", route.distanceKM)) km")
+                    Text("\(route.place) · \(Units.distance(km: route.distanceKM).lowercased())")
                         .font(NTFont.mono(10.5, .medium)).foregroundStyle(NTColor.milk(0.55)).lineLimit(1)
                     Text(route.difficulty.rawValue).font(NTFont.mono(9.5, .semibold)).foregroundStyle(route.difficulty.color)
                 }

@@ -174,8 +174,8 @@ extension RouteDTO {
                 avatarUrl: profiles.avatarUrl
             ),
             stats: [
-                .init(value: String(format: "%.1f", distanceKm), unit: "KM", label: "DISTANCE"),
-                .init(value: "\(highPointM ?? 0)", unit: "M", label: "MAX ALT")
+                .init(value: Units.distanceValue(km: distanceKm), unit: Units.distanceUnit, label: "DISTANCE"),
+                .init(value: Units.elevationValue(m: Double(highPointM ?? 0)), unit: Units.elevationUnit, label: "MAX ALT")
             ],
             distanceKM: distanceKm,
             secondaryBadge: secondaryBadgeIcon.map { (icon: $0, label: secondaryBadgeLabel ?? "") },

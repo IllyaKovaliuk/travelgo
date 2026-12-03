@@ -168,9 +168,9 @@ struct ImportRouteView: View {
             .padding(.top, 30)
 
             HStack(spacing: 0) {
-                stat(String(format: "%.2f", parsed.distanceKM), "KM", "DISTANCE")
-                stat(String(format: "%.0f", parsed.ascentM), "M", "ASCENT")
-                stat(String(format: "%.0f", parsed.highPointM), "M", "HIGH POINT")
+                stat(Units.distanceValue(km: parsed.distanceKM, decimals: 2), Units.distanceUnit, "DISTANCE")
+                stat(Units.elevationValue(m: parsed.ascentM), Units.elevationUnit, "ASCENT")
+                stat(Units.elevationValue(m: parsed.highPointM), Units.elevationUnit, "HIGH POINT")
             }
             .padding(20)
             .background(NTColor.milk(0.07), in: RoundedRectangle(cornerRadius: NTRadius.card, style: .continuous))

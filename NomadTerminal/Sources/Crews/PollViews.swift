@@ -388,7 +388,7 @@ struct RoutePickSheet: View {
                                     .frame(width: 52, height: 52).clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                                 VStack(alignment: .leading, spacing: 3) {
                                     Text(route.title.replacingOccurrences(of: "\n", with: " ")).font(NTFont.body(15, .semibold)).lineLimit(1)
-                                    Text("\(route.place) · \(String(format: "%.1f", route.distanceKM)) km")
+                                    Text("\(route.place) · \(Units.distance(km: route.distanceKM).lowercased())")
                                         .font(NTFont.mono(10.5, .medium)).foregroundStyle(NTColor.milk(0.55)).lineLimit(1)
                                 }
                                 Spacer()

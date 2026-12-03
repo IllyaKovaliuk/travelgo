@@ -293,8 +293,8 @@ struct ExpeditionDetailView: View {
             Text(e.name).font(NTFont.heading(34, .extraBold)).tracking(-0.9)
             HStack(spacing: 10) {
                 Text(e.shortRange).foregroundStyle(NTColor.milk)
-                if totalKm > 0 { Text(String(format: "%.1f KM", totalKm)).foregroundStyle(NTColor.milk(0.55)) }
-                if totalAscent > 0 { Text("↑ \(totalAscent) M").foregroundStyle(NTColor.milk(0.55)) }
+                if totalKm > 0 { Text(Units.distance(km: totalKm)).foregroundStyle(NTColor.milk(0.55)) }
+                if totalAscent > 0 { Text("↑ \(Units.elevation(m: Double(totalAscent)))").foregroundStyle(NTColor.milk(0.55)) }
                 if totalKm == 0 { Text(e.tripType.title.uppercased()).foregroundStyle(NTColor.milk(0.55)) }
                 if totalKm == 0 { Text(statusTitle(e.status).uppercased()).foregroundStyle(NTColor.milk(0.55)) }
             }
@@ -336,7 +336,7 @@ struct ExpeditionDetailView: View {
                 Text(dayTitle(d, in: e)).font(NTFont.mono(11, .semibold)).foregroundStyle(NTColor.accent)
                 Spacer()
                 if km > 0 {
-                    Text(String(format: "%.1f KM · ↑ %d M", km, up)).font(NTFont.mono(11, .medium)).foregroundStyle(NTColor.milk(0.55))
+                    Text("\(Units.distance(km: km)) · ↑ \(Units.elevation(m: Double(up)))").font(NTFont.mono(11, .medium)).foregroundStyle(NTColor.milk(0.55))
                 }
             }
             .padding(.horizontal, 4)
@@ -432,8 +432,8 @@ struct ExpeditionDetailView: View {
     }
 
     private func routeMeta(_ item: ExpeditionRouteItem) -> String {
-        var parts = [String(format: "%.1f KM", item.distanceKm)]
-        if item.ascentM > 0 { parts.append("↑ \(item.ascentM) M") }
+        var parts = [Units.distance(km: item.distanceKm)]
+        if item.ascentM > 0 { parts.append("↑ \(Units.elevation(m: Double(item.ascentM)))") }
         return parts.joined(separator: " · ")
     }
 

@@ -142,7 +142,8 @@ struct LogRouteFlow: View {
     /// import a file, draw on the map all end up producing the same
     /// `RecordResult` shape, so they all merge into the draft identically.
     private func applyResult(_ result: RecordResult) {
-        draft.distanceKM = String(format: "%.2f", result.distanceKM)
+        // The field is in the user's unit (km or mi); converted back to km on publish.
+        draft.distanceKM = Units.distanceValue(km: result.distanceKM, decimals: 2)
         draft.ascentM = result.ascentM
         draft.highPointM = result.highPointM
         draft.trackPoints = result.points

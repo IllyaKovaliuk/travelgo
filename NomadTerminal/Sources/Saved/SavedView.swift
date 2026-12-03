@@ -128,7 +128,7 @@ struct SavedView: View {
                 // single interpolated Text(String) can't localize any part
                 // of itself, distance value included, which doesn't need
                 // translating anyway.
-                (Text("\(String(format: "%.1f", item.route.distanceKM)) KM · ") + Text(LocalizedStringKey(item.route.difficulty.rawValue)))
+                (Text("\(Units.distance(km: item.route.distanceKM)) · ") + Text(LocalizedStringKey(item.route.difficulty.rawValue)))
                     .font(NTFont.mono(10, .medium)).tracking(0.4).foregroundStyle(NTColor.milk(0.55))
             }
             .padding(14)

@@ -139,11 +139,11 @@ private struct CompactTrailing: View {
     var body: some View {
         switch mode {
         case .recording(let s):
-            Text(String(format: "%.1f", s.distanceKM) + " KM")
+            Text(Units.distance(km: s.distanceKM))
                 .font(.system(size: 13, weight: .semibold, design: .monospaced))
                 .foregroundStyle(NTColor.milk)
         case .navigating(let s):
-            Text(String(format: "%.1f", s.remainingKM) + " KM")
+            Text(Units.distance(km: s.remainingKM))
                 .font(.system(size: 13, weight: .semibold, design: .monospaced))
                 .foregroundStyle(s.isOffTrail ? NTColor.hardBright : NTColor.milk)
         case .sos(let snapshot):
@@ -232,16 +232,16 @@ private struct ExpandedTrailing: View {
         switch mode {
         case .recording(let s):
             VStack(alignment: .trailing, spacing: 4) {
-                stat(String(format: "%.2f", s.distanceKM), "KM")
+                stat(Units.distanceValue(km: s.distanceKM, decimals: 2), Units.distanceUnit)
                 stat(String(format: "%.0f", s.ascentM), "M ASCENT")
-                stat(String(format: "%.1f", s.avgSpeedKMH), "KM/H")
+                stat(Units.speedValue(kmh: s.avgSpeedKMH, decimals: 1), Units.speedUnit)
             }
         case .navigating(let s):
             VStack(alignment: .trailing, spacing: 4) {
                 if let d = s.distanceToWaypointKM {
                     stat(String(format: "%.2f", d), "TO WAYPOINT")
                 }
-                stat(String(format: "%.1f", s.remainingKM), "KM LEFT")
+                stat(Units.distanceValue(km: s.remainingKM), "\(Units.distanceUnit) LEFT")
                 if let eta = s.etaMinutes {
                     stat("\(eta)", "MIN ETA")
                 }
@@ -366,16 +366,16 @@ private struct LockScreenTripView: View {
 
                 if case .recording(let s) = mode {
                     VStack(alignment: .trailing, spacing: 3) {
-                        Text(String(format: "%.2f KM", s.distanceKM))
+                        Text(Units.distance(km: s.distanceKM, decimals: 2))
                             .font(.system(size: 13, weight: .semibold, design: .monospaced))
                             .foregroundStyle(NTColor.milk)
-                        Text(String(format: "%.0f M · %.1f KM/H", s.ascentM, s.avgSpeedKMH))
+                        Text("\(Units.elevation(m: s.ascentM)) · \(Units.speed(kmh: s.avgSpeedKMH, decimals: 1))")
                             .font(.system(size: 10, weight: .medium))
                             .foregroundStyle(NTColor.milk(0.55))
                     }
                 } else if case .navigating(let s) = mode {
                     VStack(alignment: .trailing, spacing: 3) {
-                        Text(String(format: "%.1f KM LEFT", s.remainingKM))
+                        Text("\(Units.distance(km: s.remainingKM)) LEFT")
                             .font(.system(size: 13, weight: .semibold, design: .monospaced))
                             .foregroundStyle(s.isOffTrail ? NTColor.hardBright : NTColor.milk)
                         if let eta = s.etaMinutes {

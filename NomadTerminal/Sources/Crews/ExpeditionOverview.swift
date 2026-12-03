@@ -58,9 +58,9 @@ struct ExpeditionOverview: View {
         VStack(alignment: .leading, spacing: 16) {
             statusHeadline
             HStack(spacing: 0) {
-                stat(String(format: "%.1f", totalKm), "KM")
+                stat(Units.distanceValue(km: totalKm), Units.distanceUnit)
                 divider
-                stat("\(totalAscent)", "M ↑")
+                stat(Units.elevationValue(m: Double(totalAscent)), "\(Units.elevationUnit) ↑")
                 divider
                 stat("\(itinerary.routes.count)", String(localized: "ROUTES"))
                 divider
@@ -341,7 +341,7 @@ struct ExpeditionOverview: View {
             Text(String(localized: "DAY \(d.day)")).font(NTFont.mono(9.5, .semibold)).foregroundStyle(NTColor.accent)
             Text(f.string(from: d.date).uppercased()).font(NTFont.mono(9.5, .medium)).foregroundStyle(NTColor.milk(0.55))
             Image(systemName: d.symbol).symbolRenderingMode(.multicolor).font(.system(size: 24)).frame(height: 28)
-            Text("\(Int(d.high.rounded()))° / \(Int(d.low.rounded()))°").font(NTFont.body(14, .semibold)).monospacedDigit()
+            Text("\(Units.degrees(c: d.high)) / \(Units.degrees(c: d.low))").font(NTFont.body(14, .semibold)).monospacedDigit()
             if let p = d.precipChance {
                 Label("\(p)%", systemImage: "drop.fill").font(NTFont.mono(10, .medium))
                     .foregroundStyle(p >= 50 ? NTColor.water : NTColor.milk(0.5))
@@ -408,7 +408,7 @@ struct ExpeditionOverview: View {
                                         : routes.map { $0.title.replacingOccurrences(of: "\n", with: " ") }.joined(separator: " → "))
                         .font(NTFont.body(15, .semibold)).lineLimit(2).multilineTextAlignment(.leading)
                 }
-                Text([date, km > 0 ? String(format: "%.1f KM", km) : nil,
+                Text([date, km > 0 ? Units.distance(km: km) : nil,
                       stops.isEmpty || routes.isEmpty ? nil : String(localized: "\(stops.count) STOPS")]
                         .compactMap { $0 }.joined(separator: " · "))
                     .font(NTFont.mono(10, .medium)).foregroundStyle(NTColor.milk(0.55))

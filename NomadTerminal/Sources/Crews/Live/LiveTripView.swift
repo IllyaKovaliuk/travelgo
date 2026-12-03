@@ -840,7 +840,7 @@ struct LiveTripView: View {
         guard let f = session.carFix(driver) else { return String(localized: "NO POSITION") }
         var parts: [String] = []
         if index == 0 { parts.append(String(localized: "LEAD")) }
-        if let s = f.speed, s >= 0 { parts.append(String(localized: "\(Int(s * 3.6)) KM/H")) }
+        if let s = f.speed, s >= 0 { parts.append(Units.speed(kmh: s * 3.6)) }
         if index > 0, let lead = cars.first?.driver, let a = session.progress(of: session.carFix(lead)?.coordinate ?? f.coordinate),
            let b = session.progress(of: f.coordinate) { parts.append(Geo.distanceLabel(max(0, a - b)) + " " + String(localized: "BEHIND")) }
         return parts.joined(separator: " · ")
@@ -1050,7 +1050,7 @@ private struct RouteCompleteSheet: View {
                 }
 
                 HStack(spacing: 0) {
-                    stat(String(format: "%.1f", finished.distanceKm), "KM")
+                    stat(Units.distanceValue(km: finished.distanceKm), Units.distanceUnit)
                     Rectangle().fill(NTColor.pineLine).frame(width: 1, height: 34)
                     stat(durationText, String(localized: "TIME"))
                     Rectangle().fill(NTColor.pineLine).frame(width: 1, height: 34)

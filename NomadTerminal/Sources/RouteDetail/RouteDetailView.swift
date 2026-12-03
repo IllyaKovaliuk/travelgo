@@ -113,7 +113,7 @@ struct RouteDetailView: View {
                         engagementRow.padding(.top, 16)
 
                         HStack(spacing: 0) {
-                            statBlock(String(format: "%.1f", route.distanceKM), "KM TOTAL")
+                            statBlock(Units.distanceValue(km: route.distanceKM), "\(Units.distanceUnit) TOTAL")
                             statBlock("+\(detail.ascentM)", "M ASCENT")
                             statBlock("\(detail.highPointM)", "M HIGH PT")
                         }
@@ -392,9 +392,9 @@ struct RouteDetailView: View {
             VStack(spacing: 6) {
                 ElevationChart(samples: detail.elevationProfile, peakLabel: detail.elevationPeakLabel)
                 HStack {
-                    Text("0 KM").font(NTFont.mono(9.5, .medium)).foregroundStyle(NTColor.milk(0.5))
+                    Text("0 \(Units.distanceUnit)").font(NTFont.mono(9.5, .medium)).foregroundStyle(NTColor.milk(0.5))
                     Spacer()
-                    Text(String(format: "%.1f", route.distanceKM)).font(NTFont.mono(9.5, .medium)).foregroundStyle(NTColor.milk(0.5))
+                    Text(Units.distanceValue(km: route.distanceKM)).font(NTFont.mono(9.5, .medium)).foregroundStyle(NTColor.milk(0.5))
                 }
             }
             .padding(14)

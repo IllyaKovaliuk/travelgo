@@ -146,6 +146,15 @@ struct AlertDefaults {
         }
     }
 
+    /// A threshold as shown: metre thresholds in the user's units (ft / mi), the rest as they are.
+    static func display(_ threshold: Double, _ kind: AlertKind, _ mode: AwarenessMode) -> String {
+        switch unit(kind, mode) {
+        case "M": return Units.distance(meters: threshold)
+        case "M ↑": return Units.elevation(m: threshold) + " ↑"
+        case let u: return "\(Int(threshold)) \(u)"
+        }
+    }
+
     static func unit(_ kind: AlertKind, _ mode: AwarenessMode) -> String {
         switch kind {
         case .stoppedOffPlan, .noSignal: return "MIN"
@@ -305,7 +314,7 @@ enum Geo {
     }
 
     static func distanceLabel(_ meters: Double) -> String {
-        meters >= 1_000 ? String(format: "%.1f KM", meters / 1_000) : "\(Int(meters.rounded())) M"
+        Units.distance(meters: meters)
     }
 
     /// Distance along a polyline (metres from its start) of the point closest to `p`, and how far off the line it is.

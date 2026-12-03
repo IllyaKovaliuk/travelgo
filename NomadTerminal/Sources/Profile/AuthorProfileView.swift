@@ -199,7 +199,7 @@ struct AuthorProfileView: View {
     private func statsRow(_ profile: RouteRepository.PublicProfile) -> some View {
         VStack(spacing: 14) {
             HStack(spacing: 0) {
-                statBlock(formatKM(profile.kmLogged), "KM LOGGED")
+                statBlock(formatKM(profile.kmLogged), "\(Units.distanceUnit) LOGGED")
                 statBlock("\(routes.count)", "ROUTES CREATED")
             }
             HStack(spacing: 0) {
@@ -289,7 +289,7 @@ struct AuthorProfileView: View {
                 HStack(spacing: 6) {
                     Text(LocalizedStringKey(route.difficulty.rawValue))
                     Text("·")
-                    Text(String(format: "%.1f KM", route.distanceKM))
+                    Text(Units.distance(km: route.distanceKM))
                 }
                 .font(NTFont.mono(10.5, .medium))
                 .foregroundStyle(NTColor.milk(0.55))
@@ -311,7 +311,8 @@ struct AuthorProfileView: View {
     }
 
     private func formatKM(_ km: Double) -> String {
-        km >= 1000 ? String(format: "%.1fK", km / 1000) : String(format: "%.0f", km)
+        let v = Units.distanceAmount(km: km)
+        return v >= 1000 ? String(format: "%.1fK", v / 1000) : String(format: "%.0f", v)
     }
 
     private func load() async {

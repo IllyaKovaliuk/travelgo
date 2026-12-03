@@ -347,9 +347,9 @@ struct RecordTrackView: View {
                 .contentTransition(.numericText())
 
             HStack(spacing: 0) {
-                stat(String(format: "%.2f", tracker.distanceKM), "KM", "DISTANCE")
-                stat(String(format: "%.0f", tracker.ascentM), "M", "ASCENT")
-                stat(String(format: "%.1f", tracker.distanceKM > 0 ? tracker.distanceKM / (elapsed / 3600 + 0.001) : 0), "KM/H", "AVG SPEED")
+                stat(Units.distanceValue(km: tracker.distanceKM, decimals: 2), Units.distanceUnit, "DISTANCE")
+                stat(Units.elevationValue(m: tracker.ascentM), Units.elevationUnit, "ASCENT")
+                stat(Units.speedValue(kmh: tracker.distanceKM > 0 ? tracker.distanceKM / (elapsed / 3600 + 0.001) : 0, decimals: 1), Units.speedUnit, "AVG SPEED")
             }
         }
         .padding(24)

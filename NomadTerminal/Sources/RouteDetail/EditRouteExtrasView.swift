@@ -26,7 +26,7 @@ struct EditRouteExtrasView: View {
             var d = DraftSegment()
             d.transport = transports.first(where: { $0.icon == seg.icon }) ?? .foot
             d.name = seg.name
-            d.distanceKM = String(format: "%.1f", seg.distanceKM)
+            d.distanceKM = Units.distanceValue(km: seg.distanceKM)
             return d
         })
         _requirements = State(initialValue: requirements.map { req in
@@ -91,7 +91,7 @@ struct EditRouteExtrasView: View {
                     TextField("", text: $segment.name, prompt: Text("Segment name").foregroundStyle(NTColor.milk(0.3)))
                         .font(NTFont.body(13.5, .medium))
                         .foregroundStyle(NTColor.milk)
-                    TextField("", text: $segment.distanceKM, prompt: Text("KM").foregroundStyle(NTColor.milk(0.3)))
+                    TextField("", text: $segment.distanceKM, prompt: Text(Units.distanceUnit).foregroundStyle(NTColor.milk(0.3)))
                         .keyboardType(.decimalPad)
                         .font(NTFont.mono(12.5, .semibold))
                         .foregroundStyle(NTColor.milk)
@@ -172,7 +172,7 @@ struct EditRouteExtrasView: View {
                     routeId: routeId,
                     segments: segments
                         .filter { !$0.name.trimmingCharacters(in: .whitespaces).isEmpty }
-                        .map { .init(icon: $0.transport.icon, name: $0.name, distanceKM: Double($0.distanceKM.replacingOccurrences(of: ",", with: ".")) ?? 0, tint: $0.transport.dbHex) },
+                        .map { .init(icon: $0.transport.icon, name: $0.name, distanceKM: Units.km(fromDisplayed: Double($0.distanceKM.replacingOccurrences(of: ",", with: ".")) ?? 0), tint: $0.transport.dbHex) },
                     requirements: requirements
                         .filter { !$0.title.trimmingCharacters(in: .whitespaces).isEmpty }
                         .map { .init(icon: $0.category.icon, title: $0.title, subtitle: $0.subtitle, tint: $0.category.dbHex) }

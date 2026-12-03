@@ -340,7 +340,7 @@ struct HomeFeedView: View {
 
                         Spacer(minLength: 8)
 
-                        Text(String(format: "%.1f KM", route.distanceKM))
+                        Text(Units.distance(km: route.distanceKM))
                             .font(NTFont.mono(11, .semibold))
                             .tracking(0.4)
                             .foregroundStyle(NTColor.milk(0.55))

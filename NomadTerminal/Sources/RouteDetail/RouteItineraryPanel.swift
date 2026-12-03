@@ -133,7 +133,7 @@ struct RouteItineraryPanel: View {
                     .font(NTFont.body(14.5, .semibold))
                     .foregroundStyle(NTColor.milk)
                 HStack(spacing: 6) {
-                    Text(String(format: "%.1f KM", stretch.distanceKM))
+                    Text(Units.distance(km: stretch.distanceKM))
                     Text("·")
                     Text("EST. \(LegPaceModel.format(duration))")
                 }

@@ -47,8 +47,8 @@ enum StormRisk: Int, Comparable {
             if probability >= 40 { add(.danger, String(localized: "Thunderstorm \(pct)%")) }
             else { add(.caution, String(localized: "Thunderstorm possible")) }
         }
-        if gust >= 50 { add(.danger, String(localized: "Gusts \(Int(gust.rounded())) km/h")) }
-        else if gust >= 30 { add(.caution, String(localized: "Gusts \(Int(gust.rounded())) km/h")) }
+        if gust >= 50 { add(.danger, String(localized: "Gusts \(Units.speed(kmh: gust).lowercased())")) }
+        else if gust >= 30 { add(.caution, String(localized: "Gusts \(Units.speed(kmh: gust).lowercased())")) }
 
         if precip >= 5 { add(.danger, String(localized: "Downpour \(String(format: "%.1f", precip)) mm/h")) }
         else if precip >= 1 && probability >= 40 { add(.caution, String(localized: "Rain \(String(format: "%.1f", precip)) mm/h")) }
