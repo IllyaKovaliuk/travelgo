@@ -10,7 +10,7 @@ import os
 struct HomeFeedView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     enum FeedTab: String, CaseIterable {
-        case following = "Following", nearby = "Nearby", wild = "Wild"
+        case wild = "Wild", nearby = "Nearby", following = "Following"  // chip order: the default first
 
         /// Chip label — decoupled from `rawValue` on purpose. `.nearby`
         /// displays as "All" per an explicit ask, while the case's own
@@ -21,10 +21,11 @@ struct HomeFeedView: View {
         var label: LocalizedStringKey { self == .nearby ? "All" : LocalizedStringKey(rawValue) }
     }
 
-    /// `.nearby`, not `.following`, is what a new install lands on — most
-    /// people haven't followed anyone yet, so `.following` defaulted to an
-    /// empty state on first open.
-    @State private var feedTab: FeedTab = .nearby
+    /// `.wild` is what a new install lands on: most people follow no one yet
+    /// (`.following` is empty) and, outside the few regions with published
+    /// routes, "All" (nearby) is empty too. Wild is the whole catalog, best
+    /// photos first — the screen that sells the app.
+    @State private var feedTab: FeedTab = .wild
     @State private var openRoute: Route?
     @State private var openAuthor: String?
     @State private var routes: [Route] = []
@@ -112,6 +113,18 @@ struct HomeFeedView: View {
         .frame(maxWidth: .infinity)
     }
 
+    /// Routes with a real cover photo first, then the most liked / saved,
+    /// newest breaking ties — a bare card never opens the feed.
+    static func showcaseOrder(_ routes: [Route]) -> [Route] {
+        routes.sorted { a, b in
+            let ca = a.coverImageUrl?.isEmpty == false, cb = b.coverImageUrl?.isEmpty == false
+            if ca != cb { return ca }
+            let ea = a.likeCount + a.saveCount, eb = b.likeCount + b.saveCount
+            if ea != eb { return ea > eb }
+            return (a.createdAt ?? .distantPast) > (b.createdAt ?? .distantPast)
+        }
+    }
+
     private var emptyTitle: LocalizedStringKey {
         if isOffline { return "No signal" }
         switch feedTab {
@@ -157,7 +170,7 @@ struct HomeFeedView: View {
             }
             if myToken != loadToken { return } // a newer tab switch already superseded this fetch
             withAnimation(NTMotion.spring) {
-                routes = live
+                routes = feedTab == .wild ? Self.showcaseOrder(live) : live
             }
             isOffline = false
         } catch {

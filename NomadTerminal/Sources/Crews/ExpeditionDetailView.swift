@@ -108,6 +108,8 @@ struct ExpeditionDetailView: View {
             }
             .refreshable { await load() }
 
+            StatusBarScrim()
+
             if let expedition { bottomBar(expedition) }
             VStack { topBar; Spacer() }
         }

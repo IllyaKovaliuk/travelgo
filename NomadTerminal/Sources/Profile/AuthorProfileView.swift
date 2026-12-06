@@ -70,6 +70,7 @@ struct AuthorProfileView: View {
                 .padding(.horizontal, 22)
                 .padding(.bottom, 40)
             }
+            StatusBarScrim()
         }
         .foregroundStyle(NTColor.milk)
         .ntFullScreenCover(item: $openRoute, onDismiss: { Task { await load() } }) { route in

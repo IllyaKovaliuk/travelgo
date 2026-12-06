@@ -137,8 +137,11 @@ struct MeteoHUDWidget: View {
                 Text(weather.map { Units.temperature(c: $0.temperature, signed: true) } ?? "--")
                     .font(NTFont.mono(20, .semibold))
             }
-            row("ALT", weather.map { String(localized: "\(Int($0.elevationM)) m") } ?? "--")
-            row("WIND", weather.map { "\(Units.speedValue(kmh: $0.wind)) · G\(Units.speed(kmh: $0.gust).lowercased())" } ?? "--")
+            row("ALT", weather.map { Units.elevation(m: $0.elevationM).lowercased() } ?? "--")
+            // Wind and gusts on separate rows: "4 · G16 km/h" in a small mono face
+            // read as "4 → 616 km/h".
+            row("WIND", weather.map { Units.speed(kmh: $0.wind).lowercased() } ?? "--")
+            row("GUSTS", weather.map { Units.speed(kmh: $0.gust).lowercased() } ?? "--")
             if showRadar {
                 TimelineView(.periodic(from: .now, by: 30)) { context in
                     let status = radarStatus(now: context.date)
@@ -166,7 +169,7 @@ struct MeteoHUDWidget: View {
 
     private func row(_ k: LocalizedStringKey, _ v: String) -> some View {
         HStack(spacing: 8) {
-            Text(k).font(NTFont.mono(9, .medium)).tracking(0.8).foregroundStyle(NTColor.milk(0.5)).frame(width: 34, alignment: .leading)
+            Text(k).font(NTFont.mono(9, .medium)).tracking(0.8).foregroundStyle(NTColor.milk(0.5)).lineLimit(1).minimumScaleFactor(0.7).frame(width: 44, alignment: .leading)
             Text(v).font(NTFont.mono(12, .semibold))
         }
     }

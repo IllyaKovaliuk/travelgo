@@ -19315,53 +19315,6 @@
         }
       }
     },
-    "Every point is awarded server-side from real activity — there's no way to fake it from the app. If Nomad ever does a real token, this history is the honest snapshot of who was actually here early." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jeder Punkt wird serverseitig für echte Aktivität vergeben — in der App lässt sich nichts fälschen. Falls Nomad je einen echten Token einführt, ist dieser Verlauf der ehrliche Nachweis, wer wirklich früh dabei war."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Every point is awarded server-side from real activity — there's no way to fake it from the app. If Nomad ever does a real token, this history is the honest snapshot of who was actually here early."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cada punto se otorga desde el servidor por actividad real — no hay forma de falsificarlo desde la app. Si Nomad alguna vez lanza un token real, este historial será el registro honesto de quién estuvo aquí desde el principio."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chaque point est attribué côté serveur pour une vraie activité — impossible de tricher depuis l’app. Si Nomad crée un jour un vrai jeton, cet historique sera la preuve honnête de qui était là tôt."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ogni punto viene assegnato dal server per attività reali: dall’app non si può falsificare. Se Nomad introdurrà mai un vero token, questa cronologia sarà la prova onesta di chi c’era fin dall’inizio."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Każdy punkt przyznaje serwer za prawdziwą aktywność — z aplikacji nie da się go podrobić. Jeśli Nomad kiedyś wprowadzi prawdziwy token, ta historia będzie uczciwym zapisem, kto był tu od początku."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Кожен бал нараховується на сервері за реальну активність — підробити це з додатку неможливо. Якщо Nomad колись випустить справжній токен, ця історія стане чесним знімком того, хто реально був тут раніше."
-          }
-        }
-      }
-    },
     "Everyone going sees it start. You choose separately whether to share your position." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -60513,6 +60466,286 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Будь першим: запиши або намалюй маршрут і опублікуй його."
+          }
+        }
+      }
+    },
+    "GUSTS" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BÖEN"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RÁFAGAS"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RAFALES"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RAFFICHE"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PORYWY"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ПОРИВИ"
+          }
+        }
+      }
+    },
+    "Pro for points is once every 30 days." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro gegen Punkte gibt es einmal alle 30 Tage."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro con puntos: una vez cada 30 días."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro contre des points : une fois tous les 30 jours."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro con i punti: una volta ogni 30 giorni."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro za punkty — raz na 30 dni."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro за бали — не частіше ніж раз на 30 днів."
+          }
+        }
+      }
+    },
+    "Not enough points yet." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nicht genug Punkte."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no tienes suficientes puntos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas encore assez de points."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non hai ancora abbastanza punti."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Za mało punktów."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поки що недостатньо балів."
+          }
+        }
+      }
+    },
+    "You already have this." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das hast du schon."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya lo tienes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu l'as déjà."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce l'hai già."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Już to masz."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У тебе це вже є."
+          }
+        }
+      }
+    },
+    "Couldn't redeem — try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einlösen fehlgeschlagen — versuch es noch mal."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo canjear — inténtalo de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Échange impossible — réessaie."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile riscattare — riprova."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się wymienić — spróbuj ponownie."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося обміняти — спробуй ще раз."
+          }
+        }
+      }
+    },
+    "Points are awarded server-side for real activity, up to 60 a day for your own posts — likes, saves, follows and finished routes always count. Points have no cash value and can't be bought or transferred." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Punkte vergibt der Server für echte Aktivität — bis zu 60 pro Tag für eigene Beiträge; Likes, Speicherungen, Follower und abgeschlossene Routen zählen immer. Punkte haben keinen Geldwert und können weder gekauft noch übertragen werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los puntos los otorga el servidor por actividad real: hasta 60 al día por tus propias publicaciones; los me gusta, guardados, seguidores y rutas completadas siempre cuentan. Los puntos no tienen valor monetario y no se pueden comprar ni transferir."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les points sont attribués par le serveur pour une activité réelle — jusqu'à 60 par jour pour tes propres publications ; les j'aime, enregistrements, abonnés et itinéraires terminés comptent toujours. Les points n'ont aucune valeur monétaire et ne peuvent être ni achetés ni transférés."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I punti vengono assegnati dal server per attività reali — fino a 60 al giorno per i tuoi contenuti; Mi piace, salvataggi, follower e percorsi completati contano sempre. I punti non hanno valore monetario e non si possono acquistare né trasferire."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Punkty przyznaje serwer za prawdziwą aktywność — do 60 dziennie za własne publikacje; polubienia, zapisy, obserwujący i ukończone trasy liczą się zawsze. Punkty nie mają wartości pieniężnej i nie można ich kupić ani przekazać."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бали нараховує сервер за реальну активність — до 60 на день за власні публікації; лайки, збереження, підписки й пройдені маршрути враховуються завжди. Бали не мають грошової вартості, їх не можна купити чи передати."
+          }
+        }
+      }
+    },
+    "Redeemed — %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eingelöst — %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canjeado — %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Échangé — %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riscattato — %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wymieniono — %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обміняно — %@"
           }
         }
       }

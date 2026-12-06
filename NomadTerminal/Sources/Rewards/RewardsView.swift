@@ -2,12 +2,11 @@ import SwiftUI
 
 /// NomadPoints — the loyalty ledger from `RouteRepository`'s points
 /// methods (backed by `backend/supabase/migrations/20260908000001_points.sql`).
-/// Deliberately not a blockchain token: real, server-verified points for
+/// Real, server-verified points (no cash value) for
 /// real activity (published routes, genuine likes/saves from other
 /// people, new followers), redeemable today for bonus Pro time or
-/// exclusive badges. See the migration's header comment for why this
-/// ledger is also the honest first step toward a future token, if that
-/// ever happens for real.
+/// exclusive badges. Anti-farming caps live in
+/// `20261206000001_points_anti_farm.sql`.
 struct RewardsView: View {
     @Environment(\.dismiss) private var dismiss
 
@@ -130,7 +129,7 @@ struct RewardsView: View {
                 earnLine("Someone new follows you")
                 earnLine("Report or confirm a trail hazard")
             }
-            Text("Every point is awarded server-side from real activity — there's no way to fake it from the app. If Nomad ever does a real token, this history is the honest snapshot of who was actually here early.")
+            Text("Points are awarded server-side for real activity, up to 60 a day for your own posts — likes, saves, follows and finished routes always count. Points have no cash value and can't be bought or transferred.")
                 .font(NTFont.body(11.5, .light))
                 .foregroundStyle(NTColor.milk(0.5))
                 .padding(.top, 4)
@@ -201,9 +200,18 @@ struct RewardsView: View {
                 withAnimation { balance = summary.balance }
             }
             ledger = (try? await RouteRepository.shared.fetchPointsLedger()) ?? ledger
-            showToast("Redeemed — \(reward.title)")
+            showToast(String(localized: "Redeemed — \(reward.title)"))
         } catch {
-            showToast(error.localizedDescription)
+            let raw = "\(error)"
+            if raw.contains("pro reward cooldown") {
+                showToast(String(localized: "Pro for points is once every 30 days."))
+            } else if raw.contains("insufficient points") {
+                showToast(String(localized: "Not enough points yet."))
+            } else if raw.contains("already owned") {
+                showToast(String(localized: "You already have this."))
+            } else {
+                showToast(String(localized: "Couldn't redeem — try again."))
+            }
         }
         redeemingKey = nil
     }

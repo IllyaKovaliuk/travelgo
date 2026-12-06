@@ -22,17 +22,14 @@ struct RouteCoverImage: View {
     @ViewBuilder
     private var content: some View {
         if let url, let imageURL = URL(string: url) {
-            AsyncImage(url: imageURL) { phase in
-                switch phase {
-                case .success(let image):
-                    image.resizable().aspectRatio(contentMode: .fill)
-                case .failure:
-                    ImagePlaceholder(caption: caption, tint: tint)
-                default:
+            RemoteImage(url: imageURL) { loading in
+                if loading {
                     ZStack {
                         ImagePlaceholder(caption: nil, tint: tint)
                         ProgressView().tint(NTColor.milk(0.5))
                     }
+                } else {
+                    ImagePlaceholder(caption: caption, tint: tint)
                 }
             }
         } else {

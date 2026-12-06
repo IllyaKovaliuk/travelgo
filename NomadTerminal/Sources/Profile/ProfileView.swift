@@ -135,6 +135,7 @@ struct ProfileView: View {
                 .padding(.top, 70)
                 .padding(.bottom, 100)
             }
+            StatusBarScrim()
         }
         .foregroundStyle(NTColor.milk)
         .sheet(isPresented: $showSettings, onDismiss: { Task { await load() } }) { SettingsView() }

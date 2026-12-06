@@ -79,6 +79,8 @@ struct CrewDetailView: View {
             .ignoresSafeArea(edges: .top)
             .refreshable { await load() }
 
+            StatusBarScrim()
+
             if crew != nil { bottomBar }
             VStack { topBar; Spacer() }
         }
