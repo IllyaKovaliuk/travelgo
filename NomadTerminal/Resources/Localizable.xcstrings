@@ -29773,53 +29773,6 @@
         }
       }
     },
-    "Meteo-Terminal — weather timeline, storm risk on the route, radar and the best time to leave" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Meteo-Terminal — Wetterverlauf, Sturmrisiko auf der Route, Radar und die beste Startzeit"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Meteo-Terminal — weather timeline, storm risk on the route, radar and the best time to leave"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Meteo-Terminal: línea de tiempo del clima, riesgo de tormenta en la ruta, radar y la mejor hora de salida"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Meteo-Terminal — chronologie météo, risque d’orage sur l’itinéraire, radar et meilleure heure de départ"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Meteo-Terminal: cronologia meteo, rischio temporali sul percorso, radar e il momento migliore per partire"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Meteo-Terminal — oś czasu pogody, ryzyko burz na trasie, radar i najlepsza pora wyjścia"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Meteo-Terminal — погода по маршруту, ризик штормів, радар і найкращий час виходу"
-          }
-        }
-      }
-    },
     "Metric" : {
       "localizations" : {
         "de" : {
@@ -39266,53 +39219,6 @@
         }
       }
     },
-    "Plan the departure, see storm zones on your route and the live radar." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plane den Aufbruch, sieh Sturmzonen auf deiner Route und das Live-Radar."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plan the departure, see storm zones on your route and the live radar."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Planifica la salida, mira las zonas de tormenta en tu ruta y el radar en vivo."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Planifie le départ, vois les zones d’orage sur ton itinéraire et le radar en direct."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pianifica la partenza, vedi le zone di temporale sul percorso e il radar dal vivo."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zaplanuj wyjście, zobacz strefy burz na trasie i radar na żywo."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Плануйте виїзд, дивіться штормові зони на маршруті та радар у реальному часі."
-          }
-        }
-      }
-    },
     "Plan winner" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -40830,241 +40736,6 @@
         }
       }
     },
-    "RADAR" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RADAR"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RADAR"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RADAR"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RADAR"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RADAR"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RADAR"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "РАДАР"
-          }
-        }
-      }
-    },
-    "RADAR · DATA %@ OLD" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RADAR · DATEN %@ ALT"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RADAR · DATA %@ OLD"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RADAR · DATOS DE HACE %@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RADAR · DONNÉES DATANT DE %@"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RADAR · DATI DI %@ FA"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RADAR · DANE SPRZED %@"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "РАДАР · ДАНІ ЗАСТАРІЛІ НА %@"
-          }
-        }
-      }
-    },
-    "RADAR LIVE · %lld MIN AGO" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RADAR LIVE · VOR %lld MIN"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RADAR LIVE · %lld MIN AGO"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RADAR EN VIVO · HACE %lld MIN"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RADAR EN DIRECT · IL Y A %lld MIN"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RADAR LIVE · %lld MIN FA"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RADAR NA ŻYWO · %lld MIN TEMU"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "РАДАР НАЖИВО · %lld ХВ ТОМУ"
-          }
-        }
-      }
-    },
-    "RADAR OFF" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RADAR AUS"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RADAR OFF"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RADAR APAGADO"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RADAR DÉSACTIVÉ"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RADAR SPENTO"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RADAR WYŁ."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "РАДАР ВИМКНЕНО"
-          }
-        }
-      }
-    },
-    "RADAR OFFLINE" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RADAR OFFLINE"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RADAR OFFLINE"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RADAR SIN CONEXIÓN"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RADAR HORS LIGNE"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RADAR OFFLINE"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RADAR OFFLINE"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "РАДАР НЕДОСТУПНИЙ"
-          }
-        }
-      }
-    },
     "RAIN" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -42360,53 +42031,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Оренда"
-          }
-        }
-      }
-    },
-    "REPLAY %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "WIEDERHOLUNG %@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "REPLAY %@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "REPETICIÓN %@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RELECTURE %@"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RIPRODUZIONE %@"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "POWTÓRKA %@"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ПОВТОР %@"
           }
         }
       }
@@ -50218,53 +49842,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Перемикаємо…"
-          }
-        }
-      }
-    },
-    "SYNCING…" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SYNCHRONISIERE…"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SYNCING…"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SINCRONIZANDO…"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SYNCHRONISATION…"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SINCRONIZZAZIONE…"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SYNCHRONIZACJA…"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "СИНХРОНІЗАЦІЯ…"
           }
         }
       }
@@ -60746,6 +60323,98 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Обміняно — %@"
+          }
+        }
+      }
+    },
+    "Meteo-Terminal — weather timeline, storm risk on the route and the best time to leave" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meteo-Terminal — weather timeline, storm risk on the route and the best time to leave"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meteo-Terminal — Wetterverlauf, Sturmrisiko auf der Route und die beste Startzeit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meteo-Terminal: línea de tiempo del clima, riesgo de tormenta en la ruta y la mejor hora de salida"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meteo-Terminal — chronologie météo, risque d’orage sur l’itinéraire et meilleure heure de départ"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meteo-Terminal: cronologia meteo, rischio temporali sul percorso e il momento migliore per partire"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meteo-Terminal — oś czasu pogody, ryzyko burz na trasie i najlepsza pora wyjścia"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meteo-Terminal — погода по маршруту, ризик штормів і найкращий час виходу"
+          }
+        }
+      }
+    },
+    "Plan the departure and see storm zones on your route." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan the departure and see storm zones on your route."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plane den Aufbruch und sieh Sturmzonen auf deiner Route."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planifica la salida y mira las zonas de tormenta en tu ruta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planifie le départ et vois les zones d’orage sur ton itinéraire."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pianifica la partenza e vedi le zone di temporale sul percorso."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zaplanuj wyjście i zobacz strefy burz na trasie."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Плануйте виїзд і дивіться штормові зони на маршруті."
           }
         }
       }

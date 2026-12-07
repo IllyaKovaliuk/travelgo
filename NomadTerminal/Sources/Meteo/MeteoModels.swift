@@ -3,8 +3,7 @@ import CoreLocation
 import SwiftUI
 
 /// Meteo-Terminal data layer: hourly forecast per sample point along a
-/// route (Open-Meteo, no key) and live precipitation radar frames
-/// (RainViewer). Both are free public APIs; nothing is stored server-side.
+/// route. Nothing is stored server-side.
 
 enum StormRisk: Int, Comparable {
     case clear = 0, caution, danger
@@ -123,12 +122,6 @@ struct MeteoStation {
     }
 }
 
-struct RadarFrame: Identifiable {
-    let id: Int
-    let time: Date
-    let tileURL: String
-}
-
 enum MeteoService {
     enum MeteoError: Error { case badResponse }
 
@@ -188,24 +181,5 @@ enum MeteoService {
             )
         }
     }
-
-    private struct RadarResponse: Decodable {
-        struct Frame: Decodable { let time: Int; let path: String }
-        struct Radar: Decodable { let past: [Frame]; let nowcast: [Frame] }
-        let host: String
-        let radar: Radar
-    }
-
-    /// Latest radar frames (RainViewer serves ~2 h of past frames, 10 min
-    /// apart; tiles are only rendered up to zoom 7 and over-zoomed above).
-    static func fetchRadar() async throws -> [RadarFrame] {
-        guard let url = URL(string: "https://api.rainviewer.com/public/weather-maps.json") else { throw MeteoError.badResponse }
-        let (data, response) = try await URLSession.shared.data(from: url)
-        guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw MeteoError.badResponse }
-        let r = try JSONDecoder().decode(RadarResponse.self, from: data)
-        return (r.radar.past + r.radar.nowcast).enumerated().map { i, f in
-            RadarFrame(id: i, time: Date(timeIntervalSince1970: TimeInterval(f.time)),
-                       tileURL: "\(r.host)\(f.path)/256/{z}/{x}/{y}/2/1_1.png")
-        }
-    }
 }
+

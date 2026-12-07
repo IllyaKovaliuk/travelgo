@@ -28,7 +28,7 @@ struct RouteFullMapView: View {
 
     @State private var selectedPOI: RouteDetailInfo.POI?
     @State private var hazardStore = HazardStore()
-    /// Pro: Meteo-Terminal (route weather timeline, storm zones, radar).
+    /// Pro: Meteo-Terminal (route weather timeline, storm zones).
     @State private var meteo: MeteoViewModel?
     @State private var showPaywall = false
     @State private var showSatellite = false
@@ -130,9 +130,6 @@ struct RouteFullMapView: View {
                 if let meteo {
                     MeteoMapContent(
                         segments: SubscriptionManager.shared.isPro ? meteo.riskRuns : [],
-                        radarFrames: meteo.radarFrames,
-                        radarIndex: meteo.radarIndex,
-                        radarEnabled: meteo.radarEnabled && SubscriptionManager.shared.isPro,
                         scrubCoordinate: SubscriptionManager.shared.isPro ? meteo.scrubCoordinate : nil,
                         scrubRisk: meteo.currentWeather?.risk ?? .clear
                     )
@@ -188,13 +185,6 @@ struct RouteFullMapView: View {
                 snapped = s
                 segmentStretches = MapSegmentStretch.compute(trackPoints: s, segments: route.detail.segments, smooth: false)
             }
-            .task(id: meteo != nil) {
-                // Radar loop: step frames while Meteo-Terminal is open.
-                while meteo != nil && SubscriptionManager.shared.isPro && !Task.isCancelled {
-                    try? await Task.sleep(nanoseconds: 800_000_000)
-                    meteo?.advanceRadar()
-                }
-            }
             .task {
                 photos = (try? await RouteRepository.shared.fetchPhotos(routeId: route.id)) ?? []
                 currentUserId = (try? await supabase.auth.session)?.user.id.uuidString
@@ -205,13 +195,7 @@ struct RouteFullMapView: View {
                 if let meteo {
                     HStack {
                         MeteoHUDWidget(
-                            weather: meteo.currentWeather,
-                            showRadar: SubscriptionManager.shared.isPro,
-                            radarEnabled: meteo.radarEnabled,
-                            radarFailed: meteo.radarFailed,
-                            radarLatest: meteo.latestRadarTime,
-                            radarReplayTime: meteo.radarFrames.indices.contains(meteo.radarIndex) ? meteo.radarFrames[meteo.radarIndex].time : nil,
-                            isLoading: meteo.isLoading
+                            weather: meteo.currentWeather
                         )
                         Spacer()
                     }
@@ -309,7 +293,7 @@ struct RouteFullMapView: View {
                         withAnimation(NTMotion.spring) { meteo = nil }
                     } else {
                         // Open for everyone: the point-weather HUD is free;
-                        // timeline, storm zones and radar are Pro (teaser).
+                        // timeline and storm zones are Pro (teaser).
                         let model = MeteoViewModel(trackPoints: trackPoints, transport: route.transport, ascentM: Double(route.detail.ascentM))
                         withAnimation(NTMotion.spring) { meteo = model }
                         Task { await model.load() }
