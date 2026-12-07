@@ -119,7 +119,7 @@ struct JoinCrewView: View {
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
                 onClose(crewId)
             } catch {
-                errorMessage = error.localizedDescription
+                errorMessage = error.userMessage
             }
             isJoining = false
         }

@@ -47,6 +47,9 @@ final class SubscriptionManager {
     var purchaseError: String?
 
     private var storeTier: Tier = .free
+    /// A real App Store subscription (not points-bonus Pro). Deleting the
+    /// account doesn't cancel it — Apple bills until the user cancels.
+    var hasStoreSubscription: Bool { storeTier != .free }
     /// Transactions already sent to the server this launch.
     private var synced: Set<UInt64> = []
 

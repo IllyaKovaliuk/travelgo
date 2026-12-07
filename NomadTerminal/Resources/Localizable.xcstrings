@@ -60418,6 +60418,328 @@
           }
         }
       }
+    },
+    "Help & FAQ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Help & FAQ"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Допомога і FAQ"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayuda y preguntas frecuentes"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilfe & FAQ"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aide et FAQ"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aiuto e FAQ"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pomoc i FAQ"
+          }
+        }
+      }
+    },
+    "Contact support" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contact support"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Написати в підтримку"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contactar con soporte"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Support kontaktieren"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contacter le support"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contatta il supporto"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontakt z pomocą"
+          }
+        }
+      }
+    },
+    "Manage subscription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manage subscription"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Керувати підпискою"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestionar suscripción"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abo verwalten"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gérer l’abonnement"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestisci abbonamento"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zarządzaj subskrypcją"
+          }
+        }
+      }
+    },
+    "This permanently removes your profile, routes, photos, and comments. It can't be undone.\n\nYour Nomad subscription is billed by Apple and is not cancelled when you delete your account. Cancel it first in Manage subscription." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This permanently removes your profile, routes, photos, and comments. It can't be undone.\n\nYour Nomad subscription is billed by Apple and is not cancelled when you delete your account. Cancel it first in Manage subscription."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Це назавжди видалить ваш профіль, маршрути, фото і коментарі. Це неможливо скасувати.\n\nПідписку Nomad списує Apple, і вона не скасовується разом з акаунтом. Спершу скасуйте її в «Керувати підпискою»."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esto elimina permanentemente tu perfil, rutas, fotos y comentarios. No se puede deshacer.\n\nTu suscripción a Nomad la cobra Apple y no se cancela al eliminar la cuenta. Cancélala primero en Gestionar suscripción."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das entfernt dein Profil, deine Routen, Fotos und Kommentare endgültig. Es kann nicht rückgängig gemacht werden.\n\nDein Nomad-Abo wird von Apple abgerechnet und beim Löschen des Kontos nicht gekündigt. Kündige es zuerst unter „Abo verwalten“."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cela supprime définitivement ton profil, tes itinéraires, photos et commentaires. C’est irréversible.\n\nTon abonnement Nomad est facturé par Apple et n’est pas résilié quand tu supprimes ton compte. Résilie-le d’abord dans Gérer l’abonnement."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina definitivamente profilo, percorsi, foto e commenti. Non si può annullare.\n\nIl tuo abbonamento Nomad è addebitato da Apple e non viene annullato quando elimini l’account. Annullalo prima in Gestisci abbonamento."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To trwale usunie Twój profil, trasy, zdjęcia i komentarze. Nie można tego cofnąć.\n\nSubskrypcję Nomad rozlicza Apple i nie jest ona anulowana po usunięciu konta. Najpierw anuluj ją w Zarządzaj subskrypcją."
+          }
+        }
+      }
+    },
+    "That text contains language that isn't allowed on Nomad. Please rephrase it." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That text contains language that isn't allowed on Nomad. Please rephrase it."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У тексті є слова, які не дозволені в Nomad. Будь ласка, перефразуйте."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ese texto contiene lenguaje que no está permitido en Nomad. Por favor, reformúlalo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Text enthält Sprache, die auf Nomad nicht erlaubt ist. Bitte formuliere ihn um."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce texte contient des termes non autorisés sur Nomad. Merci de le reformuler."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il testo contiene un linguaggio non consentito su Nomad. Riformulalo, per favore."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ten tekst zawiera słowa niedozwolone w Nomad. Sformułuj go inaczej."
+          }
+        }
+      }
+    },
+    "Couldn't post comment" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't post comment"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося надіслати коментар"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo publicar el comentario"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kommentar konnte nicht gesendet werden"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de publier le commentaire"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile pubblicare il commento"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się dodać komentarza"
+          }
+        }
+      }
+    },
+    "Couldn't publish — check your connection and try again." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't publish — check your connection and try again."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося опублікувати — перевірте з'єднання і спробуйте ще раз."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo publicar: comprueba tu conexión e inténtalo de nuevo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veröffentlichen fehlgeschlagen – prüfe deine Verbindung und versuche es erneut."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Publication impossible — vérifie ta connexion et réessaie."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile pubblicare: controlla la connessione e riprova."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie udało się opublikować — sprawdź połączenie i spróbuj ponownie."
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

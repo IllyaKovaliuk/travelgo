@@ -100,7 +100,7 @@ struct EditProfileView: View {
                 let text = "\(error)"
                 errorMessage = text.contains("profiles_username_key")
                     ? "That username's already taken — try a different one."
-                    : error.localizedDescription
+                    : error.userMessage
             }
             isSaving = false
         }

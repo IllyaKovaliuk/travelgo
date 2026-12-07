@@ -83,7 +83,7 @@ struct ExpeditionDetailView: View {
                                         do {
                                             try await CrewLiveRepository.shared.vote(pollId: poll.id, optionId: option.id)
                                             UISelectionFeedbackGenerator().selectionChanged()
-                                        } catch { errorMessage = error.localizedDescription }
+                                        } catch { errorMessage = error.userMessage }
                                         await load()
                                     }
                                 },
@@ -381,7 +381,7 @@ struct ExpeditionDetailView: View {
                          onVote: { option in
                              Task {
                                  do { try await CrewLiveRepository.shared.vote(pollId: poll.id, optionId: option.id) }
-                                 catch { errorMessage = error.localizedDescription }
+                                 catch { errorMessage = error.userMessage }
                                  await load()
                              }
                          }, onOpen: { openPoll = poll })
@@ -608,7 +608,7 @@ struct ExpeditionDetailView: View {
             do {
                 try await CrewLiveRepository.shared.joinExpedition(id: expeditionId)
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
-            } catch { errorMessage = error.localizedDescription }
+            } catch { errorMessage = error.userMessage }
             await load()
             isJoining = false
         }
@@ -650,7 +650,7 @@ struct ExpeditionDetailView: View {
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
                 if let then { then() } else { await load() }
             } catch {
-                errorMessage = error.localizedDescription
+                errorMessage = error.userMessage
                 await load()
             }
         }

@@ -499,7 +499,7 @@ struct CrewDetailView: View {
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
                 if let then { then() } else { await load() }
             } catch {
-                errorMessage = error.localizedDescription
+                errorMessage = error.userMessage
             }
         }
     }

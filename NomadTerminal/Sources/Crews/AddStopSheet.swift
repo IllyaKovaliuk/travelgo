@@ -218,7 +218,7 @@ struct AddStopSheet: View {
                 dismiss()
                 onAdded()
             } catch {
-                errorMessage = error.localizedDescription
+                errorMessage = error.userMessage
             }
             isSaving = false
         }

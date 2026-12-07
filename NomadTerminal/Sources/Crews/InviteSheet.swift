@@ -171,7 +171,7 @@ struct InviteSheet: View {
             expiresAt = new.expiresAt
             if revokeOld, let old { try? await CrewRepository.shared.revokeInvite(code: old) }
         } catch {
-            errorMessage = error.localizedDescription
+            errorMessage = error.userMessage
         }
         isWorking = false
     }

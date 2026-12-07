@@ -1283,7 +1283,7 @@ actor RouteRepository {
         do {
             try await supabase.rpc("redeem_referral_code", params: Params(p_code: code)).execute()
         } catch {
-            let message = error.localizedDescription
+            let message = error.userMessage
             if message.contains("invalid code") { throw RedeemReferralError.invalidCode }
             if message.contains("already redeemed") { throw RedeemReferralError.alreadyRedeemed }
             if message.contains("cannot refer yourself") { throw RedeemReferralError.selfReferral }
@@ -1319,7 +1319,7 @@ actor RouteRepository {
                 .eq("id", value: userId.uuidString)
                 .execute()
         } catch {
-            let message = error.localizedDescription
+            let message = error.userMessage
             if message.contains("duplicate key") || message.contains("profiles_username_key") {
                 throw ProfileUpdateError.usernameTaken
             }
@@ -1504,7 +1504,7 @@ actor RouteRepository {
         do {
             try await supabase.rpc("redeem_reward", params: Params(p_reward_key: key)).execute()
         } catch {
-            let message = error.localizedDescription
+            let message = error.userMessage
             if message.contains("insufficient points") {
                 throw RedeemError.insufficientPoints
             }

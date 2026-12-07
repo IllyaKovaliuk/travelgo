@@ -35,7 +35,7 @@ final class NomadStoreViewModel {
             UINotificationFeedbackGenerator().notificationOccurred(.success)
             await load() // server is the source of truth for balance + stock
         } catch {
-            errorMessage = error.localizedDescription
+            errorMessage = error.userMessage
             await load()
         }
     }

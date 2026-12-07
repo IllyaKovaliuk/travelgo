@@ -241,7 +241,9 @@ struct RouteReviewPublishView: View {
                 withAnimation { published = route }
             } catch {
                 UINotificationFeedbackGenerator().notificationOccurred(.error)
-                errorMessage = "Couldn't publish — check your connection and try again."
+                errorMessage = error.isObjectionableContent
+                    ? error.userMessage
+                    : String(localized: "Couldn't publish — check your connection and try again.")
             }
             isPublishing = false
         }

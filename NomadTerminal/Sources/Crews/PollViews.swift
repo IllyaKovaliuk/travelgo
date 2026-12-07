@@ -273,7 +273,7 @@ struct PollDetailView: View {
             do {
                 try await CrewLiveRepository.shared.vote(pollId: poll.id, optionId: option.id)
                 UISelectionFeedbackGenerator().selectionChanged()
-            } catch { errorMessage = error.localizedDescription }
+            } catch { errorMessage = error.userMessage }
             await load(); onChanged(); isWorking = false
         }
     }
@@ -281,7 +281,7 @@ struct PollDetailView: View {
     private func close(winner: UUID?) {
         Task {
             do { try await CrewLiveRepository.shared.closePoll(pollId: pollId, winner: winner) }
-            catch { errorMessage = error.localizedDescription }
+            catch { errorMessage = error.userMessage }
             await load(); onChanged()
         }
     }
@@ -292,7 +292,7 @@ struct PollDetailView: View {
         guard !l.isEmpty else { return }
         Task {
             do { try await CrewLiveRepository.shared.addOption(pollId: pollId, label: l, payload: payload) }
-            catch { errorMessage = error.localizedDescription }
+            catch { errorMessage = error.userMessage }
             await load(); onChanged()
         }
     }
@@ -690,7 +690,7 @@ struct CreatePollView: View {
                     closesAt: hasDeadline ? closes : nil, allowMemberOptions: allowMembers, closeWhenAllVoted: closeWhenAll)
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
                 dismiss(); onCreated()
-            } catch { errorMessage = error.localizedDescription }
+            } catch { errorMessage = error.userMessage }
             isSaving = false
         }
     }

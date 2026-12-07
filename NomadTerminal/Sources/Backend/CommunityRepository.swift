@@ -43,7 +43,7 @@ final class CommunityRepository {
             }
         }
         static func map(_ error: Error) -> HazardError {
-            let m = error.localizedDescription
+            let m = error.userMessage
             if m.contains("rate limit") { return .rateLimited }
             if m.contains("low trust") { return .lowTrust }
             if m.contains("too far") { return .tooFar }
@@ -185,7 +185,7 @@ final class CommunityRepository {
             voucher.reward = reward
             return voucher
         } catch {
-            let m = error.localizedDescription
+            let m = error.userMessage
             if m.contains("insufficient points") { throw RedeemPartnerError.insufficientPoints }
             if m.contains("out of stock") { throw RedeemPartnerError.outOfStock }
             if m.contains("unavailable") { throw RedeemPartnerError.unavailable }
