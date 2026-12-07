@@ -71,6 +71,7 @@ struct RootTabView: View {
         // A location share survives the app being killed; pick it back up.
         .task { await LiveSession.shared.resumeSavedShare() }
         .task(id: authGate.isGuest) {
+            if authGate.isGuest { profileInitials = nil; return }
             if let profile = try? await RouteRepository.shared.fetchMyProfile() {
                 let name = profile.displayName ?? profile.username
                 profileInitials = name.split(separator: " ").prefix(2).compactMap { $0.first }.map(String.init).joined().uppercased()

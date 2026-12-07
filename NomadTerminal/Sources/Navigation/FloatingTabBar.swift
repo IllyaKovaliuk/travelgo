@@ -17,7 +17,7 @@ enum RootTab: Int, CaseIterable {
         case .search: return "magnifyingglass"
         case .crews: return "person.3.fill"
         case .expeditions: return "suitcase.fill"
-        case .profile: return ""
+        case .profile: return "person.fill"
         }
     }
 
@@ -54,7 +54,7 @@ struct SidebarTabBar: View {
                                     .fill(tab == .profile ? NTColor.sage : NTColor.accent)
                                     .frame(width: 44, height: 44)
                             }
-                            if tab == .profile {
+                            if tab == .profile, profileInitials != "?" {
                                 Text(profileInitials)
                                     .font(NTFont.mono(12, .semibold))
                                     .foregroundStyle(selection == tab ? Color(hex: 0x0B2716) : NTColor.milk(0.8))
@@ -118,7 +118,7 @@ struct FloatingTabBar: View {
                                 .frame(width: 48, height: 48)
                                 .shadow(color: (tab == .profile ? NTColor.sage : NTColor.accent).opacity(0.5), radius: 10, y: 6)
                         }
-                        if tab == .profile {
+                        if tab == .profile, profileInitials != "?" {
                             Text(profileInitials)
                                 .font(NTFont.mono(12, .semibold))
                                 .foregroundStyle(selection == tab ? Color(hex: 0x0B2716) : NTColor.milk(0.8))
