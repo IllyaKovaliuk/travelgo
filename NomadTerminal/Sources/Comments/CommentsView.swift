@@ -115,6 +115,7 @@ struct CommentsView: View {
                     .background(Circle().fill(NTColor.milk(0.08)))
                     .overlay(Circle().stroke(NTColor.milk(0.18), lineWidth: 1))
             }
+            .accessibilityLabel(Text("Back"))
             .buttonStyle(.plain)
 
             VStack(alignment: .leading, spacing: 3) {
@@ -201,6 +202,7 @@ struct CommentsView: View {
                         .background(Circle().fill(draft.trimmingCharacters(in: .whitespaces).isEmpty ? NTColor.accent.opacity(0.4) : NTColor.accent))
                 }
             }
+            .accessibilityLabel(Text("Send"))
             .buttonStyle(.plain)
             .disabled(draft.trimmingCharacters(in: .whitespaces).isEmpty || isSending)
         }

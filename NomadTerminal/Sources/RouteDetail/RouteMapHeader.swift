@@ -74,6 +74,7 @@ struct RouteMapHeader: View {
                             .background(Circle().fill(NTColor.milk(0.1)))
                             .overlay(Circle().stroke(NTColor.milk(0.26), lineWidth: 1))
                     }
+                    .accessibilityLabel(Text("Back"))
                     .buttonStyle(.plain)
 
                     Spacer()

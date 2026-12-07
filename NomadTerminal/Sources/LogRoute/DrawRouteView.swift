@@ -143,6 +143,7 @@ struct DrawRouteView: View {
                     .background(Circle().fill(NTColor.milk(0.1)))
                     .overlay(Circle().stroke(NTColor.milk(0.22), lineWidth: 1))
             }
+            .accessibilityLabel(Text("Close"))
             .buttonStyle(.plain)
 
             Spacer()
@@ -165,6 +166,7 @@ struct DrawRouteView: View {
                     .background(Circle().fill(NTColor.milk(0.1)))
                     .overlay(Circle().stroke(NTColor.milk(0.22), lineWidth: 1))
             }
+            .accessibilityLabel(Text("Undo"))
             .buttonStyle(.plain)
             .disabled(points.isEmpty)
             .opacity(points.isEmpty ? 0.4 : 1)

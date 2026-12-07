@@ -154,6 +154,7 @@ struct RouteReviewPublishView: View {
                             .background(Circle().fill(NTColor.milk(0.08)))
                             .overlay(Circle().stroke(NTColor.milk(0.2), lineWidth: 1))
                     }
+                    .accessibilityLabel(Text("Back"))
                     .buttonStyle(.plain)
                     .padding(.trailing, 4)
                 }

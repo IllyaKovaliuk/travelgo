@@ -166,6 +166,7 @@ struct SOSView: View {
                     .frame(width: 36, height: 36)
                     .overlay(Circle().stroke(NTColor.milk(0.25), lineWidth: 1))
             }
+            .accessibilityLabel(Text("Close"))
             .buttonStyle(.plain)
         }
         .padding(.horizontal, 24)

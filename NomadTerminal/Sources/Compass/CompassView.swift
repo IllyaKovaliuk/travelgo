@@ -369,6 +369,7 @@ struct CompassView: View {
                     .overlay(Circle().stroke(NTColor.milk(0.25), lineWidth: 1))
                     .contentShape(Circle())
             }
+            .accessibilityLabel(Text("Close"))
             .buttonStyle(.plain)
 
             Spacer()
@@ -400,6 +401,7 @@ struct CompassView: View {
                         .overlay(Circle().stroke(NTColor.milk(0.25), lineWidth: 1))
                         .contentShape(Circle())
                 }
+                .accessibilityLabel(showMapMode ? Text("Compass") : Text("Map"))
                 .buttonStyle(.plain)
                 .padding(.trailing, 8)
             }
@@ -417,6 +419,7 @@ struct CompassView: View {
                         .overlay(Circle().stroke(NTColor.milk(0.25), lineWidth: 1))
                         .contentShape(Circle())
                 }
+                .accessibilityLabel(showingPlain ? Text("Show waypoints") : Text("Hide waypoints"))
                 .buttonStyle(.plain)
                 .padding(.trailing, 8)
             }
@@ -430,6 +433,7 @@ struct CompassView: View {
                     .overlay(Circle().stroke(NTColor.milk(0.25), lineWidth: 1))
                     .contentShape(Circle())
             }
+            .accessibilityLabel(Text("SOS"))
             .buttonStyle(.plain)
         }
         .padding(.horizontal, 22)
@@ -644,6 +648,7 @@ struct CompassView: View {
                     .frame(width: 26, height: 26)
                     .background(Circle().fill(NTColor.milk(0.1)))
             }
+            .accessibilityLabel(Text("Close"))
             .buttonStyle(.plain)
         }
         .padding(16)
@@ -707,6 +712,7 @@ struct CompassView: View {
                     .shadow(color: .black.opacity(0.3), radius: 8, y: 3)
                     .contentShape(Circle())
             }
+            .accessibilityLabel(Text("Center on my location"))
             .buttonStyle(.plain)
         }
         .padding(.horizontal, 20)

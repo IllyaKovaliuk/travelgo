@@ -224,6 +224,7 @@ struct PhotoViewerView: View {
                     .frame(width: 38, height: 38)
                     .background(Circle().fill(.black.opacity(0.4)))
             }
+            .accessibilityLabel(Text("Close"))
             .buttonStyle(.plain)
             Spacer()
             if photos.count > 1 {

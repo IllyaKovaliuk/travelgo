@@ -38,6 +38,7 @@ struct PaywallView: View {
                             .background(Circle().fill(NTColor.milk(0.1)))
                             .overlay(Circle().stroke(NTColor.milk(0.2), lineWidth: 1))
                     }
+                    .accessibilityLabel(Text("Close"))
                     .buttonStyle(.plain)
                 }
 

@@ -76,6 +76,7 @@ struct PlaceExploreView: View {
                         .frame(width: 22, height: 22)
                         .background(Circle().fill(NTColor.ink.opacity(0.1)))
                 }
+                .accessibilityLabel(Text("Close"))
                 .buttonStyle(.plain)
             }
         }

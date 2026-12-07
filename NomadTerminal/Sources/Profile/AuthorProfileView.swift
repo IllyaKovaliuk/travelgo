@@ -109,6 +109,7 @@ struct AuthorProfileView: View {
                     .background(Circle().fill(NTColor.milk(0.08)))
                     .overlay(Circle().stroke(NTColor.milk(0.18), lineWidth: 1))
             }
+            .accessibilityLabel(Text("Back"))
             .buttonStyle(.plain)
             Spacer()
             if profile != nil && !isOwnProfile {

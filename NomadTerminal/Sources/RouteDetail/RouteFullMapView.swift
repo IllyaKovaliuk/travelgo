@@ -270,6 +270,7 @@ struct RouteFullMapView: View {
                     .background(Circle().fill(.white))
                     .shadow(color: .black.opacity(0.2), radius: 6, y: 2)
             }
+            .accessibilityLabel(Text("Close"))
             .buttonStyle(.plain)
 
             Button {
@@ -283,6 +284,7 @@ struct RouteFullMapView: View {
                     .background(Circle().fill(.white))
                     .shadow(color: .black.opacity(0.2), radius: 6, y: 2)
             }
+            .accessibilityLabel(showSatellite ? Text("Map") : Text("Satellite"))
             .buttonStyle(.plain)
             .padding(.leading, 10)
 
@@ -376,6 +378,7 @@ struct RouteFullMapView: View {
                     .frame(width: 26, height: 26)
                     .background(Circle().fill(NTColor.milk(0.1)))
             }
+            .accessibilityLabel(Text("Close"))
             .buttonStyle(.plain)
         }
         .padding(16)

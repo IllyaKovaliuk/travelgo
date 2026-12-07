@@ -145,6 +145,7 @@ struct MeteoTimelinePanel: View {
                         .background(Circle().fill(NTColor.milk(0.1)))
                         .overlay(Circle().stroke(NTColor.milk(0.18), lineWidth: 1))
                 }.buttonStyle(.plain)
+                .accessibilityLabel(Text("Close"))
             }
 
             if model.isLoading {

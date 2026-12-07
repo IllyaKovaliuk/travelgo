@@ -246,6 +246,7 @@ struct HomeFeedView: View {
                         .background(Circle().fill(NTColor.accent))
                         .shadow(color: NTColor.accent.opacity(0.5), radius: 10, y: 4)
                 }
+                .accessibilityLabel(Text("Log a route"))
                 .buttonStyle(.plain)
                 .ntPressable()
             }

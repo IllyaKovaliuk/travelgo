@@ -26,6 +26,7 @@ struct TransportPicker: View {
                         .background(Circle().fill(selection == t ? t.color : t.color.opacity(0.14)))
                         .overlay(Circle().stroke(t.color.opacity(selection == t ? 0 : 0.4), lineWidth: 1))
                 }
+                .accessibilityLabel(Text(LocalizedStringKey(t.rawValue)))
                 .buttonStyle(.plain)
             }
             Spacer(minLength: 0)
