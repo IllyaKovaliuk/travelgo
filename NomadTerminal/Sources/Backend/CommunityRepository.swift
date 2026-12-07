@@ -23,8 +23,9 @@ final class CommunityRepository {
         return d
     }()
 
-    private func session() async throws -> UUID {
-        try await RouteRepository.shared.ensureSession()
+    @discardableResult
+    private func session(prompt: Bool = true) async throws -> UUID {
+        try await RouteRepository.shared.ensureSession(prompt: prompt)
     }
 
     // MARK: Hazards
@@ -56,7 +57,6 @@ final class CommunityRepository {
 
     /// Active, unexpired hazards inside a lat/lng box around `center`.
     func fetchHazards(near center: CLLocationCoordinate2D, radiusKM: Double = 25) async throws -> [HazardReport] {
-        _ = try await session()
         let dLat = radiusKM / 111.0
         let dLng = radiusKM / (111.0 * max(0.2, cos(center.latitude * .pi / 180)))
         let response = try await supabase.from("reports")
@@ -131,7 +131,7 @@ final class CommunityRepository {
     // MARK: Partners & marketplace
 
     func fetchPartners(near center: CLLocationCoordinate2D, radiusKM: Double = 100) async throws -> [Partner] {
-        _ = try await session()
+        _ = try await session(prompt: false)
         let dLat = radiusKM / 111.0
         let dLng = radiusKM / (111.0 * max(0.2, cos(center.latitude * .pi / 180)))
         let response = try await supabase.from("partners")
@@ -144,7 +144,7 @@ final class CommunityRepository {
     }
 
     func fetchRewards() async throws -> [Reward] {
-        _ = try await session()
+        _ = try await session(prompt: false)
         let response = try await supabase.from("rewards")
             .select("*, partners(*)")
             .gt("stock", value: 0)
@@ -154,7 +154,7 @@ final class CommunityRepository {
     }
 
     func fetchMyVouchers() async throws -> [UserVoucher] {
-        _ = try await session()
+        _ = try await session(prompt: false)
         let response = try await supabase.from("user_vouchers")
             .select("*, rewards(*, partners(*))")
             .order("created_at", ascending: false)

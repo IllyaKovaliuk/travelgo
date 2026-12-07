@@ -67,7 +67,8 @@ struct HomeFeedView: View {
 
             topBar
 
-            if isOffline {
+            // With nothing cached the empty state already says "No signal".
+            if isOffline && !routes.isEmpty {
                 offlineBanner
             }
 
@@ -155,7 +156,6 @@ struct HomeFeedView: View {
         let myToken = loadToken
         withAnimation(NTMotion.spring) { isLoading = true }
         do {
-            try await RouteRepository.shared.ensureSession()
             let live: [Route]
             switch feedTab {
             case .following:
@@ -172,6 +172,11 @@ struct HomeFeedView: View {
             withAnimation(NTMotion.spring) {
                 routes = feedTab == .wild ? Self.showcaseOrder(live) : live
             }
+            isOffline = false
+        } catch is AccountRequiredError {
+            // Guest on "Following": nobody to follow yet — an empty tab, not "offline".
+            if myToken != loadToken { return }
+            withAnimation(NTMotion.spring) { routes = [] }
             isOffline = false
         } catch {
             // Offline or backend hiccup: keep whatever real routes are already on

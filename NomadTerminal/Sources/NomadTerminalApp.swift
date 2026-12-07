@@ -47,9 +47,9 @@ struct NomadTerminalApp: App {
 /// Real "signed in? show feed : show onboarding" switch — a persisted,
 /// non-anonymous session (real email account) skips straight to the feed;
 /// everyone else (first launch, or a session old enough to force a
-/// re-login) sees onboarding, which now always ends at a mandatory
-/// `AuthView` — there's no browse-without-an-account path left, so landing
-/// here means signing in or signing up for real.
+/// re-login) sees onboarding, which ends at `AuthView` with a "Not now" —
+/// guests browse the feed and sign up when they do something that needs
+/// an account (see `AuthGate`).
 ///
 /// A signed-in session is also capped at `maxSessionAge` — Supabase's
 /// refresh token would otherwise keep renewing silently forever. Real
@@ -86,7 +86,10 @@ struct RootView: View {
         // and everything below it in the new language immediately.
         .environment(\.locale, languageManager.locale)
         .task {
-            if let session = try? await supabase.auth.session, session.user.isAnonymous == false {
+            await AuthGate.shared.refresh()
+            if AuthGate.shared.isGuest && AuthGate.shared.choseGuestBrowsing {
+                finishedOnboarding = true
+            } else if let session = try? await supabase.auth.session, session.user.isAnonymous == false {
                 let startedAt = UserDefaults.standard.object(forKey: "authSessionStartedAt") as? Date
                 let isExpired = startedAt.map { Date().timeIntervalSince($0) > Self.maxSessionAge } ?? false
                 if isExpired {

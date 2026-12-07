@@ -9,18 +9,16 @@ import CoreLocation
 actor RouteRepository {
     static let shared = RouteRepository()
 
-    /// Returns the current session's user id. Falls back to a throwaway
-    /// anonymous sign-in only as a last-resort guard against a caller
-    /// somehow running before onboarding's auth gate — not a supported
-    /// product path anymore (that's what let people browse without ever
-    /// creating a real account, which is exactly what's no longer allowed).
+    /// The signed-in user's id. Guests have none: `prompt` (for things the
+    /// person just tapped — like, save, comment, publish) brings up sign-in;
+    /// background reads pass `false` and just fail quietly.
     @discardableResult
-    func ensureSession() async throws -> UUID {
-        if let session = try? await supabase.auth.session {
+    func ensureSession(prompt: Bool = true) async throws -> UUID {
+        if let session = try? await supabase.auth.session, !session.user.isAnonymous {
             return session.user.id
         }
-        let session = try await supabase.auth.signInAnonymously()
-        return session.user.id
+        if prompt { await MainActor.run { AuthGate.shared.promptSignIn() } }
+        throw AccountRequiredError()
     }
 
     // No client-side `.eq("visibility", "public")` anywhere in this file
@@ -130,7 +128,7 @@ actor RouteRepository {
     /// routes belong here, and RLS (real follow-row check) is what decides
     /// that now, not a client filter that used to flatly exclude them.
     func fetchFollowingRoutes() async throws -> [Route] {
-        let userId = try await ensureSession()
+        let userId = try await ensureSession(prompt: false)
         struct FollowRow: Decodable { let followee_id: UUID }
         let follows: [FollowRow] = try await supabase
             .from("follows")
@@ -302,7 +300,7 @@ actor RouteRepository {
     /// Whether the current session already saved this route — lets a
     /// freshly opened Route Detail show the right button state.
     func isLiked(routeId: String) async -> Bool {
-        guard let userId = try? await ensureSession(), let routeUUID = UUID(uuidString: routeId) else { return false }
+        guard let userId = try? await ensureSession(prompt: false), let routeUUID = UUID(uuidString: routeId) else { return false }
         struct LikeRow: Decodable { let route_id: String }
         let rows: [LikeRow]? = try? await supabase
             .from("route_likes")
@@ -315,7 +313,7 @@ actor RouteRepository {
     }
 
     func isSaved(routeId: String) async -> Bool {
-        guard let userId = try? await ensureSession(), let routeUUID = UUID(uuidString: routeId) else { return false }
+        guard let userId = try? await ensureSession(prompt: false), let routeUUID = UUID(uuidString: routeId) else { return false }
         let rows: [SaveRowInsert]? = try? await supabase
             .from("route_saves")
             .select("route_id, user_id, downloaded_offline")
@@ -350,7 +348,7 @@ actor RouteRepository {
     /// Whether the current session already follows this author — lets a
     /// freshly rendered card show the right button state.
     func isFollowing(authorId: String) async -> Bool {
-        guard let userId = try? await ensureSession() else { return false }
+        guard let userId = try? await ensureSession(prompt: false) else { return false }
         let rows: [FollowRow]? = try? await supabase
             .from("follows")
             .select("follower_id, followee_id")
@@ -370,7 +368,7 @@ actor RouteRepository {
     /// embed shape as `fetchRoutes`) so the Saved screen can render real
     /// cards instead of the mock library.
     func fetchSavedRoutes() async throws -> [SavedRoute] {
-        let userId = try await ensureSession()
+        let userId = try await ensureSession(prompt: false)
 
         struct SaveRow: Decodable {
             let downloadedOffline: Bool
@@ -750,7 +748,7 @@ actor RouteRepository {
     }
 
     func isBlocked(_ userId: String) async -> Bool {
-        guard let me = try? await ensureSession() else { return false }
+        guard let me = try? await ensureSession(prompt: false) else { return false }
         struct Row: Decodable { let blocked_id: UUID }
         let rows: [Row]? = try? await supabase.from("user_blocks")
             .select("blocked_id")
@@ -921,7 +919,7 @@ actor RouteRepository {
     }
 
     func fetchVisits() async throws -> [Visit] {
-        let userId = try await ensureSession()
+        let userId = try await ensureSession(prompt: false)
         return try await supabase
             .from("visits")
             .select()
@@ -938,7 +936,7 @@ actor RouteRepository {
     /// (which can genuinely add up — Visits monitoring runs constantly in
     /// the background) just to throw most of it away.
     func fetchKeptVisitPlaces() async throws -> [String] {
-        let userId = try await ensureSession()
+        let userId = try await ensureSession(prompt: false)
         struct Row: Decodable { let placeName: String?; enum CodingKeys: String, CodingKey { case placeName = "place_name" } }
         let rows: [Row] = try await supabase
             .from("visits")
@@ -957,7 +955,7 @@ actor RouteRepository {
     /// coordinate jitter between its arrival and departure reports for
     /// what is, physically, the same stay.
     func findOpenVisit(nearLat lat: Double, lng: Double, degreeTolerance: Double = 0.01) async throws -> Visit? {
-        let userId = try await ensureSession()
+        let userId = try await ensureSession(prompt: false)
         let rows: [Visit] = try await supabase
             .from("visits")
             .select()
@@ -977,7 +975,7 @@ actor RouteRepository {
 
     @discardableResult
     func insertPendingVisit(lat: Double, lng: Double, placeName: String?, arrivalAt: Date, departureAt: Date?) async throws -> Visit {
-        let userId = try await ensureSession()
+        let userId = try await ensureSession(prompt: false)
         struct Insert: Encodable {
             let user_id: String
             let lat: Double
@@ -999,7 +997,7 @@ actor RouteRepository {
     }
 
     func updateVisitDeparture(id: String, departureAt: Date) async throws {
-        try await ensureSession()
+        try await ensureSession(prompt: false)
         struct Update: Encodable { let departure_at: String }
         try await supabase.from("visits")
             .update(Update(departure_at: ISO8601DateFormatter().string(from: departureAt)))
@@ -1011,19 +1009,19 @@ actor RouteRepository {
     /// transition out of `"pending"`. Nothing else in this app writes
     /// `status` back to `"pending"`.
     func setVisitStatus(id: String, status: String) async throws {
-        try await ensureSession()
+        try await ensureSession(prompt: false)
         struct Update: Encodable { let status: String }
         try await supabase.from("visits").update(Update(status: status)).eq("id", value: id).execute()
     }
 
     func attachRouteToVisit(id: String, routeId: String) async throws {
-        try await ensureSession()
+        try await ensureSession(prompt: false)
         struct Update: Encodable { let linked_route_id: String }
         try await supabase.from("visits").update(Update(linked_route_id: routeId)).eq("id", value: id).execute()
     }
 
     func deleteVisit(id: String) async throws {
-        try await ensureSession()
+        try await ensureSession(prompt: false)
         try await supabase.from("visits").delete().eq("id", value: id).execute()
     }
 
@@ -1043,7 +1041,7 @@ actor RouteRepository {
     }
 
     func fetchEmergencyContacts() async throws -> [EmergencyContact] {
-        let userId = try await ensureSession()
+        let userId = try await ensureSession(prompt: false)
         return try await supabase
             .from("emergency_contacts")
             .select("id, name, phone, email")
@@ -1084,7 +1082,7 @@ actor RouteRepository {
     /// should never block or fail a real user action."
     nonisolated func logEvent(_ name: String, metadata: [String: String] = [:]) {
         Task {
-            let userId = try? await ensureSession()
+            let userId = try? await ensureSession(prompt: false)
             struct Insert: Encodable {
                 let user_id: String?
                 let event_name: String
@@ -1146,7 +1144,7 @@ actor RouteRepository {
     /// caller isn't one, so this is safe to call even if a client-side
     /// admin check were ever bypassed.
     func fetchAnalyticsSummary() async throws -> AnalyticsSummary {
-        try await ensureSession()
+        try await ensureSession(prompt: false)
         return try await supabase.rpc("admin_analytics_summary").execute().value
     }
 
@@ -1220,7 +1218,7 @@ actor RouteRepository {
     }
 
     func fetchMyProfile() async throws -> MyProfile {
-        let userId = try await ensureSession()
+        let userId = try await ensureSession(prompt: false)
         let isAnon = (try? await supabase.auth.session)?.user.isAnonymous ?? true
         let row: MyProfileRow = try await supabase
             .from("profiles")
@@ -1248,7 +1246,7 @@ actor RouteRepository {
     /// code — backs the real count on `ProfileView`'s invite card (used to
     /// be static text with no way to know if it ever worked).
     func fetchReferralCount() async throws -> Int {
-        let userId = try await ensureSession()
+        let userId = try await ensureSession(prompt: false)
         struct Row: Decodable { let id: UUID }
         let rows: [Row] = try await supabase
             .from("referrals")
@@ -1358,7 +1356,7 @@ actor RouteRepository {
     /// user actually earned it — so the grid shows real locked/unlocked
     /// state instead of every badge just looking earned.
     func fetchMyBadges() async throws -> [MyBadge] {
-        let userId = try await ensureSession()
+        let userId = try await ensureSession(prompt: false)
         struct BadgeRow: Decodable {
             let key: String, title: String, subtitle: String, icon: String
             let color_start: String, color_end: String
@@ -1389,7 +1387,7 @@ actor RouteRepository {
     /// `trackPoints`/`createdAt`/`place` on every one of your own routes,
     /// not just a title and two counts.
     func fetchMyRoutesFull() async throws -> [Route] {
-        let userId = try await ensureSession()
+        let userId = try await ensureSession(prompt: false)
         let rows: [RouteDTO] = try await supabase
             .from("routes")
             .select("*, profiles!routes_author_id_fkey(*), route_segments(*), route_requirements(*), route_points_of_interest(*), likes:route_likes(count), comments:route_comments(count), saves:route_saves(count)")
@@ -1443,7 +1441,7 @@ actor RouteRepository {
     /// server-computed only (see `award_points`/`redeem_reward`), never
     /// client-writable, so this always reflects the real, audited total.
     func fetchPointsSummary() async throws -> PointsSummary {
-        let userId = try await ensureSession()
+        let userId = try await ensureSession(prompt: false)
         let row: ProfilePointsRow = try await supabase
             .from("profiles")
             .select("points_balance, bonus_pro_until")
@@ -1460,7 +1458,7 @@ actor RouteRepository {
     /// Recent ledger history — every earn/redeem/reversal, newest first, for
     /// the Rewards screen's activity list.
     func fetchPointsLedger(limit: Int = 50) async throws -> [PointsLedgerEntry] {
-        let userId = try await ensureSession()
+        let userId = try await ensureSession(prompt: false)
         return try await supabase
             .from("points_ledger")
             .select("id, delta, reason, created_at")
@@ -1552,7 +1550,7 @@ actor RouteRepository {
     /// by timestamp. Mirrors the same "reuse what already tracks this" move
     /// as the Profile Activity tab reusing the NomadPoints ledger.
     func fetchNotifications() async throws -> [NotificationItem] {
-        let userId = try await ensureSession()
+        let userId = try await ensureSession(prompt: false)
         let uid = userId.uuidString
 
         struct FollowRow: Decodable { let createdAt: String; let profiles: ProfileDTO
@@ -1716,12 +1714,12 @@ actor RouteRepository {
     }
 
     func fetchHiddenRoutes() async throws -> [HiddenRoute] {
-        try await ensureSession()
+        try await ensureSession(prompt: false)
         return try await supabase.rpc("admin_list_hidden_routes").execute().value
     }
 
     func fetchHiddenComments() async throws -> [HiddenComment] {
-        try await ensureSession()
+        try await ensureSession(prompt: false)
         return try await supabase.rpc("admin_list_hidden_comments").execute().value
     }
 
@@ -1762,7 +1760,7 @@ actor RouteRepository {
     }
 
     func fetchHiddenPhotos() async throws -> [HiddenPhoto] {
-        try await ensureSession()
+        try await ensureSession(prompt: false)
         return try await supabase.rpc("admin_list_hidden_photos").execute().value
     }
 
@@ -1830,7 +1828,7 @@ actor RouteRepository {
     /// Empty `query` returns the 50 most recent accounts — a real starting
     /// point for user management, not just a dead search box.
     func searchUsers(_ query: String) async throws -> [AdminUser] {
-        try await ensureSession()
+        try await ensureSession(prompt: false)
         struct Params: Encodable { let query: String }
         return try await supabase.rpc("admin_search_users", params: Params(query: query)).execute().value
     }
@@ -1885,13 +1883,13 @@ actor RouteRepository {
     /// specific person's photos" workflow, not limited to whatever
     /// already collected 3 reports.
     func fetchUserPhotos(userId: String) async throws -> [AdminUserPhoto] {
-        try await ensureSession()
+        try await ensureSession(prompt: false)
         struct Params: Encodable { let target_user_id: String }
         return try await supabase.rpc("admin_list_user_photos", params: Params(target_user_id: userId)).execute().value
     }
 
     func fetchUserRoutesForAdmin(userId: String) async throws -> [AdminUserRoute] {
-        try await ensureSession()
+        try await ensureSession(prompt: false)
         struct Params: Encodable { let target_user_id: String }
         return try await supabase.rpc("admin_list_user_routes", params: Params(target_user_id: userId)).execute().value
     }

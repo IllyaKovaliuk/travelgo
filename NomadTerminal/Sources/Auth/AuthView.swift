@@ -41,6 +41,9 @@ import CryptoKit
 ///      Configuration → Redirect URLs.
 struct AuthView: View {
     var onDone: () -> Void
+    /// Set where the person may keep browsing without an account (App
+    /// Review 5.1.1(v)) — shows "Not now".
+    var onSkip: (() -> Void)? = nil
 
     /// Off for now — this project is signed with a free "Personal Team"
     /// Apple ID, and Apple flat-out doesn't allow the Sign In with Apple
@@ -144,7 +147,16 @@ struct AuthView: View {
 
     private var formView: some View {
             VStack(alignment: .leading, spacing: 0) {
-                CompassMark(size: 52)
+                HStack(alignment: .top) {
+                    CompassMark(size: 52)
+                    Spacer()
+                    if let onSkip {
+                        Button("Not now", action: onSkip)
+                            .font(NTFont.body(15, .medium))
+                            .foregroundStyle(NTColor.milk(0.75))
+                            .frame(minHeight: 44)
+                    }
+                }
 
                 Text(mode == .signIn ? "Get your\nbearings." : "Join the\nnomads.")
                     .font(NTFont.heading(34, .extraBold))

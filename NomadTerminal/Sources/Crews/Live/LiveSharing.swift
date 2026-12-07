@@ -277,7 +277,7 @@ struct StartLobbyView: View {
     // MARK: Actions
 
     private func load() async {
-        myId = try? await RouteRepository.shared.ensureSession()
+        myId = try? await RouteRepository.shared.ensureSession(prompt: false)
         members = (try? await CrewRepository.shared.fetchExpeditionMembers(expeditionId: expedition.id)) ?? []
         itinerary = (try? await CrewRepository.shared.fetchItinerary(expeditionId: expedition.id)) ?? itinerary
         leg = expedition.tripType == .roadTrip ? .convoy : .foot

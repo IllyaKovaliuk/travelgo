@@ -474,7 +474,7 @@ struct CrewDetailView: View {
     // MARK: Actions
 
     private func load() async {
-        myId = try? await RouteRepository.shared.ensureSession()
+        myId = try? await RouteRepository.shared.ensureSession(prompt: false)
         async let c = try? CrewRepository.shared.fetchCrew(id: crewId)
         async let m = try? CrewRepository.shared.fetchCrewMembers(crewId: crewId)
         async let x = try? CrewRepository.shared.fetchCrewExpeditions(crewId: crewId)
