@@ -229,6 +229,7 @@ struct AuthorProfileView: View {
     private var followButton: some View {
         Button {
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            if AuthGate.shared.isGuest { AuthGate.shared.promptSignIn(); return }
             withAnimation(NTMotion.spring) {
                 isFollowing.toggle()
                 // Real, immediate local update — was previously stuck at

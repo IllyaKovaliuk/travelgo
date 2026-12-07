@@ -238,6 +238,7 @@ struct RouteDetailView: View {
     private var engagementRow: some View {
         HStack(spacing: 22) {
             Button {
+                if AuthGate.shared.isGuest { AuthGate.shared.promptSignIn(); return }
                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
                 liked.toggle()
                 likeCount += liked ? 1 : -1
@@ -474,6 +475,7 @@ struct RouteDetailView: View {
     }
 
     private func toggleOffline() {
+        if AuthGate.shared.isGuest { AuthGate.shared.promptSignIn(); return }
         if savedOffline {
             withAnimation(NTMotion.spring) { savedOffline = false }
             Task {
