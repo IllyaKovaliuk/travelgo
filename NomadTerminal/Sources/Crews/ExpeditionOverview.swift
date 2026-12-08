@@ -1,5 +1,6 @@
 import SwiftUI
 import CoreLocation
+import WeatherKit
 import MapboxMaps
 
 /// The trip's Overview tab: a briefing, not a spreadsheet. Where it stands (countdown /
@@ -332,6 +333,7 @@ struct ExpeditionOverview: View {
                     ForEach(forecast) { day in forecastTile(day) }
                 }
             }
+            WeatherAttributionView()
         }
     }
 
@@ -507,7 +509,7 @@ private struct LivePulse: View {
     }
 }
 
-/// Daily forecast for the trip's days at its start point (Open-Meteo, up to 16 days ahead).
+/// Daily forecast for the trip's days at its start point (Apple WeatherKit, 10 days ahead).
 enum TripForecast {
     struct Day: Identifiable {
         let day: Int
@@ -522,7 +524,8 @@ enum TripForecast {
         }
     }
 
-    static let horizonDays = 15
+    /// WeatherKit's daily forecast reaches 10 days including today.
+    static let horizonDays = 9
 
     static func fetch(at c: CLLocationCoordinate2D, from start: Date, to end: Date) async -> [Day] {
         let cal = Expedition.dayCalendar
@@ -530,28 +533,23 @@ enum TripForecast {
         guard let last = cal.date(byAdding: .day, value: horizonDays, to: today) else { return [] }
         let from = max(start, today), to = min(end, last)
         guard from <= to else { return [] }
-        let f = DateFormatter(); f.calendar = cal; f.timeZone = cal.timeZone; f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd"
-        let url = URL(string: "https://api.open-meteo.com/v1/forecast?latitude=\(c.latitude)&longitude=\(c.longitude)"
-                      + "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max"
-                      + "&timezone=UTC&start_date=\(f.string(from: from))&end_date=\(f.string(from: to))")
-        guard let url, let (data, _) = try? await URLSession.shared.data(from: url) else { return [] }
-        struct Response: Decodable {
-            struct Daily: Decodable {
-                let time: [String]
-                let weather_code: [Int?]
-                let temperature_2m_max: [Double?]
-                let temperature_2m_min: [Double?]
-                let precipitation_probability_max: [Int?]?
-            }
-            let daily: Daily
-        }
-        guard let r = try? JSONDecoder().decode(Response.self, from: data) else { return [] }
-        let d = r.daily
-        return d.time.indices.compactMap { i in
-            guard let date = f.date(from: d.time[i]), let hi = d.temperature_2m_max[i], let lo = d.temperature_2m_min[i] else { return nil }
+        // Query a day wider on each side: WeatherKit's days start at local
+        // midnight at the location, the trip's days are UTC calendar days.
+        guard let qFrom = cal.date(byAdding: .day, value: -1, to: from),
+              let qTo = cal.date(byAdding: .day, value: 2, to: to),
+              let weather = try? await WeatherService.shared.weather(
+                for: CLLocation(latitude: c.latitude, longitude: c.longitude),
+                including: .daily(startDate: qFrom, endDate: qTo)) else { return [] }
+        var seen = Set<Date>()
+        return weather.forecast.compactMap { d in
+            // Midday of the local day names the calendar day unambiguously.
+            let date = cal.startOfDay(for: d.date.addingTimeInterval(12 * 3600))
+            guard date >= from, date <= to, seen.insert(date).inserted else { return nil }
             let n = (cal.dateComponents([.day], from: start, to: date).day ?? 0) + 1
-            return Day(day: n, date: date, code: d.weather_code[i] ?? 3, high: hi, low: lo,
-                       precipChance: d.precipitation_probability_max?[i] ?? nil)
+            return Day(day: n, date: date, code: WeatherCodeMap.wmo(d.condition),
+                       high: d.highTemperature.converted(to: .celsius).value,
+                       low: d.lowTemperature.converted(to: .celsius).value,
+                       precipChance: Int((d.precipitationChance * 100).rounded()))
         }
     }
 }

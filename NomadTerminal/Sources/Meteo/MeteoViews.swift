@@ -1,6 +1,7 @@
 import SwiftUI
 import MapboxMaps
 import CoreLocation
+import WeatherKit
 
 // MARK: - Map layers
 
@@ -111,6 +112,7 @@ struct MeteoHUDWidget: View {
             // read as "4 → 616 km/h".
             row("WIND", weather.map { Units.speed(kmh: $0.wind).lowercased() } ?? "--")
             row("GUSTS", weather.map { Units.speed(kmh: $0.gust).lowercased() } ?? "--")
+            WeatherAttributionView(compact: true)
         }
         .padding(.horizontal, 12).padding(.vertical, 10)
         .foregroundStyle(NTColor.milk)
@@ -124,6 +126,36 @@ struct MeteoHUDWidget: View {
             Text(k).font(NTFont.mono(9, .medium)).tracking(0.8).foregroundStyle(NTColor.milk(0.5)).lineLimit(1).minimumScaleFactor(0.7).frame(width: 44, alignment: .leading)
             Text(v).font(NTFont.mono(12, .semibold))
         }
+    }
+}
+
+// MARK: - Attribution
+
+/// Apple Weather mark + link to the data-source legal page. WeatherKit's
+/// terms require it wherever its data is shown. Our weather surfaces sit on
+/// dark panels, so the dark-appearance mark is always used.
+struct WeatherAttributionView: View {
+    var compact = false
+    @State private var attribution: WeatherAttribution?
+
+    var body: some View {
+        HStack(spacing: 6) {
+            if let a = attribution {
+                AsyncImage(url: a.combinedMarkDarkURL) { img in
+                    img.resizable().scaledToFit()
+                } placeholder: {
+                    Text(a.serviceName).font(NTFont.mono(11, .medium))
+                }
+                .frame(height: compact ? 11 : 13)
+                .accessibilityLabel(Text(a.serviceName))
+                Link(destination: a.legalPageURL) {
+                    Text("Data sources").font(NTFont.mono(11, .medium)).underline()
+                }
+                .foregroundStyle(NTColor.milk(0.55))
+            }
+        }
+        .frame(minHeight: compact ? 11 : 13)
+        .task { if attribution == nil { attribution = try? await WeatherService.shared.attribution } }
     }
 }
 
@@ -209,6 +241,7 @@ struct MeteoTimelinePanel: View {
                     .font(NTFont.mono(11, .semibold))
                 }
             }
+            WeatherAttributionView()
         }
         .padding(16)
         .foregroundStyle(NTColor.milk)
