@@ -60087,46 +60087,6 @@
         }
       }
     },
-    "Pro for points is once every 30 days." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro gegen Punkte gibt es einmal alle 30 Tage."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro con puntos: una vez cada 30 días."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro contre des points : une fois tous les 30 jours."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro con i punti: una volta ogni 30 giorni."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro za punkty — raz na 30 dni."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro за бали — не частіше ніж раз на 30 днів."
-          }
-        }
-      }
-    },
     "Not enough points yet." : {
       "localizations" : {
         "de" : {
@@ -61657,6 +61617,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Źródła danych"
+          }
+        }
+      }
+    },
+    "Pro for points opens again 30 days after the last one ends." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro for points opens again 30 days after the last one ends."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro за бали знову стане доступним через 30 днів після завершення попереднього."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro por puntos vuelve a estar disponible 30 días después de que termine el anterior."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro gegen Punkte ist wieder 30 Tage nach Ablauf des letzten verfügbar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro contre des points sera de nouveau disponible 30 jours après la fin du précédent."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro con i punti torna disponibile 30 giorni dopo la fine del precedente."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro za punkty będzie znów dostępne 30 dni po zakończeniu poprzedniego."
           }
         }
       }
