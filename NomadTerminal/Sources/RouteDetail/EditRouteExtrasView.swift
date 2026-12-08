@@ -149,6 +149,7 @@ struct EditRouteExtrasView: View {
                 .frame(width: 26, height: 26)
                 .background(Circle().fill(NTColor.milk))
         }
+        .accessibilityLabel(Text("Add"))
         .buttonStyle(.plain)
     }
 
@@ -160,6 +161,7 @@ struct EditRouteExtrasView: View {
                 .frame(width: 26, height: 26)
                 .background(Circle().fill(NTColor.milk(0.1)))
         }
+        .accessibilityLabel(Text("Delete"))
         .buttonStyle(.plain)
     }
 

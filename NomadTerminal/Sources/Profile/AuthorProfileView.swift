@@ -109,6 +109,7 @@ struct AuthorProfileView: View {
                     .background(Circle().fill(NTColor.milk(0.08)))
                     .overlay(Circle().stroke(NTColor.milk(0.18), lineWidth: 1))
             }
+            .accessibilityLabel(Text("Back"))
             .buttonStyle(.plain)
             Spacer()
             if profile != nil && !isOwnProfile {
@@ -229,6 +230,7 @@ struct AuthorProfileView: View {
     private var followButton: some View {
         Button {
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            if AuthGate.shared.isGuest { AuthGate.shared.promptSignIn(); return }
             withAnimation(NTMotion.spring) {
                 isFollowing.toggle()
                 // Real, immediate local update — was previously stuck at

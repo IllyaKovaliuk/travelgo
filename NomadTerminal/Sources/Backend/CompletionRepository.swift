@@ -48,7 +48,7 @@ extension RouteRepository {
     }
 
     func fetchMyCompletions() async throws -> [MyCompletion] {
-        let userId = try await ensureSession()
+        let userId = try await ensureSession(prompt: false)
         struct Row: Decodable {
             let id: UUID; let route_id: UUID; let distance_km: Double; let place: String; let points: Int; let finished_at: String
         }

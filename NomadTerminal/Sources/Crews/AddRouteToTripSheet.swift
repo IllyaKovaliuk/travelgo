@@ -156,7 +156,7 @@ struct AddRouteToTripSheet: View {
                 dismiss()
                 onAdded()
             } catch {
-                errorMessage = error.localizedDescription
+                errorMessage = error.userMessage
                 onAdded()
             }
             isAdding = false
@@ -233,7 +233,7 @@ struct AddToTripSheet: View {
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
                 doneId = trip.id
             } catch {
-                errorMessage = error.localizedDescription
+                errorMessage = error.userMessage
             }
             workingId = nil
         }

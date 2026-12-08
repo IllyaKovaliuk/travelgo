@@ -146,7 +146,7 @@ struct CreateExpeditionView: View {
                 dismiss()
                 onSaved(id)
             } catch {
-                errorMessage = error.localizedDescription
+                errorMessage = error.userMessage
             }
             isSaving = false
         }

@@ -298,6 +298,7 @@ struct RouteUploadDetailsView: View {
                         .background(Circle().fill(NTColor.milk(0.08)))
                         .overlay(Circle().stroke(NTColor.milk(0.2), lineWidth: 1))
                 }
+                .accessibilityLabel(Text("Back"))
                 .buttonStyle(.plain)
                 .padding(.trailing, 4)
 
@@ -422,6 +423,7 @@ struct RouteUploadDetailsView: View {
                 .frame(width: 26, height: 26)
                 .background(Circle().fill(NTColor.milk))
         }
+        .accessibilityLabel(Text("Add"))
         .buttonStyle(.plain)
     }
 
@@ -433,6 +435,7 @@ struct RouteUploadDetailsView: View {
                 .frame(width: 26, height: 26)
                 .background(Circle().fill(NTColor.milk(0.1)))
         }
+        .accessibilityLabel(Text("Delete"))
         .buttonStyle(.plain)
     }
 

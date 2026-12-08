@@ -24,13 +24,27 @@ struct RootTabView: View {
 
     @Environment(\.horizontalSizeClass) private var sizeClass
 
+    @State private var authGate = AuthGate.shared
+
     @ViewBuilder private var tabContent: some View {
         switch tab {
         case .home: HomeFeedView()
         case .search: SearchView()
-        case .crews: CrewsView()
-        case .expeditions: ExpeditionsView()
-        case .profile: ProfileView()
+        case .crews:
+            if authGate.isGuest {
+                GuestGateView(icon: "person.3", title: "Travel with your crew",
+                              message: "Create a crew, plan trips together and share live location on the road. Sign in to start.")
+            } else { CrewsView() }
+        case .expeditions:
+            if authGate.isGuest {
+                GuestGateView(icon: "map", title: "Your expeditions",
+                              message: "Plan multi-day trips with stops, routes and readiness checks. Sign in to start.")
+            } else { ExpeditionsView() }
+        case .profile:
+            if authGate.isGuest {
+                GuestGateView(icon: "person.crop.circle", title: "Your journal",
+                              message: "Save routes, publish your own, earn points and keep your history across devices. Sign in to start.")
+            } else { ProfileView() }
         }
     }
 
@@ -56,7 +70,8 @@ struct RootTabView: View {
         .preferredColorScheme(ThemeManager.shared.colorScheme)
         // A location share survives the app being killed; pick it back up.
         .task { await LiveSession.shared.resumeSavedShare() }
-        .task {
+        .task(id: authGate.isGuest) {
+            if authGate.isGuest { profileInitials = nil; return }
             if let profile = try? await RouteRepository.shared.fetchMyProfile() {
                 let name = profile.displayName ?? profile.username
                 profileInitials = name.split(separator: " ").prefix(2).compactMap { $0.first }.map(String.init).joined().uppercased()

@@ -294,6 +294,7 @@ struct ProfileView: View {
                         .frame(width: 28, height: 28)
                         .background(Circle().fill(NTColor.milk(0.1)))
                 }
+                .accessibilityLabel(Text("Edit profile"))
                 .buttonStyle(.plain)
             }
             Spacer()
@@ -304,6 +305,7 @@ struct ProfileView: View {
                     .frame(width: 34, height: 34)
                     .background(Circle().fill(NTColor.milk(0.1)))
             }
+            .accessibilityLabel(Text("Settings"))
             .buttonStyle(.plain)
         }
     }

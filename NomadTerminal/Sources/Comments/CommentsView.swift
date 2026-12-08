@@ -15,6 +15,7 @@ struct CommentsView: View {
     @State private var myUserId: String?
     @State private var blockingComment: RouteRepository.Comment?
     @State private var blockFailed = false
+    @State private var sendError: String?
 
     var body: some View {
         VStack(spacing: 0) {
@@ -69,6 +70,13 @@ struct CommentsView: View {
         } message: {
             Text("Their routes, comments and photos will be hidden from you everywhere in Nomad. You can unblock them any time in Settings.")
         }
+        .alert("Couldn't post comment", isPresented: Binding(
+            get: { sendError != nil }, set: { if !$0 { sendError = nil } }
+        )) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(sendError ?? "")
+        }
         .alert("Couldn't update the block list", isPresented: $blockFailed) {
             Button("OK", role: .cancel) {}
         } message: {
@@ -107,6 +115,7 @@ struct CommentsView: View {
                     .background(Circle().fill(NTColor.milk(0.08)))
                     .overlay(Circle().stroke(NTColor.milk(0.18), lineWidth: 1))
             }
+            .accessibilityLabel(Text("Back"))
             .buttonStyle(.plain)
 
             VStack(alignment: .leading, spacing: 3) {
@@ -193,6 +202,7 @@ struct CommentsView: View {
                         .background(Circle().fill(draft.trimmingCharacters(in: .whitespaces).isEmpty ? NTColor.accent.opacity(0.4) : NTColor.accent))
                 }
             }
+            .accessibilityLabel(Text("Send"))
             .buttonStyle(.plain)
             .disabled(draft.trimmingCharacters(in: .whitespaces).isEmpty || isSending)
         }
@@ -224,6 +234,10 @@ struct CommentsView: View {
                 comments = try await RouteRepository.shared.fetchComments(routeId: route.id)
             } catch {
                 Logger(subsystem: "io.nomadterminal.app", category: "comments").error("Post comment failed: \(error.localizedDescription, privacy: .public)")
+                UINotificationFeedbackGenerator().notificationOccurred(.error)
+                sendError = error.isObjectionableContent
+                    ? error.userMessage
+                    : String(localized: "Check your connection and try again.")
             }
             isSending = false
         }

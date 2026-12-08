@@ -1,4 +1,5 @@
 import SwiftUI
+import StoreKit
 import WidgetKit
 import CoreLocation
 
@@ -32,6 +33,7 @@ struct SettingsView: View {
     @State private var isSuperAdmin = false
     @State private var isSigningOut = false
     @State private var showDeleteConfirm = false
+    @State private var showManageSubscriptions = false
     @State private var isDeletingAccount = false
     @State private var deleteError: String?
     @State private var subscription = SubscriptionManager.shared
@@ -141,6 +143,17 @@ struct SettingsView: View {
                         }
                     }
 
+                    // App Review 1.2 / 1.5: a way to reach us from inside the app.
+                    cardGroup {
+                        Link(destination: LegalLinks.support) {
+                            valueRow(title: "Help & FAQ", value: nil)
+                        }
+                        divider
+                        Link(destination: LegalLinks.contactSupport) {
+                            valueRow(title: "Contact support", value: LegalLinks.supportEmail)
+                        }
+                    }
+
                     Button {
                         signOut()
                     } label: {
@@ -207,10 +220,18 @@ struct SettingsView: View {
             }
             .alert("Delete your account?", isPresented: $showDeleteConfirm) {
                 Button("Cancel", role: .cancel) {}
+                if subscription.hasStoreSubscription {
+                    Button("Manage subscription") { showManageSubscriptions = true }
+                }
                 Button("Delete account", role: .destructive) { deleteAccount() }
             } message: {
-                Text("This permanently removes your profile, routes, photos, and comments. It can't be undone.")
+                if subscription.hasStoreSubscription {
+                    Text("This permanently removes your profile, routes, photos, and comments. It can't be undone.\n\nYour Nomad subscription is billed by Apple and is not cancelled when you delete your account. Cancel it first in Manage subscription.")
+                } else {
+                    Text("This permanently removes your profile, routes, photos, and comments. It can't be undone.")
+                }
             }
+            .manageSubscriptionsSheet(isPresented: $showManageSubscriptions)
             .alert("Couldn't delete account", isPresented: Binding(
                 get: { deleteError != nil }, set: { if !$0 { deleteError = nil } }
             )) {
@@ -316,7 +337,7 @@ struct SettingsView: View {
             Image(systemName: icon).font(.system(size: 17)).foregroundStyle(tint).frame(width: 20)
             Text(title).font(NTFont.body(15, .medium)).foregroundStyle(NTColor.milk)
             Spacer()
-            Text(value).font(NTFont.mono(12, .semibold)).foregroundStyle(NTColor.milk(0.6))
+            Text(value).font(NTFont.mono(12, .semibold)).foregroundStyle(NTColor.milk(0.6)).lineLimit(1).minimumScaleFactor(0.7)
             Image(systemName: "chevron.up.chevron.down").font(.system(size: 11, weight: .semibold)).foregroundStyle(NTColor.milk(0.4))
         }
         .padding(.vertical, 15)

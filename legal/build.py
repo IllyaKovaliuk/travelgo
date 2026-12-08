@@ -13,11 +13,13 @@ Need help with Nomad? Email **illyakovaliuk@gmail.com** and we'll reply as soon 
 
 ## Common questions
 
+**Do I need an account?** No. You can browse routes and maps without one. You'll be asked to sign in when you like, save, comment, publish, join a crew or subscribe.
+
 **How do I delete my account?** Settings → Delete account. This permanently removes your profile, routes, photos, comments and points, and the files you uploaded.
 
 **How do I block or report someone?** Open their profile (or press and hold their comment) and choose *Block user*. To report a route, photo or comment, use its menu. Blocked users are managed in Settings → Blocked users.
 
-**How do I cancel Nomad Pro?** Subscriptions are managed by Apple: Settings → your name → Subscriptions → Nomad. You can also restore purchases on the Nomad Pro screen.
+**How do I cancel Nomad Pro or Crews Pro?** Subscriptions are managed by Apple: Settings → your name → Subscriptions → Nomad. Deleting your Nomad account doesn't cancel a subscription. You can restore purchases on the Pro screen.
 
 **Route recording stopped or looks wrong.** Make sure location access is set to *While Using* or *Always* in iOS Settings → Nomad → Location, and that Precise Location is on.
 
@@ -31,11 +33,13 @@ SUPPORT_UK = """# Підтримка Nomad
 
 ## Часті запитання
 
+**Чи потрібен акаунт?** Ні. Маршрути й мапи можна переглядати без нього. Увійти буде запропоновано, коли ви захочете вподобати, зберегти, прокоментувати, опублікувати, приєднатися до команди чи оформити підписку.
+
 **Як видалити акаунт?** Налаштування → Видалити акаунт. Це остаточно видаляє ваш профіль, маршрути, фото, коментарі та бали, а також файли, які ви завантажили.
 
 **Як заблокувати чи поскаржитися на користувача?** Відкрийте його профіль (або затисніть коментар) і оберіть *Заблокувати користувача*. Щоб поскаржитися на маршрут, фото чи коментар, скористайтеся його меню. Заблокованими керуйте в Налаштування → Заблоковані користувачі.
 
-**Як скасувати Nomad Pro?** Підписками керує Apple: Налаштування → ваше імʼя → Підписки → Nomad. Також можна відновити покупки на екрані Nomad Pro.
+**Як скасувати Nomad Pro чи Crews Pro?** Підписками керує Apple: Налаштування → ваше імʼя → Підписки → Nomad. Видалення акаунта Nomad не скасовує підписку. Відновити покупки можна на екрані Pro.
 
 **Запис маршруту зупинився або виглядає неправильно.** Переконайтеся, що доступ до геолокації встановлено на *Під час використання* або *Завжди* в iOS Налаштування → Nomad → Геолокація, а «Точна геолокація» ввімкнена.
 

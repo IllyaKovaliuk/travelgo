@@ -49,11 +49,15 @@ enum NTFont {
     static func heading(_ size: CGFloat, _ weight: HeadingWeight = .bold) -> Font {
         .system(size: size, weight: weight.weight, design: .default)
     }
+    /// Apple's HIG floor for legible text: nothing renders below 11 pt,
+    /// whatever size a call site asks for.
+    static let minimumSize: CGFloat = 11
+
     static func body(_ size: CGFloat, _ weight: BodyWeight = .regular) -> Font {
-        .custom(weight.psName, size: size)
+        .custom(weight.psName, size: max(size, minimumSize))
     }
     static func mono(_ size: CGFloat, _ weight: MonoWeight = .medium) -> Font {
-        .custom(weight.psName, size: size)
+        .custom(weight.psName, size: max(size, minimumSize))
     }
 }
 

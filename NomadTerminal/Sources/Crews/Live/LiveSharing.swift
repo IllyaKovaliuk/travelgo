@@ -277,7 +277,7 @@ struct StartLobbyView: View {
     // MARK: Actions
 
     private func load() async {
-        myId = try? await RouteRepository.shared.ensureSession()
+        myId = try? await RouteRepository.shared.ensureSession(prompt: false)
         members = (try? await CrewRepository.shared.fetchExpeditionMembers(expeditionId: expedition.id)) ?? []
         itinerary = (try? await CrewRepository.shared.fetchItinerary(expeditionId: expedition.id)) ?? itinerary
         leg = expedition.tripType == .roadTrip ? .convoy : .foot
@@ -317,7 +317,7 @@ struct StartLobbyView: View {
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
                 RouteRepository.shared.logEvent("expedition_started", metadata: ["expedition_id": expedition.id.uuidString, "mode": leg == .convoy ? "convoy" : "foot"])
                 if let started = try? await CrewRepository.shared.fetchExpedition(id: expedition.id) { onStarted(started) }
-            } catch { errorMessage = error.localizedDescription }
+            } catch { errorMessage = error.userMessage }
             isStarting = false
         }
     }

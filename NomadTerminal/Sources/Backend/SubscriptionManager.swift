@@ -47,6 +47,9 @@ final class SubscriptionManager {
     var purchaseError: String?
 
     private var storeTier: Tier = .free
+    /// A real App Store subscription (not points-bonus Pro). Deleting the
+    /// account doesn't cancel it — Apple bills until the user cancels.
+    var hasStoreSubscription: Bool { storeTier != .free }
     /// Transactions already sent to the server this launch.
     private var synced: Set<UInt64> = []
 
@@ -137,6 +140,9 @@ final class SubscriptionManager {
     /// Runs the native purchase sheet for a product and updates `isPro` on success.
     func purchase(_ product: Product) async {
         purchaseError = nil
+        // A subscription belongs to an account (appAccountToken, server-side
+        // entitlement), so a guest signs in first.
+        if AuthGate.shared.isGuest { AuthGate.shared.promptSignIn(); return }
         do {
             var options: Set<Product.PurchaseOption> = []
             if let token = await currentAccountToken() { options.insert(.appAccountToken(token)) }

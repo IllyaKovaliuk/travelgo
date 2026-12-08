@@ -24,13 +24,6 @@ final class MeteoViewModel {
     private(set) var failed = false
     private(set) var lastError: String?
 
-    // Radar
-    private(set) var radarFrames: [RadarFrame] = []
-    private(set) var radarIndex = 0
-    var radarEnabled = true
-    private(set) var radarSyncedAt: Date?
-    private(set) var radarFailed = false
-
     // Timeline state
     static let maxDepartureOffsetH = 36
     /// Longest ETA the model will produce (clamp in `init`).
@@ -100,7 +93,6 @@ final class MeteoViewModel {
         let n = 8
         let fractions = (0..<n).map { Double($0) / Double(n - 1) }
         let coords = fractions.compactMap { coordinate(atFraction: $0) }
-        async let radar = try? MeteoService.fetchRadar()
         // One retry: mobile networks drop the first request surprisingly often.
         for attempt in 1...2 {
             do {
@@ -113,13 +105,6 @@ final class MeteoViewModel {
                 if attempt == 1 { try? await Task.sleep(nanoseconds: 1_200_000_000) }
             }
         }
-        if let frames = await radar, !frames.isEmpty {
-            radarFrames = frames
-            radarIndex = frames.count - 1
-            radarSyncedAt = Date()
-        } else {
-            radarFailed = true
-        }
         isLoading = false
         recompute()
     }
@@ -130,10 +115,6 @@ final class MeteoViewModel {
         failed = new.isEmpty
         recompute()
     }
-
-    /// Time of the newest radar frame — the real "age" of the data, as
-    /// opposed to the frame currently being replayed in the loop.
-    var latestRadarTime: Date? { radarFrames.last?.time }
 
     // MARK: Best departure window
 
@@ -185,11 +166,6 @@ final class MeteoViewModel {
 
     func applyBestWindow() {
         if let w = bestWindow { departureOffsetH = w.startOffset }
-    }
-
-    func advanceRadar() {
-        guard radarEnabled, radarFrames.count > 1 else { return }
-        radarIndex = (radarIndex + 1) % radarFrames.count
     }
 
     // MARK: Geometry

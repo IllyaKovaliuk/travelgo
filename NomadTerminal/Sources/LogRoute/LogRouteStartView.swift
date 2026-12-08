@@ -20,6 +20,7 @@ struct LogRouteStartView: View {
                             .background(Circle().fill(NTColor.milk(0.08)))
                             .overlay(Circle().stroke(NTColor.milk(0.18), lineWidth: 1))
                     }
+                    .accessibilityLabel(Text("Close"))
                     .buttonStyle(.plain)
                     Text("Log a route").font(NTFont.body(15, .semibold))
                 }

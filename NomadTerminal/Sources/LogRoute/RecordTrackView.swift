@@ -302,6 +302,7 @@ struct RecordTrackView: View {
                     .background(Circle().fill(NTColor.pineDeep.opacity(0.8)))
                     .overlay(Circle().stroke(NTColor.milk(0.22), lineWidth: 1))
             }
+            .accessibilityLabel(Text("Close"))
             .buttonStyle(.plain)
 
             Spacer()
@@ -334,6 +335,7 @@ struct RecordTrackView: View {
                     .frame(width: 40, height: 40)
                     .overlay(Circle().stroke(NTColor.milk(0.25), lineWidth: 1))
             }
+            .accessibilityLabel(Text("SOS"))
             .buttonStyle(.plain)
         }
         .padding(.horizontal, 22)
@@ -398,6 +400,7 @@ struct RecordTrackView: View {
                     .background(Circle().fill(NTColor.milk(0.1)))
                     .overlay(Circle().stroke(NTColor.milk(0.25), lineWidth: 1.4))
             }
+            .accessibilityLabel(isPaused ? Text("Resume") : Text("Pause"))
             .buttonStyle(.plain)
 
             Button {
@@ -427,6 +430,7 @@ struct RecordTrackView: View {
                     .background(Circle().fill(NTColor.milk(0.1)))
                     .overlay(Circle().stroke(NTColor.milk(0.25), lineWidth: 1.4))
             }
+            .accessibilityLabel(Text("Add a pin"))
             .buttonStyle(.plain)
             .disabled(tracker.points.isEmpty)
             .opacity(tracker.points.isEmpty ? 0.4 : 1)

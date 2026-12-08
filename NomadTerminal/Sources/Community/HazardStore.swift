@@ -113,7 +113,7 @@ final class HazardStore {
             await refresh(near: coordinate)
             return true
         } catch {
-            errorMessage = error.localizedDescription
+            errorMessage = error.userMessage
             UINotificationFeedbackGenerator().notificationOccurred(.error)
             return false
         }
@@ -138,7 +138,7 @@ final class HazardStore {
                 selectedHazard = updated
             }
         } catch {
-            errorMessage = error.localizedDescription
+            errorMessage = error.userMessage
         }
     }
 }

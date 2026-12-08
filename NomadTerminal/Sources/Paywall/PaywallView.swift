@@ -38,6 +38,7 @@ struct PaywallView: View {
                             .background(Circle().fill(NTColor.milk(0.1)))
                             .overlay(Circle().stroke(NTColor.milk(0.2), lineWidth: 1))
                     }
+                    .accessibilityLabel(Text("Close"))
                     .buttonStyle(.plain)
                 }
 
@@ -92,7 +93,7 @@ struct PaywallView: View {
                             feature("+50% NomadPoints for everyone who finishes a route on your trips")
                             feature("Covers the whole crew — they don't need to pay")
                         } else {
-                            feature("Meteo-Terminal — weather timeline, storm risk on the route, radar and the best time to leave")
+                            feature("Meteo-Terminal — weather timeline, storm risk on the route and the best time to leave")
                             feature("Real offline maps — the whole route downloaded, not just the data")
                             feature("Full leg-by-leg itinerary with estimated timing on every route")
                             feature("Supports Nomad's development")

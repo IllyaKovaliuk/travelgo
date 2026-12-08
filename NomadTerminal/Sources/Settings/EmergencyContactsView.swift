@@ -52,6 +52,7 @@ struct EmergencyContactsView: View {
                     Button { showAdd = true } label: {
                         Image(systemName: "plus")
                     }
+                    .accessibilityLabel(Text("Add contact"))
                 }
             }
             .sheet(isPresented: $showAdd, onDismiss: { Task { await load() } }) {
@@ -99,6 +100,7 @@ struct EmergencyContactsView: View {
                     Image(systemName: "trash").font(.system(size: 14)).foregroundStyle(Color(hex: 0xE58272))
                 }
             }
+            .accessibilityLabel(Text("Delete contact"))
             .buttonStyle(.plain)
         }
         .padding(14)

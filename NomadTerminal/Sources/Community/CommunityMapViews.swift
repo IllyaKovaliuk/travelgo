@@ -95,6 +95,7 @@ struct HazardDetailCard: View {
                     Image(systemName: "xmark").font(.system(size: 12, weight: .semibold)).frame(width: 28, height: 28)
                         .background(Circle().fill(NTColor.milk(0.1)))
                 }.buttonStyle(.plain)
+                .accessibilityLabel(Text("Close"))
             }
             if let urlString = hazard.imageUrl, let url = URL(string: urlString) {
                 AsyncImage(url: url) { image in image.resizable().scaledToFill() } placeholder: { NTColor.milk(0.06) }
@@ -156,6 +157,7 @@ struct PartnerDetailCard: View {
                 Image(systemName: "xmark").font(.system(size: 12, weight: .semibold)).frame(width: 28, height: 28)
                     .background(Circle().fill(NTColor.milk(0.1)))
             }.buttonStyle(.plain)
+            .accessibilityLabel(Text("Close"))
         }
         .padding(14)
         .background(NTColor.pineDeep, in: RoundedRectangle(cornerRadius: NTRadius.card, style: .continuous))
@@ -257,6 +259,7 @@ struct HazardProximityBanner: View {
                 Image(systemName: "xmark").font(.system(size: 12, weight: .semibold)).frame(width: 28, height: 28)
                     .background(Circle().fill(NTColor.milk(0.12)))
             }.buttonStyle(.plain)
+            .accessibilityLabel(Text("Close"))
         }
         .padding(12)
         .background(NTColor.hard.opacity(0.9), in: RoundedRectangle(cornerRadius: NTRadius.card, style: .continuous))

@@ -154,6 +154,7 @@ struct RouteReviewPublishView: View {
                             .background(Circle().fill(NTColor.milk(0.08)))
                             .overlay(Circle().stroke(NTColor.milk(0.2), lineWidth: 1))
                     }
+                    .accessibilityLabel(Text("Back"))
                     .buttonStyle(.plain)
                     .padding(.trailing, 4)
                 }
@@ -241,7 +242,9 @@ struct RouteReviewPublishView: View {
                 withAnimation { published = route }
             } catch {
                 UINotificationFeedbackGenerator().notificationOccurred(.error)
-                errorMessage = "Couldn't publish — check your connection and try again."
+                errorMessage = error.isObjectionableContent
+                    ? error.userMessage
+                    : String(localized: "Couldn't publish — check your connection and try again.")
             }
             isPublishing = false
         }

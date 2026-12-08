@@ -3,8 +3,7 @@ import CoreLocation
 import SwiftUI
 
 /// Meteo-Terminal data layer: hourly forecast per sample point along a
-/// route (Open-Meteo, no key) and live precipitation radar frames
-/// (RainViewer). Both are free public APIs; nothing is stored server-side.
+/// route. Nothing is stored server-side.
 
 enum StormRisk: Int, Comparable {
     case clear = 0, caution, danger
@@ -120,92 +119,5 @@ struct MeteoStation {
             probability: lerp(probability), precip: lerp(precip),
             code: code[f < 0.5 ? i0 : i1], elevationM: elevationM
         )
-    }
-}
-
-struct RadarFrame: Identifiable {
-    let id: Int
-    let time: Date
-    let tileURL: String
-}
-
-enum MeteoService {
-    enum MeteoError: Error { case badResponse }
-
-    /// Open-Meteo's hourly series starts at 00:00 UTC *today*, not "now".
-    /// Worst case the app has to cover: it's 23:xx UTC (24 h already burned),
-    /// the departure slider is at its far end (`maxDepartureOffsetH`) and the
-    /// route takes the longest duration the ETA allows. 3 days (72 h) fell
-    /// short of that and `MeteoStation.at` silently clamped to the last hour.
-    static let forecastDays = 4
-    static var forecastHours: Int { forecastDays * 24 }
-
-    private struct ForecastResponse: Decodable {
-        struct Hourly: Decodable {
-            let time: [String]
-            let temperature_2m: [Double?]
-            let wind_speed_10m: [Double?]
-            let wind_gusts_10m: [Double?]
-            let precipitation_probability: [Double?]
-            let precipitation: [Double?]
-            let weather_code: [Int?]
-        }
-        let elevation: Double?
-        let hourly: Hourly
-    }
-
-    /// One request for all sample points. Hours are UTC; index 0 is
-    /// 00:00 UTC today, covering ~72 h ahead.
-    static func fetchStations(coordinates: [CLLocationCoordinate2D], fractions: [Double]) async throws -> [MeteoStation] {
-        precondition(coordinates.count == fractions.count)
-        let lat = coordinates.map { String(format: "%.4f", $0.latitude) }.joined(separator: ",")
-        let lng = coordinates.map { String(format: "%.4f", $0.longitude) }.joined(separator: ",")
-        let hourly = "temperature_2m,wind_speed_10m,wind_gusts_10m,precipitation_probability,precipitation,weather_code"
-        guard let url = URL(string: "https://api.open-meteo.com/v1/forecast?latitude=\(lat)&longitude=\(lng)&hourly=\(hourly)&wind_speed_unit=kmh&timezone=UTC&forecast_days=\(forecastDays)") else {
-            throw MeteoError.badResponse
-        }
-        let (data, response) = try await URLSession.shared.data(from: url)
-        guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw MeteoError.badResponse }
-        let decoder = JSONDecoder()
-        let responses: [ForecastResponse]
-        if let many = try? decoder.decode([ForecastResponse].self, from: data) { responses = many }
-        else { responses = [try decoder.decode(ForecastResponse.self, from: data)] }
-        guard responses.count == coordinates.count else { throw MeteoError.badResponse }
-
-        let parser = DateFormatter()
-        parser.locale = Locale(identifier: "en_US_POSIX")
-        parser.timeZone = TimeZone(identifier: "UTC")
-        parser.dateFormat = "yyyy-MM-dd'T'HH:mm"
-
-        return zip(responses.indices, responses).compactMap { i, r in
-            guard let first = r.hourly.time.first, let zero = parser.date(from: first) else { return nil }
-            func d(_ a: [Double?]) -> [Double] { a.map { $0 ?? 0 } }
-            return MeteoStation(
-                fraction: fractions[i], coordinate: coordinates[i], elevationM: r.elevation ?? 0, hourZero: zero,
-                temperature: d(r.hourly.temperature_2m), wind: d(r.hourly.wind_speed_10m), gust: d(r.hourly.wind_gusts_10m),
-                probability: d(r.hourly.precipitation_probability), precip: d(r.hourly.precipitation),
-                code: r.hourly.weather_code.map { $0 ?? 0 }
-            )
-        }
-    }
-
-    private struct RadarResponse: Decodable {
-        struct Frame: Decodable { let time: Int; let path: String }
-        struct Radar: Decodable { let past: [Frame]; let nowcast: [Frame] }
-        let host: String
-        let radar: Radar
-    }
-
-    /// Latest radar frames (RainViewer serves ~2 h of past frames, 10 min
-    /// apart; tiles are only rendered up to zoom 7 and over-zoomed above).
-    static func fetchRadar() async throws -> [RadarFrame] {
-        guard let url = URL(string: "https://api.rainviewer.com/public/weather-maps.json") else { throw MeteoError.badResponse }
-        let (data, response) = try await URLSession.shared.data(from: url)
-        guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw MeteoError.badResponse }
-        let r = try JSONDecoder().decode(RadarResponse.self, from: data)
-        return (r.radar.past + r.radar.nowcast).enumerated().map { i, f in
-            RadarFrame(id: i, time: Date(timeIntervalSince1970: TimeInterval(f.time)),
-                       tileURL: "\(r.host)\(f.path)/256/{z}/{x}/{y}/2/1_1.png")
-        }
     }
 }

@@ -30,7 +30,12 @@ struct OnboardingContainer: View {
         .background(NTColor.pine.ignoresSafeArea())
         .preferredColorScheme(ThemeManager.shared.colorScheme)
         .ntFullScreenCover(isPresented: $showAuth) {
-            AuthView(onDone: { showAuth = false; onFinished() })
+            AuthView(onDone: { showAuth = false; onFinished() }, onSkip: {
+                // Browse first, sign up when it matters (App Review 5.1.1(v)).
+                AuthGate.shared.choseGuestBrowsing = true
+                showAuth = false
+                onFinished()
+            })
         }
     }
 

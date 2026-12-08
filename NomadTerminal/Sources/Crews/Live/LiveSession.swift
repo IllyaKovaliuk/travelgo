@@ -485,7 +485,7 @@ final class LiveSession: NSObject {
             self.expedition = expedition
             mode = expedition.mapMode == .convoy ? .road : .trail
         }
-        myId = try? await RouteRepository.shared.ensureSession()
+        myId = try? await RouteRepository.shared.ensureSession(prompt: false)
         await loadStatic()
         restoreTrack()
         startPolling()

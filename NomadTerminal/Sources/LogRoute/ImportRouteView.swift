@@ -98,6 +98,7 @@ struct ImportRouteView: View {
                     .background(Circle().fill(NTColor.milk(0.08)))
                     .overlay(Circle().stroke(NTColor.milk(0.18), lineWidth: 1))
             }
+            .accessibilityLabel(Text("Close"))
             .buttonStyle(.plain)
             Spacer()
             Text("Import a file").font(NTFont.body(15, .semibold))

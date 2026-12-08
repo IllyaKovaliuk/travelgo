@@ -72,6 +72,7 @@ struct JournalView: View {
                 Button { exportVisits() } label: {
                     Image(systemName: "square.and.arrow.up").font(.system(size: 15)).foregroundStyle(NTColor.milk(0.6))
                 }
+                .accessibilityLabel(Text("Share"))
                 .buttonStyle(.plain)
             }
         }

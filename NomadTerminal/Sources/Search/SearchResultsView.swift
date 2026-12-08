@@ -24,6 +24,7 @@ struct SearchResultsView: View {
                                 .background(Circle().fill(NTColor.milk(0.08)))
                                 .overlay(Circle().stroke(NTColor.milk(0.18), lineWidth: 1))
                         }
+                        .accessibilityLabel(Text("Back"))
                         .buttonStyle(.plain)
                         Text("\(routes.count) routes match")
                             .font(NTFont.heading(20, .bold))

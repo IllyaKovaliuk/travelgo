@@ -36,7 +36,7 @@ final class CrewRepository {
         }
 
         init(_ error: Error) {
-            let m = error.localizedDescription
+            let m = error.userMessage
             if m.contains("invite invalid or expired") { self = .inviteInvalid }
             else if m.contains("crew is full") { self = .crewFull }
             else if m.contains("trip limit reached") { self = .tripLimit }

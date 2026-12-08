@@ -180,6 +180,7 @@ struct SearchView: View {
                     .frame(width: 22, height: 22)
                     .background(Circle().fill(NTColor.ink.opacity(0.1)))
             }
+            .accessibilityLabel(Text("Clear"))
             .buttonStyle(.plain)
         }
         .padding(.horizontal, 18)
@@ -471,6 +472,7 @@ struct SearchView: View {
                     .background(NTColor.milk(0.07), in: RoundedRectangle(cornerRadius: NTRadius.card, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: NTRadius.card, style: .continuous).stroke(NTColor.milk(0.12), lineWidth: 1))
             }
+            .accessibilityLabel(Text("Pick a region on the map"))
             .buttonStyle(.plain)
         }
     }

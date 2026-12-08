@@ -1,41 +1,19 @@
 import SwiftUI
 import MapboxMaps
 import CoreLocation
+import WeatherKit
 
 // MARK: - Map layers
 
-/// Glowing amber/red contours over risky stretches of the route, the radar
-/// frames (one raster layer each, cross-faded by opacity), and the scrub
-/// marker. Takes plain values so SwiftUI re-renders it when they change.
+/// Glowing amber/red contours over risky stretches of the route and the
+/// scrub marker. Takes plain values so SwiftUI re-renders it when they change.
 struct MeteoMapContent: MapContent {
     /// The whole route as colored runs: green = clear, yellow = caution, red = danger.
     let segments: [RiskSegment]
-    let radarFrames: [RadarFrame]
-    let radarIndex: Int
-    let radarEnabled: Bool
     let scrubCoordinate: CLLocationCoordinate2D?
     let scrubRisk: StormRisk
 
-    /// RainViewer renders tiles only up to zoom 7; Mapbox over-zooms above that.
-    private static func radarSource(_ frame: RadarFrame) -> RasterSource {
-        var source = RasterSource(id: "meteo-radar-src-\(frame.id)")
-        source.tiles = [frame.tileURL]
-        source.tileSize = 256
-        source.maxzoom = 7
-        return source
-    }
-
     var body: some MapContent {
-        if radarEnabled {
-            ForEvery(radarFrames) { frame in
-                Self.radarSource(frame)
-                RasterLayer(id: "meteo-radar-lyr-\(frame.id)", source: "meteo-radar-src-\(frame.id)")
-                    .rasterOpacity(frame.id == radarIndex ? 0.7 : 0)
-                    .rasterOpacityTransition(StyleTransition(duration: 0.45, delay: 0))
-                    .rasterFadeDuration(0)
-            }
-        }
-
         ForEvery(segments) { segment in
             let sourceId = "meteo-risk-\(segment.id)"
             GeoJSONSource(id: sourceId).data(.geometry(.lineString(LineString(segment.coordinates))))
@@ -118,17 +96,9 @@ struct RiskTrack: View {
 // MARK: - HUD widget
 
 /// Minimal always-on readout: altitude-adjusted temperature, wind (with
-/// gusts, labelled), and — for Pro — the honest age of the radar data.
+/// gusts, labelled).
 struct MeteoHUDWidget: View {
     let weather: WeatherPoint?
-    let showRadar: Bool
-    let radarEnabled: Bool
-    let radarFailed: Bool
-    /// Newest frame's timestamp — the real age of the data.
-    let radarLatest: Date?
-    /// Frame currently replayed in the loop (not the data age).
-    let radarReplayTime: Date?
-    let isLoading: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -142,23 +112,7 @@ struct MeteoHUDWidget: View {
             // read as "4 → 616 km/h".
             row("WIND", weather.map { Units.speed(kmh: $0.wind).lowercased() } ?? "--")
             row("GUSTS", weather.map { Units.speed(kmh: $0.gust).lowercased() } ?? "--")
-            if showRadar {
-                TimelineView(.periodic(from: .now, by: 30)) { context in
-                    let status = radarStatus(now: context.date)
-                    VStack(alignment: .leading, spacing: 2) {
-                        HStack(spacing: 6) {
-                            Circle().fill(status.color).frame(width: 6, height: 6)
-                            Text(status.text).font(NTFont.mono(9, .medium)).tracking(0.6)
-                                .foregroundStyle(NTColor.milk(0.75))
-                        }
-                        if radarEnabled, !radarFailed, let t = radarReplayTime {
-                            Text("REPLAY \(t.formatted(.dateTime.hour().minute()))")
-                                .font(NTFont.mono(8.5, .medium)).tracking(0.5).foregroundStyle(NTColor.milk(0.4))
-                        }
-                    }
-                }
-                .padding(.top, 2)
-            }
+            WeatherAttributionView(compact: true)
         }
         .padding(.horizontal, 12).padding(.vertical, 10)
         .foregroundStyle(NTColor.milk)
@@ -173,17 +127,35 @@ struct MeteoHUDWidget: View {
             Text(v).font(NTFont.mono(12, .semibold))
         }
     }
+}
 
-    /// "LIVE" only while the data is fresh (≤ 30 min); otherwise show its age.
-    private func radarStatus(now: Date) -> (text: LocalizedStringKey, color: Color) {
-        if isLoading { return ("SYNCING…", NTColor.gold) }
-        if !radarEnabled { return ("RADAR OFF", NTColor.milk(0.4)) }
-        if radarFailed { return ("RADAR OFFLINE", NTColor.hard) }
-        guard let latest = radarLatest else { return ("RADAR OFFLINE", NTColor.hard) }
-        let minutes = max(0, Int(now.timeIntervalSince(latest) / 60))
-        if minutes <= 30 { return ("RADAR LIVE · \(minutes) MIN AGO", NTColor.sage) }
-        let age = minutes >= 120 ? String(localized: "\(minutes / 60) H") : String(localized: "\(minutes) MIN")
-        return ("RADAR · DATA \(age) OLD", NTColor.gold)
+// MARK: - Attribution
+
+/// Apple Weather mark + link to the data-source legal page. WeatherKit's
+/// terms require it wherever its data is shown. Our weather surfaces sit on
+/// dark panels, so the dark-appearance mark is always used.
+struct WeatherAttributionView: View {
+    var compact = false
+    @State private var attribution: WeatherAttribution?
+
+    var body: some View {
+        HStack(spacing: 6) {
+            if let a = attribution {
+                AsyncImage(url: a.combinedMarkDarkURL) { img in
+                    img.resizable().scaledToFit()
+                } placeholder: {
+                    Text(a.serviceName).font(NTFont.mono(11, .medium))
+                }
+                .frame(height: compact ? 11 : 13)
+                .accessibilityLabel(Text(a.serviceName))
+                Link(destination: a.legalPageURL) {
+                    Text("Data sources").font(NTFont.mono(11, .medium)).underline()
+                }
+                .foregroundStyle(NTColor.milk(0.55))
+            }
+        }
+        .frame(minHeight: compact ? 11 : 13)
+        .task { if attribution == nil { attribution = try? await WeatherService.shared.attribution } }
     }
 }
 
@@ -200,22 +172,12 @@ struct MeteoTimelinePanel: View {
                 Text("ROUTE WEATHER")
                     .font(NTFont.mono(10.5, .semibold)).tracking(1.2).foregroundStyle(NTColor.milk(0.55))
                 Spacer()
-                Button {
-                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
-                    model.radarEnabled.toggle()
-                } label: {
-                    Label("RADAR", systemImage: "dot.radiowaves.left.and.right")
-                        .font(NTFont.mono(9.5, .semibold)).tracking(0.6)
-                        .foregroundStyle(model.radarEnabled ? NTColor.pine : NTColor.milk(0.75))
-                        .padding(.horizontal, 11).padding(.vertical, 6)
-                        .background(Capsule().fill(model.radarEnabled ? NTColor.milk : NTColor.milk(0.1)))
-                        .overlay(Capsule().stroke(NTColor.milk(model.radarEnabled ? 0 : 0.18), lineWidth: 1))
-                }.buttonStyle(.plain)
                 Button(action: onClose) {
                     Image(systemName: "xmark").font(.system(size: 12, weight: .semibold)).frame(width: 30, height: 30)
                         .background(Circle().fill(NTColor.milk(0.1)))
                         .overlay(Circle().stroke(NTColor.milk(0.18), lineWidth: 1))
                 }.buttonStyle(.plain)
+                .accessibilityLabel(Text("Close"))
             }
 
             if model.isLoading {
@@ -279,6 +241,7 @@ struct MeteoTimelinePanel: View {
                     .font(NTFont.mono(11, .semibold))
                 }
             }
+            WeatherAttributionView()
         }
         .padding(16)
         .foregroundStyle(NTColor.milk)
@@ -345,7 +308,7 @@ struct MeteoTimelinePanel: View {
 // MARK: - Free-tier teaser
 
 /// Blurred preview of the full terminal with an unlock prompt — the
-/// point-weather HUD stays free, the timeline/radar/colored route are Pro.
+/// point-weather HUD stays free, the timeline and colored route are Pro.
 struct MeteoProTeaser: View {
     let model: MeteoViewModel
     let onUnlock: () -> Void
@@ -358,7 +321,7 @@ struct MeteoProTeaser: View {
             VStack(spacing: 10) {
                 Image(systemName: "lock.fill").font(.system(size: 20)).foregroundStyle(NTColor.gold)
                 Text("Meteo-Terminal is a Pro feature").font(NTFont.body(14.5, .semibold))
-                Text("Plan the departure, see storm zones on your route and the live radar.")
+                Text("Plan the departure and see storm zones on your route.")
                     .font(NTFont.body(11.5, .light)).foregroundStyle(NTColor.milk(0.7)).multilineTextAlignment(.center)
                 Button(action: onUnlock) {
                     Text("Unlock with Pro").font(NTFont.body(13.5, .semibold)).foregroundStyle(NTColor.pine)

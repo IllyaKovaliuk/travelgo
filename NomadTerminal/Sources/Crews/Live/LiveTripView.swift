@@ -133,7 +133,7 @@ struct LiveTripView: View {
                     RouteRepository.shared.logEvent("live_share_started", metadata: ["expedition_id": expedition.id.uuidString])
                     showConsent = false
                 } catch {
-                    pendingShareError = error.localizedDescription
+                    pendingShareError = error.userMessage
                     showConsent = false
                 }
             } onNotNow: { showConsent = false }
@@ -316,7 +316,7 @@ struct LiveTripView: View {
         defer { switchingMode = false }
         do {
             if mode == .route { try await session.startRoute(force: true) } else { try await session.setMapMode(mode) }
-        } catch { modeError = error.localizedDescription }
+        } catch { modeError = error.userMessage }
     }
 
     private var mapControls: some View {
@@ -775,7 +775,7 @@ struct LiveTripView: View {
     private func startRouteNow() async {
         switchingMode = true
         defer { switchingMode = false }
-        do { try await session.startRoute() } catch { modeError = error.localizedDescription }
+        do { try await session.startRoute() } catch { modeError = error.userMessage }
     }
 
     /// Route mode: where I am on it.

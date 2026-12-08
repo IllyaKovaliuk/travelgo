@@ -9,4 +9,17 @@ import Foundation
 enum LegalLinks {
     static let privacyPolicy = URL(string: "https://nomad-legal.vercel.app/privacy/")!
     static let termsOfService = URL(string: "https://nomad-legal.vercel.app/terms/")!
+    static let support = URL(string: "https://nomad-legal.vercel.app/support/")!
+    static let supportEmail = "illyakovaliuk@gmail.com"
+    /// Pre-filled email to support with the app version, so a bug report
+    /// arrives with what we need to reproduce it.
+    static var contactSupport: URL {
+        let info = Bundle.main.infoDictionary
+        let version = "\(info?["CFBundleShortVersionString"] as? String ?? "?") (\(info?["CFBundleVersion"] as? String ?? "?"))"
+        var c = URLComponents()
+        c.scheme = "mailto"
+        c.path = supportEmail
+        c.queryItems = [URLQueryItem(name: "subject", value: "Nomad \(version)")]
+        return c.url ?? support
+    }
 }
