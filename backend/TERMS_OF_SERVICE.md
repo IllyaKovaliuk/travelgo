@@ -37,7 +37,7 @@ Crews and trips are shared only with their members. If you share your live locat
 
 ## Weather information
 
-The Meteo feature shows forecast data from a third party (Open-Meteo). Forecasts are uncertain, and risk colours and the "best window" are rough guidance based on simple rules, not a safety guarantee. Check official forecasts and use your own judgement before you set out.
+The Meteo feature shows forecast data from a third party (Apple Weather). Forecasts are uncertain, and risk colours and the "best window" are rough guidance based on simple rules, not a safety guarantee. Check official forecasts and use your own judgement before you set out.
 
 ## SOS: read this before you rely on it
 

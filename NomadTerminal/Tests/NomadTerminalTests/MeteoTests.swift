@@ -1,5 +1,6 @@
 import XCTest
 import CoreLocation
+import WeatherKit
 @testable import NomadTerminal
 
 @MainActor
@@ -109,5 +110,94 @@ final class MeteoTests: XCTestCase {
         XCTAssertEqual(vm.coordinate(atFraction: 0.5)!.longitude, 28.1, accuracy: 1e-6)
         XCTAssertEqual(vm.coordinate(atFraction: 0.25)!.longitude, 28.05, accuracy: 1e-6)
         XCTAssertEqual(vm.coordinate(atFraction: 1)!.longitude, 28.2, accuracy: 1e-6)
+    }
+
+    // MARK: WeatherKit condition mapping (safety)
+
+    /// Conditions that must never read as clear when they are likely.
+    private let thunder: [WeatherCondition] = [.isolatedThunderstorms, .scatteredThunderstorms, .thunderstorms,
+                                               .strongStorms, .hail, .tropicalStorm, .hurricane]
+    private let heavyWinter: [WeatherCondition] = [.heavySnow, .blizzard, .freezingRain]
+    private let winter: [WeatherCondition] = [.snow, .flurries, .sunFlurries, .blowingSnow, .sleet, .wintryMix, .freezingDrizzle]
+    /// Benign on their own — the anti-false-alarm side.
+    private let benign: [WeatherCondition] = [.clear, .mostlyClear, .partlyCloudy, .mostlyCloudy, .cloudy,
+                                              .foggy, .haze, .drizzle, .breezy, .hot, .frigid]
+
+    private func risk(_ c: WeatherCondition, probability: Double, gust: Double = 10, precip: Double = 0) -> StormRisk {
+        StormRisk.classify(code: WeatherCodeMap.wmo(c), gust: gust, precip: precip, probability: probability)
+    }
+
+    func testThunderstormConditionsAreDangerWhenLikely() {
+        for c in thunder {
+            XCTAssertTrue((95...99).contains(WeatherCodeMap.wmo(c)), "\(c) must use the thunderstorm branch")
+            XCTAssertEqual(risk(c, probability: 70), .danger, "\(c) at 70%")
+            XCTAssertEqual(risk(c, probability: 40), .danger, "\(c) at 40%")
+            XCTAssertEqual(risk(c, probability: 15), .caution, "\(c) unlikely is still a heads-up, never clear")
+        }
+    }
+
+    func testHeavySnowAndIceAreDangerWhenLikely() {
+        for c in heavyWinter { XCTAssertEqual(risk(c, probability: 70), .danger, "\(c)") }
+    }
+
+    func testSnowAndSleetAreCautionWhenLikely() {
+        for c in winter { XCTAssertEqual(risk(c, probability: 70), .caution, "\(c)") }
+    }
+
+    func testNoSevereConditionMapsToClear() {
+        for c in thunder + heavyWinter + winter {
+            XCTAssertNotEqual(risk(c, probability: 60), .clear, "\(c) would hide a storm")
+            XCTAssertNotEqual(WeatherPoint(temperature: 0, wind: 0, gust: 0, probability: 60, precip: 0,
+                                           code: WeatherCodeMap.wmo(c), elevationM: 0).symbol, "sun.max.fill", "\(c)")
+        }
+    }
+
+    func testRainIsJudgedOnAmount() {
+        XCTAssertEqual(risk(.heavyRain, probability: 90, precip: 6), .danger)
+        XCTAssertEqual(risk(.rain, probability: 70, precip: 1.5), .caution)
+        XCTAssertEqual(risk(.drizzle, probability: 30, precip: 0.3), .clear)   // no crying wolf
+    }
+
+    func testBenignConditionsStayGreen() {
+        for c in benign { XCTAssertEqual(risk(c, probability: 70), .clear, "\(c) false alarm") }
+        XCTAssertEqual(risk(.windy, probability: 0, gust: 55), .danger)  // wind still counts via gusts
+    }
+
+    /// Every condition the SDK knows is in exactly one bucket above or is
+    /// knowingly amount-driven, so a new SDK case shows up here.
+    func testEveryConditionIsCategorised() {
+        let amountDriven: [WeatherCondition] = [.rain, .heavyRain, .sunShowers, .windy, .smoky, .blowingDust]
+        let known = Set(thunder + heavyWinter + winter + benign + amountDriven)
+        for c in WeatherCondition.allCases { XCTAssertTrue(known.contains(c), "uncategorised condition \(c)") }
+    }
+
+    func testStationFromWeatherKitHours() {
+        let zero = MeteoService.currentUTCHour(Date(timeIntervalSince1970: 1_800_000_123))
+        XCTAssertEqual(zero.timeIntervalSince1970.truncatingRemainder(dividingBy: 3600), 0)
+        func h(_ i: Int, chance: Double = 0.7) -> MeteoService.HourSample {
+            .init(date: zero.addingTimeInterval(Double(i) * 3600), temperatureC: Double(i), windKmh: 12, gustKmh: 0,
+                  chance: chance, precipMm: 0.4, condition: .thunderstorms)
+        }
+        // Out of order with a gap at hour 2.
+        let st = MeteoService.makeStation(fraction: 0.5, coordinate: .init(latitude: 46, longitude: 7), elevationM: 2100,
+                                          hourZero: zero, hours: [h(3), h(0), h(1)])!
+        XCTAssertEqual(st.temperature, [0, 1, 1, 3])           // gap carried, nothing invented past hour 3
+        XCTAssertEqual(st.probability.first!, 70, accuracy: 0.001)  // 0…1 → %
+        XCTAssertEqual(st.gust.first!, 12)                     // missing gust never below wind
+        XCTAssertEqual(st.code.first!, 95)
+        XCTAssertEqual(st.elevationM, 2100)
+        XCTAssertEqual(st.at(zero).risk, .danger)
+        XCTAssertNil(MeteoService.makeStation(fraction: 0, coordinate: .init(latitude: 0, longitude: 0), elevationM: 0,
+                                              hourZero: zero, hours: []))
+    }
+
+    func testForecastCacheExpires() async {
+        let cache = ForecastCache()
+        let t0 = Date()
+        await cache.put("k", [], now: t0)
+        let fresh = await cache.get("k", now: t0.addingTimeInterval(60))
+        let stale = await cache.get("k", now: t0.addingTimeInterval(ForecastCache.ttl + 1))
+        XCTAssertNotNil(fresh)
+        XCTAssertNil(stale)
     }
 }
