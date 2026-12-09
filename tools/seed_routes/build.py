@@ -36,7 +36,8 @@ def find_named(name_re, bbox):
     raise RuntimeError(f"anchor '{name_re}' not found in OSM bbox")
 
 def protected_area(line):
-    """is_in needs Overpass; try it, but never block the build on it."""
+    """is_in needs Overpass, which is overloaded for batch runs — skipped."""
+    return None
     mid = line[len(line)//2]
     try:
         els = query(f'[out:json][timeout:40];is_in({mid[0]},{mid[1]})->.a;(rel(pivot.a)["boundary"~"^(national_park|protected_area)$"];way(pivot.a)["boundary"~"^(national_park|protected_area)$"];);out tags;', retries=1, timeout=15)["elements"]

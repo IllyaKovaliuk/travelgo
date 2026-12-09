@@ -1,0 +1,401 @@
+{
+ "slug": "osm-168667",
+ "route": {
+  "title": "Rundwanderweg Gelber Punkt",
+  "place": "SAXON SWITZERLAND, GERMANY",
+  "difficulty": "easy",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 4.75,
+  "ascent_m": 83,
+  "high_point_m": 386,
+  "duration": "1 H",
+  "season": null,
+  "elevation_profile": [
+   0.338,
+   0.344,
+   0.384,
+   0.472,
+   0.483,
+   0.535,
+   0.613,
+   0.801,
+   0.878,
+   0.94,
+   0.984,
+   1.0,
+   0.979,
+   0.948,
+   0.922,
+   0.879,
+   0.753,
+   0.694,
+   0.644,
+   0.594,
+   0.52,
+   0.507,
+   0.513,
+   0.547,
+   0.558,
+   0.541,
+   0.474,
+   0.376,
+   0.248,
+   0.049,
+   0.0,
+   0.017,
+   0.046,
+   0.093,
+   0.117,
+   0.178,
+   0.244,
+   0.332,
+   0.337,
+   0.338
+  ],
+  "elevation_peak_label": "386 M",
+  "coordinates": "50.8997° N, 14.0152° E",
+  "track_points": [
+   {
+    "lat": 50.899734,
+    "lng": 14.015193
+   },
+   {
+    "lat": 50.899415,
+    "lng": 14.015002
+   },
+   {
+    "lat": 50.898875,
+    "lng": 14.014425
+   },
+   {
+    "lat": 50.898016,
+    "lng": 14.013769
+   },
+   {
+    "lat": 50.897329,
+    "lng": 14.012983
+   },
+   {
+    "lat": 50.897037,
+    "lng": 14.012493
+   },
+   {
+    "lat": 50.896597,
+    "lng": 14.01213
+   },
+   {
+    "lat": 50.895828,
+    "lng": 14.011599
+   },
+   {
+    "lat": 50.895401,
+    "lng": 14.011401
+   },
+   {
+    "lat": 50.894175,
+    "lng": 14.011086
+   },
+   {
+    "lat": 50.892997,
+    "lng": 14.010137
+   },
+   {
+    "lat": 50.892809,
+    "lng": 14.010091
+   },
+   {
+    "lat": 50.8924,
+    "lng": 14.010244
+   },
+   {
+    "lat": 50.892177,
+    "lng": 14.010485
+   },
+   {
+    "lat": 50.891549,
+    "lng": 14.010539
+   },
+   {
+    "lat": 50.891025,
+    "lng": 14.010964
+   },
+   {
+    "lat": 50.890868,
+    "lng": 14.010876
+   },
+   {
+    "lat": 50.890849,
+    "lng": 14.01095
+   },
+   {
+    "lat": 50.890996,
+    "lng": 14.011389
+   },
+   {
+    "lat": 50.89168,
+    "lng": 14.011885
+   },
+   {
+    "lat": 50.891825,
+    "lng": 14.012188
+   },
+   {
+    "lat": 50.892119,
+    "lng": 14.013113
+   },
+   {
+    "lat": 50.892404,
+    "lng": 14.014548
+   },
+   {
+    "lat": 50.892702,
+    "lng": 14.015306
+   },
+   {
+    "lat": 50.89289,
+    "lng": 14.015599
+   },
+   {
+    "lat": 50.893919,
+    "lng": 14.016533
+   },
+   {
+    "lat": 50.895782,
+    "lng": 14.017161
+   },
+   {
+    "lat": 50.896062,
+    "lng": 14.017485
+   },
+   {
+    "lat": 50.896527,
+    "lng": 14.017741
+   },
+   {
+    "lat": 50.897005,
+    "lng": 14.018322
+   },
+   {
+    "lat": 50.897713,
+    "lng": 14.018809
+   },
+   {
+    "lat": 50.897999,
+    "lng": 14.01922
+   },
+   {
+    "lat": 50.898005,
+    "lng": 14.020481
+   },
+   {
+    "lat": 50.898674,
+    "lng": 14.019889
+   },
+   {
+    "lat": 50.899882,
+    "lng": 14.019213
+   },
+   {
+    "lat": 50.901035,
+    "lng": 14.018996
+   },
+   {
+    "lat": 50.900734,
+    "lng": 14.0195
+   },
+   {
+    "lat": 50.900313,
+    "lng": 14.019887
+   },
+   {
+    "lat": 50.899983,
+    "lng": 14.020356
+   },
+   {
+    "lat": 50.899752,
+    "lng": 14.021066
+   },
+   {
+    "lat": 50.900194,
+    "lng": 14.021503
+   },
+   {
+    "lat": 50.900605,
+    "lng": 14.021473
+   },
+   {
+    "lat": 50.90092,
+    "lng": 14.021274
+   },
+   {
+    "lat": 50.901261,
+    "lng": 14.021245
+   },
+   {
+    "lat": 50.902035,
+    "lng": 14.022281
+   },
+   {
+    "lat": 50.902464,
+    "lng": 14.022706
+   },
+   {
+    "lat": 50.903025,
+    "lng": 14.022919
+   },
+   {
+    "lat": 50.9032,
+    "lng": 14.023132
+   },
+   {
+    "lat": 50.903472,
+    "lng": 14.023238
+   },
+   {
+    "lat": 50.903665,
+    "lng": 14.023592
+   },
+   {
+    "lat": 50.904108,
+    "lng": 14.023509
+   },
+   {
+    "lat": 50.904199,
+    "lng": 14.023628
+   },
+   {
+    "lat": 50.90443,
+    "lng": 14.024709
+   },
+   {
+    "lat": 50.904449,
+    "lng": 14.025146
+   },
+   {
+    "lat": 50.904546,
+    "lng": 14.02537
+   },
+   {
+    "lat": 50.905881,
+    "lng": 14.025773
+   },
+   {
+    "lat": 50.905901,
+    "lng": 14.024831
+   },
+   {
+    "lat": 50.905295,
+    "lng": 14.022666
+   },
+   {
+    "lat": 50.903925,
+    "lng": 14.019286
+   },
+   {
+    "lat": 50.903925,
+    "lng": 14.019153
+   },
+   {
+    "lat": 50.903273,
+    "lng": 14.018333
+   },
+   {
+    "lat": 50.902879,
+    "lng": 14.018139
+   },
+   {
+    "lat": 50.902434,
+    "lng": 14.017763
+   },
+   {
+    "lat": 50.902255,
+    "lng": 14.017772
+   },
+   {
+    "lat": 50.90169,
+    "lng": 14.016649
+   },
+   {
+    "lat": 50.901025,
+    "lng": 14.015746
+   },
+   {
+    "lat": 50.900534,
+    "lng": 14.015256
+   },
+   {
+    "lat": 50.900339,
+    "lng": 14.015145
+   },
+   {
+    "lat": 50.899734,
+    "lng": 14.015193
+   }
+  ],
+  "description": "Rundwanderweg Gelber Punkt: a waymarked trail with yellow markings. A 4.75 km loop with 83 m of ascent and a high point of 386 m. No water source is mapped near the track, so carry what you need. Allow about 1 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/168667.\nCover photo: Lysippos / CC BY-SA 4.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 3.21,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 0.45,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Minor road · Dorfstraße",
+   "distance_km": 0.52,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track · Schäfersteig",
+   "distance_km": 0.57,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 50.889708,
+   "lng": 14.011992,
+   "category": "viewpoint",
+   "title": "Viewpoint",
+   "note": null
+  },
+  {
+   "lat": 50.902892,
+   "lng": 14.020198,
+   "category": "viewpoint",
+   "title": "Teichwächter",
+   "note": null
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "drop.fill",
+   "title": "Carry your water",
+   "subtitle": "No mapped spring or drinking water within 150 m of the track.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Breite Heide bei Leupoldishain - saxony.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Lysippos",
+  "page": "https://commons.wikimedia.org/wiki/File:Breite_Heide_bei_Leupoldishain_-_saxony.jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Breite_Heide_bei_Leupoldishain_-_saxony.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Breite_Heide_bei_Leupoldishain_-_saxony.jpg/500px-Breite_Heide_bei_Leupoldishain_-_saxony.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 4233,
+  "h": 2469,
+  "km": 0.0
+ }
+}

@@ -1,0 +1,649 @@
+{
+ "slug": "osm-19447157",
+ "route": {
+  "title": "Abenteuerweg",
+  "place": "ZERMATT, SWITZERLAND",
+  "difficulty": "hard",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 3.37,
+  "ascent_m": 763,
+  "high_point_m": 3103,
+  "duration": "2.5 H",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.031,
+   0.072,
+   0.113,
+   0.113,
+   0.152,
+   0.184,
+   0.215,
+   0.248,
+   0.282,
+   0.32,
+   0.354,
+   0.354,
+   0.392,
+   0.434,
+   0.483,
+   0.532,
+   0.578,
+   0.618,
+   0.655,
+   0.655,
+   0.691,
+   0.719,
+   0.738,
+   0.749,
+   0.767,
+   0.791,
+   0.815,
+   0.815,
+   0.837,
+   0.856,
+   0.877,
+   0.893,
+   0.906,
+   0.924,
+   0.95,
+   0.95,
+   0.985,
+   1.0,
+   0.998
+  ],
+  "elevation_peak_label": "3103 M",
+  "coordinates": "46.0348° N, 7.7780° E",
+  "track_points": [
+   {
+    "lat": 46.034752,
+    "lng": 7.777966
+   },
+   {
+    "lat": 46.034788,
+    "lng": 7.778098
+   },
+   {
+    "lat": 46.034997,
+    "lng": 7.778157
+   },
+   {
+    "lat": 46.034926,
+    "lng": 7.778232
+   },
+   {
+    "lat": 46.035004,
+    "lng": 7.778307
+   },
+   {
+    "lat": 46.035146,
+    "lng": 7.778302
+   },
+   {
+    "lat": 46.035442,
+    "lng": 7.778602
+   },
+   {
+    "lat": 46.035734,
+    "lng": 7.779251
+   },
+   {
+    "lat": 46.035959,
+    "lng": 7.77945
+   },
+   {
+    "lat": 46.035958,
+    "lng": 7.7796
+   },
+   {
+    "lat": 46.0356,
+    "lng": 7.780383
+   },
+   {
+    "lat": 46.035555,
+    "lng": 7.780939
+   },
+   {
+    "lat": 46.035596,
+    "lng": 7.780989
+   },
+   {
+    "lat": 46.03546,
+    "lng": 7.780971
+   },
+   {
+    "lat": 46.035232,
+    "lng": 7.780689
+   },
+   {
+    "lat": 46.035142,
+    "lng": 7.780695
+   },
+   {
+    "lat": 46.035265,
+    "lng": 7.780957
+   },
+   {
+    "lat": 46.035299,
+    "lng": 7.781268
+   },
+   {
+    "lat": 46.035687,
+    "lng": 7.782251
+   },
+   {
+    "lat": 46.035686,
+    "lng": 7.782336
+   },
+   {
+    "lat": 46.035265,
+    "lng": 7.782212
+   },
+   {
+    "lat": 46.035194,
+    "lng": 7.782255
+   },
+   {
+    "lat": 46.035386,
+    "lng": 7.782598
+   },
+   {
+    "lat": 46.035232,
+    "lng": 7.782575
+   },
+   {
+    "lat": 46.035331,
+    "lng": 7.782923
+   },
+   {
+    "lat": 46.035274,
+    "lng": 7.783075
+   },
+   {
+    "lat": 46.035349,
+    "lng": 7.78326
+   },
+   {
+    "lat": 46.03529,
+    "lng": 7.783492
+   },
+   {
+    "lat": 46.0354,
+    "lng": 7.783518
+   },
+   {
+    "lat": 46.035152,
+    "lng": 7.783737
+   },
+   {
+    "lat": 46.034896,
+    "lng": 7.783657
+   },
+   {
+    "lat": 46.034804,
+    "lng": 7.784025
+   },
+   {
+    "lat": 46.034578,
+    "lng": 7.783583
+   },
+   {
+    "lat": 46.034405,
+    "lng": 7.783424
+   },
+   {
+    "lat": 46.034123,
+    "lng": 7.783317
+   },
+   {
+    "lat": 46.034084,
+    "lng": 7.783385
+   },
+   {
+    "lat": 46.034171,
+    "lng": 7.783728
+   },
+   {
+    "lat": 46.034001,
+    "lng": 7.783611
+   },
+   {
+    "lat": 46.034029,
+    "lng": 7.783747
+   },
+   {
+    "lat": 46.033868,
+    "lng": 7.783855
+   },
+   {
+    "lat": 46.034017,
+    "lng": 7.78405
+   },
+   {
+    "lat": 46.034025,
+    "lng": 7.784189
+   },
+   {
+    "lat": 46.033876,
+    "lng": 7.784184
+   },
+   {
+    "lat": 46.033872,
+    "lng": 7.784487
+   },
+   {
+    "lat": 46.033769,
+    "lng": 7.78441
+   },
+   {
+    "lat": 46.033679,
+    "lng": 7.78458
+   },
+   {
+    "lat": 46.033677,
+    "lng": 7.784733
+   },
+   {
+    "lat": 46.033443,
+    "lng": 7.784878
+   },
+   {
+    "lat": 46.033341,
+    "lng": 7.785178
+   },
+   {
+    "lat": 46.033309,
+    "lng": 7.785589
+   },
+   {
+    "lat": 46.033109,
+    "lng": 7.785705
+   },
+   {
+    "lat": 46.033103,
+    "lng": 7.785928
+   },
+   {
+    "lat": 46.032814,
+    "lng": 7.786824
+   },
+   {
+    "lat": 46.032865,
+    "lng": 7.786971
+   },
+   {
+    "lat": 46.032782,
+    "lng": 7.786985
+   },
+   {
+    "lat": 46.032705,
+    "lng": 7.787288
+   },
+   {
+    "lat": 46.032764,
+    "lng": 7.787387
+   },
+   {
+    "lat": 46.032595,
+    "lng": 7.787529
+   },
+   {
+    "lat": 46.03208,
+    "lng": 7.788472
+   },
+   {
+    "lat": 46.03198,
+    "lng": 7.788784
+   },
+   {
+    "lat": 46.031639,
+    "lng": 7.789149
+   },
+   {
+    "lat": 46.031498,
+    "lng": 7.789104
+   },
+   {
+    "lat": 46.031387,
+    "lng": 7.789543
+   },
+   {
+    "lat": 46.031246,
+    "lng": 7.789699
+   },
+   {
+    "lat": 46.031238,
+    "lng": 7.790016
+   },
+   {
+    "lat": 46.030998,
+    "lng": 7.790132
+   },
+   {
+    "lat": 46.03112,
+    "lng": 7.790309
+   },
+   {
+    "lat": 46.031001,
+    "lng": 7.790544
+   },
+   {
+    "lat": 46.031077,
+    "lng": 7.790654
+   },
+   {
+    "lat": 46.030991,
+    "lng": 7.7907
+   },
+   {
+    "lat": 46.03105,
+    "lng": 7.790933
+   },
+   {
+    "lat": 46.031014,
+    "lng": 7.791066
+   },
+   {
+    "lat": 46.030836,
+    "lng": 7.791105
+   },
+   {
+    "lat": 46.030788,
+    "lng": 7.791287
+   },
+   {
+    "lat": 46.030492,
+    "lng": 7.791576
+   },
+   {
+    "lat": 46.03032,
+    "lng": 7.79163
+   },
+   {
+    "lat": 46.030139,
+    "lng": 7.791941
+   },
+   {
+    "lat": 46.02989,
+    "lng": 7.792131
+   },
+   {
+    "lat": 46.029837,
+    "lng": 7.792097
+   },
+   {
+    "lat": 46.029675,
+    "lng": 7.792293
+   },
+   {
+    "lat": 46.029461,
+    "lng": 7.792307
+   },
+   {
+    "lat": 46.02918,
+    "lng": 7.792681
+   },
+   {
+    "lat": 46.029013,
+    "lng": 7.792706
+   },
+   {
+    "lat": 46.02895,
+    "lng": 7.79282
+   },
+   {
+    "lat": 46.028757,
+    "lng": 7.792754
+   },
+   {
+    "lat": 46.028421,
+    "lng": 7.79287
+   },
+   {
+    "lat": 46.028255,
+    "lng": 7.793026
+   },
+   {
+    "lat": 46.027884,
+    "lng": 7.792989
+   },
+   {
+    "lat": 46.027807,
+    "lng": 7.793097
+   },
+   {
+    "lat": 46.02761,
+    "lng": 7.793125
+   },
+   {
+    "lat": 46.027465,
+    "lng": 7.793259
+   },
+   {
+    "lat": 46.02725,
+    "lng": 7.793046
+   },
+   {
+    "lat": 46.027062,
+    "lng": 7.79338
+   },
+   {
+    "lat": 46.026989,
+    "lng": 7.793219
+   },
+   {
+    "lat": 46.026855,
+    "lng": 7.793378
+   },
+   {
+    "lat": 46.026772,
+    "lng": 7.793352
+   },
+   {
+    "lat": 46.026635,
+    "lng": 7.793457
+   },
+   {
+    "lat": 46.026568,
+    "lng": 7.793392
+   },
+   {
+    "lat": 46.025801,
+    "lng": 7.794041
+   },
+   {
+    "lat": 46.025837,
+    "lng": 7.794149
+   },
+   {
+    "lat": 46.025514,
+    "lng": 7.794402
+   },
+   {
+    "lat": 46.025331,
+    "lng": 7.794714
+   },
+   {
+    "lat": 46.02535,
+    "lng": 7.794886
+   },
+   {
+    "lat": 46.025278,
+    "lng": 7.794975
+   },
+   {
+    "lat": 46.025,
+    "lng": 7.795023
+   },
+   {
+    "lat": 46.024872,
+    "lng": 7.795227
+   },
+   {
+    "lat": 46.024735,
+    "lng": 7.795203
+   },
+   {
+    "lat": 46.024788,
+    "lng": 7.795063
+   },
+   {
+    "lat": 46.024491,
+    "lng": 7.795191
+   },
+   {
+    "lat": 46.024265,
+    "lng": 7.795483
+   },
+   {
+    "lat": 46.023898,
+    "lng": 7.795619
+   },
+   {
+    "lat": 46.023575,
+    "lng": 7.795908
+   },
+   {
+    "lat": 46.023392,
+    "lng": 7.795824
+   },
+   {
+    "lat": 46.02352,
+    "lng": 7.796024
+   },
+   {
+    "lat": 46.023431,
+    "lng": 7.796084
+   },
+   {
+    "lat": 46.023303,
+    "lng": 7.796032
+   },
+   {
+    "lat": 46.023011,
+    "lng": 7.796309
+   },
+   {
+    "lat": 46.022747,
+    "lng": 7.796389
+   },
+   {
+    "lat": 46.022019,
+    "lng": 7.796084
+   },
+   {
+    "lat": 46.021982,
+    "lng": 7.796129
+   },
+   {
+    "lat": 46.021958,
+    "lng": 7.795998
+   },
+   {
+    "lat": 46.021636,
+    "lng": 7.796142
+   },
+   {
+    "lat": 46.02173,
+    "lng": 7.796329
+   },
+   {
+    "lat": 46.02157,
+    "lng": 7.79629
+   },
+   {
+    "lat": 46.021621,
+    "lng": 7.796479
+   },
+   {
+    "lat": 46.021404,
+    "lng": 7.79647
+   },
+   {
+    "lat": 46.021392,
+    "lng": 7.796542
+   },
+   {
+    "lat": 46.021522,
+    "lng": 7.797003
+   },
+   {
+    "lat": 46.021487,
+    "lng": 7.797084
+   },
+   {
+    "lat": 46.021346,
+    "lng": 7.797151
+   },
+   {
+    "lat": 46.021193,
+    "lng": 7.79701
+   },
+   {
+    "lat": 46.021046,
+    "lng": 7.797033
+   },
+   {
+    "lat": 46.020932,
+    "lng": 7.79711
+   },
+   {
+    "lat": 46.020892,
+    "lng": 7.797371
+   }
+  ],
+  "description": "Abenteuerweg: a waymarked trail with red markings. 3.37 km one way, 763 m of ascent, highest point 3,103 m. OpenStreetMap rates the hardest part as alpine hiking (SAC T4). Mapped along the way: summits such as Ritsengrat (2 805 m), Unterrothorn (3 103 m). Allow about 2.5 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/19447157.\nCover photo: qwesy qwesy / CC BY 3.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath · Ritzengrat",
+   "distance_km": 3.37,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 46.031197,
+   "lng": 7.789734,
+   "category": "viewpoint",
+   "title": "Ritsengrat",
+   "note": "2 805 m"
+  },
+  {
+   "lat": 46.020826,
+   "lng": 7.797544,
+   "category": "viewpoint",
+   "title": "Unterrothorn",
+   "note": "3 103 m"
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "shoeprints.fill",
+   "title": "Sturdy hiking boots",
+   "subtitle": "OSM rates part of this trail mountain hiking (SAC T2+) — steep, partly exposed ground.",
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "drop.fill",
+   "title": "Carry your water",
+   "subtitle": "No mapped spring or drinking water within 150 m of the track.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Matterhorn Cervino 4478 m - panoramio (6).jpg",
+  "license": "CC BY 3.0",
+  "author": "qwesy qwesy",
+  "page": "https://commons.wikimedia.org/wiki/File:Matterhorn_Cervino_4478_m_-_panoramio_(6).jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Matterhorn_Cervino_4478_m_-_panoramio_%286%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Matterhorn_Cervino_4478_m_-_panoramio_%286%29.jpg/500px-Matterhorn_Cervino_4478_m_-_panoramio_%286%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 4608,
+  "h": 2783,
+  "km": 0.0
+ }
+}

@@ -1,0 +1,662 @@
+{
+ "slug": "osm-21056718",
+ "route": {
+  "title": "Kvasy –\nPolonyna Menchul",
+  "place": "CARPATHIANS, UKRAINE",
+  "difficulty": "easy",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 8.06,
+  "ascent_m": 787,
+  "high_point_m": 1294,
+  "duration": "HALF DAY",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.009,
+   0.063,
+   0.121,
+   0.146,
+   0.17,
+   0.205,
+   0.256,
+   0.291,
+   0.315,
+   0.343,
+   0.38,
+   0.404,
+   0.434,
+   0.471,
+   0.525,
+   0.57,
+   0.602,
+   0.642,
+   0.667,
+   0.707,
+   0.695,
+   0.678,
+   0.684,
+   0.716,
+   0.779,
+   0.837,
+   0.881,
+   0.921,
+   0.954,
+   0.957,
+   0.94,
+   0.954,
+   0.955,
+   0.969,
+   0.995,
+   1.0,
+   0.984,
+   0.967,
+   0.949
+  ],
+  "elevation_peak_label": "1294 M",
+  "coordinates": "48.1527° N, 24.2809° E",
+  "track_points": [
+   {
+    "lat": 48.1527,
+    "lng": 24.280921
+   },
+   {
+    "lat": 48.152468,
+    "lng": 24.282055
+   },
+   {
+    "lat": 48.152534,
+    "lng": 24.282891
+   },
+   {
+    "lat": 48.152633,
+    "lng": 24.282884
+   },
+   {
+    "lat": 48.153006,
+    "lng": 24.283157
+   },
+   {
+    "lat": 48.153577,
+    "lng": 24.283305
+   },
+   {
+    "lat": 48.153661,
+    "lng": 24.283796
+   },
+   {
+    "lat": 48.153594,
+    "lng": 24.284344
+   },
+   {
+    "lat": 48.153855,
+    "lng": 24.284651
+   },
+   {
+    "lat": 48.153695,
+    "lng": 24.285277
+   },
+   {
+    "lat": 48.154307,
+    "lng": 24.285511
+   },
+   {
+    "lat": 48.154158,
+    "lng": 24.285714
+   },
+   {
+    "lat": 48.153744,
+    "lng": 24.285996
+   },
+   {
+    "lat": 48.153216,
+    "lng": 24.286256
+   },
+   {
+    "lat": 48.153246,
+    "lng": 24.286399
+   },
+   {
+    "lat": 48.154274,
+    "lng": 24.287265
+   },
+   {
+    "lat": 48.154484,
+    "lng": 24.287319
+   },
+   {
+    "lat": 48.154719,
+    "lng": 24.287219
+   },
+   {
+    "lat": 48.155304,
+    "lng": 24.287488
+   },
+   {
+    "lat": 48.155405,
+    "lng": 24.287822
+   },
+   {
+    "lat": 48.155721,
+    "lng": 24.288299
+   },
+   {
+    "lat": 48.15585,
+    "lng": 24.288703
+   },
+   {
+    "lat": 48.156252,
+    "lng": 24.289393
+   },
+   {
+    "lat": 48.156351,
+    "lng": 24.289443
+   },
+   {
+    "lat": 48.156561,
+    "lng": 24.289285
+   },
+   {
+    "lat": 48.1573,
+    "lng": 24.289017
+   },
+   {
+    "lat": 48.158343,
+    "lng": 24.289131
+   },
+   {
+    "lat": 48.159571,
+    "lng": 24.288855
+   },
+   {
+    "lat": 48.159931,
+    "lng": 24.288936
+   },
+   {
+    "lat": 48.160281,
+    "lng": 24.28926
+   },
+   {
+    "lat": 48.16083,
+    "lng": 24.290499
+   },
+   {
+    "lat": 48.160866,
+    "lng": 24.290823
+   },
+   {
+    "lat": 48.160806,
+    "lng": 24.290876
+   },
+   {
+    "lat": 48.160716,
+    "lng": 24.290742
+   },
+   {
+    "lat": 48.160159,
+    "lng": 24.290481
+   },
+   {
+    "lat": 48.159853,
+    "lng": 24.290526
+   },
+   {
+    "lat": 48.159428,
+    "lng": 24.290823
+   },
+   {
+    "lat": 48.159224,
+    "lng": 24.291101
+   },
+   {
+    "lat": 48.158768,
+    "lng": 24.291496
+   },
+   {
+    "lat": 48.156935,
+    "lng": 24.292386
+   },
+   {
+    "lat": 48.156266,
+    "lng": 24.293405
+   },
+   {
+    "lat": 48.156093,
+    "lng": 24.2935
+   },
+   {
+    "lat": 48.155763,
+    "lng": 24.293059
+   },
+   {
+    "lat": 48.154963,
+    "lng": 24.292601
+   },
+   {
+    "lat": 48.153932,
+    "lng": 24.292736
+   },
+   {
+    "lat": 48.153405,
+    "lng": 24.292898
+   },
+   {
+    "lat": 48.153141,
+    "lng": 24.293095
+   },
+   {
+    "lat": 48.152422,
+    "lng": 24.294056
+   },
+   {
+    "lat": 48.152301,
+    "lng": 24.294384
+   },
+   {
+    "lat": 48.152482,
+    "lng": 24.294679
+   },
+   {
+    "lat": 48.15288,
+    "lng": 24.294768
+   },
+   {
+    "lat": 48.153179,
+    "lng": 24.29507
+   },
+   {
+    "lat": 48.153373,
+    "lng": 24.295106
+   },
+   {
+    "lat": 48.154152,
+    "lng": 24.294951
+   },
+   {
+    "lat": 48.15457,
+    "lng": 24.29515
+   },
+   {
+    "lat": 48.154739,
+    "lng": 24.295884
+   },
+   {
+    "lat": 48.1551,
+    "lng": 24.296079
+   },
+   {
+    "lat": 48.15564,
+    "lng": 24.296723
+   },
+   {
+    "lat": 48.15588,
+    "lng": 24.296849
+   },
+   {
+    "lat": 48.156964,
+    "lng": 24.296798
+   },
+   {
+    "lat": 48.157762,
+    "lng": 24.297125
+   },
+   {
+    "lat": 48.157838,
+    "lng": 24.297332
+   },
+   {
+    "lat": 48.157408,
+    "lng": 24.297885
+   },
+   {
+    "lat": 48.15671,
+    "lng": 24.298249
+   },
+   {
+    "lat": 48.155941,
+    "lng": 24.298866
+   },
+   {
+    "lat": 48.155186,
+    "lng": 24.299789
+   },
+   {
+    "lat": 48.154849,
+    "lng": 24.301221
+   },
+   {
+    "lat": 48.154731,
+    "lng": 24.302125
+   },
+   {
+    "lat": 48.154284,
+    "lng": 24.303321
+   },
+   {
+    "lat": 48.154112,
+    "lng": 24.304032
+   },
+   {
+    "lat": 48.153961,
+    "lng": 24.30426
+   },
+   {
+    "lat": 48.153883,
+    "lng": 24.304778
+   },
+   {
+    "lat": 48.15185,
+    "lng": 24.307717
+   },
+   {
+    "lat": 48.151316,
+    "lng": 24.309193
+   },
+   {
+    "lat": 48.150504,
+    "lng": 24.310911
+   },
+   {
+    "lat": 48.150168,
+    "lng": 24.312229
+   },
+   {
+    "lat": 48.150247,
+    "lng": 24.313999
+   },
+   {
+    "lat": 48.149893,
+    "lng": 24.315914
+   },
+   {
+    "lat": 48.14942,
+    "lng": 24.317127
+   },
+   {
+    "lat": 48.148977,
+    "lng": 24.317926
+   },
+   {
+    "lat": 48.148823,
+    "lng": 24.318467
+   },
+   {
+    "lat": 48.148623,
+    "lng": 24.318768
+   },
+   {
+    "lat": 48.14834,
+    "lng": 24.319025
+   },
+   {
+    "lat": 48.148218,
+    "lng": 24.319771
+   },
+   {
+    "lat": 48.147588,
+    "lng": 24.320265
+   },
+   {
+    "lat": 48.147389,
+    "lng": 24.32076
+   },
+   {
+    "lat": 48.147866,
+    "lng": 24.320948
+   },
+   {
+    "lat": 48.14807,
+    "lng": 24.321168
+   },
+   {
+    "lat": 48.148187,
+    "lng": 24.321143
+   },
+   {
+    "lat": 48.148216,
+    "lng": 24.321294
+   },
+   {
+    "lat": 48.148378,
+    "lng": 24.321503
+   },
+   {
+    "lat": 48.148915,
+    "lng": 24.32179
+   },
+   {
+    "lat": 48.149655,
+    "lng": 24.322691
+   },
+   {
+    "lat": 48.149763,
+    "lng": 24.32397
+   },
+   {
+    "lat": 48.150123,
+    "lng": 24.325071
+   },
+   {
+    "lat": 48.150385,
+    "lng": 24.325375
+   },
+   {
+    "lat": 48.150554,
+    "lng": 24.325836
+   },
+   {
+    "lat": 48.150863,
+    "lng": 24.326344
+   },
+   {
+    "lat": 48.15104,
+    "lng": 24.326889
+   },
+   {
+    "lat": 48.151096,
+    "lng": 24.327461
+   },
+   {
+    "lat": 48.150796,
+    "lng": 24.328836
+   },
+   {
+    "lat": 48.15057,
+    "lng": 24.329438
+   },
+   {
+    "lat": 48.150874,
+    "lng": 24.330788
+   },
+   {
+    "lat": 48.150884,
+    "lng": 24.331351
+   },
+   {
+    "lat": 48.150735,
+    "lng": 24.332983
+   },
+   {
+    "lat": 48.150804,
+    "lng": 24.333469
+   },
+   {
+    "lat": 48.150795,
+    "lng": 24.334017
+   },
+   {
+    "lat": 48.150991,
+    "lng": 24.335077
+   },
+   {
+    "lat": 48.151341,
+    "lng": 24.336327
+   },
+   {
+    "lat": 48.151446,
+    "lng": 24.336886
+   },
+   {
+    "lat": 48.151398,
+    "lng": 24.337174
+   },
+   {
+    "lat": 48.151577,
+    "lng": 24.337701
+   },
+   {
+    "lat": 48.152142,
+    "lng": 24.338924
+   },
+   {
+    "lat": 48.152156,
+    "lng": 24.339836
+   },
+   {
+    "lat": 48.152008,
+    "lng": 24.340634
+   },
+   {
+    "lat": 48.152015,
+    "lng": 24.340913
+   },
+   {
+    "lat": 48.152055,
+    "lng": 24.34169
+   },
+   {
+    "lat": 48.152282,
+    "lng": 24.343001
+   },
+   {
+    "lat": 48.152729,
+    "lng": 24.343087
+   },
+   {
+    "lat": 48.154512,
+    "lng": 24.341839
+   },
+   {
+    "lat": 48.155819,
+    "lng": 24.340426
+   }
+  ],
+  "description": "Kvasy - Polonyna Menchul: a waymarked trail with green markings, maintained by ГО Кваси. 8.06 km one way, 787 m of ascent, highest point 1,294 m. Mapped along the way: summits such as Vesnarka (1 276 m); 2 huts or camp spots; 2 mapped springs, taps or lakes. Allow about half a day at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/21056718.\nCover photo: Misha Reme / CC BY-SA 4.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Footway · Підвісний міст біля Ципи",
+   "distance_km": 0.09,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 0.57,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 2.12,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 0.33,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 1.19,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 0.53,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 3.23,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 48.153129,
+   "lng": 24.281324,
+   "category": "vehicle",
+   "title": "Parking",
+   "note": null
+  },
+  {
+   "lat": 48.154041,
+   "lng": 24.286207,
+   "category": "camp",
+   "title": "Глемпінг в Квасах",
+   "note": null
+  },
+  {
+   "lat": 48.155377,
+   "lng": 24.287074,
+   "category": "viewpoint",
+   "title": "Viewpoint",
+   "note": null
+  },
+  {
+   "lat": 48.150431,
+   "lng": 24.309115,
+   "category": "camp",
+   "title": "Campsite (wooden ruins)",
+   "note": "1 020 m"
+  },
+  {
+   "lat": 48.151074,
+   "lng": 24.324975,
+   "category": "viewpoint",
+   "title": "Vesnarka",
+   "note": "1 276 m"
+  },
+  {
+   "lat": 48.150678,
+   "lng": 24.337497,
+   "category": "water",
+   "title": "Spring",
+   "note": null
+  },
+  {
+   "lat": 48.152597,
+   "lng": 24.34373,
+   "category": "water",
+   "title": "Spring",
+   "note": null
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "drop.fill",
+   "title": "Water on route",
+   "subtitle": "2 mapped water point(s) near the track — treat before drinking.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Зимова казка на полонині Менчул.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Misha Reme",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B8%D0%BC%D0%BE%D0%B2%D0%B0_%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0_%D0%BD%D0%B0_%D0%BF%D0%BE%D0%BB%D0%BE%D0%BD%D0%B8%D0%BD%D1%96_%D0%9C%D0%B5%D0%BD%D1%87%D1%83%D0%BB.jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/a/a2/%D0%97%D0%B8%D0%BC%D0%BE%D0%B2%D0%B0_%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0_%D0%BD%D0%B0_%D0%BF%D0%BE%D0%BB%D0%BE%D0%BD%D0%B8%D0%BD%D1%96_%D0%9C%D0%B5%D0%BD%D1%87%D1%83%D0%BB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/%D0%97%D0%B8%D0%BC%D0%BE%D0%B2%D0%B0_%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0_%D0%BD%D0%B0_%D0%BF%D0%BE%D0%BB%D0%BE%D0%BD%D0%B8%D0%BD%D1%96_%D0%9C%D0%B5%D0%BD%D1%87%D1%83%D0%BB.jpg/500px-%D0%97%D0%B8%D0%BC%D0%BE%D0%B2%D0%B0_%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0_%D0%BD%D0%B0_%D0%BF%D0%BE%D0%BB%D0%BE%D0%BD%D0%B8%D0%BD%D1%96_%D0%9C%D0%B5%D0%BD%D1%87%D1%83%D0%BB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 6000,
+  "h": 4000,
+  "km": 0.0
+ }
+}

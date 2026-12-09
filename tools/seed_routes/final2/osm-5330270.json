@@ -1,0 +1,548 @@
+{
+ "slug": "osm-5330270",
+ "route": {
+  "title": "Rocher des Mottets –\nMontenvers",
+  "place": "CHAMONIX, FRANCE",
+  "difficulty": "moderate",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 5.37,
+  "ascent_m": 817,
+  "high_point_m": 1913,
+  "duration": "3 H",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.008,
+   0.015,
+   0.014,
+   0.024,
+   0.028,
+   0.031,
+   0.069,
+   0.096,
+   0.115,
+   0.156,
+   0.178,
+   0.227,
+   0.253,
+   0.284,
+   0.344,
+   0.372,
+   0.423,
+   0.444,
+   0.462,
+   0.493,
+   0.503,
+   0.512,
+   0.527,
+   0.538,
+   0.581,
+   0.606,
+   0.624,
+   0.658,
+   0.684,
+   0.77,
+   0.82,
+   0.863,
+   0.915,
+   0.927,
+   0.934,
+   0.945,
+   0.961,
+   0.995,
+   1.0
+  ],
+  "elevation_peak_label": "1913 M",
+  "coordinates": "45.9417° N, 6.8976° E",
+  "track_points": [
+   {
+    "lat": 45.941674,
+    "lng": 6.897571
+   },
+   {
+    "lat": 45.941692,
+    "lng": 6.897705
+   },
+   {
+    "lat": 45.941889,
+    "lng": 6.897958
+   },
+   {
+    "lat": 45.942769,
+    "lng": 6.898793
+   },
+   {
+    "lat": 45.943099,
+    "lng": 6.899476
+   },
+   {
+    "lat": 45.942649,
+    "lng": 6.899889
+   },
+   {
+    "lat": 45.942579,
+    "lng": 6.900025
+   },
+   {
+    "lat": 45.942486,
+    "lng": 6.900728
+   },
+   {
+    "lat": 45.942172,
+    "lng": 6.901128
+   },
+   {
+    "lat": 45.9422,
+    "lng": 6.901943
+   },
+   {
+    "lat": 45.941987,
+    "lng": 6.902357
+   },
+   {
+    "lat": 45.941778,
+    "lng": 6.902998
+   },
+   {
+    "lat": 45.941856,
+    "lng": 6.903618
+   },
+   {
+    "lat": 45.94176,
+    "lng": 6.90377
+   },
+   {
+    "lat": 45.941492,
+    "lng": 6.903935
+   },
+   {
+    "lat": 45.940653,
+    "lng": 6.902323
+   },
+   {
+    "lat": 45.940537,
+    "lng": 6.901874
+   },
+   {
+    "lat": 45.940368,
+    "lng": 6.901702
+   },
+   {
+    "lat": 45.940127,
+    "lng": 6.901622
+   },
+   {
+    "lat": 45.939907,
+    "lng": 6.9017
+   },
+   {
+    "lat": 45.939781,
+    "lng": 6.901616
+   },
+   {
+    "lat": 45.939065,
+    "lng": 6.900717
+   },
+   {
+    "lat": 45.938973,
+    "lng": 6.900478
+   },
+   {
+    "lat": 45.938712,
+    "lng": 6.90015
+   },
+   {
+    "lat": 45.937188,
+    "lng": 6.898681
+   },
+   {
+    "lat": 45.936152,
+    "lng": 6.898067
+   },
+   {
+    "lat": 45.935374,
+    "lng": 6.897956
+   },
+   {
+    "lat": 45.935706,
+    "lng": 6.898294
+   },
+   {
+    "lat": 45.936148,
+    "lng": 6.899002
+   },
+   {
+    "lat": 45.936573,
+    "lng": 6.899871
+   },
+   {
+    "lat": 45.936724,
+    "lng": 6.900352
+   },
+   {
+    "lat": 45.936744,
+    "lng": 6.900643
+   },
+   {
+    "lat": 45.936887,
+    "lng": 6.900807
+   },
+   {
+    "lat": 45.936901,
+    "lng": 6.90113
+   },
+   {
+    "lat": 45.937061,
+    "lng": 6.90151
+   },
+   {
+    "lat": 45.937151,
+    "lng": 6.902313
+   },
+   {
+    "lat": 45.937136,
+    "lng": 6.903281
+   },
+   {
+    "lat": 45.937211,
+    "lng": 6.903912
+   },
+   {
+    "lat": 45.93747,
+    "lng": 6.904536
+   },
+   {
+    "lat": 45.937498,
+    "lng": 6.905106
+   },
+   {
+    "lat": 45.937419,
+    "lng": 6.905549
+   },
+   {
+    "lat": 45.937463,
+    "lng": 6.905932
+   },
+   {
+    "lat": 45.937761,
+    "lng": 6.906973
+   },
+   {
+    "lat": 45.937919,
+    "lng": 6.908083
+   },
+   {
+    "lat": 45.938121,
+    "lng": 6.9089
+   },
+   {
+    "lat": 45.937746,
+    "lng": 6.90854
+   },
+   {
+    "lat": 45.937156,
+    "lng": 6.907449
+   },
+   {
+    "lat": 45.936908,
+    "lng": 6.907288
+   },
+   {
+    "lat": 45.937106,
+    "lng": 6.907762
+   },
+   {
+    "lat": 45.937567,
+    "lng": 6.910073
+   },
+   {
+    "lat": 45.937793,
+    "lng": 6.910643
+   },
+   {
+    "lat": 45.937802,
+    "lng": 6.911646
+   },
+   {
+    "lat": 45.93804,
+    "lng": 6.912283
+   },
+   {
+    "lat": 45.938352,
+    "lng": 6.913431
+   },
+   {
+    "lat": 45.93849,
+    "lng": 6.913632
+   },
+   {
+    "lat": 45.938983,
+    "lng": 6.913915
+   },
+   {
+    "lat": 45.939331,
+    "lng": 6.914544
+   },
+   {
+    "lat": 45.939673,
+    "lng": 6.91487
+   },
+   {
+    "lat": 45.939631,
+    "lng": 6.914939
+   },
+   {
+    "lat": 45.938914,
+    "lng": 6.914655
+   },
+   {
+    "lat": 45.938418,
+    "lng": 6.91466
+   },
+   {
+    "lat": 45.938437,
+    "lng": 6.915006
+   },
+   {
+    "lat": 45.938473,
+    "lng": 6.915121
+   },
+   {
+    "lat": 45.939312,
+    "lng": 6.915696
+   },
+   {
+    "lat": 45.939625,
+    "lng": 6.916497
+   },
+   {
+    "lat": 45.939768,
+    "lng": 6.916551
+   },
+   {
+    "lat": 45.939753,
+    "lng": 6.916832
+   },
+   {
+    "lat": 45.939899,
+    "lng": 6.916961
+   },
+   {
+    "lat": 45.939847,
+    "lng": 6.917082
+   },
+   {
+    "lat": 45.939872,
+    "lng": 6.917411
+   },
+   {
+    "lat": 45.939276,
+    "lng": 6.917378
+   },
+   {
+    "lat": 45.939191,
+    "lng": 6.917436
+   },
+   {
+    "lat": 45.938977,
+    "lng": 6.917317
+   },
+   {
+    "lat": 45.93888,
+    "lng": 6.917415
+   },
+   {
+    "lat": 45.938583,
+    "lng": 6.917289
+   },
+   {
+    "lat": 45.93808,
+    "lng": 6.9173
+   },
+   {
+    "lat": 45.937852,
+    "lng": 6.917107
+   },
+   {
+    "lat": 45.937663,
+    "lng": 6.917171
+   },
+   {
+    "lat": 45.937295,
+    "lng": 6.917098
+   },
+   {
+    "lat": 45.937234,
+    "lng": 6.917018
+   },
+   {
+    "lat": 45.936971,
+    "lng": 6.917238
+   },
+   {
+    "lat": 45.936585,
+    "lng": 6.917398
+   },
+   {
+    "lat": 45.936504,
+    "lng": 6.917547
+   },
+   {
+    "lat": 45.936029,
+    "lng": 6.917942
+   },
+   {
+    "lat": 45.934936,
+    "lng": 6.918355
+   },
+   {
+    "lat": 45.93485,
+    "lng": 6.918316
+   },
+   {
+    "lat": 45.933375,
+    "lng": 6.91864
+   },
+   {
+    "lat": 45.933115,
+    "lng": 6.918576
+   },
+   {
+    "lat": 45.932677,
+    "lng": 6.918646
+   },
+   {
+    "lat": 45.932411,
+    "lng": 6.918559
+   },
+   {
+    "lat": 45.932237,
+    "lng": 6.918635
+   },
+   {
+    "lat": 45.931779,
+    "lng": 6.918611
+   },
+   {
+    "lat": 45.930902,
+    "lng": 6.918426
+   },
+   {
+    "lat": 45.930763,
+    "lng": 6.918508
+   },
+   {
+    "lat": 45.930063,
+    "lng": 6.918499
+   },
+   {
+    "lat": 45.929378,
+    "lng": 6.918668
+   },
+   {
+    "lat": 45.929687,
+    "lng": 6.918243
+   },
+   {
+    "lat": 45.930518,
+    "lng": 6.917868
+   },
+   {
+    "lat": 45.930612,
+    "lng": 6.917735
+   },
+   {
+    "lat": 45.931107,
+    "lng": 6.917749
+   },
+   {
+    "lat": 45.931814,
+    "lng": 6.917624
+   }
+  ],
+  "description": "Rocher des Mottets - Montenvers: a waymarked trail with yellow markings. 5.37 km one way, 817 m of ascent, highest point 1,913 m. OpenStreetMap rates the hardest part as mountain hiking (SAC T2). Mapped along the way: summits such as Viewpoint (1 913 m); 1 mapped spring, tap or lake. Allow about 3 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/5330270.\nCover photo: edwin.11 / CC BY 2.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Minor road · Chemin de la Source de l'Arveyron",
+   "distance_km": 0.25,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 0.6,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath · Chemin de la Filiaz",
+   "distance_km": 1.82,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track · Sortie Vallée Blanche",
+   "distance_km": 0.98,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 1.73,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 45.941721,
+   "lng": 6.897344,
+   "category": "water",
+   "title": "Drinking water",
+   "note": null
+  },
+  {
+   "lat": 45.932877,
+   "lng": 6.9172,
+   "category": "viewpoint",
+   "title": "Viewpoint",
+   "note": null
+  },
+  {
+   "lat": 45.931723,
+   "lng": 6.917773,
+   "category": "viewpoint",
+   "title": "Viewpoint",
+   "note": "1 913 m"
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "shoeprints.fill",
+   "title": "Sturdy hiking boots",
+   "subtitle": "OSM rates part of this trail mountain hiking (SAC T2+) — steep, partly exposed ground.",
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "drop.fill",
+   "title": "Water on route",
+   "subtitle": "1 mapped water point(s) near the track — treat before drinking.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Mer de Glace in Chamonix (2528860716).jpg",
+  "license": "CC BY 2.0",
+  "author": "edwin.11",
+  "page": "https://commons.wikimedia.org/wiki/File:Mer_de_Glace_in_Chamonix_(2528860716).jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/2/26/Mer_de_Glace_in_Chamonix_%282528860716%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Mer_de_Glace_in_Chamonix_%282528860716%29.jpg/500px-Mer_de_Glace_in_Chamonix_%282528860716%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 3008,
+  "h": 2000,
+  "km": 0.0
+ }
+}

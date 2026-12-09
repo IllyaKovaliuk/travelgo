@@ -25,30 +25,49 @@ def _chunks(line, km=8.0):
             start = i
     return out or [line]
 
-def find(line):
-    xy, kx, ky = project(line)
-    found = {}
+def _osmapi_elements(line):
+    """Fallback when Overpass is overloaded: the official OSM API, per 8 km chunk."""
+    out = []
     for seg in _chunks(line):
         pad = 0.0025
         s, w = min(p[0] for p in seg)-pad, min(p[1] for p in seg)-pad
         n, e = max(p[0] for p in seg)+pad, max(p[1] for p in seg)+pad
-        bb = f"({s:.5f},{w:.5f},{n:.5f},{e:.5f})"
         els = osmapi.map_bbox(s, w, n, e)
         nodes = {x["id"]: (x["lat"], x["lon"]) for x in els if x["type"] == "node"}
         for el in els:
-            t = el.get("tags", {})
-            if not t or el["type"] == "relation": continue
-            cat, kind = _cat(t)
-            if not cat: continue
-            if el["type"] == "node": lat, lon = el["lat"], el["lon"]
-            else:
+            if el["type"] == "way" and el.get("tags"):
                 pts = [nodes[i] for i in el.get("nodes", []) if i in nodes]
-                if not pts: continue
-                lat = sum(q[0] for q in pts)/len(pts); lon = sum(q[1] for q in pts)/len(pts)
-            if kind == "Lake" and not t.get("name"): continue
-            d = dist_point_to_line_m((lat, lon), xy, kx, ky)
-            if d <= MAX_DIST:
-                found[(el["type"], el["id"])] = {"osm": f'{el["type"]}/{el["id"]}', "lat": lat, "lon": lon, "cat": cat, "kind": kind, "tags": t, "off_m": d}
+                if pts: el = dict(el, center={"lat": sum(q[0] for q in pts)/len(pts), "lon": sum(q[1] for q in pts)/len(pts)})
+            if el["type"] != "relation": out.append(el)
+    return out
+
+def find(line):
+    """One Overpass query over the track's bbox, then a hard 150 m filter."""
+    from osm import query
+    xy, kx, ky = project(line)
+    pad = 0.0025
+    s, w = min(p[0] for p in line)-pad, min(p[1] for p in line)-pad
+    n, e = max(p[0] for p in line)+pad, max(p[1] for p in line)+pad
+    bb = f"({s:.5f},{w:.5f},{n:.5f},{e:.5f})"
+    ql = (f'[out:json][timeout:90];('
+          f'nwr["natural"~"^(spring|peak|water)$"]{bb};nwr["amenity"~"^(drinking_water|parking)$"]{bb};'
+          f'nwr["tourism"~"^(alpine_hut|wilderness_hut|camp_site|viewpoint)$"]{bb};);out center tags;')
+    found = {}
+    try:
+        els = query(ql, retries=1, timeout=40)["elements"]
+    except Exception:
+        els = _osmapi_elements(line)
+    for el in els:
+        t = el.get("tags", {})
+        cat, kind = _cat(t)
+        if not cat: continue
+        if el["type"] == "node": lat, lon = el["lat"], el["lon"]
+        elif "center" in el: lat, lon = el["center"]["lat"], el["center"]["lon"]
+        else: continue
+        if kind == "Lake" and not t.get("name"): continue
+        d = dist_point_to_line_m((lat, lon), xy, kx, ky)
+        if d <= MAX_DIST:
+            found[(el["type"], el["id"])] = {"osm": f'{el["type"]}/{el["id"]}', "lat": lat, "lon": lon, "cat": cat, "kind": kind, "tags": t, "off_m": d}
     return list(found.values())
 
 def select(cands, line, max_pins=9):

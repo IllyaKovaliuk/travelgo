@@ -1,0 +1,430 @@
+{
+ "slug": "osm-18680416",
+ "route": {
+  "title": "Windermere West Shore Walk,\nClaife Viewing Station",
+  "place": "LAKE DISTRICT, UK",
+  "difficulty": "easy",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 6.3,
+  "ascent_m": 49,
+  "high_point_m": 79,
+  "duration": "1.5 H",
+  "season": null,
+  "elevation_profile": [
+   0.312,
+   0.139,
+   0.109,
+   0.127,
+   0.133,
+   0.141,
+   0.122,
+   0.168,
+   0.183,
+   0.286,
+   0.339,
+   0.28,
+   0.192,
+   0.081,
+   0.0,
+   0.053,
+   0.274,
+   0.36,
+   0.363,
+   0.708,
+   0.853,
+   0.931,
+   1.0,
+   0.921,
+   0.688,
+   0.617,
+   0.51,
+   0.482,
+   0.387,
+   0.257,
+   0.22,
+   0.122,
+   0.11,
+   0.087,
+   0.186,
+   0.574,
+   0.656,
+   0.623,
+   0.661,
+   0.776
+  ],
+  "elevation_peak_label": "79 M",
+  "coordinates": "54.3988° N, -2.9626° E",
+  "track_points": [
+   {
+    "lat": 54.398834,
+    "lng": -2.962615
+   },
+   {
+    "lat": 54.398286,
+    "lng": -2.962604
+   },
+   {
+    "lat": 54.397676,
+    "lng": -2.962269
+   },
+   {
+    "lat": 54.397259,
+    "lng": -2.961885
+   },
+   {
+    "lat": 54.396837,
+    "lng": -2.961761
+   },
+   {
+    "lat": 54.396504,
+    "lng": -2.961975
+   },
+   {
+    "lat": 54.395991,
+    "lng": -2.963616
+   },
+   {
+    "lat": 54.395718,
+    "lng": -2.963125
+   },
+   {
+    "lat": 54.395376,
+    "lng": -2.962839
+   },
+   {
+    "lat": 54.395153,
+    "lng": -2.962327
+   },
+   {
+    "lat": 54.395041,
+    "lng": -2.961164
+   },
+   {
+    "lat": 54.394852,
+    "lng": -2.960033
+   },
+   {
+    "lat": 54.3947,
+    "lng": -2.959863
+   },
+   {
+    "lat": 54.394381,
+    "lng": -2.959812
+   },
+   {
+    "lat": 54.394087,
+    "lng": -2.959991
+   },
+   {
+    "lat": 54.393863,
+    "lng": -2.960011
+   },
+   {
+    "lat": 54.393682,
+    "lng": -2.959765
+   },
+   {
+    "lat": 54.393442,
+    "lng": -2.958797
+   },
+   {
+    "lat": 54.392613,
+    "lng": -2.957524
+   },
+   {
+    "lat": 54.391683,
+    "lng": -2.955194
+   },
+   {
+    "lat": 54.391158,
+    "lng": -2.95465
+   },
+   {
+    "lat": 54.390059,
+    "lng": -2.95189
+   },
+   {
+    "lat": 54.389642,
+    "lng": -2.951456
+   },
+   {
+    "lat": 54.388952,
+    "lng": -2.950973
+   },
+   {
+    "lat": 54.38808,
+    "lng": -2.950045
+   },
+   {
+    "lat": 54.387544,
+    "lng": -2.949083
+   },
+   {
+    "lat": 54.387469,
+    "lng": -2.948308
+   },
+   {
+    "lat": 54.3871,
+    "lng": -2.947615
+   },
+   {
+    "lat": 54.386895,
+    "lng": -2.947458
+   },
+   {
+    "lat": 54.386664,
+    "lng": -2.947599
+   },
+   {
+    "lat": 54.386252,
+    "lng": -2.947503
+   },
+   {
+    "lat": 54.386119,
+    "lng": -2.947572
+   },
+   {
+    "lat": 54.385441,
+    "lng": -2.946947
+   },
+   {
+    "lat": 54.384297,
+    "lng": -2.945331
+   },
+   {
+    "lat": 54.38362,
+    "lng": -2.944586
+   },
+   {
+    "lat": 54.383468,
+    "lng": -2.944526
+   },
+   {
+    "lat": 54.38301,
+    "lng": -2.944618
+   },
+   {
+    "lat": 54.382521,
+    "lng": -2.944583
+   },
+   {
+    "lat": 54.381821,
+    "lng": -2.944904
+   },
+   {
+    "lat": 54.379696,
+    "lng": -2.944227
+   },
+   {
+    "lat": 54.378436,
+    "lng": -2.944444
+   },
+   {
+    "lat": 54.376733,
+    "lng": -2.944527
+   },
+   {
+    "lat": 54.374268,
+    "lng": -2.944103
+   },
+   {
+    "lat": 54.37262,
+    "lng": -2.944236
+   },
+   {
+    "lat": 54.372012,
+    "lng": -2.944482
+   },
+   {
+    "lat": 54.371693,
+    "lng": -2.944408
+   },
+   {
+    "lat": 54.370984,
+    "lng": -2.943972
+   },
+   {
+    "lat": 54.370524,
+    "lng": -2.943798
+   },
+   {
+    "lat": 54.370033,
+    "lng": -2.943841
+   },
+   {
+    "lat": 54.369578,
+    "lng": -2.944087
+   },
+   {
+    "lat": 54.369265,
+    "lng": -2.944133
+   },
+   {
+    "lat": 54.36696,
+    "lng": -2.944056
+   },
+   {
+    "lat": 54.363472,
+    "lng": -2.943188
+   },
+   {
+    "lat": 54.362979,
+    "lng": -2.942995
+   },
+   {
+    "lat": 54.362046,
+    "lng": -2.942296
+   },
+   {
+    "lat": 54.361282,
+    "lng": -2.942262
+   },
+   {
+    "lat": 54.360817,
+    "lng": -2.942394
+   },
+   {
+    "lat": 54.360265,
+    "lng": -2.941953
+   },
+   {
+    "lat": 54.360003,
+    "lng": -2.941861
+   },
+   {
+    "lat": 54.359674,
+    "lng": -2.941851
+   },
+   {
+    "lat": 54.358826,
+    "lng": -2.942088
+   },
+   {
+    "lat": 54.35776,
+    "lng": -2.941656
+   },
+   {
+    "lat": 54.356999,
+    "lng": -2.941505
+   },
+   {
+    "lat": 54.356438,
+    "lng": -2.941624
+   },
+   {
+    "lat": 54.355702,
+    "lng": -2.942665
+   },
+   {
+    "lat": 54.355281,
+    "lng": -2.942905
+   },
+   {
+    "lat": 54.355055,
+    "lng": -2.942903
+   },
+   {
+    "lat": 54.353073,
+    "lng": -2.942184
+   },
+   {
+    "lat": 54.352467,
+    "lng": -2.941938
+   },
+   {
+    "lat": 54.352129,
+    "lng": -2.941671
+   },
+   {
+    "lat": 54.351683,
+    "lng": -2.941813
+   },
+   {
+    "lat": 54.351369,
+    "lng": -2.942036
+   },
+   {
+    "lat": 54.350941,
+    "lng": -2.941956
+   },
+   {
+    "lat": 54.350866,
+    "lng": -2.942123
+   },
+   {
+    "lat": 54.350865,
+    "lng": -2.942369
+   },
+   {
+    "lat": 54.351007,
+    "lng": -2.942733
+   },
+   {
+    "lat": 54.350723,
+    "lng": -2.942661
+   },
+   {
+    "lat": 54.350548,
+    "lng": -2.943318
+   },
+   {
+    "lat": 54.350431,
+    "lng": -2.943558
+   },
+   {
+    "lat": 54.35026,
+    "lng": -2.943678
+   }
+  ],
+  "description": "Windermere West Shore Walk, Claife Viewing Station: a waymarked trail, maintained by National Trust. 6.3 km one way, 49 m of ascent, highest point 79 m. No water source is mapped near the track, so carry what you need. Allow about 1.5 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/18680416.\nCover photo: David Purchase / CC BY-SA 2.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 0.52,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Bridleway",
+   "distance_km": 1.55,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 2.57,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Minor road",
+   "distance_km": 1.66,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [],
+ "requirements": [
+  {
+   "icon": "drop.fill",
+   "title": "Carry your water",
+   "subtitle": "No mapped spring or drinking water within 150 m of the track.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Tarn on Claife Heights - geograph.org.uk - 5168338.jpg",
+  "license": "CC BY-SA 2.0",
+  "author": "David Purchase",
+  "page": "https://commons.wikimedia.org/wiki/File:Tarn_on_Claife_Heights_-_geograph.org.uk_-_5168338.jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Tarn_on_Claife_Heights_-_geograph.org.uk_-_5168338.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Tarn_on_Claife_Heights_-_geograph.org.uk_-_5168338.jpg/500px-Tarn_on_Claife_Heights_-_geograph.org.uk_-_5168338.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 2592,
+  "h": 1944,
+  "km": 0.0
+ }
+}

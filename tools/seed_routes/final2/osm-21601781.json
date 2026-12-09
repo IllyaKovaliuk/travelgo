@@ -1,0 +1,456 @@
+{
+ "slug": "osm-21601781",
+ "route": {
+  "title": "Kamyanka –\nZacharovana Dolyna",
+  "place": "CARPATHIANS, UKRAINE",
+  "difficulty": "easy",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 6.83,
+  "ascent_m": 388,
+  "high_point_m": 760,
+  "duration": "2.5 H",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.016,
+   0.009,
+   0.013,
+   0.026,
+   0.05,
+   0.083,
+   0.084,
+   0.064,
+   0.09,
+   0.126,
+   0.14,
+   0.172,
+   0.229,
+   0.28,
+   0.32,
+   0.352,
+   0.435,
+   0.52,
+   0.57,
+   0.594,
+   0.673,
+   0.751,
+   0.812,
+   0.828,
+   0.836,
+   0.838,
+   0.835,
+   0.875,
+   0.9,
+   0.937,
+   0.972,
+   0.995,
+   1.0,
+   0.994,
+   0.916,
+   0.851,
+   0.823,
+   0.754,
+   0.711
+  ],
+  "elevation_peak_label": "760 M",
+  "coordinates": "48.3862° N, 23.1275° E",
+  "track_points": [
+   {
+    "lat": 48.386243,
+    "lng": 23.127502
+   },
+   {
+    "lat": 48.385815,
+    "lng": 23.126505
+   },
+   {
+    "lat": 48.385609,
+    "lng": 23.12618
+   },
+   {
+    "lat": 48.384796,
+    "lng": 23.123996
+   },
+   {
+    "lat": 48.384101,
+    "lng": 23.123083
+   },
+   {
+    "lat": 48.384066,
+    "lng": 23.122753
+   },
+   {
+    "lat": 48.384225,
+    "lng": 23.121477
+   },
+   {
+    "lat": 48.383507,
+    "lng": 23.12011
+   },
+   {
+    "lat": 48.383276,
+    "lng": 23.118571
+   },
+   {
+    "lat": 48.383266,
+    "lng": 23.11804
+   },
+   {
+    "lat": 48.383022,
+    "lng": 23.116577
+   },
+   {
+    "lat": 48.382815,
+    "lng": 23.115903
+   },
+   {
+    "lat": 48.382749,
+    "lng": 23.115421
+   },
+   {
+    "lat": 48.382774,
+    "lng": 23.114335
+   },
+   {
+    "lat": 48.38258,
+    "lng": 23.113972
+   },
+   {
+    "lat": 48.382628,
+    "lng": 23.113575
+   },
+   {
+    "lat": 48.382796,
+    "lng": 23.11315
+   },
+   {
+    "lat": 48.382981,
+    "lng": 23.113064
+   },
+   {
+    "lat": 48.383898,
+    "lng": 23.113408
+   },
+   {
+    "lat": 48.384634,
+    "lng": 23.113279
+   },
+   {
+    "lat": 48.384917,
+    "lng": 23.112567
+   },
+   {
+    "lat": 48.384918,
+    "lng": 23.112342
+   },
+   {
+    "lat": 48.384739,
+    "lng": 23.111998
+   },
+   {
+    "lat": 48.384371,
+    "lng": 23.111577
+   },
+   {
+    "lat": 48.384377,
+    "lng": 23.110688
+   },
+   {
+    "lat": 48.383984,
+    "lng": 23.109847
+   },
+   {
+    "lat": 48.383876,
+    "lng": 23.108136
+   },
+   {
+    "lat": 48.38432,
+    "lng": 23.107792
+   },
+   {
+    "lat": 48.384492,
+    "lng": 23.107075
+   },
+   {
+    "lat": 48.385057,
+    "lng": 23.106396
+   },
+   {
+    "lat": 48.385425,
+    "lng": 23.106176
+   },
+   {
+    "lat": 48.38599,
+    "lng": 23.106052
+   },
+   {
+    "lat": 48.386377,
+    "lng": 23.106253
+   },
+   {
+    "lat": 48.387152,
+    "lng": 23.10783
+   },
+   {
+    "lat": 48.388263,
+    "lng": 23.107409
+   },
+   {
+    "lat": 48.388796,
+    "lng": 23.107113
+   },
+   {
+    "lat": 48.389964,
+    "lng": 23.107256
+   },
+   {
+    "lat": 48.390821,
+    "lng": 23.107094
+   },
+   {
+    "lat": 48.391247,
+    "lng": 23.106845
+   },
+   {
+    "lat": 48.391551,
+    "lng": 23.106817
+   },
+   {
+    "lat": 48.392078,
+    "lng": 23.106406
+   },
+   {
+    "lat": 48.392821,
+    "lng": 23.106281
+   },
+   {
+    "lat": 48.393221,
+    "lng": 23.106826
+   },
+   {
+    "lat": 48.393887,
+    "lng": 23.106893
+   },
+   {
+    "lat": 48.394129,
+    "lng": 23.106578
+   },
+   {
+    "lat": 48.394522,
+    "lng": 23.106501
+   },
+   {
+    "lat": 48.395519,
+    "lng": 23.105516
+   },
+   {
+    "lat": 48.395906,
+    "lng": 23.10436
+   },
+   {
+    "lat": 48.395658,
+    "lng": 23.103671
+   },
+   {
+    "lat": 48.395823,
+    "lng": 23.10262
+   },
+   {
+    "lat": 48.395703,
+    "lng": 23.101654
+   },
+   {
+    "lat": 48.395899,
+    "lng": 23.100775
+   },
+   {
+    "lat": 48.396471,
+    "lng": 23.099178
+   },
+   {
+    "lat": 48.397175,
+    "lng": 23.098289
+   },
+   {
+    "lat": 48.398197,
+    "lng": 23.097486
+   },
+   {
+    "lat": 48.39887,
+    "lng": 23.096004
+   },
+   {
+    "lat": 48.400025,
+    "lng": 23.093939
+   },
+   {
+    "lat": 48.400209,
+    "lng": 23.092849
+   },
+   {
+    "lat": 48.400628,
+    "lng": 23.092199
+   },
+   {
+    "lat": 48.401079,
+    "lng": 23.091836
+   },
+   {
+    "lat": 48.401777,
+    "lng": 23.091023
+   },
+   {
+    "lat": 48.403021,
+    "lng": 23.089934
+   },
+   {
+    "lat": 48.403675,
+    "lng": 23.089255
+   },
+   {
+    "lat": 48.404525,
+    "lng": 23.088146
+   },
+   {
+    "lat": 48.404925,
+    "lng": 23.086081
+   },
+   {
+    "lat": 48.404823,
+    "lng": 23.085364
+   },
+   {
+    "lat": 48.404024,
+    "lng": 23.084523
+   },
+   {
+    "lat": 48.403764,
+    "lng": 23.083385
+   },
+   {
+    "lat": 48.404557,
+    "lng": 23.082209
+   },
+   {
+    "lat": 48.404817,
+    "lng": 23.080852
+   },
+   {
+    "lat": 48.404866,
+    "lng": 23.079561
+   },
+   {
+    "lat": 48.404969,
+    "lng": 23.079313
+   },
+   {
+    "lat": 48.404322,
+    "lng": 23.077955
+   },
+   {
+    "lat": 48.404658,
+    "lng": 23.076607
+   },
+   {
+    "lat": 48.405014,
+    "lng": 23.076473
+   },
+   {
+    "lat": 48.405123,
+    "lng": 23.075626
+   },
+   {
+    "lat": 48.404677,
+    "lng": 23.07487
+   },
+   {
+    "lat": 48.404328,
+    "lng": 23.074706
+   },
+   {
+    "lat": 48.403523,
+    "lng": 23.075012
+   },
+   {
+    "lat": 48.40259,
+    "lng": 23.075135
+   },
+   {
+    "lat": 48.401956,
+    "lng": 23.074873
+   },
+   {
+    "lat": 48.400966,
+    "lng": 23.073982
+   },
+   {
+    "lat": 48.40056,
+    "lng": 23.073982
+   },
+   {
+    "lat": 48.399562,
+    "lng": 23.074218
+   }
+  ],
+  "description": "Kamyanka - Zacharovana Dolyna: a waymarked trail with blue markings, maintained by Національний природний парк «Зачарований край». 6.83 km one way, 388 m of ascent, highest point 760 m. Mapped along the way: a hut or camp spot; 1 mapped spring, tap or lake. Allow about 2.5 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/21601781.\nCover photo: Nataliia Madzhara / CC BY-SA 4.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 6.16,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 0.67,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 48.402468,
+   "lng": 23.092232,
+   "category": "viewpoint",
+   "title": "Peak",
+   "note": null
+  },
+  {
+   "lat": 48.404244,
+   "lng": 23.073878,
+   "category": "camp",
+   "title": "Campsite",
+   "note": null
+  },
+  {
+   "lat": 48.399376,
+   "lng": 23.073891,
+   "category": "water",
+   "title": "Spring",
+   "note": null
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "drop.fill",
+   "title": "Water on route",
+   "subtitle": "1 mapped water point(s) near the track — treat before drinking.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Буковий ліс у НПП \"Зачарований край\".jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Nataliia Madzhara",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%91%D1%83%D0%BA%D0%BE%D0%B2%D0%B8%D0%B9_%D0%BB%D1%96%D1%81_%D1%83_%D0%9D%D0%9F%D0%9F_%22%D0%97%D0%B0%D1%87%D0%B0%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B9_%D0%BA%D1%80%D0%B0%D0%B9%22.jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/5/58/%D0%91%D1%83%D0%BA%D0%BE%D0%B2%D0%B8%D0%B9_%D0%BB%D1%96%D1%81_%D1%83_%D0%9D%D0%9F%D0%9F_%22%D0%97%D0%B0%D1%87%D0%B0%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B9_%D0%BA%D1%80%D0%B0%D0%B9%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/%D0%91%D1%83%D0%BA%D0%BE%D0%B2%D0%B8%D0%B9_%D0%BB%D1%96%D1%81_%D1%83_%D0%9D%D0%9F%D0%9F_%22%D0%97%D0%B0%D1%87%D0%B0%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B9_%D0%BA%D1%80%D0%B0%D0%B9%22.jpg/500px-%D0%91%D1%83%D0%BA%D0%BE%D0%B2%D0%B8%D0%B9_%D0%BB%D1%96%D1%81_%D1%83_%D0%9D%D0%9F%D0%9F_%22%D0%97%D0%B0%D1%87%D0%B0%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B9_%D0%BA%D1%80%D0%B0%D0%B9%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 2728,
+  "h": 1816,
+  "km": 0.0
+ }
+}

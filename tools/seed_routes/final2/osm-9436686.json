@@ -1,0 +1,734 @@
+{
+ "slug": "osm-9436686",
+ "route": {
+  "title": "Voronenko –\nPolonyna Ozirna",
+  "place": "CARPATHIANS, UKRAINE",
+  "difficulty": "easy",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 10.55,
+  "ascent_m": 625,
+  "high_point_m": 1408,
+  "duration": "HALF DAY",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.001,
+   0.0,
+   0.012,
+   0.038,
+   0.072,
+   0.088,
+   0.119,
+   0.138,
+   0.138,
+   0.164,
+   0.237,
+   0.319,
+   0.383,
+   0.438,
+   0.519,
+   0.594,
+   0.62,
+   0.574,
+   0.667,
+   0.712,
+   0.756,
+   0.755,
+   0.745,
+   0.764,
+   0.802,
+   0.834,
+   0.845,
+   0.883,
+   0.914,
+   0.877,
+   0.87,
+   0.886,
+   0.922,
+   0.915,
+   0.911,
+   0.941,
+   0.975,
+   0.982,
+   1.0
+  ],
+  "elevation_peak_label": "1408 M",
+  "coordinates": "48.2795° N, 24.5080° E",
+  "track_points": [
+   {
+    "lat": 48.279492,
+    "lng": 24.508042
+   },
+   {
+    "lat": 48.277142,
+    "lng": 24.502254
+   },
+   {
+    "lat": 48.276727,
+    "lng": 24.500897
+   },
+   {
+    "lat": 48.276705,
+    "lng": 24.500422
+   },
+   {
+    "lat": 48.27664,
+    "lng": 24.500252
+   },
+   {
+    "lat": 48.276384,
+    "lng": 24.500132
+   },
+   {
+    "lat": 48.275919,
+    "lng": 24.499186
+   },
+   {
+    "lat": 48.275689,
+    "lng": 24.498898
+   },
+   {
+    "lat": 48.275111,
+    "lng": 24.49846
+   },
+   {
+    "lat": 48.274598,
+    "lng": 24.497661
+   },
+   {
+    "lat": 48.274289,
+    "lng": 24.497519
+   },
+   {
+    "lat": 48.27405,
+    "lng": 24.49721
+   },
+   {
+    "lat": 48.273364,
+    "lng": 24.491884
+   },
+   {
+    "lat": 48.273361,
+    "lng": 24.491468
+   },
+   {
+    "lat": 48.273602,
+    "lng": 24.49006
+   },
+   {
+    "lat": 48.273572,
+    "lng": 24.489893
+   },
+   {
+    "lat": 48.273477,
+    "lng": 24.489708
+   },
+   {
+    "lat": 48.272625,
+    "lng": 24.49036
+   },
+   {
+    "lat": 48.272328,
+    "lng": 24.490402
+   },
+   {
+    "lat": 48.27212,
+    "lng": 24.490277
+   },
+   {
+    "lat": 48.270812,
+    "lng": 24.488626
+   },
+   {
+    "lat": 48.270207,
+    "lng": 24.48741
+   },
+   {
+    "lat": 48.269925,
+    "lng": 24.48709
+   },
+   {
+    "lat": 48.26912,
+    "lng": 24.486695
+   },
+   {
+    "lat": 48.268887,
+    "lng": 24.486708
+   },
+   {
+    "lat": 48.268669,
+    "lng": 24.486905
+   },
+   {
+    "lat": 48.268269,
+    "lng": 24.487537
+   },
+   {
+    "lat": 48.267587,
+    "lng": 24.488024
+   },
+   {
+    "lat": 48.267142,
+    "lng": 24.488016
+   },
+   {
+    "lat": 48.266724,
+    "lng": 24.487817
+   },
+   {
+    "lat": 48.266355,
+    "lng": 24.487962
+   },
+   {
+    "lat": 48.265689,
+    "lng": 24.488536
+   },
+   {
+    "lat": 48.265412,
+    "lng": 24.488586
+   },
+   {
+    "lat": 48.265252,
+    "lng": 24.488558
+   },
+   {
+    "lat": 48.264996,
+    "lng": 24.488299
+   },
+   {
+    "lat": 48.264518,
+    "lng": 24.488118
+   },
+   {
+    "lat": 48.264241,
+    "lng": 24.48817
+   },
+   {
+    "lat": 48.262984,
+    "lng": 24.488585
+   },
+   {
+    "lat": 48.262886,
+    "lng": 24.48882
+   },
+   {
+    "lat": 48.262683,
+    "lng": 24.488983
+   },
+   {
+    "lat": 48.262513,
+    "lng": 24.488845
+   },
+   {
+    "lat": 48.261811,
+    "lng": 24.488868
+   },
+   {
+    "lat": 48.261377,
+    "lng": 24.488634
+   },
+   {
+    "lat": 48.261227,
+    "lng": 24.488397
+   },
+   {
+    "lat": 48.260068,
+    "lng": 24.488021
+   },
+   {
+    "lat": 48.25991,
+    "lng": 24.488071
+   },
+   {
+    "lat": 48.259726,
+    "lng": 24.487907
+   },
+   {
+    "lat": 48.25954,
+    "lng": 24.488064
+   },
+   {
+    "lat": 48.259308,
+    "lng": 24.488119
+   },
+   {
+    "lat": 48.257884,
+    "lng": 24.488245
+   },
+   {
+    "lat": 48.257644,
+    "lng": 24.488464
+   },
+   {
+    "lat": 48.257432,
+    "lng": 24.488961
+   },
+   {
+    "lat": 48.256729,
+    "lng": 24.48984
+   },
+   {
+    "lat": 48.256463,
+    "lng": 24.490443
+   },
+   {
+    "lat": 48.256199,
+    "lng": 24.49067
+   },
+   {
+    "lat": 48.255975,
+    "lng": 24.490502
+   },
+   {
+    "lat": 48.255937,
+    "lng": 24.490288
+   },
+   {
+    "lat": 48.255982,
+    "lng": 24.489623
+   },
+   {
+    "lat": 48.255602,
+    "lng": 24.488121
+   },
+   {
+    "lat": 48.255491,
+    "lng": 24.487952
+   },
+   {
+    "lat": 48.254906,
+    "lng": 24.487764
+   },
+   {
+    "lat": 48.254785,
+    "lng": 24.487461
+   },
+   {
+    "lat": 48.254483,
+    "lng": 24.487153
+   },
+   {
+    "lat": 48.254193,
+    "lng": 24.486992
+   },
+   {
+    "lat": 48.253967,
+    "lng": 24.486612
+   },
+   {
+    "lat": 48.253562,
+    "lng": 24.486293
+   },
+   {
+    "lat": 48.252499,
+    "lng": 24.484868
+   },
+   {
+    "lat": 48.252276,
+    "lng": 24.484844
+   },
+   {
+    "lat": 48.252177,
+    "lng": 24.484922
+   },
+   {
+    "lat": 48.251919,
+    "lng": 24.484838
+   },
+   {
+    "lat": 48.251571,
+    "lng": 24.485119
+   },
+   {
+    "lat": 48.250989,
+    "lng": 24.484835
+   },
+   {
+    "lat": 48.250285,
+    "lng": 24.484704
+   },
+   {
+    "lat": 48.24879,
+    "lng": 24.48411
+   },
+   {
+    "lat": 48.248458,
+    "lng": 24.484147
+   },
+   {
+    "lat": 48.248168,
+    "lng": 24.484018
+   },
+   {
+    "lat": 48.247228,
+    "lng": 24.483928
+   },
+   {
+    "lat": 48.24694,
+    "lng": 24.483638
+   },
+   {
+    "lat": 48.246558,
+    "lng": 24.483639
+   },
+   {
+    "lat": 48.246226,
+    "lng": 24.483922
+   },
+   {
+    "lat": 48.245555,
+    "lng": 24.483934
+   },
+   {
+    "lat": 48.24535,
+    "lng": 24.484025
+   },
+   {
+    "lat": 48.245107,
+    "lng": 24.484229
+   },
+   {
+    "lat": 48.243971,
+    "lng": 24.484801
+   },
+   {
+    "lat": 48.243581,
+    "lng": 24.485085
+   },
+   {
+    "lat": 48.243396,
+    "lng": 24.485339
+   },
+   {
+    "lat": 48.243178,
+    "lng": 24.486203
+   },
+   {
+    "lat": 48.243119,
+    "lng": 24.486591
+   },
+   {
+    "lat": 48.24331,
+    "lng": 24.487941
+   },
+   {
+    "lat": 48.243346,
+    "lng": 24.489112
+   },
+   {
+    "lat": 48.243243,
+    "lng": 24.490907
+   },
+   {
+    "lat": 48.24243,
+    "lng": 24.494761
+   },
+   {
+    "lat": 48.242414,
+    "lng": 24.496856
+   },
+   {
+    "lat": 48.242221,
+    "lng": 24.498661
+   },
+   {
+    "lat": 48.241974,
+    "lng": 24.499474
+   },
+   {
+    "lat": 48.241781,
+    "lng": 24.500772
+   },
+   {
+    "lat": 48.241588,
+    "lng": 24.50125
+   },
+   {
+    "lat": 48.240627,
+    "lng": 24.502296
+   },
+   {
+    "lat": 48.239281,
+    "lng": 24.502931
+   },
+   {
+    "lat": 48.238236,
+    "lng": 24.502993
+   },
+   {
+    "lat": 48.237882,
+    "lng": 24.502554
+   },
+   {
+    "lat": 48.237127,
+    "lng": 24.502182
+   },
+   {
+    "lat": 48.237006,
+    "lng": 24.502189
+   },
+   {
+    "lat": 48.236681,
+    "lng": 24.502492
+   },
+   {
+    "lat": 48.236348,
+    "lng": 24.502538
+   },
+   {
+    "lat": 48.236204,
+    "lng": 24.505326
+   },
+   {
+    "lat": 48.236347,
+    "lng": 24.506287
+   },
+   {
+    "lat": 48.236651,
+    "lng": 24.507129
+   },
+   {
+    "lat": 48.236962,
+    "lng": 24.507588
+   },
+   {
+    "lat": 48.237441,
+    "lng": 24.508873
+   },
+   {
+    "lat": 48.238466,
+    "lng": 24.51023
+   },
+   {
+    "lat": 48.23861,
+    "lng": 24.510953
+   },
+   {
+    "lat": 48.238526,
+    "lng": 24.511933
+   },
+   {
+    "lat": 48.238332,
+    "lng": 24.513217
+   },
+   {
+    "lat": 48.237564,
+    "lng": 24.516257
+   },
+   {
+    "lat": 48.237524,
+    "lng": 24.51682
+   },
+   {
+    "lat": 48.237196,
+    "lng": 24.517769
+   },
+   {
+    "lat": 48.237121,
+    "lng": 24.518502
+   },
+   {
+    "lat": 48.236739,
+    "lng": 24.519986
+   },
+   {
+    "lat": 48.235915,
+    "lng": 24.521791
+   },
+   {
+    "lat": 48.235625,
+    "lng": 24.522109
+   },
+   {
+    "lat": 48.235257,
+    "lng": 24.522284
+   },
+   {
+    "lat": 48.235143,
+    "lng": 24.522469
+   },
+   {
+    "lat": 48.234164,
+    "lng": 24.524714
+   },
+   {
+    "lat": 48.233726,
+    "lng": 24.525384
+   },
+   {
+    "lat": 48.233292,
+    "lng": 24.525838
+   },
+   {
+    "lat": 48.232425,
+    "lng": 24.525891
+   },
+   {
+    "lat": 48.231527,
+    "lng": 24.526254
+   },
+   {
+    "lat": 48.231136,
+    "lng": 24.526506
+   },
+   {
+    "lat": 48.230825,
+    "lng": 24.526902
+   },
+   {
+    "lat": 48.230615,
+    "lng": 24.527366
+   },
+   {
+    "lat": 48.230474,
+    "lng": 24.527934
+   },
+   {
+    "lat": 48.230494,
+    "lng": 24.529613
+   },
+   {
+    "lat": 48.230298,
+    "lng": 24.530416
+   },
+   {
+    "lat": 48.229081,
+    "lng": 24.531883
+   },
+   {
+    "lat": 48.228586,
+    "lng": 24.532912
+   },
+   {
+    "lat": 48.228273,
+    "lng": 24.533314
+   },
+   {
+    "lat": 48.227682,
+    "lng": 24.533863
+   },
+   {
+    "lat": 48.227435,
+    "lng": 24.534356
+   },
+   {
+    "lat": 48.2275,
+    "lng": 24.534414
+   },
+   {
+    "lat": 48.227474,
+    "lng": 24.53494
+   },
+   {
+    "lat": 48.227595,
+    "lng": 24.53539
+   },
+   {
+    "lat": 48.227393,
+    "lng": 24.53576
+   }
+  ],
+  "description": "Voronenko - Polonyna Ozirna: a waymarked trail with yellow markings. 10.55 km one way, 625 m of ascent, highest point 1,408 m. Mapped along the way: summits such as Bukovyna (1 218 m), Pid-Berdy (1 388 m); 4 huts or camp spots; 2 mapped springs, taps or lakes. Allow about half a day at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/9436686.\nCover photo: Valentin Lupul / CC BY 3.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Minor road",
+   "distance_km": 2.57,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 7.98,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 48.277429,
+   "lng": 24.506643,
+   "category": "vehicle",
+   "title": "Parking",
+   "note": null
+  },
+  {
+   "lat": 48.257458,
+   "lng": 24.489002,
+   "category": "water",
+   "title": "джерело",
+   "note": null
+  },
+  {
+   "lat": 48.252624,
+   "lng": 24.486639,
+   "category": "viewpoint",
+   "title": "Bukovyna",
+   "note": "1 218 m"
+  },
+  {
+   "lat": 48.249157,
+   "lng": 24.484429,
+   "category": "camp",
+   "title": "Колиба",
+   "note": null
+  },
+  {
+   "lat": 48.236752,
+   "lng": 24.501806,
+   "category": "camp",
+   "title": "Mountain hut",
+   "note": null
+  },
+  {
+   "lat": 48.238162,
+   "lng": 24.507211,
+   "category": "viewpoint",
+   "title": "Pid-Berdy",
+   "note": "1 388 m"
+  },
+  {
+   "lat": 48.232707,
+   "lng": 24.525887,
+   "category": "water",
+   "title": "Spring",
+   "note": null
+  },
+  {
+   "lat": 48.231612,
+   "lng": 24.525493,
+   "category": "camp",
+   "title": "Mountain hut",
+   "note": null
+  },
+  {
+   "lat": 48.227429,
+   "lng": 24.535508,
+   "category": "camp",
+   "title": "Campsite",
+   "note": null
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "drop.fill",
+   "title": "Water on route",
+   "subtitle": "2 mapped water point(s) near the track — treat before drinking.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Rakhivs'kyi district, Zakarpats'ka oblast, Ukraine - panoramio (37).jpg",
+  "license": "CC BY 3.0",
+  "author": "Valentin Lupul",
+  "page": "https://commons.wikimedia.org/wiki/File:Rakhivs%27kyi_district,_Zakarpats%27ka_oblast,_Ukraine_-_panoramio_(37).jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/7/76/Rakhivs%27kyi_district%2C_Zakarpats%27ka_oblast%2C_Ukraine_-_panoramio_%2837%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Rakhivs%27kyi_district%2C_Zakarpats%27ka_oblast%2C_Ukraine_-_panoramio_%2837%29.jpg/500px-Rakhivs%27kyi_district%2C_Zakarpats%27ka_oblast%2C_Ukraine_-_panoramio_%2837%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 3872,
+  "h": 2592,
+  "km": 0.0
+ }
+}

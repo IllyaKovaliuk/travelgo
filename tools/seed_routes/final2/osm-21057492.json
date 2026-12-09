@@ -1,0 +1,418 @@
+{
+ "slug": "osm-21057492",
+ "route": {
+  "title": "na polonynu Hropa",
+  "place": "CARPATHIANS, UKRAINE",
+  "difficulty": "moderate",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 4.8,
+  "ascent_m": 716,
+  "high_point_m": 1311,
+  "duration": "2.5 H",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.02,
+   0.068,
+   0.092,
+   0.117,
+   0.136,
+   0.183,
+   0.209,
+   0.239,
+   0.265,
+   0.313,
+   0.339,
+   0.358,
+   0.375,
+   0.407,
+   0.423,
+   0.438,
+   0.454,
+   0.485,
+   0.497,
+   0.52,
+   0.548,
+   0.601,
+   0.623,
+   0.651,
+   0.677,
+   0.717,
+   0.735,
+   0.748,
+   0.766,
+   0.792,
+   0.802,
+   0.814,
+   0.836,
+   0.903,
+   0.93,
+   0.954,
+   0.974,
+   0.998,
+   1.0
+  ],
+  "elevation_peak_label": "1311 M",
+  "coordinates": "48.1925° N, 24.2988° E",
+  "track_points": [
+   {
+    "lat": 48.192527,
+    "lng": 24.298834
+   },
+   {
+    "lat": 48.192785,
+    "lng": 24.298136
+   },
+   {
+    "lat": 48.193119,
+    "lng": 24.297572
+   },
+   {
+    "lat": 48.193378,
+    "lng": 24.296731
+   },
+   {
+    "lat": 48.193524,
+    "lng": 24.296538
+   },
+   {
+    "lat": 48.193818,
+    "lng": 24.296302
+   },
+   {
+    "lat": 48.194214,
+    "lng": 24.295766
+   },
+   {
+    "lat": 48.194687,
+    "lng": 24.295385
+   },
+   {
+    "lat": 48.195234,
+    "lng": 24.295082
+   },
+   {
+    "lat": 48.195532,
+    "lng": 24.294773
+   },
+   {
+    "lat": 48.19563,
+    "lng": 24.294552
+   },
+   {
+    "lat": 48.196166,
+    "lng": 24.294228
+   },
+   {
+    "lat": 48.196192,
+    "lng": 24.293234
+   },
+   {
+    "lat": 48.19661,
+    "lng": 24.292045
+   },
+   {
+    "lat": 48.196574,
+    "lng": 24.291348
+   },
+   {
+    "lat": 48.19665,
+    "lng": 24.290128
+   },
+   {
+    "lat": 48.197529,
+    "lng": 24.287067
+   },
+   {
+    "lat": 48.197618,
+    "lng": 24.286584
+   },
+   {
+    "lat": 48.197647,
+    "lng": 24.285927
+   },
+   {
+    "lat": 48.197754,
+    "lng": 24.285688
+   },
+   {
+    "lat": 48.197869,
+    "lng": 24.285664
+   },
+   {
+    "lat": 48.198133,
+    "lng": 24.286155
+   },
+   {
+    "lat": 48.198147,
+    "lng": 24.286927
+   },
+   {
+    "lat": 48.19857,
+    "lng": 24.287907
+   },
+   {
+    "lat": 48.199099,
+    "lng": 24.288915
+   },
+   {
+    "lat": 48.199213,
+    "lng": 24.289363
+   },
+   {
+    "lat": 48.199277,
+    "lng": 24.290382
+   },
+   {
+    "lat": 48.19947,
+    "lng": 24.290908
+   },
+   {
+    "lat": 48.199635,
+    "lng": 24.290932
+   },
+   {
+    "lat": 48.199728,
+    "lng": 24.290471
+   },
+   {
+    "lat": 48.199721,
+    "lng": 24.290203
+   },
+   {
+    "lat": 48.19995,
+    "lng": 24.289291
+   },
+   {
+    "lat": 48.19985,
+    "lng": 24.286265
+   },
+   {
+    "lat": 48.199914,
+    "lng": 24.285954
+   },
+   {
+    "lat": 48.200043,
+    "lng": 24.285951
+   },
+   {
+    "lat": 48.200343,
+    "lng": 24.286587
+   },
+   {
+    "lat": 48.200651,
+    "lng": 24.288068
+   },
+   {
+    "lat": 48.201316,
+    "lng": 24.289076
+   },
+   {
+    "lat": 48.20158,
+    "lng": 24.289738
+   },
+   {
+    "lat": 48.201795,
+    "lng": 24.289881
+   },
+   {
+    "lat": 48.202088,
+    "lng": 24.289803
+   },
+   {
+    "lat": 48.202324,
+    "lng": 24.28943
+   },
+   {
+    "lat": 48.202381,
+    "lng": 24.28913
+   },
+   {
+    "lat": 48.202675,
+    "lng": 24.288776
+   },
+   {
+    "lat": 48.203118,
+    "lng": 24.288025
+   },
+   {
+    "lat": 48.203282,
+    "lng": 24.287649
+   },
+   {
+    "lat": 48.203432,
+    "lng": 24.286887
+   },
+   {
+    "lat": 48.203683,
+    "lng": 24.28634
+   },
+   {
+    "lat": 48.203813,
+    "lng": 24.286244
+   },
+   {
+    "lat": 48.204165,
+    "lng": 24.286401
+   },
+   {
+    "lat": 48.204437,
+    "lng": 24.286405
+   },
+   {
+    "lat": 48.204622,
+    "lng": 24.28626
+   },
+   {
+    "lat": 48.20487,
+    "lng": 24.285605
+   },
+   {
+    "lat": 48.205077,
+    "lng": 24.284811
+   },
+   {
+    "lat": 48.205002,
+    "lng": 24.284197
+   },
+   {
+    "lat": 48.204791,
+    "lng": 24.28379
+   },
+   {
+    "lat": 48.204727,
+    "lng": 24.28266
+   },
+   {
+    "lat": 48.204601,
+    "lng": 24.282239
+   },
+   {
+    "lat": 48.204576,
+    "lng": 24.281555
+   },
+   {
+    "lat": 48.204308,
+    "lng": 24.280528
+   },
+   {
+    "lat": 48.204451,
+    "lng": 24.278377
+   },
+   {
+    "lat": 48.204308,
+    "lng": 24.277835
+   },
+   {
+    "lat": 48.203872,
+    "lng": 24.276714
+   },
+   {
+    "lat": 48.203304,
+    "lng": 24.275429
+   },
+   {
+    "lat": 48.203211,
+    "lng": 24.274801
+   },
+   {
+    "lat": 48.203314,
+    "lng": 24.274187
+   },
+   {
+    "lat": 48.20328,
+    "lng": 24.273532
+   },
+   {
+    "lat": 48.203382,
+    "lng": 24.273144
+   },
+   {
+    "lat": 48.204115,
+    "lng": 24.271838
+   },
+   {
+    "lat": 48.204339,
+    "lng": 24.271601
+   },
+   {
+    "lat": 48.204684,
+    "lng": 24.271293
+   },
+   {
+    "lat": 48.206399,
+    "lng": 24.270309
+   },
+   {
+    "lat": 48.206779,
+    "lng": 24.270231
+   },
+   {
+    "lat": 48.207515,
+    "lng": 24.268917
+   },
+   {
+    "lat": 48.208234,
+    "lng": 24.2683
+   },
+   {
+    "lat": 48.208434,
+    "lng": 24.268227
+   },
+   {
+    "lat": 48.208625,
+    "lng": 24.268001
+   },
+   {
+    "lat": 48.208759,
+    "lng": 24.267734
+   },
+   {
+    "lat": 48.208764,
+    "lng": 24.267546
+   },
+   {
+    "lat": 48.208424,
+    "lng": 24.266513
+   }
+  ],
+  "description": "na polonynu Hropa: a waymarked trail with blue markings, maintained by ГО Кваси. 4.8 km one way, 716 m of ascent, highest point 1,311 m. No water source is mapped near the track, so carry what you need. Allow about 2.5 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/21057492.\nCover photo: Misha Reme / CC BY-SA 4.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Minor road · вулиця Кевелів",
+   "distance_km": 0.24,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 4.56,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [],
+ "requirements": [
+  {
+   "icon": "drop.fill",
+   "title": "Carry your water",
+   "subtitle": "No mapped spring or drinking water within 150 m of the track.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Вид на Драгобрат з г.Близниці.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Misha Reme",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%94%D1%80%D0%B0%D0%B3%D0%BE%D0%B1%D1%80%D0%B0%D1%82_%D0%B7_%D0%B3.%D0%91%D0%BB%D0%B8%D0%B7%D0%BD%D0%B8%D1%86%D1%96.jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/9/90/%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%94%D1%80%D0%B0%D0%B3%D0%BE%D0%B1%D1%80%D0%B0%D1%82_%D0%B7_%D0%B3.%D0%91%D0%BB%D0%B8%D0%B7%D0%BD%D0%B8%D1%86%D1%96.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%94%D1%80%D0%B0%D0%B3%D0%BE%D0%B1%D1%80%D0%B0%D1%82_%D0%B7_%D0%B3.%D0%91%D0%BB%D0%B8%D0%B7%D0%BD%D0%B8%D1%86%D1%96.jpg/500px-%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%94%D1%80%D0%B0%D0%B3%D0%BE%D0%B1%D1%80%D0%B0%D1%82_%D0%B7_%D0%B3.%D0%91%D0%BB%D0%B8%D0%B7%D0%BD%D0%B8%D1%86%D1%96.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 6000,
+  "h": 4000,
+  "km": 0.0
+ }
+}

@@ -1,0 +1,498 @@
+{
+ "slug": "osm-6747533",
+ "route": {
+  "title": "Ute Trail",
+  "place": "ROCKY MOUNTAINS, COLORADO",
+  "difficulty": "easy",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 7.38,
+  "ascent_m": 334,
+  "high_point_m": 3589,
+  "duration": "2.5 H",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.019,
+   0.043,
+   0.069,
+   0.09,
+   0.089,
+   0.095,
+   0.122,
+   0.197,
+   0.291,
+   0.365,
+   0.421,
+   0.447,
+   0.454,
+   0.494,
+   0.502,
+   0.542,
+   0.576,
+   0.61,
+   0.611,
+   0.595,
+   0.606,
+   0.648,
+   0.695,
+   0.739,
+   0.752,
+   0.773,
+   0.8,
+   0.833,
+   0.875,
+   0.881,
+   0.88,
+   0.888,
+   0.898,
+   0.886,
+   0.884,
+   0.91,
+   0.952,
+   0.981,
+   1.0
+  ],
+  "elevation_peak_label": "3589 M",
+  "coordinates": "40.4144° N, -105.8184° E",
+  "track_points": [
+   {
+    "lat": 40.414377,
+    "lng": -105.818434
+   },
+   {
+    "lat": 40.41508,
+    "lng": -105.818053
+   },
+   {
+    "lat": 40.415885,
+    "lng": -105.817169
+   },
+   {
+    "lat": 40.416031,
+    "lng": -105.816853
+   },
+   {
+    "lat": 40.416325,
+    "lng": -105.816464
+   },
+   {
+    "lat": 40.417423,
+    "lng": -105.816016
+   },
+   {
+    "lat": 40.417667,
+    "lng": -105.815803
+   },
+   {
+    "lat": 40.418685,
+    "lng": -105.814119
+   },
+   {
+    "lat": 40.420114,
+    "lng": -105.812039
+   },
+   {
+    "lat": 40.420446,
+    "lng": -105.811674
+   },
+   {
+    "lat": 40.420287,
+    "lng": -105.811451
+   },
+   {
+    "lat": 40.420271,
+    "lng": -105.811333
+   },
+   {
+    "lat": 40.420347,
+    "lng": -105.810867
+   },
+   {
+    "lat": 40.420364,
+    "lng": -105.810199
+   },
+   {
+    "lat": 40.420291,
+    "lng": -105.810104
+   },
+   {
+    "lat": 40.420368,
+    "lng": -105.809776
+   },
+   {
+    "lat": 40.420794,
+    "lng": -105.809037
+   },
+   {
+    "lat": 40.420655,
+    "lng": -105.80907
+   },
+   {
+    "lat": 40.41992,
+    "lng": -105.810003
+   },
+   {
+    "lat": 40.419593,
+    "lng": -105.810196
+   },
+   {
+    "lat": 40.418988,
+    "lng": -105.810786
+   },
+   {
+    "lat": 40.41885,
+    "lng": -105.810818
+   },
+   {
+    "lat": 40.418776,
+    "lng": -105.810776
+   },
+   {
+    "lat": 40.418809,
+    "lng": -105.810572
+   },
+   {
+    "lat": 40.419103,
+    "lng": -105.809853
+   },
+   {
+    "lat": 40.419381,
+    "lng": -105.808683
+   },
+   {
+    "lat": 40.419368,
+    "lng": -105.808025
+   },
+   {
+    "lat": 40.419317,
+    "lng": -105.807872
+   },
+   {
+    "lat": 40.418937,
+    "lng": -105.80839
+   },
+   {
+    "lat": 40.41883,
+    "lng": -105.808441
+   },
+   {
+    "lat": 40.418764,
+    "lng": -105.808398
+   },
+   {
+    "lat": 40.418749,
+    "lng": -105.808173
+   },
+   {
+    "lat": 40.418641,
+    "lng": -105.808076
+   },
+   {
+    "lat": 40.418162,
+    "lng": -105.80823
+   },
+   {
+    "lat": 40.418367,
+    "lng": -105.807877
+   },
+   {
+    "lat": 40.418418,
+    "lng": -105.807599
+   },
+   {
+    "lat": 40.418858,
+    "lng": -105.806814
+   },
+   {
+    "lat": 40.419063,
+    "lng": -105.806026
+   },
+   {
+    "lat": 40.419364,
+    "lng": -105.805475
+   },
+   {
+    "lat": 40.419563,
+    "lng": -105.805289
+   },
+   {
+    "lat": 40.420028,
+    "lng": -105.805059
+   },
+   {
+    "lat": 40.420166,
+    "lng": -105.805085
+   },
+   {
+    "lat": 40.420431,
+    "lng": -105.805291
+   },
+   {
+    "lat": 40.420658,
+    "lng": -105.805246
+   },
+   {
+    "lat": 40.420919,
+    "lng": -105.805077
+   },
+   {
+    "lat": 40.421156,
+    "lng": -105.804725
+   },
+   {
+    "lat": 40.421309,
+    "lng": -105.804398
+   },
+   {
+    "lat": 40.421529,
+    "lng": -105.80281
+   },
+   {
+    "lat": 40.421641,
+    "lng": -105.802581
+   },
+   {
+    "lat": 40.422079,
+    "lng": -105.802063
+   },
+   {
+    "lat": 40.42234,
+    "lng": -105.801316
+   },
+   {
+    "lat": 40.42275,
+    "lng": -105.800807
+   },
+   {
+    "lat": 40.423145,
+    "lng": -105.799682
+   },
+   {
+    "lat": 40.423174,
+    "lng": -105.7994
+   },
+   {
+    "lat": 40.423008,
+    "lng": -105.799031
+   },
+   {
+    "lat": 40.423129,
+    "lng": -105.79841
+   },
+   {
+    "lat": 40.423344,
+    "lng": -105.798015
+   },
+   {
+    "lat": 40.423515,
+    "lng": -105.797849
+   },
+   {
+    "lat": 40.423801,
+    "lng": -105.797726
+   },
+   {
+    "lat": 40.424129,
+    "lng": -105.79723
+   },
+   {
+    "lat": 40.424581,
+    "lng": -105.795973
+   },
+   {
+    "lat": 40.424625,
+    "lng": -105.795628
+   },
+   {
+    "lat": 40.424768,
+    "lng": -105.795389
+   },
+   {
+    "lat": 40.425394,
+    "lng": -105.795123
+   },
+   {
+    "lat": 40.425875,
+    "lng": -105.794791
+   },
+   {
+    "lat": 40.42933,
+    "lng": -105.79037
+   },
+   {
+    "lat": 40.429401,
+    "lng": -105.790122
+   },
+   {
+    "lat": 40.429645,
+    "lng": -105.786841
+   },
+   {
+    "lat": 40.42941,
+    "lng": -105.785031
+   },
+   {
+    "lat": 40.43006,
+    "lng": -105.782776
+   },
+   {
+    "lat": 40.430204,
+    "lng": -105.782576
+   },
+   {
+    "lat": 40.430712,
+    "lng": -105.782446
+   },
+   {
+    "lat": 40.431002,
+    "lng": -105.782219
+   },
+   {
+    "lat": 40.433205,
+    "lng": -105.779791
+   },
+   {
+    "lat": 40.433849,
+    "lng": -105.779251
+   },
+   {
+    "lat": 40.434076,
+    "lng": -105.778975
+   },
+   {
+    "lat": 40.434171,
+    "lng": -105.778624
+   },
+   {
+    "lat": 40.43434,
+    "lng": -105.776438
+   },
+   {
+    "lat": 40.434481,
+    "lng": -105.77552
+   },
+   {
+    "lat": 40.434703,
+    "lng": -105.774701
+   },
+   {
+    "lat": 40.436045,
+    "lng": -105.770438
+   },
+   {
+    "lat": 40.436192,
+    "lng": -105.770175
+   },
+   {
+    "lat": 40.436727,
+    "lng": -105.768434
+   },
+   {
+    "lat": 40.437064,
+    "lng": -105.767557
+   },
+   {
+    "lat": 40.437306,
+    "lng": -105.766639
+   },
+   {
+    "lat": 40.437747,
+    "lng": -105.765479
+   },
+   {
+    "lat": 40.438909,
+    "lng": -105.761699
+   },
+   {
+    "lat": 40.439669,
+    "lng": -105.75977
+   },
+   {
+    "lat": 40.440376,
+    "lng": -105.757501
+   },
+   {
+    "lat": 40.440587,
+    "lng": -105.756615
+   },
+   {
+    "lat": 40.440939,
+    "lng": -105.75575
+   },
+   {
+    "lat": 40.441009,
+    "lng": -105.755413
+   },
+   {
+    "lat": 40.44095,
+    "lng": -105.755355
+   }
+  ],
+  "description": "Ute Trail: a waymarked trail. 7.38 km one way, 334 m of ascent, highest point 3,589 m. OpenStreetMap rates the hardest part as mountain hiking (SAC T2). No water source is mapped near the track, so carry what you need. Allow about 2.5 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/6747533.\nCover photo: cogdogblog / CC BY 2.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Footway · Ute Trail",
+   "distance_km": 1.16,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath · Ute Trail",
+   "distance_km": 6.22,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 40.414024,
+   "lng": -105.818758,
+   "category": "vehicle",
+   "title": "Parking · Lake Irene",
+   "note": null
+  },
+  {
+   "lat": 40.429585,
+   "lng": -105.787771,
+   "category": "viewpoint",
+   "title": "Viewpoint",
+   "note": null
+  },
+  {
+   "lat": 40.441,
+   "lng": -105.754144,
+   "category": "viewpoint",
+   "title": "Viewpoint",
+   "note": null
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "shoeprints.fill",
+   "title": "Sturdy hiking boots",
+   "subtitle": "OSM rates part of this trail mountain hiking (SAC T2+) — steep, partly exposed ground.",
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "drop.fill",
+   "title": "Carry your water",
+   "subtitle": "No mapped spring or drinking water within 150 m of the track.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Beyond the Fence (5917640254).jpg",
+  "license": "CC BY 2.0",
+  "author": "cogdogblog",
+  "page": "https://commons.wikimedia.org/wiki/File:Beyond_the_Fence_(5917640254).jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Beyond_the_Fence_%285917640254%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Beyond_the_Fence_%285917640254%29.jpg/500px-Beyond_the_Fence_%285917640254%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 2376,
+  "h": 1584,
+  "km": 0.0
+ }
+}

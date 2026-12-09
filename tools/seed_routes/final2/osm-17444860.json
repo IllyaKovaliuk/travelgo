@@ -1,0 +1,677 @@
+{
+ "slug": "osm-17444860",
+ "route": {
+  "title": "Walla Crag to Ashness\nBridge walk",
+  "place": "LAKE DISTRICT, UK",
+  "difficulty": "easy",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 7.19,
+  "ascent_m": 254,
+  "high_point_m": 379,
+  "duration": "2 H",
+  "season": null,
+  "elevation_profile": [
+   0.274,
+   0.206,
+   0.136,
+   0.066,
+   0.048,
+   0.0,
+   0.004,
+   0.077,
+   0.088,
+   0.053,
+   0.05,
+   0.051,
+   0.114,
+   0.182,
+   0.204,
+   0.242,
+   0.299,
+   0.344,
+   0.454,
+   0.549,
+   0.629,
+   0.731,
+   0.817,
+   0.832,
+   0.85,
+   0.884,
+   0.942,
+   0.991,
+   1.0,
+   0.95,
+   0.919,
+   0.856,
+   0.746,
+   0.607,
+   0.499,
+   0.451,
+   0.431,
+   0.371,
+   0.331,
+   0.274
+  ],
+  "elevation_peak_label": "379 M",
+  "coordinates": "54.5884° N, -3.1172° E",
+  "track_points": [
+   {
+    "lat": 54.588428,
+    "lng": -3.11721
+   },
+   {
+    "lat": 54.588154,
+    "lng": -3.118057
+   },
+   {
+    "lat": 54.587744,
+    "lng": -3.118873
+   },
+   {
+    "lat": 54.587417,
+    "lng": -3.119275
+   },
+   {
+    "lat": 54.587267,
+    "lng": -3.120038
+   },
+   {
+    "lat": 54.58678,
+    "lng": -3.120589
+   },
+   {
+    "lat": 54.586438,
+    "lng": -3.121383
+   },
+   {
+    "lat": 54.585757,
+    "lng": -3.12266
+   },
+   {
+    "lat": 54.585394,
+    "lng": -3.123078
+   },
+   {
+    "lat": 54.585045,
+    "lng": -3.123281
+   },
+   {
+    "lat": 54.584635,
+    "lng": -3.123679
+   },
+   {
+    "lat": 54.584423,
+    "lng": -3.124032
+   },
+   {
+    "lat": 54.584249,
+    "lng": -3.124934
+   },
+   {
+    "lat": 54.583714,
+    "lng": -3.125856
+   },
+   {
+    "lat": 54.58354,
+    "lng": -3.127294
+   },
+   {
+    "lat": 54.583386,
+    "lng": -3.127521
+   },
+   {
+    "lat": 54.583172,
+    "lng": -3.128106
+   },
+   {
+    "lat": 54.583175,
+    "lng": -3.12792
+   },
+   {
+    "lat": 54.5824,
+    "lng": -3.128252
+   },
+   {
+    "lat": 54.581737,
+    "lng": -3.12816
+   },
+   {
+    "lat": 54.580459,
+    "lng": -3.12824
+   },
+   {
+    "lat": 54.580176,
+    "lng": -3.128312
+   },
+   {
+    "lat": 54.579445,
+    "lng": -3.128743
+   },
+   {
+    "lat": 54.578898,
+    "lng": -3.128449
+   },
+   {
+    "lat": 54.578866,
+    "lng": -3.128862
+   },
+   {
+    "lat": 54.578584,
+    "lng": -3.129363
+   },
+   {
+    "lat": 54.578216,
+    "lng": -3.1296
+   },
+   {
+    "lat": 54.57753,
+    "lng": -3.129879
+   },
+   {
+    "lat": 54.577231,
+    "lng": -3.129934
+   },
+   {
+    "lat": 54.576882,
+    "lng": -3.129817
+   },
+   {
+    "lat": 54.576711,
+    "lng": -3.129859
+   },
+   {
+    "lat": 54.576493,
+    "lng": -3.130085
+   },
+   {
+    "lat": 54.575857,
+    "lng": -3.130084
+   },
+   {
+    "lat": 54.575483,
+    "lng": -3.130428
+   },
+   {
+    "lat": 54.574646,
+    "lng": -3.13087
+   },
+   {
+    "lat": 54.574528,
+    "lng": -3.131106
+   },
+   {
+    "lat": 54.574129,
+    "lng": -3.130924
+   },
+   {
+    "lat": 54.573402,
+    "lng": -3.130814
+   },
+   {
+    "lat": 54.573198,
+    "lng": -3.130546
+   },
+   {
+    "lat": 54.573029,
+    "lng": -3.130578
+   },
+   {
+    "lat": 54.572589,
+    "lng": -3.130404
+   },
+   {
+    "lat": 54.572304,
+    "lng": -3.129996
+   },
+   {
+    "lat": 54.571985,
+    "lng": -3.130078
+   },
+   {
+    "lat": 54.571628,
+    "lng": -3.129961
+   },
+   {
+    "lat": 54.571329,
+    "lng": -3.129723
+   },
+   {
+    "lat": 54.570552,
+    "lng": -3.129779
+   },
+   {
+    "lat": 54.570181,
+    "lng": -3.129961
+   },
+   {
+    "lat": 54.569661,
+    "lng": -3.130016
+   },
+   {
+    "lat": 54.568397,
+    "lng": -3.129605
+   },
+   {
+    "lat": 54.567286,
+    "lng": -3.130001
+   },
+   {
+    "lat": 54.567114,
+    "lng": -3.130253
+   },
+   {
+    "lat": 54.56683,
+    "lng": -3.130473
+   },
+   {
+    "lat": 54.566679,
+    "lng": -3.130248
+   },
+   {
+    "lat": 54.566154,
+    "lng": -3.128961
+   },
+   {
+    "lat": 54.566108,
+    "lng": -3.128585
+   },
+   {
+    "lat": 54.566235,
+    "lng": -3.128303
+   },
+   {
+    "lat": 54.566681,
+    "lng": -3.128007
+   },
+   {
+    "lat": 54.566771,
+    "lng": -3.128054
+   },
+   {
+    "lat": 54.566806,
+    "lng": -3.127802
+   },
+   {
+    "lat": 54.566924,
+    "lng": -3.127642
+   },
+   {
+    "lat": 54.567678,
+    "lng": -3.127179
+   },
+   {
+    "lat": 54.56814,
+    "lng": -3.127164
+   },
+   {
+    "lat": 54.568636,
+    "lng": -3.126898
+   },
+   {
+    "lat": 54.569348,
+    "lng": -3.126923
+   },
+   {
+    "lat": 54.56953,
+    "lng": -3.126734
+   },
+   {
+    "lat": 54.570009,
+    "lng": -3.126707
+   },
+   {
+    "lat": 54.570494,
+    "lng": -3.126843
+   },
+   {
+    "lat": 54.571015,
+    "lng": -3.126616
+   },
+   {
+    "lat": 54.571318,
+    "lng": -3.12671
+   },
+   {
+    "lat": 54.571811,
+    "lng": -3.126517
+   },
+   {
+    "lat": 54.572054,
+    "lng": -3.126651
+   },
+   {
+    "lat": 54.572402,
+    "lng": -3.126584
+   },
+   {
+    "lat": 54.573949,
+    "lng": -3.125959
+   },
+   {
+    "lat": 54.574616,
+    "lng": -3.12549
+   },
+   {
+    "lat": 54.574866,
+    "lng": -3.125495
+   },
+   {
+    "lat": 54.575024,
+    "lng": -3.125337
+   },
+   {
+    "lat": 54.575223,
+    "lng": -3.124843
+   },
+   {
+    "lat": 54.575325,
+    "lng": -3.124203
+   },
+   {
+    "lat": 54.575246,
+    "lng": -3.123821
+   },
+   {
+    "lat": 54.575258,
+    "lng": -3.123387
+   },
+   {
+    "lat": 54.575411,
+    "lng": -3.122917
+   },
+   {
+    "lat": 54.576297,
+    "lng": -3.122813
+   },
+   {
+    "lat": 54.576721,
+    "lng": -3.12251
+   },
+   {
+    "lat": 54.576959,
+    "lng": -3.121967
+   },
+   {
+    "lat": 54.577412,
+    "lng": -3.121493
+   },
+   {
+    "lat": 54.577474,
+    "lng": -3.121224
+   },
+   {
+    "lat": 54.577667,
+    "lng": -3.121209
+   },
+   {
+    "lat": 54.578539,
+    "lng": -3.120468
+   },
+   {
+    "lat": 54.578709,
+    "lng": -3.120381
+   },
+   {
+    "lat": 54.579,
+    "lng": -3.120538
+   },
+   {
+    "lat": 54.579444,
+    "lng": -3.120614
+   },
+   {
+    "lat": 54.580222,
+    "lng": -3.121191
+   },
+   {
+    "lat": 54.580305,
+    "lng": -3.12106
+   },
+   {
+    "lat": 54.580605,
+    "lng": -3.121033
+   },
+   {
+    "lat": 54.581069,
+    "lng": -3.120739
+   },
+   {
+    "lat": 54.581365,
+    "lng": -3.120701
+   },
+   {
+    "lat": 54.581612,
+    "lng": -3.120897
+   },
+   {
+    "lat": 54.581554,
+    "lng": -3.120322
+   },
+   {
+    "lat": 54.581626,
+    "lng": -3.119755
+   },
+   {
+    "lat": 54.581792,
+    "lng": -3.119464
+   },
+   {
+    "lat": 54.581837,
+    "lng": -3.119123
+   },
+   {
+    "lat": 54.582059,
+    "lng": -3.118714
+   },
+   {
+    "lat": 54.582124,
+    "lng": -3.118305
+   },
+   {
+    "lat": 54.582383,
+    "lng": -3.118124
+   },
+   {
+    "lat": 54.582904,
+    "lng": -3.117203
+   },
+   {
+    "lat": 54.583059,
+    "lng": -3.116643
+   },
+   {
+    "lat": 54.583694,
+    "lng": -3.115552
+   },
+   {
+    "lat": 54.583808,
+    "lng": -3.115085
+   },
+   {
+    "lat": 54.583758,
+    "lng": -3.113295
+   },
+   {
+    "lat": 54.584062,
+    "lng": -3.112254
+   },
+   {
+    "lat": 54.584778,
+    "lng": -3.111603
+   },
+   {
+    "lat": 54.585834,
+    "lng": -3.110992
+   },
+   {
+    "lat": 54.586638,
+    "lng": -3.110712
+   },
+   {
+    "lat": 54.587304,
+    "lng": -3.110869
+   },
+   {
+    "lat": 54.588013,
+    "lng": -3.110524
+   },
+   {
+    "lat": 54.588671,
+    "lng": -3.110467
+   },
+   {
+    "lat": 54.589047,
+    "lng": -3.110043
+   },
+   {
+    "lat": 54.589994,
+    "lng": -3.110395
+   },
+   {
+    "lat": 54.590376,
+    "lng": -3.110844
+   },
+   {
+    "lat": 54.590728,
+    "lng": -3.111458
+   },
+   {
+    "lat": 54.590536,
+    "lng": -3.111405
+   },
+   {
+    "lat": 54.590433,
+    "lng": -3.111997
+   },
+   {
+    "lat": 54.590727,
+    "lng": -3.114007
+   },
+   {
+    "lat": 54.591292,
+    "lng": -3.115188
+   },
+   {
+    "lat": 54.590231,
+    "lng": -3.11588
+   },
+   {
+    "lat": 54.589289,
+    "lng": -3.115831
+   },
+   {
+    "lat": 54.589183,
+    "lng": -3.116008
+   },
+   {
+    "lat": 54.589139,
+    "lng": -3.11626
+   },
+   {
+    "lat": 54.588667,
+    "lng": -3.116775
+   },
+   {
+    "lat": 54.588428,
+    "lng": -3.11721
+   }
+  ],
+  "description": "Walla Crag to Ashness Bridge walk: a waymarked trail, maintained by National Trust. A 7.19 km loop with 254 m of ascent and a high point of 379 m. OpenStreetMap rates the hardest part as mountain hiking (SAC T2). Mapped along the way: summits such as Walla Crag (379 m); 2 huts or camp spots. Allow about 2 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/17444860.\nCover photo: Michael Graham / CC BY-SA 2.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 1.01,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 0.42,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footway",
+   "distance_km": 1.68,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Bridleway",
+   "distance_km": 2.02,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Bridleway",
+   "distance_km": 1.4,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footway",
+   "distance_km": 0.66,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 54.567152,
+   "lng": -3.130036,
+   "category": "viewpoint",
+   "title": "Ashness Bridge",
+   "note": null
+  },
+  {
+   "lat": 54.565863,
+   "lng": -3.128457,
+   "category": "camp",
+   "title": "Keswick Scouts Ashness Hut",
+   "note": null
+  },
+  {
+   "lat": 54.581598,
+   "lng": -3.120342,
+   "category": "viewpoint",
+   "title": "Walla Crag",
+   "note": "379 m"
+  },
+  {
+   "lat": 54.591715,
+   "lng": -3.110394,
+   "category": "camp",
+   "title": "Castlerigg Farm Camping and Caravan Site",
+   "note": null
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "shoeprints.fill",
+   "title": "Sturdy hiking boots",
+   "subtitle": "OSM rates part of this trail mountain hiking (SAC T2+) — steep, partly exposed ground.",
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "drop.fill",
+   "title": "Carry your water",
+   "subtitle": "No mapped spring or drinking water within 150 m of the track.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:On Walla Crag - geograph.org.uk - 2929621.jpg",
+  "license": "CC BY-SA 2.0",
+  "author": "Michael Graham",
+  "page": "https://commons.wikimedia.org/wiki/File:On_Walla_Crag_-_geograph.org.uk_-_2929621.jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/f/ff/On_Walla_Crag_-_geograph.org.uk_-_2929621.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/On_Walla_Crag_-_geograph.org.uk_-_2929621.jpg/500px-On_Walla_Crag_-_geograph.org.uk_-_2929621.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 2560,
+  "h": 1920,
+  "km": 0.0
+ }
+}

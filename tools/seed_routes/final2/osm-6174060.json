@@ -1,0 +1,474 @@
+{
+ "slug": "osm-6174060",
+ "route": {
+  "title": "Acadia Mountain Trail",
+  "place": "ACADIA, MAINE",
+  "difficulty": "easy",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 3.7,
+  "ascent_m": 185,
+  "high_point_m": 208,
+  "duration": "1 H",
+  "season": null,
+  "elevation_profile": [
+   0.155,
+   0.179,
+   0.21,
+   0.24,
+   0.249,
+   0.248,
+   0.245,
+   0.24,
+   0.232,
+   0.211,
+   0.211,
+   0.193,
+   0.166,
+   0.133,
+   0.085,
+   0.054,
+   0.004,
+   0.0,
+   0.047,
+   0.209,
+   0.389,
+   0.537,
+   0.65,
+   0.754,
+   0.864,
+   0.928,
+   0.952,
+   0.954,
+   0.972,
+   1.0,
+   1.0,
+   0.988,
+   0.929,
+   0.833,
+   0.75,
+   0.681,
+   0.594,
+   0.48,
+   0.345,
+   0.215
+  ],
+  "elevation_peak_label": "208 M",
+  "coordinates": "44.3228° N, -68.3325° E",
+  "track_points": [
+   {
+    "lat": 44.322775,
+    "lng": -68.332456
+   },
+   {
+    "lat": 44.322845,
+    "lng": -68.33227
+   },
+   {
+    "lat": 44.323315,
+    "lng": -68.331718
+   },
+   {
+    "lat": 44.323421,
+    "lng": -68.331481
+   },
+   {
+    "lat": 44.323473,
+    "lng": -68.331243
+   },
+   {
+    "lat": 44.323412,
+    "lng": -68.330941
+   },
+   {
+    "lat": 44.323237,
+    "lng": -68.33072
+   },
+   {
+    "lat": 44.322543,
+    "lng": -68.330219
+   },
+   {
+    "lat": 44.322283,
+    "lng": -68.329595
+   },
+   {
+    "lat": 44.321177,
+    "lng": -68.327601
+   },
+   {
+    "lat": 44.321056,
+    "lng": -68.327402
+   },
+   {
+    "lat": 44.320684,
+    "lng": -68.327058
+   },
+   {
+    "lat": 44.32031,
+    "lng": -68.32612
+   },
+   {
+    "lat": 44.319872,
+    "lng": -68.325406
+   },
+   {
+    "lat": 44.319525,
+    "lng": -68.324513
+   },
+   {
+    "lat": 44.319274,
+    "lng": -68.323284
+   },
+   {
+    "lat": 44.319308,
+    "lng": -68.322704
+   },
+   {
+    "lat": 44.319159,
+    "lng": -68.322217
+   },
+   {
+    "lat": 44.318521,
+    "lng": -68.321078
+   },
+   {
+    "lat": 44.318325,
+    "lng": -68.320817
+   },
+   {
+    "lat": 44.31765,
+    "lng": -68.320306
+   },
+   {
+    "lat": 44.317375,
+    "lng": -68.319796
+   },
+   {
+    "lat": 44.317323,
+    "lng": -68.31919
+   },
+   {
+    "lat": 44.31743,
+    "lng": -68.318715
+   },
+   {
+    "lat": 44.317442,
+    "lng": -68.318019
+   },
+   {
+    "lat": 44.317422,
+    "lng": -68.31777
+   },
+   {
+    "lat": 44.317345,
+    "lng": -68.317624
+   },
+   {
+    "lat": 44.31768,
+    "lng": -68.317311
+   },
+   {
+    "lat": 44.317822,
+    "lng": -68.316927
+   },
+   {
+    "lat": 44.318453,
+    "lng": -68.316647
+   },
+   {
+    "lat": 44.318686,
+    "lng": -68.316427
+   },
+   {
+    "lat": 44.318832,
+    "lng": -68.316621
+   },
+   {
+    "lat": 44.319171,
+    "lng": -68.316627
+   },
+   {
+    "lat": 44.319247,
+    "lng": -68.316862
+   },
+   {
+    "lat": 44.319528,
+    "lng": -68.316987
+   },
+   {
+    "lat": 44.319595,
+    "lng": -68.316867
+   },
+   {
+    "lat": 44.319778,
+    "lng": -68.316873
+   },
+   {
+    "lat": 44.31986,
+    "lng": -68.316729
+   },
+   {
+    "lat": 44.320318,
+    "lng": -68.316802
+   },
+   {
+    "lat": 44.320532,
+    "lng": -68.316613
+   },
+   {
+    "lat": 44.320699,
+    "lng": -68.316616
+   },
+   {
+    "lat": 44.321036,
+    "lng": -68.316842
+   },
+   {
+    "lat": 44.321221,
+    "lng": -68.316691
+   },
+   {
+    "lat": 44.321463,
+    "lng": -68.316733
+   },
+   {
+    "lat": 44.32173,
+    "lng": -68.316424
+   },
+   {
+    "lat": 44.322326,
+    "lng": -68.316224
+   },
+   {
+    "lat": 44.322649,
+    "lng": -68.316383
+   },
+   {
+    "lat": 44.322714,
+    "lng": -68.316749
+   },
+   {
+    "lat": 44.322846,
+    "lng": -68.316918
+   },
+   {
+    "lat": 44.322754,
+    "lng": -68.317055
+   },
+   {
+    "lat": 44.322769,
+    "lng": -68.317261
+   },
+   {
+    "lat": 44.323763,
+    "lng": -68.317828
+   },
+   {
+    "lat": 44.324015,
+    "lng": -68.318247
+   },
+   {
+    "lat": 44.323893,
+    "lng": -68.318949
+   },
+   {
+    "lat": 44.323958,
+    "lng": -68.319239
+   },
+   {
+    "lat": 44.323902,
+    "lng": -68.319555
+   },
+   {
+    "lat": 44.3235,
+    "lng": -68.320899
+   },
+   {
+    "lat": 44.323454,
+    "lng": -68.321344
+   },
+   {
+    "lat": 44.323293,
+    "lng": -68.321785
+   },
+   {
+    "lat": 44.323264,
+    "lng": -68.322047
+   },
+   {
+    "lat": 44.323436,
+    "lng": -68.322431
+   },
+   {
+    "lat": 44.323319,
+    "lng": -68.322541
+   },
+   {
+    "lat": 44.323187,
+    "lng": -68.322544
+   },
+   {
+    "lat": 44.323157,
+    "lng": -68.3227
+   },
+   {
+    "lat": 44.323267,
+    "lng": -68.322898
+   },
+   {
+    "lat": 44.32344,
+    "lng": -68.322955
+   },
+   {
+    "lat": 44.323407,
+    "lng": -68.323505
+   },
+   {
+    "lat": 44.323739,
+    "lng": -68.323936
+   },
+   {
+    "lat": 44.323878,
+    "lng": -68.324018
+   },
+   {
+    "lat": 44.323904,
+    "lng": -68.324298
+   },
+   {
+    "lat": 44.324165,
+    "lng": -68.324541
+   },
+   {
+    "lat": 44.324002,
+    "lng": -68.325158
+   },
+   {
+    "lat": 44.3239,
+    "lng": -68.325332
+   },
+   {
+    "lat": 44.323806,
+    "lng": -68.325985
+   },
+   {
+    "lat": 44.323729,
+    "lng": -68.326131
+   },
+   {
+    "lat": 44.32373,
+    "lng": -68.326371
+   },
+   {
+    "lat": 44.324156,
+    "lng": -68.326863
+   },
+   {
+    "lat": 44.324387,
+    "lng": -68.326963
+   },
+   {
+    "lat": 44.324639,
+    "lng": -68.327489
+   },
+   {
+    "lat": 44.324555,
+    "lng": -68.327986
+   },
+   {
+    "lat": 44.324339,
+    "lng": -68.328116
+   },
+   {
+    "lat": 44.324309,
+    "lng": -68.328286
+   },
+   {
+    "lat": 44.324422,
+    "lng": -68.328443
+   },
+   {
+    "lat": 44.32438,
+    "lng": -68.328547
+   },
+   {
+    "lat": 44.324237,
+    "lng": -68.328603
+   },
+   {
+    "lat": 44.324196,
+    "lng": -68.328997
+   },
+   {
+    "lat": 44.324072,
+    "lng": -68.329305
+   },
+   {
+    "lat": 44.323479,
+    "lng": -68.330347
+   },
+   {
+    "lat": 44.323313,
+    "lng": -68.330405
+   },
+   {
+    "lat": 44.323237,
+    "lng": -68.33072
+   }
+  ],
+  "description": "Acadia Mountain Trail: a waymarked trail. A 3.7 km loop with 185 m of ascent and a high point of 208 m. Mapped along the way: summits such as Acadia Mountain (208 m). Allow about 1 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/6174060.\nCover photo: Jason Knauer / CC BY 3.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath · Acadia Mountain Trail",
+   "distance_km": 3.7,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 44.32169,
+   "lng": -68.33289,
+   "category": "vehicle",
+   "title": "Parking",
+   "note": null
+  },
+  {
+   "lat": 44.317911,
+   "lng": -68.316162,
+   "category": "viewpoint",
+   "title": "Viewpoint",
+   "note": null
+  },
+  {
+   "lat": 44.323384,
+   "lng": -68.322949,
+   "category": "viewpoint",
+   "title": "Acadia Mountain",
+   "note": "208 m"
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "drop.fill",
+   "title": "Carry your water",
+   "subtitle": "No mapped spring or drinking water within 150 m of the track.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Storm On Beech Mountain (184486471).jpeg",
+  "license": "CC BY 3.0",
+  "author": "Jason Knauer",
+  "page": "https://commons.wikimedia.org/wiki/File:Storm_On_Beech_Mountain_(184486471).jpeg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/3/31/Storm_On_Beech_Mountain_%28184486471%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Storm_On_Beech_Mountain_%28184486471%29.jpeg/500px-Storm_On_Beech_Mountain_%28184486471%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 2048,
+  "h": 1536,
+  "km": 0.0
+ }
+}

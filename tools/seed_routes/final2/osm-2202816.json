@@ -1,0 +1,304 @@
+{
+ "slug": "osm-2202816",
+ "route": {
+  "title": "Inchree Forest Walk",
+  "place": "SCOTTISH HIGHLANDS, UK",
+  "difficulty": "easy",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 3.53,
+  "ascent_m": 144,
+  "high_point_m": 175,
+  "duration": "1 H",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.104,
+   0.199,
+   0.287,
+   0.371,
+   0.444,
+   0.512,
+   0.512,
+   0.55,
+   0.598,
+   0.645,
+   0.711,
+   0.774,
+   0.834,
+   0.883,
+   0.921,
+   0.944,
+   0.972,
+   0.993,
+   1.0,
+   1.0,
+   0.967,
+   0.907,
+   0.844,
+   0.784,
+   0.716,
+   0.656,
+   0.585,
+   0.525,
+   0.475,
+   0.439,
+   0.409,
+   0.363,
+   0.363,
+   0.31,
+   0.242,
+   0.172,
+   0.094,
+   0.043,
+   0.007
+  ],
+  "elevation_peak_label": "175 M",
+  "coordinates": "56.7204° N, -5.2216° E",
+  "track_points": [
+   {
+    "lat": 56.720352,
+    "lng": -5.221567
+   },
+   {
+    "lat": 56.720445,
+    "lng": -5.221363
+   },
+   {
+    "lat": 56.72062,
+    "lng": -5.220502
+   },
+   {
+    "lat": 56.721125,
+    "lng": -5.219901
+   },
+   {
+    "lat": 56.721288,
+    "lng": -5.220029
+   },
+   {
+    "lat": 56.722399,
+    "lng": -5.218742
+   },
+   {
+    "lat": 56.722803,
+    "lng": -5.218228
+   },
+   {
+    "lat": 56.723557,
+    "lng": -5.216805
+   },
+   {
+    "lat": 56.724391,
+    "lng": -5.216175
+   },
+   {
+    "lat": 56.725228,
+    "lng": -5.215263
+   },
+   {
+    "lat": 56.725565,
+    "lng": -5.215044
+   },
+   {
+    "lat": 56.725896,
+    "lng": -5.214971
+   },
+   {
+    "lat": 56.726032,
+    "lng": -5.214629
+   },
+   {
+    "lat": 56.726517,
+    "lng": -5.2145
+   },
+   {
+    "lat": 56.726613,
+    "lng": -5.214782
+   },
+   {
+    "lat": 56.727337,
+    "lng": -5.213853
+   },
+   {
+    "lat": 56.727847,
+    "lng": -5.212791
+   },
+   {
+    "lat": 56.728606,
+    "lng": -5.212085
+   },
+   {
+    "lat": 56.729012,
+    "lng": -5.211537
+   },
+   {
+    "lat": 56.729758,
+    "lng": -5.211192
+   },
+   {
+    "lat": 56.73072,
+    "lng": -5.210051
+   },
+   {
+    "lat": 56.732171,
+    "lng": -5.20892
+   },
+   {
+    "lat": 56.732433,
+    "lng": -5.20945
+   },
+   {
+    "lat": 56.732639,
+    "lng": -5.210176
+   },
+   {
+    "lat": 56.732282,
+    "lng": -5.211234
+   },
+   {
+    "lat": 56.731457,
+    "lng": -5.21293
+   },
+   {
+    "lat": 56.731253,
+    "lng": -5.213593
+   },
+   {
+    "lat": 56.73111,
+    "lng": -5.214333
+   },
+   {
+    "lat": 56.730956,
+    "lng": -5.214559
+   },
+   {
+    "lat": 56.729433,
+    "lng": -5.215321
+   },
+   {
+    "lat": 56.72873,
+    "lng": -5.215774
+   },
+   {
+    "lat": 56.727516,
+    "lng": -5.216762
+   },
+   {
+    "lat": 56.725814,
+    "lng": -5.21841
+   },
+   {
+    "lat": 56.725342,
+    "lng": -5.218983
+   },
+   {
+    "lat": 56.724611,
+    "lng": -5.220095
+   },
+   {
+    "lat": 56.724327,
+    "lng": -5.220796
+   },
+   {
+    "lat": 56.724017,
+    "lng": -5.221194
+   },
+   {
+    "lat": 56.723508,
+    "lng": -5.222208
+   },
+   {
+    "lat": 56.722659,
+    "lng": -5.224233
+   },
+   {
+    "lat": 56.722265,
+    "lng": -5.224843
+   },
+   {
+    "lat": 56.721478,
+    "lng": -5.225296
+   },
+   {
+    "lat": 56.721416,
+    "lng": -5.22548
+   },
+   {
+    "lat": 56.721336,
+    "lng": -5.225492
+   },
+   {
+    "lat": 56.721298,
+    "lng": -5.225373
+   },
+   {
+    "lat": 56.721461,
+    "lng": -5.223965
+   },
+   {
+    "lat": 56.721405,
+    "lng": -5.22375
+   },
+   {
+    "lat": 56.721455,
+    "lng": -5.222555
+   },
+   {
+    "lat": 56.721263,
+    "lng": -5.222323
+   }
+  ],
+  "description": "Inchree Forest Walk: a waymarked trail. A 3.53 km loop with 144 m of ascent and a high point of 175 m. OpenStreetMap rates the hardest part as easy hiking ground (SAC T1). No water source is mapped near the track, so carry what you need. Allow about 1 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/2202816.\nCover photo: Peter S / CC BY-SA 2.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Minor road",
+   "distance_km": 0.16,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 1.44,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 1.93,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 56.719381,
+   "lng": -5.220794,
+   "category": "viewpoint",
+   "title": "Viewpoint",
+   "note": null
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "drop.fill",
+   "title": "Carry your water",
+   "subtitle": "No mapped spring or drinking water within 150 m of the track.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Inchree Waterfalls (1) - geograph.org.uk - 3108912.jpg",
+  "license": "CC BY-SA 2.0",
+  "author": "Peter S",
+  "page": "https://commons.wikimedia.org/wiki/File:Inchree_Waterfalls_(1)_-_geograph.org.uk_-_3108912.jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/4/40/Inchree_Waterfalls_%281%29_-_geograph.org.uk_-_3108912.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Inchree_Waterfalls_%281%29_-_geograph.org.uk_-_3108912.jpg/500px-Inchree_Waterfalls_%281%29_-_geograph.org.uk_-_3108912.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 3968,
+  "h": 2976,
+  "km": 0.0
+ }
+}

@@ -1,0 +1,476 @@
+{
+ "slug": "osm-12925185",
+ "route": {
+  "title": "Baron's Trail",
+  "place": "CARPATHIANS, UKRAINE",
+  "difficulty": "easy",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 5.32,
+  "ascent_m": 259,
+  "high_point_m": 692,
+  "duration": "1.5 H",
+  "season": null,
+  "elevation_profile": [
+   0.063,
+   0.037,
+   0.0,
+   0.001,
+   0.049,
+   0.071,
+   0.08,
+   0.092,
+   0.104,
+   0.143,
+   0.299,
+   0.349,
+   0.376,
+   0.38,
+   0.407,
+   0.467,
+   0.492,
+   0.657,
+   0.744,
+   0.804,
+   0.884,
+   0.926,
+   0.945,
+   0.972,
+   0.991,
+   1.0,
+   0.96,
+   0.888,
+   0.746,
+   0.677,
+   0.535,
+   0.473,
+   0.404,
+   0.255,
+   0.189,
+   0.148,
+   0.097,
+   0.088,
+   0.103,
+   0.117
+  ],
+  "elevation_peak_label": "692 M",
+  "coordinates": "48.5072° N, 24.6208° E",
+  "track_points": [
+   {
+    "lat": 48.507157,
+    "lng": 24.620837
+   },
+   {
+    "lat": 48.507153,
+    "lng": 24.621042
+   },
+   {
+    "lat": 48.507618,
+    "lng": 24.622599
+   },
+   {
+    "lat": 48.507841,
+    "lng": 24.622946
+   },
+   {
+    "lat": 48.507349,
+    "lng": 24.624075
+   },
+   {
+    "lat": 48.506454,
+    "lng": 24.625825
+   },
+   {
+    "lat": 48.506185,
+    "lng": 24.626663
+   },
+   {
+    "lat": 48.506036,
+    "lng": 24.626805
+   },
+   {
+    "lat": 48.505705,
+    "lng": 24.62635
+   },
+   {
+    "lat": 48.505599,
+    "lng": 24.626377
+   },
+   {
+    "lat": 48.505449,
+    "lng": 24.626173
+   },
+   {
+    "lat": 48.505158,
+    "lng": 24.626018
+   },
+   {
+    "lat": 48.504952,
+    "lng": 24.626007
+   },
+   {
+    "lat": 48.504577,
+    "lng": 24.625364
+   },
+   {
+    "lat": 48.504008,
+    "lng": 24.625082
+   },
+   {
+    "lat": 48.502983,
+    "lng": 24.623177
+   },
+   {
+    "lat": 48.502365,
+    "lng": 24.622629
+   },
+   {
+    "lat": 48.50107,
+    "lng": 24.622932
+   },
+   {
+    "lat": 48.501058,
+    "lng": 24.623036
+   },
+   {
+    "lat": 48.500468,
+    "lng": 24.623236
+   },
+   {
+    "lat": 48.50021,
+    "lng": 24.622928
+   },
+   {
+    "lat": 48.500047,
+    "lng": 24.622842
+   },
+   {
+    "lat": 48.499818,
+    "lng": 24.622904
+   },
+   {
+    "lat": 48.499736,
+    "lng": 24.623101
+   },
+   {
+    "lat": 48.499393,
+    "lng": 24.623187
+   },
+   {
+    "lat": 48.499295,
+    "lng": 24.622978
+   },
+   {
+    "lat": 48.499214,
+    "lng": 24.621474
+   },
+   {
+    "lat": 48.499026,
+    "lng": 24.620414
+   },
+   {
+    "lat": 48.499116,
+    "lng": 24.619243
+   },
+   {
+    "lat": 48.499206,
+    "lng": 24.618923
+   },
+   {
+    "lat": 48.499214,
+    "lng": 24.617838
+   },
+   {
+    "lat": 48.499279,
+    "lng": 24.617469
+   },
+   {
+    "lat": 48.49923,
+    "lng": 24.617247
+   },
+   {
+    "lat": 48.499059,
+    "lng": 24.617124
+   },
+   {
+    "lat": 48.498887,
+    "lng": 24.617136
+   },
+   {
+    "lat": 48.498544,
+    "lng": 24.617333
+   },
+   {
+    "lat": 48.498185,
+    "lng": 24.617296
+   },
+   {
+    "lat": 48.498111,
+    "lng": 24.617111
+   },
+   {
+    "lat": 48.498185,
+    "lng": 24.61668
+   },
+   {
+    "lat": 48.498128,
+    "lng": 24.616051
+   },
+   {
+    "lat": 48.498168,
+    "lng": 24.615731
+   },
+   {
+    "lat": 48.497891,
+    "lng": 24.614264
+   },
+   {
+    "lat": 48.497711,
+    "lng": 24.614116
+   },
+   {
+    "lat": 48.496984,
+    "lng": 24.614954
+   },
+   {
+    "lat": 48.496576,
+    "lng": 24.615226
+   },
+   {
+    "lat": 48.496061,
+    "lng": 24.616014
+   },
+   {
+    "lat": 48.495481,
+    "lng": 24.614733
+   },
+   {
+    "lat": 48.495016,
+    "lng": 24.614326
+   },
+   {
+    "lat": 48.494918,
+    "lng": 24.614055
+   },
+   {
+    "lat": 48.493995,
+    "lng": 24.61318
+   },
+   {
+    "lat": 48.493938,
+    "lng": 24.612896
+   },
+   {
+    "lat": 48.493758,
+    "lng": 24.612638
+   },
+   {
+    "lat": 48.492558,
+    "lng": 24.612046
+   },
+   {
+    "lat": 48.491862,
+    "lng": 24.612765
+   },
+   {
+    "lat": 48.491362,
+    "lng": 24.613006
+   },
+   {
+    "lat": 48.490367,
+    "lng": 24.613663
+   },
+   {
+    "lat": 48.489499,
+    "lng": 24.613899
+   },
+   {
+    "lat": 48.488941,
+    "lng": 24.613633
+   },
+   {
+    "lat": 48.48861,
+    "lng": 24.613078
+   },
+   {
+    "lat": 48.488354,
+    "lng": 24.612316
+   },
+   {
+    "lat": 48.488184,
+    "lng": 24.612047
+   },
+   {
+    "lat": 48.488027,
+    "lng": 24.611941
+   },
+   {
+    "lat": 48.487747,
+    "lng": 24.610632
+   },
+   {
+    "lat": 48.487725,
+    "lng": 24.609543
+   },
+   {
+    "lat": 48.487519,
+    "lng": 24.608942
+   },
+   {
+    "lat": 48.487634,
+    "lng": 24.608108
+   },
+   {
+    "lat": 48.487387,
+    "lng": 24.607064
+   },
+   {
+    "lat": 48.487153,
+    "lng": 24.605487
+   },
+   {
+    "lat": 48.487227,
+    "lng": 24.604785
+   },
+   {
+    "lat": 48.487352,
+    "lng": 24.604237
+   },
+   {
+    "lat": 48.487441,
+    "lng": 24.603132
+   },
+   {
+    "lat": 48.487249,
+    "lng": 24.60273
+   },
+   {
+    "lat": 48.487018,
+    "lng": 24.602569
+   },
+   {
+    "lat": 48.486833,
+    "lng": 24.601958
+   },
+   {
+    "lat": 48.486285,
+    "lng": 24.601308
+   },
+   {
+    "lat": 48.486157,
+    "lng": 24.601062
+   },
+   {
+    "lat": 48.486015,
+    "lng": 24.600466
+   },
+   {
+    "lat": 48.48604,
+    "lng": 24.600013
+   },
+   {
+    "lat": 48.486164,
+    "lng": 24.599624
+   },
+   {
+    "lat": 48.486776,
+    "lng": 24.59883
+   },
+   {
+    "lat": 48.487462,
+    "lng": 24.598165
+   },
+   {
+    "lat": 48.487539,
+    "lng": 24.597911
+   },
+   {
+    "lat": 48.487748,
+    "lng": 24.597651
+   },
+   {
+    "lat": 48.489812,
+    "lng": 24.597616
+   },
+   {
+    "lat": 48.490505,
+    "lng": 24.597797
+   },
+   {
+    "lat": 48.490735,
+    "lng": 24.597726
+   },
+   {
+    "lat": 48.491179,
+    "lng": 24.597546
+   },
+   {
+    "lat": 48.491423,
+    "lng": 24.597318
+   },
+   {
+    "lat": 48.491331,
+    "lng": 24.597036
+   },
+   {
+    "lat": 48.491303,
+    "lng": 24.596362
+   }
+  ],
+  "description": "Baron's Trail: a waymarked trail with red markings, maintained by Карпатські стежки/тергромада. 5.32 km one way, 259 m of ascent, highest point 692 m. No water source is mapped near the track, so carry what you need. Allow about 1.5 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/12925185.\nCover photo: Wereskowa / CC BY-SA 4.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Minor road",
+   "distance_km": 0.22,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 0.45,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Minor road",
+   "distance_km": 0.54,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 3.18,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Minor road",
+   "distance_km": 0.94,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [],
+ "requirements": [
+  {
+   "icon": "drop.fill",
+   "title": "Carry your water",
+   "subtitle": "No mapped spring or drinking water within 150 m of the track.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Скеля на правому березі ріки Прут в Дорі.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Wereskowa",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BA%D0%B5%D0%BB%D1%8F_%D0%BD%D0%B0_%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D0%BC%D1%83_%D0%B1%D0%B5%D1%80%D0%B5%D0%B7%D1%96_%D1%80%D1%96%D0%BA%D0%B8_%D0%9F%D1%80%D1%83%D1%82_%D0%B2_%D0%94%D0%BE%D1%80%D1%96.jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/0/0d/%D0%A1%D0%BA%D0%B5%D0%BB%D1%8F_%D0%BD%D0%B0_%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D0%BC%D1%83_%D0%B1%D0%B5%D1%80%D0%B5%D0%B7%D1%96_%D1%80%D1%96%D0%BA%D0%B8_%D0%9F%D1%80%D1%83%D1%82_%D0%B2_%D0%94%D0%BE%D1%80%D1%96.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/%D0%A1%D0%BA%D0%B5%D0%BB%D1%8F_%D0%BD%D0%B0_%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D0%BC%D1%83_%D0%B1%D0%B5%D1%80%D0%B5%D0%B7%D1%96_%D1%80%D1%96%D0%BA%D0%B8_%D0%9F%D1%80%D1%83%D1%82_%D0%B2_%D0%94%D0%BE%D1%80%D1%96.jpg/500px-%D0%A1%D0%BA%D0%B5%D0%BB%D1%8F_%D0%BD%D0%B0_%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D0%BC%D1%83_%D0%B1%D0%B5%D1%80%D0%B5%D0%B7%D1%96_%D1%80%D1%96%D0%BA%D0%B8_%D0%9F%D1%80%D1%83%D1%82_%D0%B2_%D0%94%D0%BE%D1%80%D1%96.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 3872,
+  "h": 2576,
+  "km": 0.0
+ }
+}

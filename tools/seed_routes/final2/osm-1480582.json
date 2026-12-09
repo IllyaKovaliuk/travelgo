@@ -1,0 +1,438 @@
+{
+ "slug": "osm-1480582",
+ "route": {
+  "title": "Polana Iwanówka –\nSiwa Przełęcz",
+  "place": "TATRAS, POLAND",
+  "difficulty": "moderate",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 5.06,
+  "ascent_m": 761,
+  "high_point_m": 1814,
+  "duration": "2.5 H",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.013,
+   0.033,
+   0.046,
+   0.054,
+   0.071,
+   0.079,
+   0.084,
+   0.088,
+   0.11,
+   0.124,
+   0.139,
+   0.174,
+   0.189,
+   0.206,
+   0.239,
+   0.25,
+   0.259,
+   0.275,
+   0.289,
+   0.301,
+   0.312,
+   0.339,
+   0.354,
+   0.367,
+   0.393,
+   0.41,
+   0.428,
+   0.471,
+   0.501,
+   0.532,
+   0.621,
+   0.682,
+   0.738,
+   0.785,
+   0.859,
+   0.894,
+   0.924,
+   0.979,
+   1.0
+  ],
+  "elevation_peak_label": "1814 M",
+  "coordinates": "49.2443° N, 19.8116° E",
+  "track_points": [
+   {
+    "lat": 49.244303,
+    "lng": 19.811622
+   },
+   {
+    "lat": 49.243994,
+    "lng": 19.811877
+   },
+   {
+    "lat": 49.243598,
+    "lng": 19.811946
+   },
+   {
+    "lat": 49.243369,
+    "lng": 19.812089
+   },
+   {
+    "lat": 49.242987,
+    "lng": 19.812056
+   },
+   {
+    "lat": 49.242297,
+    "lng": 19.812861
+   },
+   {
+    "lat": 49.24187,
+    "lng": 19.813156
+   },
+   {
+    "lat": 49.241562,
+    "lng": 19.813199
+   },
+   {
+    "lat": 49.240892,
+    "lng": 19.813479
+   },
+   {
+    "lat": 49.24034,
+    "lng": 19.813907
+   },
+   {
+    "lat": 49.2394,
+    "lng": 19.814402
+   },
+   {
+    "lat": 49.239067,
+    "lng": 19.814395
+   },
+   {
+    "lat": 49.238511,
+    "lng": 19.814041
+   },
+   {
+    "lat": 49.237305,
+    "lng": 19.814302
+   },
+   {
+    "lat": 49.236643,
+    "lng": 19.815175
+   },
+   {
+    "lat": 49.235921,
+    "lng": 19.815549
+   },
+   {
+    "lat": 49.234716,
+    "lng": 19.815774
+   },
+   {
+    "lat": 49.233856,
+    "lng": 19.815745
+   },
+   {
+    "lat": 49.233246,
+    "lng": 19.815971
+   },
+   {
+    "lat": 49.232019,
+    "lng": 19.81605
+   },
+   {
+    "lat": 49.231746,
+    "lng": 19.815972
+   },
+   {
+    "lat": 49.230691,
+    "lng": 19.816563
+   },
+   {
+    "lat": 49.230459,
+    "lng": 19.816563
+   },
+   {
+    "lat": 49.230134,
+    "lng": 19.816708
+   },
+   {
+    "lat": 49.229192,
+    "lng": 19.816847
+   },
+   {
+    "lat": 49.228828,
+    "lng": 19.816809
+   },
+   {
+    "lat": 49.228386,
+    "lng": 19.817067
+   },
+   {
+    "lat": 49.227845,
+    "lng": 19.816957
+   },
+   {
+    "lat": 49.226503,
+    "lng": 19.817295
+   },
+   {
+    "lat": 49.226287,
+    "lng": 19.817198
+   },
+   {
+    "lat": 49.225988,
+    "lng": 19.816847
+   },
+   {
+    "lat": 49.225638,
+    "lng": 19.81686
+   },
+   {
+    "lat": 49.225116,
+    "lng": 19.816742
+   },
+   {
+    "lat": 49.224535,
+    "lng": 19.817142
+   },
+   {
+    "lat": 49.223853,
+    "lng": 19.817366
+   },
+   {
+    "lat": 49.22343,
+    "lng": 19.817755
+   },
+   {
+    "lat": 49.223176,
+    "lng": 19.81781
+   },
+   {
+    "lat": 49.222987,
+    "lng": 19.818091
+   },
+   {
+    "lat": 49.222487,
+    "lng": 19.81816
+   },
+   {
+    "lat": 49.221933,
+    "lng": 19.818473
+   },
+   {
+    "lat": 49.220965,
+    "lng": 19.8183
+   },
+   {
+    "lat": 49.220476,
+    "lng": 19.81868
+   },
+   {
+    "lat": 49.219597,
+    "lng": 19.818978
+   },
+   {
+    "lat": 49.217853,
+    "lng": 19.820047
+   },
+   {
+    "lat": 49.217149,
+    "lng": 19.820231
+   },
+   {
+    "lat": 49.216712,
+    "lng": 19.820674
+   },
+   {
+    "lat": 49.21633,
+    "lng": 19.82088
+   },
+   {
+    "lat": 49.215803,
+    "lng": 19.821638
+   },
+   {
+    "lat": 49.215528,
+    "lng": 19.821845
+   },
+   {
+    "lat": 49.215461,
+    "lng": 19.821982
+   },
+   {
+    "lat": 49.214352,
+    "lng": 19.82281
+   },
+   {
+    "lat": 49.214161,
+    "lng": 19.823129
+   },
+   {
+    "lat": 49.213814,
+    "lng": 19.823365
+   },
+   {
+    "lat": 49.213498,
+    "lng": 19.82388
+   },
+   {
+    "lat": 49.21328,
+    "lng": 19.823931
+   },
+   {
+    "lat": 49.213099,
+    "lng": 19.824365
+   },
+   {
+    "lat": 49.212927,
+    "lng": 19.824567
+   },
+   {
+    "lat": 49.212468,
+    "lng": 19.824856
+   },
+   {
+    "lat": 49.212279,
+    "lng": 19.825537
+   },
+   {
+    "lat": 49.212073,
+    "lng": 19.825712
+   },
+   {
+    "lat": 49.211645,
+    "lng": 19.826459
+   },
+   {
+    "lat": 49.211472,
+    "lng": 19.827219
+   },
+   {
+    "lat": 49.21146,
+    "lng": 19.827784
+   },
+   {
+    "lat": 49.211269,
+    "lng": 19.828217
+   },
+   {
+    "lat": 49.211181,
+    "lng": 19.829383
+   },
+   {
+    "lat": 49.211034,
+    "lng": 19.829563
+   },
+   {
+    "lat": 49.211016,
+    "lng": 19.829818
+   },
+   {
+    "lat": 49.21089,
+    "lng": 19.83018
+   },
+   {
+    "lat": 49.210704,
+    "lng": 19.830402
+   },
+   {
+    "lat": 49.210587,
+    "lng": 19.830381
+   },
+   {
+    "lat": 49.210505,
+    "lng": 19.83019
+   },
+   {
+    "lat": 49.210382,
+    "lng": 19.830312
+   },
+   {
+    "lat": 49.210257,
+    "lng": 19.830985
+   },
+   {
+    "lat": 49.210108,
+    "lng": 19.831175
+   },
+   {
+    "lat": 49.209916,
+    "lng": 19.831215
+   },
+   {
+    "lat": 49.209693,
+    "lng": 19.831674
+   },
+   {
+    "lat": 49.209514,
+    "lng": 19.83181
+   },
+   {
+    "lat": 49.209378,
+    "lng": 19.832036
+   },
+   {
+    "lat": 49.208574,
+    "lng": 19.832666
+   },
+   {
+    "lat": 49.207751,
+    "lng": 19.832513
+   },
+   {
+    "lat": 49.207226,
+    "lng": 19.83253
+   },
+   {
+    "lat": 49.206856,
+    "lng": 19.832757
+   },
+   {
+    "lat": 49.206044,
+    "lng": 19.833058
+   },
+   {
+    "lat": 49.205339,
+    "lng": 19.833152
+   },
+   {
+    "lat": 49.205003,
+    "lng": 19.833292
+   }
+  ],
+  "description": "Polana Iwanówka - Siwa Przełęcz: a waymarked trail with black markings, maintained by TPN. 5.06 km one way, 761 m of ascent, highest point 1,814 m. OpenStreetMap rates the hardest part as mountain hiking (SAC T2). No water source is mapped near the track, so carry what you need. Allow about 2.5 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/1480582.\nCover photo: marek7400 / CC BY 3.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 5.06,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [],
+ "requirements": [
+  {
+   "icon": "shoeprints.fill",
+   "title": "Sturdy hiking boots",
+   "subtitle": "OSM rates part of this trail mountain hiking (SAC T2+) — steep, partly exposed ground.",
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "drop.fill",
+   "title": "Carry your water",
+   "subtitle": "No mapped spring or drinking water within 150 m of the track.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Tatry Zachodnie 15 - panoramio.jpg",
+  "license": "CC BY 3.0",
+  "author": "marek7400",
+  "page": "https://commons.wikimedia.org/wiki/File:Tatry_Zachodnie_15_-_panoramio.jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/4/47/Tatry_Zachodnie_15_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Tatry_Zachodnie_15_-_panoramio.jpg/500px-Tatry_Zachodnie_15_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 3648,
+  "h": 2736,
+  "km": 0.0
+ }
+}

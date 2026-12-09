@@ -1,0 +1,448 @@
+{
+ "slug": "osm-11749639",
+ "route": {
+  "title": "Verkhnii Yalovets –\nMt Yarovytsia",
+  "place": "CARPATHIANS, UKRAINE",
+  "difficulty": "easy",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 6.07,
+  "ascent_m": 451,
+  "high_point_m": 1420,
+  "duration": "2.5 H",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.01,
+   0.014,
+   0.021,
+   0.024,
+   0.032,
+   0.039,
+   0.052,
+   0.06,
+   0.064,
+   0.071,
+   0.074,
+   0.087,
+   0.101,
+   0.134,
+   0.162,
+   0.229,
+   0.275,
+   0.296,
+   0.364,
+   0.402,
+   0.45,
+   0.476,
+   0.525,
+   0.558,
+   0.577,
+   0.629,
+   0.667,
+   0.743,
+   0.78,
+   0.851,
+   0.881,
+   0.933,
+   0.958,
+   0.962,
+   0.968,
+   0.972,
+   0.978,
+   0.982,
+   1.0
+  ],
+  "elevation_peak_label": "1420 M",
+  "coordinates": "47.8246° N, 25.0746° E",
+  "track_points": [
+   {
+    "lat": 47.824557,
+    "lng": 25.074553
+   },
+   {
+    "lat": 47.824317,
+    "lng": 25.074423
+   },
+   {
+    "lat": 47.82385,
+    "lng": 25.07436
+   },
+   {
+    "lat": 47.822526,
+    "lng": 25.07521
+   },
+   {
+    "lat": 47.822206,
+    "lng": 25.075314
+   },
+   {
+    "lat": 47.821616,
+    "lng": 25.075272
+   },
+   {
+    "lat": 47.821522,
+    "lng": 25.075351
+   },
+   {
+    "lat": 47.820265,
+    "lng": 25.073733
+   },
+   {
+    "lat": 47.819037,
+    "lng": 25.071775
+   },
+   {
+    "lat": 47.816875,
+    "lng": 25.070146
+   },
+   {
+    "lat": 47.815896,
+    "lng": 25.069185
+   },
+   {
+    "lat": 47.815183,
+    "lng": 25.068083
+   },
+   {
+    "lat": 47.814537,
+    "lng": 25.067399
+   },
+   {
+    "lat": 47.813805,
+    "lng": 25.067006
+   },
+   {
+    "lat": 47.81353,
+    "lng": 25.06672
+   },
+   {
+    "lat": 47.811785,
+    "lng": 25.063548
+   },
+   {
+    "lat": 47.811634,
+    "lng": 25.063398
+   },
+   {
+    "lat": 47.811006,
+    "lng": 25.06314
+   },
+   {
+    "lat": 47.810542,
+    "lng": 25.062716
+   },
+   {
+    "lat": 47.810498,
+    "lng": 25.062261
+   },
+   {
+    "lat": 47.810327,
+    "lng": 25.061822
+   },
+   {
+    "lat": 47.809904,
+    "lng": 25.06158
+   },
+   {
+    "lat": 47.809745,
+    "lng": 25.061404
+   },
+   {
+    "lat": 47.809697,
+    "lng": 25.060996
+   },
+   {
+    "lat": 47.80977,
+    "lng": 25.060618
+   },
+   {
+    "lat": 47.809748,
+    "lng": 25.060359
+   },
+   {
+    "lat": 47.809649,
+    "lng": 25.060338
+   },
+   {
+    "lat": 47.809576,
+    "lng": 25.060537
+   },
+   {
+    "lat": 47.809447,
+    "lng": 25.060622
+   },
+   {
+    "lat": 47.809015,
+    "lng": 25.059985
+   },
+   {
+    "lat": 47.807863,
+    "lng": 25.058918
+   },
+   {
+    "lat": 47.807882,
+    "lng": 25.058793
+   },
+   {
+    "lat": 47.807987,
+    "lng": 25.058745
+   },
+   {
+    "lat": 47.808966,
+    "lng": 25.058671
+   },
+   {
+    "lat": 47.809064,
+    "lng": 25.058589
+   },
+   {
+    "lat": 47.809126,
+    "lng": 25.057929
+   },
+   {
+    "lat": 47.809084,
+    "lng": 25.056921
+   },
+   {
+    "lat": 47.809009,
+    "lng": 25.0568
+   },
+   {
+    "lat": 47.808862,
+    "lng": 25.056838
+   },
+   {
+    "lat": 47.80855,
+    "lng": 25.057522
+   },
+   {
+    "lat": 47.808476,
+    "lng": 25.057551
+   },
+   {
+    "lat": 47.80701,
+    "lng": 25.05564
+   },
+   {
+    "lat": 47.805559,
+    "lng": 25.05421
+   },
+   {
+    "lat": 47.804688,
+    "lng": 25.053228
+   },
+   {
+    "lat": 47.804266,
+    "lng": 25.052527
+   },
+   {
+    "lat": 47.803351,
+    "lng": 25.050507
+   },
+   {
+    "lat": 47.803096,
+    "lng": 25.049539
+   },
+   {
+    "lat": 47.803142,
+    "lng": 25.049267
+   },
+   {
+    "lat": 47.802555,
+    "lng": 25.049233
+   },
+   {
+    "lat": 47.801633,
+    "lng": 25.048869
+   },
+   {
+    "lat": 47.801496,
+    "lng": 25.048722
+   },
+   {
+    "lat": 47.801492,
+    "lng": 25.048512
+   },
+   {
+    "lat": 47.801424,
+    "lng": 25.048376
+   },
+   {
+    "lat": 47.801135,
+    "lng": 25.048407
+   },
+   {
+    "lat": 47.799666,
+    "lng": 25.047826
+   },
+   {
+    "lat": 47.799254,
+    "lng": 25.046986
+   },
+   {
+    "lat": 47.798615,
+    "lng": 25.046549
+   },
+   {
+    "lat": 47.798517,
+    "lng": 25.046326
+   },
+   {
+    "lat": 47.798443,
+    "lng": 25.045596
+   },
+   {
+    "lat": 47.798359,
+    "lng": 25.045412
+   },
+   {
+    "lat": 47.797619,
+    "lng": 25.044833
+   },
+   {
+    "lat": 47.797254,
+    "lng": 25.044789
+   },
+   {
+    "lat": 47.796375,
+    "lng": 25.044138
+   },
+   {
+    "lat": 47.795951,
+    "lng": 25.044127
+   },
+   {
+    "lat": 47.795591,
+    "lng": 25.044236
+   },
+   {
+    "lat": 47.794925,
+    "lng": 25.044621
+   },
+   {
+    "lat": 47.794666,
+    "lng": 25.044682
+   },
+   {
+    "lat": 47.794074,
+    "lng": 25.044197
+   },
+   {
+    "lat": 47.793989,
+    "lng": 25.04408
+   },
+   {
+    "lat": 47.793256,
+    "lng": 25.041535
+   },
+   {
+    "lat": 47.793084,
+    "lng": 25.041124
+   },
+   {
+    "lat": 47.792863,
+    "lng": 25.038999
+   },
+   {
+    "lat": 47.79256,
+    "lng": 25.037695
+   },
+   {
+    "lat": 47.79233,
+    "lng": 25.03703
+   },
+   {
+    "lat": 47.791691,
+    "lng": 25.035693
+   },
+   {
+    "lat": 47.79155,
+    "lng": 25.035207
+   },
+   {
+    "lat": 47.790712,
+    "lng": 25.033106
+   },
+   {
+    "lat": 47.789939,
+    "lng": 25.031979
+   },
+   {
+    "lat": 47.789577,
+    "lng": 25.031084
+   },
+   {
+    "lat": 47.789313,
+    "lng": 25.030787
+   },
+   {
+    "lat": 47.789043,
+    "lng": 25.030609
+   },
+   {
+    "lat": 47.788771,
+    "lng": 25.030545
+   }
+  ],
+  "description": "Verkhnii Yalovets - Mt Yarovytsia: a waymarked trail with blue markings. 6.07 km one way, 451 m of ascent, highest point 1,420 m. Mapped along the way: a hut or camp spot; 2 mapped springs, taps or lakes. Allow about 2.5 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/11749639.\nCover photo: Володимир Гребенщиков / CC BY-SA 4.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Minor road · Зелена вулиця",
+   "distance_km": 1.93,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 4.14,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 47.811544,
+   "lng": 25.063497,
+   "category": "camp",
+   "title": "Campsite",
+   "note": null
+  },
+  {
+   "lat": 47.791843,
+   "lng": 25.037652,
+   "category": "water",
+   "title": "Spring",
+   "note": null
+  },
+  {
+   "lat": 47.790962,
+   "lng": 25.033558,
+   "category": "water",
+   "title": "Spring",
+   "note": null
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "drop.fill",
+   "title": "Water on route",
+   "subtitle": "2 mapped water point(s) near the track — treat before drinking.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Гора Великий камінь на хребті Чорний Діл.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Володимир Гребенщиков",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BE%D1%80%D0%B0_%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B0%D0%BC%D1%96%D0%BD%D1%8C_%D0%BD%D0%B0_%D1%85%D1%80%D0%B5%D0%B1%D1%82%D1%96_%D0%A7%D0%BE%D1%80%D0%BD%D0%B8%D0%B9_%D0%94%D1%96%D0%BB.jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/7/77/%D0%93%D0%BE%D1%80%D0%B0_%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B0%D0%BC%D1%96%D0%BD%D1%8C_%D0%BD%D0%B0_%D1%85%D1%80%D0%B5%D0%B1%D1%82%D1%96_%D0%A7%D0%BE%D1%80%D0%BD%D0%B8%D0%B9_%D0%94%D1%96%D0%BB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/%D0%93%D0%BE%D1%80%D0%B0_%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B0%D0%BC%D1%96%D0%BD%D1%8C_%D0%BD%D0%B0_%D1%85%D1%80%D0%B5%D0%B1%D1%82%D1%96_%D0%A7%D0%BE%D1%80%D0%BD%D0%B8%D0%B9_%D0%94%D1%96%D0%BB.jpg/500px-%D0%93%D0%BE%D1%80%D0%B0_%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B0%D0%BC%D1%96%D0%BD%D1%8C_%D0%BD%D0%B0_%D1%85%D1%80%D0%B5%D0%B1%D1%82%D1%96_%D0%A7%D0%BE%D1%80%D0%BD%D0%B8%D0%B9_%D0%94%D1%96%D0%BB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 4272,
+  "h": 2848,
+  "km": 0.0
+ }
+}
