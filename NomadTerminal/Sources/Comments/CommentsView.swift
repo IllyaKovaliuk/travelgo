@@ -32,7 +32,7 @@ struct CommentsView: View {
                         Text("No comments yet")
                             .font(NTFont.body(14, .medium))
                             .foregroundStyle(NTColor.milk(0.55))
-                        Text("Be the first to leave beta for this route.")
+                        Text("Be the first to leave tips for this route.")
                             .font(NTFont.body(12.5, .light))
                             .foregroundStyle(NTColor.milk(0.4))
                     }

@@ -189,7 +189,9 @@ struct RouteDetailView: View {
         }
         .task { await routeHazards.loadAlongRoute(detail.trackPoints) }
         .task {
-            savedOffline = await RouteRepository.shared.isSaved(routeId: route.id)
+            savedOffline = AuthGate.shared.isGuest
+                ? await OfflineRouteStore.shared.loadRoute(routeId: route.id) != nil
+                : await RouteRepository.shared.isSaved(routeId: route.id)
             cachedSnapshot = await OfflineRouteStore.shared.snapshotImage(routeId: route.id)
             liked = await RouteRepository.shared.isLiked(routeId: route.id)
             likeCount = route.likeCount
@@ -475,13 +477,15 @@ struct RouteDetailView: View {
     }
 
     private func toggleOffline() {
-        if AuthGate.shared.isGuest { AuthGate.shared.promptSignIn(); return }
+        // Offline maps are a Pro feature that works on the device, so a guest who
+        // bought Pro gets them too; only the account's saved list needs signing in.
+        let guest = AuthGate.shared.isGuest
         if savedOffline {
             withAnimation(NTMotion.spring) { savedOffline = false }
             Task {
                 await OfflineRouteStore.shared.remove(routeId: route.id)
                 await OfflineMapStore.shared.remove(routeId: route.id)
-                try? await RouteRepository.shared.setSaved(routeId: route.id, saved: false, downloadedOffline: false)
+                if !guest { try? await RouteRepository.shared.setSaved(routeId: route.id, saved: false, downloadedOffline: false) }
             }
             return
         }
@@ -505,7 +509,7 @@ struct RouteDetailView: View {
                 try await OfflineMapStore.shared.download(routeId: route.id, coordinates: coordinates) { fraction in
                     Task { @MainActor in downloadProgress = fraction }
                 }
-                try await RouteRepository.shared.setSaved(routeId: route.id, saved: true, downloadedOffline: true)
+                if !guest { try await RouteRepository.shared.setSaved(routeId: route.id, saved: true, downloadedOffline: true) }
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
                 withAnimation(NTMotion.spring) { savedOffline = true }
             } catch {
