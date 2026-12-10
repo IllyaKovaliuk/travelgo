@@ -1,0 +1,361 @@
+{
+ "slug": "osm-3351924",
+ "route": {
+  "title": "Psia Trawka –\nSchronisko PTTK Murowaniec",
+  "place": "TATRAS, POLAND",
+  "difficulty": "easy",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 4.2,
+  "ascent_m": 302,
+  "high_point_m": 1500,
+  "duration": "1.5 H",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.012,
+   0.018,
+   0.024,
+   0.034,
+   0.055,
+   0.082,
+   0.143,
+   0.17,
+   0.198,
+   0.23,
+   0.259,
+   0.286,
+   0.308,
+   0.327,
+   0.34,
+   0.353,
+   0.374,
+   0.396,
+   0.422,
+   0.457,
+   0.469,
+   0.485,
+   0.502,
+   0.53,
+   0.562,
+   0.603,
+   0.641,
+   0.677,
+   0.707,
+   0.741,
+   0.773,
+   0.809,
+   0.878,
+   0.904,
+   0.928,
+   0.952,
+   0.973,
+   0.988,
+   1.0
+  ],
+  "elevation_peak_label": "1500 M",
+  "coordinates": "49.2698° N, 20.0366° E",
+  "track_points": [
+   {
+    "lat": 49.269762,
+    "lng": 20.036569
+   },
+   {
+    "lat": 49.269322,
+    "lng": 20.036755
+   },
+   {
+    "lat": 49.268552,
+    "lng": 20.036765
+   },
+   {
+    "lat": 49.268127,
+    "lng": 20.036466
+   },
+   {
+    "lat": 49.267941,
+    "lng": 20.036098
+   },
+   {
+    "lat": 49.267448,
+    "lng": 20.035524
+   },
+   {
+    "lat": 49.266597,
+    "lng": 20.034861
+   },
+   {
+    "lat": 49.266455,
+    "lng": 20.034514
+   },
+   {
+    "lat": 49.265617,
+    "lng": 20.033075
+   },
+   {
+    "lat": 49.265392,
+    "lng": 20.031546
+   },
+   {
+    "lat": 49.264976,
+    "lng": 20.030486
+   },
+   {
+    "lat": 49.264487,
+    "lng": 20.029759
+   },
+   {
+    "lat": 49.263297,
+    "lng": 20.027526
+   },
+   {
+    "lat": 49.263193,
+    "lng": 20.027177
+   },
+   {
+    "lat": 49.263134,
+    "lng": 20.026506
+   },
+   {
+    "lat": 49.262351,
+    "lng": 20.025571
+   },
+   {
+    "lat": 49.262084,
+    "lng": 20.025388
+   },
+   {
+    "lat": 49.261759,
+    "lng": 20.024749
+   },
+   {
+    "lat": 49.261471,
+    "lng": 20.024436
+   },
+   {
+    "lat": 49.261096,
+    "lng": 20.024328
+   },
+   {
+    "lat": 49.260827,
+    "lng": 20.024078
+   },
+   {
+    "lat": 49.259951,
+    "lng": 20.024347
+   },
+   {
+    "lat": 49.259351,
+    "lng": 20.023935
+   },
+   {
+    "lat": 49.258492,
+    "lng": 20.023645
+   },
+   {
+    "lat": 49.258147,
+    "lng": 20.023657
+   },
+   {
+    "lat": 49.25734,
+    "lng": 20.023028
+   },
+   {
+    "lat": 49.257032,
+    "lng": 20.02299
+   },
+   {
+    "lat": 49.256757,
+    "lng": 20.022774
+   },
+   {
+    "lat": 49.256284,
+    "lng": 20.022665
+   },
+   {
+    "lat": 49.255489,
+    "lng": 20.021953
+   },
+   {
+    "lat": 49.255162,
+    "lng": 20.021752
+   },
+   {
+    "lat": 49.255016,
+    "lng": 20.02173
+   },
+   {
+    "lat": 49.254359,
+    "lng": 20.021964
+   },
+   {
+    "lat": 49.253878,
+    "lng": 20.021625
+   },
+   {
+    "lat": 49.253458,
+    "lng": 20.021622
+   },
+   {
+    "lat": 49.252702,
+    "lng": 20.021294
+   },
+   {
+    "lat": 49.251875,
+    "lng": 20.020692
+   },
+   {
+    "lat": 49.251626,
+    "lng": 20.020124
+   },
+   {
+    "lat": 49.251224,
+    "lng": 20.01868
+   },
+   {
+    "lat": 49.250084,
+    "lng": 20.016358
+   },
+   {
+    "lat": 49.249177,
+    "lng": 20.015523
+   },
+   {
+    "lat": 49.248922,
+    "lng": 20.015424
+   },
+   {
+    "lat": 49.248641,
+    "lng": 20.015466
+   },
+   {
+    "lat": 49.248569,
+    "lng": 20.015378
+   },
+   {
+    "lat": 49.248584,
+    "lng": 20.01512
+   },
+   {
+    "lat": 49.248831,
+    "lng": 20.014796
+   },
+   {
+    "lat": 49.249459,
+    "lng": 20.014344
+   },
+   {
+    "lat": 49.249495,
+    "lng": 20.014054
+   },
+   {
+    "lat": 49.249429,
+    "lng": 20.01377
+   },
+   {
+    "lat": 49.249216,
+    "lng": 20.013598
+   },
+   {
+    "lat": 49.248686,
+    "lng": 20.013554
+   },
+   {
+    "lat": 49.248497,
+    "lng": 20.013428
+   },
+   {
+    "lat": 49.24788,
+    "lng": 20.012316
+   },
+   {
+    "lat": 49.247113,
+    "lng": 20.011235
+   },
+   {
+    "lat": 49.24686,
+    "lng": 20.010991
+   },
+   {
+    "lat": 49.246426,
+    "lng": 20.010919
+   },
+   {
+    "lat": 49.245856,
+    "lng": 20.011224
+   },
+   {
+    "lat": 49.245521,
+    "lng": 20.011187
+   },
+   {
+    "lat": 49.244506,
+    "lng": 20.010249
+   },
+   {
+    "lat": 49.243827,
+    "lng": 20.008456
+   },
+   {
+    "lat": 49.243361,
+    "lng": 20.007792
+   },
+   {
+    "lat": 49.243273,
+    "lng": 20.006932
+   }
+  ],
+  "description": "Psia Trawka - Schronisko PTTK Murowaniec: a waymarked trail with black markings. 4.2 km one way, 302 m of ascent, highest point 1,500 m. OpenStreetMap rates the hardest part as mountain hiking (SAC T2). Mapped along the way: a hut or camp spot; 1 mapped spring, tap or lake. Allow about 1.5 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/3351924.\nCover photo: Panek / CC BY-SA 3.0 pl / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 4.2,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 49.254253,
+   "lng": 20.022055,
+   "category": "water",
+   "title": "Spring",
+   "note": null
+  },
+  {
+   "lat": 49.243418,
+   "lng": 20.00716,
+   "category": "camp",
+   "title": "Murowaniec",
+   "note": "1 500 m"
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "shoeprints.fill",
+   "title": "Sturdy hiking boots",
+   "subtitle": "OSM rates part of this trail mountain hiking (SAC T2+) — steep, partly exposed ground.",
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "drop.fill",
+   "title": "Water on route",
+   "subtitle": "1 mapped water point(s) near the track — treat before drinking.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Zabytkowe szałasy na polanie kopieniec.jpg",
+  "license": "CC BY-SA 3.0 pl",
+  "author": "Panek",
+  "page": "https://commons.wikimedia.org/wiki/File:Zabytkowe_sza%C5%82asy_na_polanie_kopieniec.jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/7/77/Zabytkowe_sza%C5%82asy_na_polanie_kopieniec.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Zabytkowe_sza%C5%82asy_na_polanie_kopieniec.jpg/500px-Zabytkowe_sza%C5%82asy_na_polanie_kopieniec.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 2324,
+  "h": 1591,
+  "km": 0.0
+ }
+}

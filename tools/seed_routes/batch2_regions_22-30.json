@@ -1,0 +1,40 @@
+{
+ "YOSEMITE, CALIFORNIA": [
+  "osm-6451908",
+  "osm-4137055",
+  "osm-6451906"
+ ],
+ "ZION, UTAH": [
+  "osm-6014581",
+  "osm-6014583"
+ ],
+ "GRAND CANYON, ARIZONA": [
+  "osm-2836717",
+  "osm-2836796"
+ ],
+ "ROCKY MOUNTAINS, COLORADO": [
+  "osm-17977822",
+  "osm-6747533",
+  "osm-6747534"
+ ],
+ "GLACIER NP, MONTANA": [
+  "osm-18919463",
+  "osm-18920017"
+ ],
+ "MOUNT RAINIER, WASHINGTON": [
+  "osm-13566166",
+  "osm-13569837"
+ ],
+ "GREAT SMOKY MOUNTAINS, TENNESSEE": [
+  "osm-7497482",
+  "osm-7552489"
+ ],
+ "WHITE MOUNTAINS, NEW HAMPSHIRE": [
+  "osm-5729371",
+  "osm-7754320"
+ ],
+ "ACADIA, MAINE": [
+  "osm-6174060",
+  "osm-6176488"
+ ]
+}

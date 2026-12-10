@@ -1,0 +1,289 @@
+{
+ "slug": "osm-18912165",
+ "route": {
+  "title": "Ya pidu v daleki hory",
+  "place": "CARPATHIANS, UKRAINE",
+  "difficulty": "easy",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 3.98,
+  "ascent_m": 268,
+  "high_point_m": 1192,
+  "duration": "1.5 H",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.036,
+   0.077,
+   0.125,
+   0.17,
+   0.222,
+   0.283,
+   0.356,
+   0.421,
+   0.479,
+   0.531,
+   0.575,
+   0.61,
+   0.658,
+   0.725,
+   0.806,
+   0.891,
+   0.951,
+   0.985,
+   0.996,
+   1.0,
+   0.991,
+   0.977,
+   0.945,
+   0.897,
+   0.835,
+   0.781,
+   0.737,
+   0.705,
+   0.672,
+   0.637,
+   0.593,
+   0.534,
+   0.466,
+   0.409,
+   0.368,
+   0.325,
+   0.254,
+   0.171,
+   0.088
+  ],
+  "elevation_peak_label": "1192 M",
+  "coordinates": "48.3638° N, 24.4064° E",
+  "track_points": [
+   {
+    "lat": 48.363831,
+    "lng": 24.406394
+   },
+   {
+    "lat": 48.364271,
+    "lng": 24.406561
+   },
+   {
+    "lat": 48.365198,
+    "lng": 24.406437
+   },
+   {
+    "lat": 48.366227,
+    "lng": 24.40654
+   },
+   {
+    "lat": 48.367752,
+    "lng": 24.406546
+   },
+   {
+    "lat": 48.369117,
+    "lng": 24.406806
+   },
+   {
+    "lat": 48.37001,
+    "lng": 24.407182
+   },
+   {
+    "lat": 48.370421,
+    "lng": 24.407442
+   },
+   {
+    "lat": 48.371439,
+    "lng": 24.407727
+   },
+   {
+    "lat": 48.373765,
+    "lng": 24.408133
+   },
+   {
+    "lat": 48.374469,
+    "lng": 24.408527
+   },
+   {
+    "lat": 48.376256,
+    "lng": 24.410187
+   },
+   {
+    "lat": 48.376675,
+    "lng": 24.410193
+   },
+   {
+    "lat": 48.378458,
+    "lng": 24.409872
+   },
+   {
+    "lat": 48.378671,
+    "lng": 24.409987
+   },
+   {
+    "lat": 48.378767,
+    "lng": 24.410187
+   },
+   {
+    "lat": 48.379479,
+    "lng": 24.410413
+   },
+   {
+    "lat": 48.38113,
+    "lng": 24.410303
+   },
+   {
+    "lat": 48.381949,
+    "lng": 24.410659
+   },
+   {
+    "lat": 48.383636,
+    "lng": 24.410758
+   },
+   {
+    "lat": 48.384073,
+    "lng": 24.410645
+   },
+   {
+    "lat": 48.383899,
+    "lng": 24.410268
+   },
+   {
+    "lat": 48.383573,
+    "lng": 24.409845
+   },
+   {
+    "lat": 48.383339,
+    "lng": 24.409592
+   },
+   {
+    "lat": 48.382967,
+    "lng": 24.409431
+   },
+   {
+    "lat": 48.382508,
+    "lng": 24.408637
+   },
+   {
+    "lat": 48.382254,
+    "lng": 24.408371
+   },
+   {
+    "lat": 48.381645,
+    "lng": 24.407031
+   },
+   {
+    "lat": 48.381507,
+    "lng": 24.406954
+   },
+   {
+    "lat": 48.380686,
+    "lng": 24.407123
+   },
+   {
+    "lat": 48.380266,
+    "lng": 24.40709
+   },
+   {
+    "lat": 48.379812,
+    "lng": 24.406687
+   },
+   {
+    "lat": 48.378906,
+    "lng": 24.405521
+   },
+   {
+    "lat": 48.378713,
+    "lng": 24.404951
+   },
+   {
+    "lat": 48.378622,
+    "lng": 24.40447
+   },
+   {
+    "lat": 48.377965,
+    "lng": 24.403469
+   },
+   {
+    "lat": 48.377668,
+    "lng": 24.403187
+   },
+   {
+    "lat": 48.377577,
+    "lng": 24.40278
+   },
+   {
+    "lat": 48.377255,
+    "lng": 24.402123
+   },
+   {
+    "lat": 48.376864,
+    "lng": 24.401626
+   },
+   {
+    "lat": 48.375727,
+    "lng": 24.400684
+   },
+   {
+    "lat": 48.374867,
+    "lng": 24.400205
+   },
+   {
+    "lat": 48.373729,
+    "lng": 24.39986
+   },
+   {
+    "lat": 48.372974,
+    "lng": 24.397883
+   }
+  ],
+  "description": "Ya pidu v daleki hory: a waymarked trail with red markings, maintained by ТК \"Буковель\". 3.98 km one way, 268 m of ascent, highest point 1,192 m. OpenStreetMap rates the hardest part as easy hiking ground (SAC T1). Mapped along the way: 1 mapped spring, tap or lake. Allow about 1.5 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/18912165.\nCover photo: Szodorai Imre [Hun] / CC BY 3.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 1.75,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 2.23,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 48.363214,
+   "lng": 24.406119,
+   "category": "vehicle",
+   "title": "Parking",
+   "note": null
+  },
+  {
+   "lat": 48.378845,
+   "lng": 24.40544,
+   "category": "water",
+   "title": "Spring",
+   "note": null
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "drop.fill",
+   "title": "Water on route",
+   "subtitle": "1 mapped water point(s) near the track — treat before drinking.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Bukovel - panoramio (11).jpg",
+  "license": "CC BY 3.0",
+  "author": "Szodorai Imre [Hun]",
+  "page": "https://commons.wikimedia.org/wiki/File:Bukovel_-_panoramio_(11).jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/7/79/Bukovel_-_panoramio_%2811%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Bukovel_-_panoramio_%2811%29.jpg/500px-Bukovel_-_panoramio_%2811%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 3264,
+  "h": 1836,
+  "km": 0.0
+ }
+}

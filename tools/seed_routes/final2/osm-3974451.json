@@ -1,0 +1,424 @@
+{
+ "slug": "osm-3974451",
+ "route": {
+  "title": "Bivio Mandres – Porta del Dio Silvano – Fraina –\nMiramonti",
+  "place": "DOLOMITES, ITALY",
+  "difficulty": "easy",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 3.6,
+  "ascent_m": 273,
+  "high_point_m": 1478,
+  "duration": "1.5 H",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.028,
+   0.057,
+   0.103,
+   0.158,
+   0.215,
+   0.257,
+   0.294,
+   0.333,
+   0.379,
+   0.379,
+   0.419,
+   0.451,
+   0.471,
+   0.479,
+   0.487,
+   0.506,
+   0.55,
+   0.594,
+   0.644,
+   0.702,
+   0.782,
+   0.846,
+   0.905,
+   0.947,
+   0.985,
+   1.0,
+   0.995,
+   0.977,
+   0.956,
+   0.956,
+   0.927,
+   0.894,
+   0.853,
+   0.814,
+   0.758,
+   0.702,
+   0.638,
+   0.602,
+   0.581
+  ],
+  "elevation_peak_label": "1478 M",
+  "coordinates": "46.5190° N, 12.1447° E",
+  "track_points": [
+   {
+    "lat": 46.518976,
+    "lng": 12.144737
+   },
+   {
+    "lat": 46.519075,
+    "lng": 12.1451
+   },
+   {
+    "lat": 46.519091,
+    "lng": 12.145702
+   },
+   {
+    "lat": 46.51895,
+    "lng": 12.146241
+   },
+   {
+    "lat": 46.5186,
+    "lng": 12.147054
+   },
+   {
+    "lat": 46.518267,
+    "lng": 12.147194
+   },
+   {
+    "lat": 46.518186,
+    "lng": 12.147416
+   },
+   {
+    "lat": 46.518375,
+    "lng": 12.14824
+   },
+   {
+    "lat": 46.518359,
+    "lng": 12.148567
+   },
+   {
+    "lat": 46.518222,
+    "lng": 12.1489
+   },
+   {
+    "lat": 46.518178,
+    "lng": 12.149356
+   },
+   {
+    "lat": 46.518295,
+    "lng": 12.150098
+   },
+   {
+    "lat": 46.518259,
+    "lng": 12.150401
+   },
+   {
+    "lat": 46.518029,
+    "lng": 12.151114
+   },
+   {
+    "lat": 46.518106,
+    "lng": 12.151219
+   },
+   {
+    "lat": 46.518291,
+    "lng": 12.151161
+   },
+   {
+    "lat": 46.518476,
+    "lng": 12.151214
+   },
+   {
+    "lat": 46.51858,
+    "lng": 12.151634
+   },
+   {
+    "lat": 46.518472,
+    "lng": 12.152131
+   },
+   {
+    "lat": 46.518548,
+    "lng": 12.152347
+   },
+   {
+    "lat": 46.518918,
+    "lng": 12.153072
+   },
+   {
+    "lat": 46.519799,
+    "lng": 12.153674
+   },
+   {
+    "lat": 46.520007,
+    "lng": 12.153592
+   },
+   {
+    "lat": 46.520245,
+    "lng": 12.1532
+   },
+   {
+    "lat": 46.520494,
+    "lng": 12.153282
+   },
+   {
+    "lat": 46.52057,
+    "lng": 12.153416
+   },
+   {
+    "lat": 46.52057,
+    "lng": 12.153574
+   },
+   {
+    "lat": 46.520305,
+    "lng": 12.153901
+   },
+   {
+    "lat": 46.520269,
+    "lng": 12.154123
+   },
+   {
+    "lat": 46.520329,
+    "lng": 12.154573
+   },
+   {
+    "lat": 46.520462,
+    "lng": 12.154889
+   },
+   {
+    "lat": 46.520771,
+    "lng": 12.155
+   },
+   {
+    "lat": 46.520989,
+    "lng": 12.155496
+   },
+   {
+    "lat": 46.521045,
+    "lng": 12.155987
+   },
+   {
+    "lat": 46.521242,
+    "lng": 12.156168
+   },
+   {
+    "lat": 46.521423,
+    "lng": 12.156168
+   },
+   {
+    "lat": 46.521821,
+    "lng": 12.155707
+   },
+   {
+    "lat": 46.522389,
+    "lng": 12.155217
+   },
+   {
+    "lat": 46.522742,
+    "lng": 12.155063
+   },
+   {
+    "lat": 46.523469,
+    "lng": 12.156057
+   },
+   {
+    "lat": 46.524052,
+    "lng": 12.15628
+   },
+   {
+    "lat": 46.524293,
+    "lng": 12.156542
+   },
+   {
+    "lat": 46.524583,
+    "lng": 12.156706
+   },
+   {
+    "lat": 46.525435,
+    "lng": 12.157711
+   },
+   {
+    "lat": 46.526054,
+    "lng": 12.158757
+   },
+   {
+    "lat": 46.526251,
+    "lng": 12.15878
+   },
+   {
+    "lat": 46.526344,
+    "lng": 12.158622
+   },
+   {
+    "lat": 46.526818,
+    "lng": 12.158435
+   },
+   {
+    "lat": 46.527248,
+    "lng": 12.158395
+   },
+   {
+    "lat": 46.527911,
+    "lng": 12.158587
+   },
+   {
+    "lat": 46.528808,
+    "lng": 12.158149
+   },
+   {
+    "lat": 46.529289,
+    "lng": 12.158135
+   },
+   {
+    "lat": 46.531859,
+    "lng": 12.158912
+   },
+   {
+    "lat": 46.53256,
+    "lng": 12.158703
+   },
+   {
+    "lat": 46.532681,
+    "lng": 12.158581
+   },
+   {
+    "lat": 46.533092,
+    "lng": 12.157706
+   },
+   {
+    "lat": 46.533199,
+    "lng": 12.157262
+   },
+   {
+    "lat": 46.533359,
+    "lng": 12.1571
+   },
+   {
+    "lat": 46.533578,
+    "lng": 12.156688
+   },
+   {
+    "lat": 46.533907,
+    "lng": 12.156371
+   },
+   {
+    "lat": 46.533987,
+    "lng": 12.15614
+   },
+   {
+    "lat": 46.534502,
+    "lng": 12.155314
+   },
+   {
+    "lat": 46.534919,
+    "lng": 12.155084
+   },
+   {
+    "lat": 46.534967,
+    "lng": 12.154762
+   },
+   {
+    "lat": 46.534876,
+    "lng": 12.1544
+   },
+   {
+    "lat": 46.534802,
+    "lng": 12.154357
+   },
+   {
+    "lat": 46.534577,
+    "lng": 12.154531
+   },
+   {
+    "lat": 46.534531,
+    "lng": 12.154397
+   },
+   {
+    "lat": 46.535087,
+    "lng": 12.153651
+   },
+   {
+    "lat": 46.535367,
+    "lng": 12.15355
+   },
+   {
+    "lat": 46.535648,
+    "lng": 12.153169
+   },
+   {
+    "lat": 46.535749,
+    "lng": 12.152397
+   },
+   {
+    "lat": 46.535974,
+    "lng": 12.151914
+   },
+   {
+    "lat": 46.536266,
+    "lng": 12.151587
+   },
+   {
+    "lat": 46.536409,
+    "lng": 12.151565
+   },
+   {
+    "lat": 46.536856,
+    "lng": 12.151742
+   },
+   {
+    "lat": 46.536995,
+    "lng": 12.151402
+   },
+   {
+    "lat": 46.537155,
+    "lng": 12.151276
+   }
+  ],
+  "description": "Bivio Mandres - Porta del Dio Silvano - Fraina - Miramonti: a waymarked trail with red markings. 3.6 km one way, 273 m of ascent, highest point 1,478 m. No water source is mapped near the track, so carry what you need. Allow about 1.5 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/3974451.\nCover photo: Rino Porrovecchio from Palermo, Italy / CC BY-SA 2.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 1.86,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 0.96,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 0.77,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 46.518159,
+   "lng": 12.145447,
+   "category": "vehicle",
+   "title": "Parking",
+   "note": null
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "drop.fill",
+   "title": "Carry your water",
+   "subtitle": "No mapped spring or drinking water within 150 m of the track.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Il monte Faloria-4 (6072834393).jpg",
+  "license": "CC BY-SA 2.0",
+  "author": "Rino Porrovecchio from Palermo, Italy",
+  "page": "https://commons.wikimedia.org/wiki/File:Il_monte_Faloria-4_(6072834393).jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/6/66/Il_monte_Faloria-4_%286072834393%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Il_monte_Faloria-4_%286072834393%29.jpg/500px-Il_monte_Faloria-4_%286072834393%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 3872,
+  "h": 2592,
+  "km": 0.0
+ }
+}

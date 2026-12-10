@@ -1,0 +1,560 @@
+{
+ "slug": "osm-2175374",
+ "route": {
+  "title": "Arp Nouva –\nRifugio Dalmazzi",
+  "place": "MONT BLANC, ITALY",
+  "difficulty": "hard",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 4.08,
+  "ascent_m": 802,
+  "high_point_m": 2584,
+  "duration": "2.5 H",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.004,
+   0.009,
+   0.015,
+   0.021,
+   0.028,
+   0.043,
+   0.056,
+   0.069,
+   0.08,
+   0.103,
+   0.107,
+   0.107,
+   0.111,
+   0.125,
+   0.152,
+   0.191,
+   0.216,
+   0.235,
+   0.245,
+   0.271,
+   0.294,
+   0.309,
+   0.321,
+   0.334,
+   0.358,
+   0.381,
+   0.406,
+   0.434,
+   0.466,
+   0.535,
+   0.573,
+   0.623,
+   0.681,
+   0.75,
+   0.829,
+   0.873,
+   0.923,
+   0.95,
+   1.0
+  ],
+  "elevation_peak_label": "2584 M",
+  "coordinates": "45.8715° N, 7.0515° E",
+  "track_points": [
+   {
+    "lat": 45.871464,
+    "lng": 7.051528
+   },
+   {
+    "lat": 45.871641,
+    "lng": 7.051754
+   },
+   {
+    "lat": 45.871586,
+    "lng": 7.052057
+   },
+   {
+    "lat": 45.871606,
+    "lng": 7.052347
+   },
+   {
+    "lat": 45.871835,
+    "lng": 7.05324
+   },
+   {
+    "lat": 45.872548,
+    "lng": 7.054748
+   },
+   {
+    "lat": 45.872997,
+    "lng": 7.055076
+   },
+   {
+    "lat": 45.87395,
+    "lng": 7.055454
+   },
+   {
+    "lat": 45.874296,
+    "lng": 7.055676
+   },
+   {
+    "lat": 45.874608,
+    "lng": 7.055542
+   },
+   {
+    "lat": 45.874716,
+    "lng": 7.055667
+   },
+   {
+    "lat": 45.874826,
+    "lng": 7.056132
+   },
+   {
+    "lat": 45.875136,
+    "lng": 7.056438
+   },
+   {
+    "lat": 45.876594,
+    "lng": 7.057492
+   },
+   {
+    "lat": 45.877491,
+    "lng": 7.058355
+   },
+   {
+    "lat": 45.878029,
+    "lng": 7.058576
+   },
+   {
+    "lat": 45.878559,
+    "lng": 7.058906
+   },
+   {
+    "lat": 45.878695,
+    "lng": 7.059049
+   },
+   {
+    "lat": 45.878747,
+    "lng": 7.05925
+   },
+   {
+    "lat": 45.878946,
+    "lng": 7.059322
+   },
+   {
+    "lat": 45.879919,
+    "lng": 7.059333
+   },
+   {
+    "lat": 45.880083,
+    "lng": 7.059439
+   },
+   {
+    "lat": 45.880767,
+    "lng": 7.059229
+   },
+   {
+    "lat": 45.881162,
+    "lng": 7.059308
+   },
+   {
+    "lat": 45.881217,
+    "lng": 7.059148
+   },
+   {
+    "lat": 45.881164,
+    "lng": 7.058567
+   },
+   {
+    "lat": 45.881493,
+    "lng": 7.058088
+   },
+   {
+    "lat": 45.881499,
+    "lng": 7.057835
+   },
+   {
+    "lat": 45.881588,
+    "lng": 7.057757
+   },
+   {
+    "lat": 45.881577,
+    "lng": 7.057475
+   },
+   {
+    "lat": 45.881649,
+    "lng": 7.057353
+   },
+   {
+    "lat": 45.881977,
+    "lng": 7.05764
+   },
+   {
+    "lat": 45.882072,
+    "lng": 7.057624
+   },
+   {
+    "lat": 45.88214,
+    "lng": 7.057456
+   },
+   {
+    "lat": 45.882268,
+    "lng": 7.057541
+   },
+   {
+    "lat": 45.882339,
+    "lng": 7.057406
+   },
+   {
+    "lat": 45.882363,
+    "lng": 7.056841
+   },
+   {
+    "lat": 45.882486,
+    "lng": 7.056837
+   },
+   {
+    "lat": 45.882559,
+    "lng": 7.05674
+   },
+   {
+    "lat": 45.882648,
+    "lng": 7.056835
+   },
+   {
+    "lat": 45.882844,
+    "lng": 7.056791
+   },
+   {
+    "lat": 45.883035,
+    "lng": 7.056626
+   },
+   {
+    "lat": 45.883249,
+    "lng": 7.056317
+   },
+   {
+    "lat": 45.883271,
+    "lng": 7.056257
+   },
+   {
+    "lat": 45.88321,
+    "lng": 7.056223
+   },
+   {
+    "lat": 45.883264,
+    "lng": 7.056077
+   },
+   {
+    "lat": 45.88351,
+    "lng": 7.05581
+   },
+   {
+    "lat": 45.883527,
+    "lng": 7.055665
+   },
+   {
+    "lat": 45.883682,
+    "lng": 7.055478
+   },
+   {
+    "lat": 45.883871,
+    "lng": 7.055435
+   },
+   {
+    "lat": 45.884174,
+    "lng": 7.055204
+   },
+   {
+    "lat": 45.884469,
+    "lng": 7.054716
+   },
+   {
+    "lat": 45.88502,
+    "lng": 7.054317
+   },
+   {
+    "lat": 45.885656,
+    "lng": 7.053643
+   },
+   {
+    "lat": 45.885895,
+    "lng": 7.053027
+   },
+   {
+    "lat": 45.885891,
+    "lng": 7.052864
+   },
+   {
+    "lat": 45.886158,
+    "lng": 7.052527
+   },
+   {
+    "lat": 45.886376,
+    "lng": 7.052061
+   },
+   {
+    "lat": 45.886298,
+    "lng": 7.05185
+   },
+   {
+    "lat": 45.886406,
+    "lng": 7.051659
+   },
+   {
+    "lat": 45.886406,
+    "lng": 7.051375
+   },
+   {
+    "lat": 45.886669,
+    "lng": 7.050812
+   },
+   {
+    "lat": 45.886783,
+    "lng": 7.050391
+   },
+   {
+    "lat": 45.887239,
+    "lng": 7.049476
+   },
+   {
+    "lat": 45.887239,
+    "lng": 7.049287
+   },
+   {
+    "lat": 45.887454,
+    "lng": 7.048705
+   },
+   {
+    "lat": 45.887813,
+    "lng": 7.046779
+   },
+   {
+    "lat": 45.888298,
+    "lng": 7.04511
+   },
+   {
+    "lat": 45.888362,
+    "lng": 7.045069
+   },
+   {
+    "lat": 45.888443,
+    "lng": 7.044753
+   },
+   {
+    "lat": 45.88888,
+    "lng": 7.043797
+   },
+   {
+    "lat": 45.890042,
+    "lng": 7.041884
+   },
+   {
+    "lat": 45.890703,
+    "lng": 7.041181
+   },
+   {
+    "lat": 45.890838,
+    "lng": 7.041327
+   },
+   {
+    "lat": 45.890898,
+    "lng": 7.041243
+   },
+   {
+    "lat": 45.890971,
+    "lng": 7.041335
+   },
+   {
+    "lat": 45.891111,
+    "lng": 7.041248
+   },
+   {
+    "lat": 45.891645,
+    "lng": 7.041243
+   },
+   {
+    "lat": 45.891715,
+    "lng": 7.041303
+   },
+   {
+    "lat": 45.891731,
+    "lng": 7.041486
+   },
+   {
+    "lat": 45.891626,
+    "lng": 7.041772
+   },
+   {
+    "lat": 45.891787,
+    "lng": 7.041902
+   },
+   {
+    "lat": 45.891806,
+    "lng": 7.041836
+   },
+   {
+    "lat": 45.891964,
+    "lng": 7.04182
+   },
+   {
+    "lat": 45.892082,
+    "lng": 7.04196
+   },
+   {
+    "lat": 45.892258,
+    "lng": 7.04191
+   },
+   {
+    "lat": 45.892346,
+    "lng": 7.042011
+   },
+   {
+    "lat": 45.892381,
+    "lng": 7.04192
+   },
+   {
+    "lat": 45.89262,
+    "lng": 7.041834
+   },
+   {
+    "lat": 45.892643,
+    "lng": 7.041685
+   },
+   {
+    "lat": 45.892821,
+    "lng": 7.041867
+   },
+   {
+    "lat": 45.892937,
+    "lng": 7.041826
+   },
+   {
+    "lat": 45.892935,
+    "lng": 7.041916
+   },
+   {
+    "lat": 45.892994,
+    "lng": 7.041943
+   },
+   {
+    "lat": 45.893088,
+    "lng": 7.041721
+   },
+   {
+    "lat": 45.893459,
+    "lng": 7.041267
+   },
+   {
+    "lat": 45.893364,
+    "lng": 7.040827
+   },
+   {
+    "lat": 45.893067,
+    "lng": 7.040337
+   },
+   {
+    "lat": 45.893055,
+    "lng": 7.040168
+   },
+   {
+    "lat": 45.893168,
+    "lng": 7.04016
+   },
+   {
+    "lat": 45.893366,
+    "lng": 7.039906
+   },
+   {
+    "lat": 45.893432,
+    "lng": 7.040031
+   },
+   {
+    "lat": 45.893505,
+    "lng": 7.039991
+   },
+   {
+    "lat": 45.893586,
+    "lng": 7.039839
+   },
+   {
+    "lat": 45.893672,
+    "lng": 7.039848
+   },
+   {
+    "lat": 45.893779,
+    "lng": 7.03972
+   },
+   {
+    "lat": 45.893897,
+    "lng": 7.040542
+   }
+  ],
+  "description": "Arp Nouva - Rifugio Dalmazzi: a waymarked trail with black markings. 4.08 km one way, 802 m of ascent, highest point 2,584 m. OpenStreetMap rates the hardest part as alpine hiking (SAC T4). Mapped along the way: a hut or camp spot; 1 mapped spring, tap or lake. Allow about 2.5 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/2175374.\nCover photo: Rémih / CC BY-SA 4.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Minor road · Strada del Villair",
+   "distance_km": 0.28,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 0.92,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 2.88,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 45.87113,
+   "lng": 7.053036,
+   "category": "water",
+   "title": "Drinking water",
+   "note": null
+  },
+  {
+   "lat": 45.872468,
+   "lng": 7.054849,
+   "category": "vehicle",
+   "title": "Parking",
+   "note": null
+  },
+  {
+   "lat": 45.893874,
+   "lng": 7.040584,
+   "category": "camp",
+   "title": "Rifugio Cesare Dalmazzi",
+   "note": "2 584 m"
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "shoeprints.fill",
+   "title": "Sturdy hiking boots",
+   "subtitle": "OSM rates part of this trail mountain hiking (SAC T2+) — steep, partly exposed ground.",
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "drop.fill",
+   "title": "Water on route",
+   "subtitle": "1 mapped water point(s) near the track — treat before drinking.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Mont de Greuvettaz @ Refuge Elena.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Rémih",
+  "page": "https://commons.wikimedia.org/wiki/File:Mont_de_Greuvettaz_@_Refuge_Elena.jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/0/04/Mont_de_Greuvettaz_%40_Refuge_Elena.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Mont_de_Greuvettaz_%40_Refuge_Elena.jpg/500px-Mont_de_Greuvettaz_%40_Refuge_Elena.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 4608,
+  "h": 3456,
+  "km": 0.0
+ }
+}

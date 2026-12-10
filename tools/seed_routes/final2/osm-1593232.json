@@ -1,0 +1,356 @@
+{
+ "slug": "osm-1593232",
+ "route": {
+  "title": "Kuźnice –\nMyślenickie Turnie",
+  "place": "TATRAS, POLAND",
+  "difficulty": "easy",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 3.26,
+  "ascent_m": 335,
+  "high_point_m": 1354,
+  "duration": "1.5 H",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.026,
+   0.055,
+   0.089,
+   0.089,
+   0.118,
+   0.145,
+   0.173,
+   0.191,
+   0.21,
+   0.21,
+   0.222,
+   0.244,
+   0.269,
+   0.31,
+   0.352,
+   0.4,
+   0.4,
+   0.442,
+   0.485,
+   0.527,
+   0.563,
+   0.6,
+   0.6,
+   0.64,
+   0.679,
+   0.714,
+   0.749,
+   0.79,
+   0.827,
+   0.827,
+   0.86,
+   0.892,
+   0.922,
+   0.947,
+   0.973,
+   0.973,
+   0.992,
+   1.0,
+   0.993
+  ],
+  "elevation_peak_label": "1354 M",
+  "coordinates": "49.2695° N, 19.9805° E",
+  "track_points": [
+   {
+    "lat": 49.269497,
+    "lng": 19.980521
+   },
+   {
+    "lat": 49.268494,
+    "lng": 19.979839
+   },
+   {
+    "lat": 49.26817,
+    "lng": 19.97953
+   },
+   {
+    "lat": 49.267106,
+    "lng": 19.979058
+   },
+   {
+    "lat": 49.266768,
+    "lng": 19.978616
+   },
+   {
+    "lat": 49.265965,
+    "lng": 19.977804
+   },
+   {
+    "lat": 49.265347,
+    "lng": 19.97697
+   },
+   {
+    "lat": 49.264813,
+    "lng": 19.976889
+   },
+   {
+    "lat": 49.264632,
+    "lng": 19.977047
+   },
+   {
+    "lat": 49.264466,
+    "lng": 19.977044
+   },
+   {
+    "lat": 49.263976,
+    "lng": 19.976605
+   },
+   {
+    "lat": 49.262895,
+    "lng": 19.975874
+   },
+   {
+    "lat": 49.262587,
+    "lng": 19.97546
+   },
+   {
+    "lat": 49.262201,
+    "lng": 19.974405
+   },
+   {
+    "lat": 49.261969,
+    "lng": 19.974277
+   },
+   {
+    "lat": 49.261613,
+    "lng": 19.973848
+   },
+   {
+    "lat": 49.260697,
+    "lng": 19.973599
+   },
+   {
+    "lat": 49.260176,
+    "lng": 19.973575
+   },
+   {
+    "lat": 49.259572,
+    "lng": 19.97395
+   },
+   {
+    "lat": 49.259298,
+    "lng": 19.974233
+   },
+   {
+    "lat": 49.258898,
+    "lng": 19.974406
+   },
+   {
+    "lat": 49.258718,
+    "lng": 19.974718
+   },
+   {
+    "lat": 49.257022,
+    "lng": 19.976602
+   },
+   {
+    "lat": 49.256405,
+    "lng": 19.976463
+   },
+   {
+    "lat": 49.255972,
+    "lng": 19.976602
+   },
+   {
+    "lat": 49.255581,
+    "lng": 19.976575
+   },
+   {
+    "lat": 49.254992,
+    "lng": 19.976819
+   },
+   {
+    "lat": 49.254846,
+    "lng": 19.976739
+   },
+   {
+    "lat": 49.254873,
+    "lng": 19.9764
+   },
+   {
+    "lat": 49.254815,
+    "lng": 19.976266
+   },
+   {
+    "lat": 49.254508,
+    "lng": 19.976286
+   },
+   {
+    "lat": 49.253993,
+    "lng": 19.975903
+   },
+   {
+    "lat": 49.253156,
+    "lng": 19.976073
+   },
+   {
+    "lat": 49.252412,
+    "lng": 19.977149
+   },
+   {
+    "lat": 49.252411,
+    "lng": 19.977527
+   },
+   {
+    "lat": 49.252167,
+    "lng": 19.978332
+   },
+   {
+    "lat": 49.251892,
+    "lng": 19.978743
+   },
+   {
+    "lat": 49.25136,
+    "lng": 19.979906
+   },
+   {
+    "lat": 49.250982,
+    "lng": 19.980377
+   },
+   {
+    "lat": 49.250455,
+    "lng": 19.980632
+   },
+   {
+    "lat": 49.249533,
+    "lng": 19.980018
+   },
+   {
+    "lat": 49.249306,
+    "lng": 19.979468
+   },
+   {
+    "lat": 49.249344,
+    "lng": 19.979159
+   },
+   {
+    "lat": 49.249432,
+    "lng": 19.978933
+   },
+   {
+    "lat": 49.249871,
+    "lng": 19.978477
+   },
+   {
+    "lat": 49.250251,
+    "lng": 19.978186
+   },
+   {
+    "lat": 49.250508,
+    "lng": 19.97816
+   },
+   {
+    "lat": 49.250856,
+    "lng": 19.977954
+   },
+   {
+    "lat": 49.251029,
+    "lng": 19.976825
+   },
+   {
+    "lat": 49.251246,
+    "lng": 19.975977
+   },
+   {
+    "lat": 49.251482,
+    "lng": 19.975228
+   },
+   {
+    "lat": 49.251712,
+    "lng": 19.97489
+   },
+   {
+    "lat": 49.251807,
+    "lng": 19.974611
+   },
+   {
+    "lat": 49.251744,
+    "lng": 19.974174
+   }
+  ],
+  "description": "Kuźnice - Myślenickie Turnie: a waymarked trail with green markings. 3.26 km one way, 335 m of ascent, highest point 1,354 m. OpenStreetMap rates the hardest part as mountain hiking (SAC T2). Mapped along the way: summits such as Myślenickie Turnie (1 354 m); 3 mapped springs, taps or lakes. Allow about 1.5 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/1593232.\nCover photo: Gagaataa / CC BY 3.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 0.62,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 2.64,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 49.269661,
+   "lng": 19.980896,
+   "category": "vehicle",
+   "title": "Parking",
+   "note": null
+  },
+  {
+   "lat": 49.268554,
+   "lng": 19.979935,
+   "category": "water",
+   "title": "Drinking water",
+   "note": null
+  },
+  {
+   "lat": 49.264155,
+   "lng": 19.974879,
+   "category": "water",
+   "title": "Spring",
+   "note": null
+  },
+  {
+   "lat": 49.250634,
+   "lng": 19.980069,
+   "category": "water",
+   "title": "Kasprowy Stawek",
+   "note": "1 290 m"
+  },
+  {
+   "lat": 49.251913,
+   "lng": 19.973783,
+   "category": "viewpoint",
+   "title": "Myślenickie Turnie",
+   "note": "1 354 m"
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "shoeprints.fill",
+   "title": "Sturdy hiking boots",
+   "subtitle": "OSM rates part of this trail mountain hiking (SAC T2+) — steep, partly exposed ground.",
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "drop.fill",
+   "title": "Water on route",
+   "subtitle": "3 mapped water point(s) near the track — treat before drinking.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Dolina pieciu stawow 5.jpg",
+  "license": "CC BY 3.0",
+  "author": "Gagaataa",
+  "page": "https://commons.wikimedia.org/wiki/File:Dolina_pieciu_stawow_5.jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Dolina_pieciu_stawow_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Dolina_pieciu_stawow_5.jpg/500px-Dolina_pieciu_stawow_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 5184,
+  "h": 3456,
+  "km": 0.0
+ }
+}

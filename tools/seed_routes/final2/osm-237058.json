@@ -1,0 +1,380 @@
+{
+ "slug": "osm-237058",
+ "route": {
+  "title": "Červenokostelecká bouda –\nU Zrcadlových bud",
+  "place": "KRKONOŠE, CZECHIA",
+  "difficulty": "easy",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 6.83,
+  "ascent_m": 358,
+  "high_point_m": 1141,
+  "duration": "2 H",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.099,
+   0.21,
+   0.268,
+   0.376,
+   0.465,
+   0.555,
+   0.586,
+   0.639,
+   0.726,
+   0.793,
+   0.826,
+   0.888,
+   0.902,
+   0.879,
+   0.915,
+   0.95,
+   1.0,
+   0.98,
+   0.918,
+   0.877,
+   0.797,
+   0.747,
+   0.715,
+   0.699,
+   0.649,
+   0.666,
+   0.746,
+   0.845,
+   0.901,
+   0.944,
+   0.873,
+   0.794,
+   0.752,
+   0.659,
+   0.577,
+   0.55,
+   0.535,
+   0.541,
+   0.564
+  ],
+  "elevation_peak_label": "1141 M",
+  "coordinates": "50.6809° N, 15.7530° E",
+  "track_points": [
+   {
+    "lat": 50.680925,
+    "lng": 15.753025
+   },
+   {
+    "lat": 50.680448,
+    "lng": 15.75242
+   },
+   {
+    "lat": 50.680169,
+    "lng": 15.752195
+   },
+   {
+    "lat": 50.679462,
+    "lng": 15.752064
+   },
+   {
+    "lat": 50.678677,
+    "lng": 15.75151
+   },
+   {
+    "lat": 50.676552,
+    "lng": 15.750363
+   },
+   {
+    "lat": 50.675329,
+    "lng": 15.750326
+   },
+   {
+    "lat": 50.67468,
+    "lng": 15.749941
+   },
+   {
+    "lat": 50.673518,
+    "lng": 15.750146
+   },
+   {
+    "lat": 50.672582,
+    "lng": 15.750671
+   },
+   {
+    "lat": 50.672427,
+    "lng": 15.750707
+   },
+   {
+    "lat": 50.672073,
+    "lng": 15.750587
+   },
+   {
+    "lat": 50.671765,
+    "lng": 15.750371
+   },
+   {
+    "lat": 50.67106,
+    "lng": 15.749647
+   },
+   {
+    "lat": 50.669967,
+    "lng": 15.748162
+   },
+   {
+    "lat": 50.669411,
+    "lng": 15.74723
+   },
+   {
+    "lat": 50.668941,
+    "lng": 15.746053
+   },
+   {
+    "lat": 50.668656,
+    "lng": 15.745629
+   },
+   {
+    "lat": 50.668286,
+    "lng": 15.745397
+   },
+   {
+    "lat": 50.666984,
+    "lng": 15.74511
+   },
+   {
+    "lat": 50.667006,
+    "lng": 15.744962
+   },
+   {
+    "lat": 50.667802,
+    "lng": 15.744191
+   },
+   {
+    "lat": 50.667995,
+    "lng": 15.74377
+   },
+   {
+    "lat": 50.667949,
+    "lng": 15.743111
+   },
+   {
+    "lat": 50.667102,
+    "lng": 15.73764
+   },
+   {
+    "lat": 50.66718,
+    "lng": 15.735186
+   },
+   {
+    "lat": 50.667068,
+    "lng": 15.735011
+   },
+   {
+    "lat": 50.666875,
+    "lng": 15.735445
+   },
+   {
+    "lat": 50.66662,
+    "lng": 15.735612
+   },
+   {
+    "lat": 50.665721,
+    "lng": 15.735421
+   },
+   {
+    "lat": 50.665351,
+    "lng": 15.73516
+   },
+   {
+    "lat": 50.664356,
+    "lng": 15.734192
+   },
+   {
+    "lat": 50.66416,
+    "lng": 15.733904
+   },
+   {
+    "lat": 50.663736,
+    "lng": 15.732826
+   },
+   {
+    "lat": 50.663558,
+    "lng": 15.732178
+   },
+   {
+    "lat": 50.662998,
+    "lng": 15.727185
+   },
+   {
+    "lat": 50.662607,
+    "lng": 15.72478
+   },
+   {
+    "lat": 50.662142,
+    "lng": 15.723451
+   },
+   {
+    "lat": 50.661221,
+    "lng": 15.721172
+   },
+   {
+    "lat": 50.660457,
+    "lng": 15.719981
+   },
+   {
+    "lat": 50.660193,
+    "lng": 15.719769
+   },
+   {
+    "lat": 50.659641,
+    "lng": 15.719612
+   },
+   {
+    "lat": 50.658661,
+    "lng": 15.71962
+   },
+   {
+    "lat": 50.657491,
+    "lng": 15.720225
+   },
+   {
+    "lat": 50.656863,
+    "lng": 15.720448
+   },
+   {
+    "lat": 50.656791,
+    "lng": 15.721025
+   },
+   {
+    "lat": 50.656773,
+    "lng": 15.722318
+   },
+   {
+    "lat": 50.656859,
+    "lng": 15.723603
+   },
+   {
+    "lat": 50.656673,
+    "lng": 15.724756
+   },
+   {
+    "lat": 50.655855,
+    "lng": 15.727595
+   },
+   {
+    "lat": 50.65548,
+    "lng": 15.728477
+   },
+   {
+    "lat": 50.655308,
+    "lng": 15.72928
+   },
+   {
+    "lat": 50.654842,
+    "lng": 15.73035
+   },
+   {
+    "lat": 50.6545,
+    "lng": 15.730273
+   },
+   {
+    "lat": 50.653772,
+    "lng": 15.729529
+   },
+   {
+    "lat": 50.653496,
+    "lng": 15.72911
+   },
+   {
+    "lat": 50.652829,
+    "lng": 15.727445
+   },
+   {
+    "lat": 50.652665,
+    "lng": 15.727198
+   },
+   {
+    "lat": 50.651882,
+    "lng": 15.726441
+   },
+   {
+    "lat": 50.650351,
+    "lng": 15.725552
+   },
+   {
+    "lat": 50.648041,
+    "lng": 15.724699
+   },
+   {
+    "lat": 50.64769,
+    "lng": 15.724733
+   },
+   {
+    "lat": 50.647285,
+    "lng": 15.725026
+   },
+   {
+    "lat": 50.647,
+    "lng": 15.725434
+   },
+   {
+    "lat": 50.646608,
+    "lng": 15.72629
+   },
+   {
+    "lat": 50.645964,
+    "lng": 15.728184
+   },
+   {
+    "lat": 50.645699,
+    "lng": 15.729534
+   },
+   {
+    "lat": 50.645624,
+    "lng": 15.730298
+   },
+   {
+    "lat": 50.64581,
+    "lng": 15.731524
+   },
+   {
+    "lat": 50.645829,
+    "lng": 15.732007
+   },
+   {
+    "lat": 50.645739,
+    "lng": 15.732876
+   },
+   {
+    "lat": 50.64555,
+    "lng": 15.733749
+   }
+  ],
+  "description": "Červenokostelecká bouda - U Zrcadlových bud: a waymarked trail with blue markings, maintained by cz:KČT. 6.83 km one way, 358 m of ascent, highest point 1,141 m. No water source is mapped near the track, so carry what you need. Allow about 2 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/237058.\nCover photo: ŠJů / CC BY 4.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 6.83,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [],
+ "requirements": [
+  {
+   "icon": "drop.fill",
+   "title": "Carry your water",
+   "subtitle": "No mapped spring or drinking water within 150 m of the track.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Černý Důl, Lučiny, čp. 215, Pražská bouda (03).jpg",
+  "license": "CC BY 4.0",
+  "author": "ŠJů",
+  "page": "https://commons.wikimedia.org/wiki/File:%C4%8Cern%C3%BD_D%C5%AFl,_Lu%C4%8Diny,_%C4%8Dp._215,_Pra%C5%BEsk%C3%A1_bouda_(03).jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/5/5f/%C4%8Cern%C3%BD_D%C5%AFl%2C_Lu%C4%8Diny%2C_%C4%8Dp._215%2C_Pra%C5%BEsk%C3%A1_bouda_%2803%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/%C4%8Cern%C3%BD_D%C5%AFl%2C_Lu%C4%8Diny%2C_%C4%8Dp._215%2C_Pra%C5%BEsk%C3%A1_bouda_%2803%29.jpg/500px-%C4%8Cern%C3%BD_D%C5%AFl%2C_Lu%C4%8Diny%2C_%C4%8Dp._215%2C_Pra%C5%BEsk%C3%A1_bouda_%2803%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 2592,
+  "h": 1944,
+  "km": 0.0
+ }
+}

@@ -1,0 +1,560 @@
+{
+ "slug": "osm-21057525",
+ "route": {
+  "title": "Na polonynu Bilyn",
+  "place": "CARPATHIANS, UKRAINE",
+  "difficulty": "moderate",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 7.12,
+  "ascent_m": 866,
+  "high_point_m": 1398,
+  "duration": "HALF DAY",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.039,
+   0.102,
+   0.16,
+   0.183,
+   0.22,
+   0.257,
+   0.308,
+   0.347,
+   0.368,
+   0.38,
+   0.423,
+   0.468,
+   0.526,
+   0.583,
+   0.619,
+   0.617,
+   0.613,
+   0.6,
+   0.587,
+   0.593,
+   0.603,
+   0.606,
+   0.617,
+   0.661,
+   0.713,
+   0.758,
+   0.802,
+   0.823,
+   0.825,
+   0.827,
+   0.838,
+   0.841,
+   0.85,
+   0.865,
+   0.891,
+   0.908,
+   0.945,
+   0.984,
+   1.0
+  ],
+  "elevation_peak_label": "1398 M",
+  "coordinates": "48.1559° N, 24.2795° E",
+  "track_points": [
+   {
+    "lat": 48.155928,
+    "lng": 24.279489
+   },
+   {
+    "lat": 48.15568,
+    "lng": 24.278954
+   },
+   {
+    "lat": 48.155223,
+    "lng": 24.278285
+   },
+   {
+    "lat": 48.154983,
+    "lng": 24.278016
+   },
+   {
+    "lat": 48.154642,
+    "lng": 24.277919
+   },
+   {
+    "lat": 48.154736,
+    "lng": 24.277685
+   },
+   {
+    "lat": 48.154699,
+    "lng": 24.277315
+   },
+   {
+    "lat": 48.154899,
+    "lng": 24.276263
+   },
+   {
+    "lat": 48.15489,
+    "lng": 24.276035
+   },
+   {
+    "lat": 48.154764,
+    "lng": 24.275636
+   },
+   {
+    "lat": 48.154888,
+    "lng": 24.275276
+   },
+   {
+    "lat": 48.154739,
+    "lng": 24.274976
+   },
+   {
+    "lat": 48.154749,
+    "lng": 24.274863
+   },
+   {
+    "lat": 48.154483,
+    "lng": 24.274615
+   },
+   {
+    "lat": 48.153972,
+    "lng": 24.274371
+   },
+   {
+    "lat": 48.153992,
+    "lng": 24.274103
+   },
+   {
+    "lat": 48.153841,
+    "lng": 24.273672
+   },
+   {
+    "lat": 48.153432,
+    "lng": 24.273022
+   },
+   {
+    "lat": 48.152754,
+    "lng": 24.273042
+   },
+   {
+    "lat": 48.152587,
+    "lng": 24.27263
+   },
+   {
+    "lat": 48.152876,
+    "lng": 24.272385
+   },
+   {
+    "lat": 48.153227,
+    "lng": 24.27186
+   },
+   {
+    "lat": 48.153656,
+    "lng": 24.271887
+   },
+   {
+    "lat": 48.154066,
+    "lng": 24.271461
+   },
+   {
+    "lat": 48.15426,
+    "lng": 24.270623
+   },
+   {
+    "lat": 48.15425,
+    "lng": 24.270368
+   },
+   {
+    "lat": 48.154178,
+    "lng": 24.270242
+   },
+   {
+    "lat": 48.153801,
+    "lng": 24.269895
+   },
+   {
+    "lat": 48.153458,
+    "lng": 24.269428
+   },
+   {
+    "lat": 48.153007,
+    "lng": 24.2686
+   },
+   {
+    "lat": 48.151292,
+    "lng": 24.267347
+   },
+   {
+    "lat": 48.15104,
+    "lng": 24.26727
+   },
+   {
+    "lat": 48.150726,
+    "lng": 24.26732
+   },
+   {
+    "lat": 48.149921,
+    "lng": 24.26707
+   },
+   {
+    "lat": 48.14927,
+    "lng": 24.267233
+   },
+   {
+    "lat": 48.148452,
+    "lng": 24.267063
+   },
+   {
+    "lat": 48.148427,
+    "lng": 24.266875
+   },
+   {
+    "lat": 48.148619,
+    "lng": 24.266361
+   },
+   {
+    "lat": 48.149009,
+    "lng": 24.265741
+   },
+   {
+    "lat": 48.149259,
+    "lng": 24.265527
+   },
+   {
+    "lat": 48.149546,
+    "lng": 24.265098
+   },
+   {
+    "lat": 48.150011,
+    "lng": 24.263769
+   },
+   {
+    "lat": 48.150262,
+    "lng": 24.263601
+   },
+   {
+    "lat": 48.150667,
+    "lng": 24.263584
+   },
+   {
+    "lat": 48.151001,
+    "lng": 24.263251
+   },
+   {
+    "lat": 48.151026,
+    "lng": 24.263142
+   },
+   {
+    "lat": 48.150722,
+    "lng": 24.262278
+   },
+   {
+    "lat": 48.15045,
+    "lng": 24.259705
+   },
+   {
+    "lat": 48.14994,
+    "lng": 24.256611
+   },
+   {
+    "lat": 48.149959,
+    "lng": 24.256423
+   },
+   {
+    "lat": 48.150206,
+    "lng": 24.255936
+   },
+   {
+    "lat": 48.15055,
+    "lng": 24.255512
+   },
+   {
+    "lat": 48.150744,
+    "lng": 24.2554
+   },
+   {
+    "lat": 48.151192,
+    "lng": 24.255335
+   },
+   {
+    "lat": 48.151527,
+    "lng": 24.254997
+   },
+   {
+    "lat": 48.152883,
+    "lng": 24.254959
+   },
+   {
+    "lat": 48.153243,
+    "lng": 24.254764
+   },
+   {
+    "lat": 48.153668,
+    "lng": 24.254365
+   },
+   {
+    "lat": 48.154418,
+    "lng": 24.253857
+   },
+   {
+    "lat": 48.155347,
+    "lng": 24.253339
+   },
+   {
+    "lat": 48.155808,
+    "lng": 24.253187
+   },
+   {
+    "lat": 48.156248,
+    "lng": 24.252766
+   },
+   {
+    "lat": 48.157206,
+    "lng": 24.252453
+   },
+   {
+    "lat": 48.157847,
+    "lng": 24.251816
+   },
+   {
+    "lat": 48.158424,
+    "lng": 24.251438
+   },
+   {
+    "lat": 48.159703,
+    "lng": 24.250953
+   },
+   {
+    "lat": 48.160888,
+    "lng": 24.24977
+   },
+   {
+    "lat": 48.161876,
+    "lng": 24.248336
+   },
+   {
+    "lat": 48.162579,
+    "lng": 24.246756
+   },
+   {
+    "lat": 48.162567,
+    "lng": 24.246376
+   },
+   {
+    "lat": 48.162456,
+    "lng": 24.246068
+   },
+   {
+    "lat": 48.162618,
+    "lng": 24.245376
+   },
+   {
+    "lat": 48.16264,
+    "lng": 24.244718
+   },
+   {
+    "lat": 48.162928,
+    "lng": 24.243443
+   },
+   {
+    "lat": 48.163022,
+    "lng": 24.241618
+   },
+   {
+    "lat": 48.163364,
+    "lng": 24.240294
+   },
+   {
+    "lat": 48.163379,
+    "lng": 24.239438
+   },
+   {
+    "lat": 48.163497,
+    "lng": 24.238835
+   },
+   {
+    "lat": 48.163542,
+    "lng": 24.237972
+   },
+   {
+    "lat": 48.1645,
+    "lng": 24.236497
+   },
+   {
+    "lat": 48.16503,
+    "lng": 24.236229
+   },
+   {
+    "lat": 48.166321,
+    "lng": 24.235038
+   },
+   {
+    "lat": 48.167117,
+    "lng": 24.234522
+   },
+   {
+    "lat": 48.16788,
+    "lng": 24.232881
+   },
+   {
+    "lat": 48.168252,
+    "lng": 24.232393
+   },
+   {
+    "lat": 48.169209,
+    "lng": 24.231441
+   },
+   {
+    "lat": 48.169887,
+    "lng": 24.230568
+   },
+   {
+    "lat": 48.170506,
+    "lng": 24.229296
+   },
+   {
+    "lat": 48.17105,
+    "lng": 24.227119
+   },
+   {
+    "lat": 48.171376,
+    "lng": 24.226359
+   },
+   {
+    "lat": 48.171472,
+    "lng": 24.225959
+   },
+   {
+    "lat": 48.17145,
+    "lng": 24.225647
+   },
+   {
+    "lat": 48.171328,
+    "lng": 24.225199
+   },
+   {
+    "lat": 48.171264,
+    "lng": 24.224542
+   },
+   {
+    "lat": 48.171109,
+    "lng": 24.223782
+   },
+   {
+    "lat": 48.170838,
+    "lng": 24.222695
+   },
+   {
+    "lat": 48.170898,
+    "lng": 24.222499
+   },
+   {
+    "lat": 48.171059,
+    "lng": 24.222311
+   },
+   {
+    "lat": 48.171136,
+    "lng": 24.222446
+   },
+   {
+    "lat": 48.171405,
+    "lng": 24.22263
+   },
+   {
+    "lat": 48.171883,
+    "lng": 24.222446
+   },
+   {
+    "lat": 48.171878,
+    "lng": 24.221685
+   },
+   {
+    "lat": 48.171944,
+    "lng": 24.221381
+   },
+   {
+    "lat": 48.171486,
+    "lng": 24.220101
+   },
+   {
+    "lat": 48.170462,
+    "lng": 24.218253
+   }
+  ],
+  "description": "Na polonynu Bilyn: a waymarked trail with green markings, maintained by ГО Кваси. 7.12 km one way, 866 m of ascent, highest point 1,398 m. Mapped along the way: 3 huts or camp spots; 2 mapped springs, taps or lakes. Allow about half a day at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/21057525.\nCover photo: Sidoruk Dmitry / CC BY-SA 4.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 0.19,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 0.47,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 6.46,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 48.1571,
+   "lng": 24.279652,
+   "category": "water",
+   "title": "Буркут-3",
+   "note": null
+  },
+  {
+   "lat": 48.154812,
+   "lng": 24.275427,
+   "category": "water",
+   "title": "Джерело",
+   "note": null
+  },
+  {
+   "lat": 48.161874,
+   "lng": 24.24973,
+   "category": "camp",
+   "title": "Колиба",
+   "note": null
+  },
+  {
+   "lat": 48.164217,
+   "lng": 24.235964,
+   "category": "camp",
+   "title": "Колиба",
+   "note": null
+  },
+  {
+   "lat": 48.170756,
+   "lng": 24.222685,
+   "category": "camp",
+   "title": "Колиба з пічкою",
+   "note": null
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "drop.fill",
+   "title": "Water on route",
+   "subtitle": "2 mapped water point(s) near the track — treat before drinking.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Мелодія вечірнього неба.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Sidoruk Dmitry",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B5%D0%BB%D0%BE%D0%B4%D1%96%D1%8F_%D0%B2%D0%B5%D1%87%D1%96%D1%80%D0%BD%D1%8C%D0%BE%D0%B3%D0%BE_%D0%BD%D0%B5%D0%B1%D0%B0.jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/9/94/%D0%9C%D0%B5%D0%BB%D0%BE%D0%B4%D1%96%D1%8F_%D0%B2%D0%B5%D1%87%D1%96%D1%80%D0%BD%D1%8C%D0%BE%D0%B3%D0%BE_%D0%BD%D0%B5%D0%B1%D0%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/%D0%9C%D0%B5%D0%BB%D0%BE%D0%B4%D1%96%D1%8F_%D0%B2%D0%B5%D1%87%D1%96%D1%80%D0%BD%D1%8C%D0%BE%D0%B3%D0%BE_%D0%BD%D0%B5%D0%B1%D0%B0.jpg/500px-%D0%9C%D0%B5%D0%BB%D0%BE%D0%B4%D1%96%D1%8F_%D0%B2%D0%B5%D1%87%D1%96%D1%80%D0%BD%D1%8C%D0%BE%D0%B3%D0%BE_%D0%BD%D0%B5%D0%B1%D0%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 3100,
+  "h": 2061,
+  "km": 0.0
+ }
+}

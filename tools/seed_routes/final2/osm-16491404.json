@@ -1,0 +1,726 @@
+{
+ "slug": "osm-16491404",
+ "route": {
+  "title": "Krma – Lipanska vrata –\nLipanca",
+  "place": "JULIAN ALPS, SLOVENIA",
+  "difficulty": "hard",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 4.07,
+  "ascent_m": 938,
+  "high_point_m": 1956,
+  "duration": "3 H",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.015,
+   0.044,
+   0.091,
+   0.141,
+   0.188,
+   0.24,
+   0.291,
+   0.331,
+   0.348,
+   0.405,
+   0.455,
+   0.512,
+   0.577,
+   0.659,
+   0.749,
+   0.828,
+   0.882,
+   0.899,
+   0.905,
+   0.914,
+   0.941,
+   0.974,
+   0.994,
+   1.0,
+   0.988,
+   0.969,
+   0.943,
+   0.925,
+   0.911,
+   0.882,
+   0.86,
+   0.835,
+   0.809,
+   0.783,
+   0.763,
+   0.74,
+   0.725,
+   0.717,
+   0.723
+  ],
+  "elevation_peak_label": "1956 M",
+  "coordinates": "46.3858° N, 13.9073° E",
+  "track_points": [
+   {
+    "lat": 46.385758,
+    "lng": 13.907258
+   },
+   {
+    "lat": 46.385597,
+    "lng": 13.907641
+   },
+   {
+    "lat": 46.385523,
+    "lng": 13.908256
+   },
+   {
+    "lat": 46.385182,
+    "lng": 13.909204
+   },
+   {
+    "lat": 46.385032,
+    "lng": 13.910043
+   },
+   {
+    "lat": 46.384684,
+    "lng": 13.910475
+   },
+   {
+    "lat": 46.384532,
+    "lng": 13.911083
+   },
+   {
+    "lat": 46.384432,
+    "lng": 13.911288
+   },
+   {
+    "lat": 46.384401,
+    "lng": 13.911195
+   },
+   {
+    "lat": 46.384217,
+    "lng": 13.911653
+   },
+   {
+    "lat": 46.384166,
+    "lng": 13.91136
+   },
+   {
+    "lat": 46.383855,
+    "lng": 13.911165
+   },
+   {
+    "lat": 46.38379,
+    "lng": 13.911349
+   },
+   {
+    "lat": 46.383599,
+    "lng": 13.911496
+   },
+   {
+    "lat": 46.383798,
+    "lng": 13.912054
+   },
+   {
+    "lat": 46.383718,
+    "lng": 13.91213
+   },
+   {
+    "lat": 46.383689,
+    "lng": 13.912039
+   },
+   {
+    "lat": 46.383634,
+    "lng": 13.912214
+   },
+   {
+    "lat": 46.383485,
+    "lng": 13.912295
+   },
+   {
+    "lat": 46.383325,
+    "lng": 13.913063
+   },
+   {
+    "lat": 46.383339,
+    "lng": 13.913503
+   },
+   {
+    "lat": 46.383288,
+    "lng": 13.913522
+   },
+   {
+    "lat": 46.383202,
+    "lng": 13.913187
+   },
+   {
+    "lat": 46.383098,
+    "lng": 13.913171
+   },
+   {
+    "lat": 46.383069,
+    "lng": 13.913578
+   },
+   {
+    "lat": 46.382976,
+    "lng": 13.913891
+   },
+   {
+    "lat": 46.383024,
+    "lng": 13.914237
+   },
+   {
+    "lat": 46.382978,
+    "lng": 13.91456
+   },
+   {
+    "lat": 46.383026,
+    "lng": 13.914678
+   },
+   {
+    "lat": 46.38307,
+    "lng": 13.914704
+   },
+   {
+    "lat": 46.383076,
+    "lng": 13.914614
+   },
+   {
+    "lat": 46.383176,
+    "lng": 13.914821
+   },
+   {
+    "lat": 46.383445,
+    "lng": 13.914869
+   },
+   {
+    "lat": 46.383624,
+    "lng": 13.915139
+   },
+   {
+    "lat": 46.383695,
+    "lng": 13.915139
+   },
+   {
+    "lat": 46.383854,
+    "lng": 13.915521
+   },
+   {
+    "lat": 46.383811,
+    "lng": 13.915608
+   },
+   {
+    "lat": 46.384078,
+    "lng": 13.915887
+   },
+   {
+    "lat": 46.384175,
+    "lng": 13.915836
+   },
+   {
+    "lat": 46.384205,
+    "lng": 13.915968
+   },
+   {
+    "lat": 46.38416,
+    "lng": 13.916124
+   },
+   {
+    "lat": 46.384314,
+    "lng": 13.916032
+   },
+   {
+    "lat": 46.384529,
+    "lng": 13.916431
+   },
+   {
+    "lat": 46.38488,
+    "lng": 13.916697
+   },
+   {
+    "lat": 46.384933,
+    "lng": 13.917065
+   },
+   {
+    "lat": 46.384868,
+    "lng": 13.91748
+   },
+   {
+    "lat": 46.384898,
+    "lng": 13.91789
+   },
+   {
+    "lat": 46.384744,
+    "lng": 13.918432
+   },
+   {
+    "lat": 46.384803,
+    "lng": 13.918783
+   },
+   {
+    "lat": 46.385033,
+    "lng": 13.919
+   },
+   {
+    "lat": 46.385081,
+    "lng": 13.918957
+   },
+   {
+    "lat": 46.385177,
+    "lng": 13.919187
+   },
+   {
+    "lat": 46.385143,
+    "lng": 13.919336
+   },
+   {
+    "lat": 46.385246,
+    "lng": 13.91947
+   },
+   {
+    "lat": 46.385113,
+    "lng": 13.919957
+   },
+   {
+    "lat": 46.385139,
+    "lng": 13.920146
+   },
+   {
+    "lat": 46.384934,
+    "lng": 13.920249
+   },
+   {
+    "lat": 46.384929,
+    "lng": 13.920586
+   },
+   {
+    "lat": 46.384851,
+    "lng": 13.920801
+   },
+   {
+    "lat": 46.384972,
+    "lng": 13.920839
+   },
+   {
+    "lat": 46.384904,
+    "lng": 13.920956
+   },
+   {
+    "lat": 46.385034,
+    "lng": 13.921251
+   },
+   {
+    "lat": 46.38496,
+    "lng": 13.921402
+   },
+   {
+    "lat": 46.385057,
+    "lng": 13.921537
+   },
+   {
+    "lat": 46.384816,
+    "lng": 13.921728
+   },
+   {
+    "lat": 46.384506,
+    "lng": 13.921544
+   },
+   {
+    "lat": 46.384238,
+    "lng": 13.921513
+   },
+   {
+    "lat": 46.383978,
+    "lng": 13.921153
+   },
+   {
+    "lat": 46.38397,
+    "lng": 13.921017
+   },
+   {
+    "lat": 46.383925,
+    "lng": 13.921374
+   },
+   {
+    "lat": 46.383843,
+    "lng": 13.921409
+   },
+   {
+    "lat": 46.383771,
+    "lng": 13.921254
+   },
+   {
+    "lat": 46.383721,
+    "lng": 13.921392
+   },
+   {
+    "lat": 46.383416,
+    "lng": 13.921019
+   },
+   {
+    "lat": 46.382869,
+    "lng": 13.920984
+   },
+   {
+    "lat": 46.382626,
+    "lng": 13.920837
+   },
+   {
+    "lat": 46.382536,
+    "lng": 13.920692
+   },
+   {
+    "lat": 46.382342,
+    "lng": 13.920898
+   },
+   {
+    "lat": 46.382,
+    "lng": 13.920771
+   },
+   {
+    "lat": 46.382012,
+    "lng": 13.920953
+   },
+   {
+    "lat": 46.381871,
+    "lng": 13.920892
+   },
+   {
+    "lat": 46.381779,
+    "lng": 13.921153
+   },
+   {
+    "lat": 46.38155,
+    "lng": 13.920821
+   },
+   {
+    "lat": 46.381482,
+    "lng": 13.920541
+   },
+   {
+    "lat": 46.381426,
+    "lng": 13.920578
+   },
+   {
+    "lat": 46.381338,
+    "lng": 13.920867
+   },
+   {
+    "lat": 46.381304,
+    "lng": 13.921309
+   },
+   {
+    "lat": 46.38135,
+    "lng": 13.921962
+   },
+   {
+    "lat": 46.381447,
+    "lng": 13.922254
+   },
+   {
+    "lat": 46.381543,
+    "lng": 13.922458
+   },
+   {
+    "lat": 46.382027,
+    "lng": 13.922596
+   },
+   {
+    "lat": 46.382101,
+    "lng": 13.922996
+   },
+   {
+    "lat": 46.382236,
+    "lng": 13.923151
+   },
+   {
+    "lat": 46.382221,
+    "lng": 13.92335
+   },
+   {
+    "lat": 46.382447,
+    "lng": 13.923667
+   },
+   {
+    "lat": 46.382662,
+    "lng": 13.923827
+   },
+   {
+    "lat": 46.382854,
+    "lng": 13.924142
+   },
+   {
+    "lat": 46.382869,
+    "lng": 13.924311
+   },
+   {
+    "lat": 46.382667,
+    "lng": 13.925469
+   },
+   {
+    "lat": 46.38243,
+    "lng": 13.925446
+   },
+   {
+    "lat": 46.382431,
+    "lng": 13.925615
+   },
+   {
+    "lat": 46.382333,
+    "lng": 13.925594
+   },
+   {
+    "lat": 46.382302,
+    "lng": 13.925733
+   },
+   {
+    "lat": 46.382208,
+    "lng": 13.925784
+   },
+   {
+    "lat": 46.382241,
+    "lng": 13.926078
+   },
+   {
+    "lat": 46.38206,
+    "lng": 13.926172
+   },
+   {
+    "lat": 46.382071,
+    "lng": 13.926305
+   },
+   {
+    "lat": 46.38161,
+    "lng": 13.926374
+   },
+   {
+    "lat": 46.381655,
+    "lng": 13.926515
+   },
+   {
+    "lat": 46.381568,
+    "lng": 13.926527
+   },
+   {
+    "lat": 46.381638,
+    "lng": 13.926736
+   },
+   {
+    "lat": 46.381576,
+    "lng": 13.926997
+   },
+   {
+    "lat": 46.381382,
+    "lng": 13.927189
+   },
+   {
+    "lat": 46.381317,
+    "lng": 13.927563
+   },
+   {
+    "lat": 46.381191,
+    "lng": 13.927647
+   },
+   {
+    "lat": 46.381001,
+    "lng": 13.928156
+   },
+   {
+    "lat": 46.380739,
+    "lng": 13.928489
+   },
+   {
+    "lat": 46.380503,
+    "lng": 13.928572
+   },
+   {
+    "lat": 46.380354,
+    "lng": 13.928523
+   },
+   {
+    "lat": 46.380145,
+    "lng": 13.928652
+   },
+   {
+    "lat": 46.379815,
+    "lng": 13.9286
+   },
+   {
+    "lat": 46.379844,
+    "lng": 13.928722
+   },
+   {
+    "lat": 46.379797,
+    "lng": 13.928877
+   },
+   {
+    "lat": 46.379518,
+    "lng": 13.928939
+   },
+   {
+    "lat": 46.379546,
+    "lng": 13.928797
+   },
+   {
+    "lat": 46.379495,
+    "lng": 13.928825
+   },
+   {
+    "lat": 46.379548,
+    "lng": 13.9287
+   },
+   {
+    "lat": 46.379496,
+    "lng": 13.928667
+   },
+   {
+    "lat": 46.379396,
+    "lng": 13.927875
+   },
+   {
+    "lat": 46.379332,
+    "lng": 13.928047
+   },
+   {
+    "lat": 46.379273,
+    "lng": 13.927848
+   },
+   {
+    "lat": 46.378987,
+    "lng": 13.928093
+   },
+   {
+    "lat": 46.378926,
+    "lng": 13.927893
+   },
+   {
+    "lat": 46.378859,
+    "lng": 13.928049
+   },
+   {
+    "lat": 46.378796,
+    "lng": 13.927867
+   },
+   {
+    "lat": 46.378707,
+    "lng": 13.928064
+   },
+   {
+    "lat": 46.378023,
+    "lng": 13.927945
+   },
+   {
+    "lat": 46.377649,
+    "lng": 13.928077
+   },
+   {
+    "lat": 46.376923,
+    "lng": 13.929024
+   },
+   {
+    "lat": 46.376785,
+    "lng": 13.929419
+   },
+   {
+    "lat": 46.376584,
+    "lng": 13.929363
+   },
+   {
+    "lat": 46.376233,
+    "lng": 13.92946
+   },
+   {
+    "lat": 46.37596,
+    "lng": 13.929351
+   },
+   {
+    "lat": 46.375506,
+    "lng": 13.928795
+   },
+   {
+    "lat": 46.375472,
+    "lng": 13.928654
+   },
+   {
+    "lat": 46.375571,
+    "lng": 13.928365
+   },
+   {
+    "lat": 46.375548,
+    "lng": 13.928093
+   },
+   {
+    "lat": 46.375225,
+    "lng": 13.927642
+   }
+  ],
+  "description": "Krma - Lipanska vrata - Lipanca: a waymarked trail with red markings, maintained by PD Bled. 4.07 km one way, 938 m of ascent, highest point 1,956 m. OpenStreetMap rates the hardest part as demanding mountain hiking (SAC T3). Mapped along the way: summits such as Kredarica (1 943 m), Vrh nad Rdečim (1 956 m); a hut or camp spot; 1 mapped spring, tap or lake. Allow about 3 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/16491404.\nCover photo: EliziR / CC BY-SA 3.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 4.07,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 46.384973,
+   "lng": 13.907345,
+   "category": "water",
+   "title": "Drinking water",
+   "note": null
+  },
+  {
+   "lat": 46.380585,
+   "lng": 13.92239,
+   "category": "viewpoint",
+   "title": "Kredarica",
+   "note": "1 943 m"
+  },
+  {
+   "lat": 46.383525,
+   "lng": 13.923382,
+   "category": "viewpoint",
+   "title": "Vrh nad Rdečim",
+   "note": "1 956 m"
+  },
+  {
+   "lat": 46.379159,
+   "lng": 13.929918,
+   "category": "viewpoint",
+   "title": "Peak",
+   "note": "1 786 m"
+  },
+  {
+   "lat": 46.375352,
+   "lng": 13.927509,
+   "category": "camp",
+   "title": "Blejska koča na Lipanci",
+   "note": "1 630 m"
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "shoeprints.fill",
+   "title": "Sturdy hiking boots",
+   "subtitle": "OSM rates part of this trail mountain hiking (SAC T2+) — steep, partly exposed ground.",
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "drop.fill",
+   "title": "Water on route",
+   "subtitle": "1 mapped water point(s) near the track — treat before drinking.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Parc Nacional del Triglav, Eslovènia (agost 2013) - panoramio (1).jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "EliziR",
+  "page": "https://commons.wikimedia.org/wiki/File:Parc_Nacional_del_Triglav,_Eslov%C3%A8nia_(agost_2013)_-_panoramio_(1).jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Parc_Nacional_del_Triglav%2C_Eslov%C3%A8nia_%28agost_2013%29_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Parc_Nacional_del_Triglav%2C_Eslov%C3%A8nia_%28agost_2013%29_-_panoramio_%281%29.jpg/500px-Parc_Nacional_del_Triglav%2C_Eslov%C3%A8nia_%28agost_2013%29_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 3648,
+  "h": 2736,
+  "km": 0.0
+ }
+}

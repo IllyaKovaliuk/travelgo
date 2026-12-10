@@ -1,0 +1,456 @@
+{
+ "slug": "osm-19839379",
+ "route": {
+  "title": "Pavliv potik-Vodospad Kamyanka",
+  "place": "CARPATHIANS, UKRAINE",
+  "difficulty": "easy",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 5.18,
+  "ascent_m": 240,
+  "high_point_m": 691,
+  "duration": "1.5 H",
+  "season": null,
+  "elevation_profile": [
+   0.013,
+   0.002,
+   0.0,
+   0.008,
+   0.023,
+   0.074,
+   0.082,
+   0.085,
+   0.091,
+   0.083,
+   0.076,
+   0.065,
+   0.069,
+   0.084,
+   0.116,
+   0.146,
+   0.201,
+   0.337,
+   0.397,
+   0.449,
+   0.528,
+   0.566,
+   0.599,
+   0.646,
+   0.681,
+   0.718,
+   0.783,
+   0.833,
+   0.891,
+   0.982,
+   1.0,
+   1.0,
+   0.918,
+   0.852,
+   0.787,
+   0.62,
+   0.544,
+   0.478,
+   0.41,
+   0.409
+  ],
+  "elevation_peak_label": "691 M",
+  "coordinates": "49.0295° N, 23.5106° E",
+  "track_points": [
+   {
+    "lat": 49.029471,
+    "lng": 23.510594
+   },
+   {
+    "lat": 49.030142,
+    "lng": 23.512355
+   },
+   {
+    "lat": 49.030561,
+    "lng": 23.513018
+   },
+   {
+    "lat": 49.030569,
+    "lng": 23.513428
+   },
+   {
+    "lat": 49.030845,
+    "lng": 23.51427
+   },
+   {
+    "lat": 49.031165,
+    "lng": 23.514552
+   },
+   {
+    "lat": 49.031374,
+    "lng": 23.515231
+   },
+   {
+    "lat": 49.031926,
+    "lng": 23.51612
+   },
+   {
+    "lat": 49.032498,
+    "lng": 23.518849
+   },
+   {
+    "lat": 49.033116,
+    "lng": 23.520187
+   },
+   {
+    "lat": 49.033814,
+    "lng": 23.521193
+   },
+   {
+    "lat": 49.034357,
+    "lng": 23.522157
+   },
+   {
+    "lat": 49.035603,
+    "lng": 23.523719
+   },
+   {
+    "lat": 49.036093,
+    "lng": 23.523707
+   },
+   {
+    "lat": 49.036594,
+    "lng": 23.523926
+   },
+   {
+    "lat": 49.037235,
+    "lng": 23.524434
+   },
+   {
+    "lat": 49.037339,
+    "lng": 23.524659
+   },
+   {
+    "lat": 49.037261,
+    "lng": 23.525397
+   },
+   {
+    "lat": 49.037092,
+    "lng": 23.525792
+   },
+   {
+    "lat": 49.037268,
+    "lng": 23.526299
+   },
+   {
+    "lat": 49.037259,
+    "lng": 23.526454
+   },
+   {
+    "lat": 49.037088,
+    "lng": 23.526653
+   },
+   {
+    "lat": 49.0368,
+    "lng": 23.526788
+   },
+   {
+    "lat": 49.036653,
+    "lng": 23.52698
+   },
+   {
+    "lat": 49.036577,
+    "lng": 23.527339
+   },
+   {
+    "lat": 49.036324,
+    "lng": 23.527832
+   },
+   {
+    "lat": 49.036231,
+    "lng": 23.528187
+   },
+   {
+    "lat": 49.03555,
+    "lng": 23.529235
+   },
+   {
+    "lat": 49.035289,
+    "lng": 23.529357
+   },
+   {
+    "lat": 49.03442,
+    "lng": 23.530584
+   },
+   {
+    "lat": 49.034391,
+    "lng": 23.531247
+   },
+   {
+    "lat": 49.034456,
+    "lng": 23.531663
+   },
+   {
+    "lat": 49.034326,
+    "lng": 23.533034
+   },
+   {
+    "lat": 49.033846,
+    "lng": 23.533665
+   },
+   {
+    "lat": 49.033697,
+    "lng": 23.534512
+   },
+   {
+    "lat": 49.033739,
+    "lng": 23.535061
+   },
+   {
+    "lat": 49.033685,
+    "lng": 23.5355
+   },
+   {
+    "lat": 49.033844,
+    "lng": 23.536244
+   },
+   {
+    "lat": 49.033372,
+    "lng": 23.537623
+   },
+   {
+    "lat": 49.032658,
+    "lng": 23.538087
+   },
+   {
+    "lat": 49.032023,
+    "lng": 23.539614
+   },
+   {
+    "lat": 49.031819,
+    "lng": 23.540236
+   },
+   {
+    "lat": 49.031563,
+    "lng": 23.541392
+   },
+   {
+    "lat": 49.031122,
+    "lng": 23.54219
+   },
+   {
+    "lat": 49.031024,
+    "lng": 23.542489
+   },
+   {
+    "lat": 49.031077,
+    "lng": 23.542902
+   },
+   {
+    "lat": 49.030947,
+    "lng": 23.544239
+   },
+   {
+    "lat": 49.03056,
+    "lng": 23.544924
+   },
+   {
+    "lat": 49.030039,
+    "lng": 23.546224
+   },
+   {
+    "lat": 49.029629,
+    "lng": 23.546444
+   },
+   {
+    "lat": 49.028979,
+    "lng": 23.547304
+   },
+   {
+    "lat": 49.028921,
+    "lng": 23.548036
+   },
+   {
+    "lat": 49.029083,
+    "lng": 23.549548
+   },
+   {
+    "lat": 49.029047,
+    "lng": 23.549935
+   },
+   {
+    "lat": 49.028723,
+    "lng": 23.550916
+   },
+   {
+    "lat": 49.028801,
+    "lng": 23.551265
+   },
+   {
+    "lat": 49.028752,
+    "lng": 23.551748
+   },
+   {
+    "lat": 49.028666,
+    "lng": 23.55201
+   },
+   {
+    "lat": 49.028371,
+    "lng": 23.552345
+   },
+   {
+    "lat": 49.02839,
+    "lng": 23.553596
+   },
+   {
+    "lat": 49.028531,
+    "lng": 23.554041
+   },
+   {
+    "lat": 49.028618,
+    "lng": 23.555095
+   },
+   {
+    "lat": 49.028689,
+    "lng": 23.555342
+   },
+   {
+    "lat": 49.028965,
+    "lng": 23.555622
+   },
+   {
+    "lat": 49.029132,
+    "lng": 23.556383
+   },
+   {
+    "lat": 49.02909,
+    "lng": 23.556924
+   },
+   {
+    "lat": 49.028752,
+    "lng": 23.557466
+   },
+   {
+    "lat": 49.028857,
+    "lng": 23.558228
+   },
+   {
+    "lat": 49.029019,
+    "lng": 23.558593
+   },
+   {
+    "lat": 49.029192,
+    "lng": 23.558923
+   },
+   {
+    "lat": 49.029536,
+    "lng": 23.559219
+   },
+   {
+    "lat": 49.030546,
+    "lng": 23.560631
+   },
+   {
+    "lat": 49.031182,
+    "lng": 23.562705
+   },
+   {
+    "lat": 49.031664,
+    "lng": 23.563149
+   },
+   {
+    "lat": 49.032169,
+    "lng": 23.563302
+   },
+   {
+    "lat": 49.0323,
+    "lng": 23.563445
+   },
+   {
+    "lat": 49.032649,
+    "lng": 23.564086
+   },
+   {
+    "lat": 49.032722,
+    "lng": 23.564496
+   },
+   {
+    "lat": 49.032994,
+    "lng": 23.56444
+   },
+   {
+    "lat": 49.033212,
+    "lng": 23.564268
+   },
+   {
+    "lat": 49.033289,
+    "lng": 23.564011
+   },
+   {
+    "lat": 49.033528,
+    "lng": 23.563807
+   },
+   {
+    "lat": 49.03371,
+    "lng": 23.564156
+   },
+   {
+    "lat": 49.033768,
+    "lng": 23.563732
+   }
+  ],
+  "description": "Pavliv potik-Vodospad Kamyanka: a waymarked trail with yellow markings, maintained by Управління туризму та курортів Львівської ОДА. 5.18 km one way, 240 m of ascent, highest point 691 m. Mapped along the way: a hut or camp spot; 1 mapped spring, tap or lake. Allow about 1.5 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/19839379.\nCover photo: EugeneLoza / CC BY 3.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 2.03,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 3.15,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 49.029283,
+   "lng": 23.509708,
+   "category": "camp",
+   "title": "Campsite",
+   "note": null
+  },
+  {
+   "lat": 49.03079,
+   "lng": 23.514353,
+   "category": "water",
+   "title": "Spring",
+   "note": null
+  },
+  {
+   "lat": 49.033705,
+   "lng": 23.563994,
+   "category": "viewpoint",
+   "title": "Viewpoint",
+   "note": null
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "drop.fill",
+   "title": "Water on route",
+   "subtitle": "1 mapped water point(s) near the track — treat before drinking.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Замерзлий водоспад - panoramio.jpg",
+  "license": "CC BY 3.0",
+  "author": "EugeneLoza",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D0%BC%D0%B5%D1%80%D0%B7%D0%BB%D0%B8%D0%B9_%D0%B2%D0%BE%D0%B4%D0%BE%D1%81%D0%BF%D0%B0%D0%B4_-_panoramio.jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/6/6b/%D0%97%D0%B0%D0%BC%D0%B5%D1%80%D0%B7%D0%BB%D0%B8%D0%B9_%D0%B2%D0%BE%D0%B4%D0%BE%D1%81%D0%BF%D0%B0%D0%B4_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/%D0%97%D0%B0%D0%BC%D0%B5%D1%80%D0%B7%D0%BB%D0%B8%D0%B9_%D0%B2%D0%BE%D0%B4%D0%BE%D1%81%D0%BF%D0%B0%D0%B4_-_panoramio.jpg/500px-%D0%97%D0%B0%D0%BC%D0%B5%D1%80%D0%B7%D0%BB%D0%B8%D0%B9_%D0%B2%D0%BE%D0%B4%D0%BE%D1%81%D0%BF%D0%B0%D0%B4_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 4272,
+  "h": 2848,
+  "km": 0.0
+ }
+}

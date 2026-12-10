@@ -1,0 +1,412 @@
+{
+ "slug": "osm-326662",
+ "route": {
+  "title": "Harrachov (camp) –\nHarrachov (cz/pl)",
+  "place": "KRKONOŠE, CZECHIA",
+  "difficulty": "easy",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 6.6,
+  "ascent_m": 372,
+  "high_point_m": 1066,
+  "duration": "2 H",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.053,
+   0.069,
+   0.116,
+   0.169,
+   0.217,
+   0.246,
+   0.296,
+   0.333,
+   0.357,
+   0.403,
+   0.436,
+   0.47,
+   0.502,
+   0.579,
+   0.645,
+   0.671,
+   0.741,
+   0.809,
+   0.835,
+   0.851,
+   0.898,
+   0.937,
+   0.967,
+   0.981,
+   1.0,
+   0.982,
+   0.967,
+   0.944,
+   0.91,
+   0.859,
+   0.835,
+   0.788,
+   0.74,
+   0.705,
+   0.63,
+   0.576,
+   0.516,
+   0.477,
+   0.432
+  ],
+  "elevation_peak_label": "1066 M",
+  "coordinates": "50.7816° N, 15.4228° E",
+  "track_points": [
+   {
+    "lat": 50.781577,
+    "lng": 15.422766
+   },
+   {
+    "lat": 50.781434,
+    "lng": 15.423165
+   },
+   {
+    "lat": 50.781492,
+    "lng": 15.423255
+   },
+   {
+    "lat": 50.781885,
+    "lng": 15.426138
+   },
+   {
+    "lat": 50.782252,
+    "lng": 15.427369
+   },
+   {
+    "lat": 50.78227,
+    "lng": 15.427823
+   },
+   {
+    "lat": 50.782356,
+    "lng": 15.427997
+   },
+   {
+    "lat": 50.782317,
+    "lng": 15.428752
+   },
+   {
+    "lat": 50.781896,
+    "lng": 15.431205
+   },
+   {
+    "lat": 50.782059,
+    "lng": 15.431741
+   },
+   {
+    "lat": 50.782892,
+    "lng": 15.433769
+   },
+   {
+    "lat": 50.783386,
+    "lng": 15.43427
+   },
+   {
+    "lat": 50.784022,
+    "lng": 15.435124
+   },
+   {
+    "lat": 50.784478,
+    "lng": 15.435439
+   },
+   {
+    "lat": 50.785058,
+    "lng": 15.436076
+   },
+   {
+    "lat": 50.78551,
+    "lng": 15.436411
+   },
+   {
+    "lat": 50.785931,
+    "lng": 15.437024
+   },
+   {
+    "lat": 50.786492,
+    "lng": 15.437629
+   },
+   {
+    "lat": 50.787272,
+    "lng": 15.437931
+   },
+   {
+    "lat": 50.789105,
+    "lng": 15.43829
+   },
+   {
+    "lat": 50.789214,
+    "lng": 15.438377
+   },
+   {
+    "lat": 50.789348,
+    "lng": 15.438666
+   },
+   {
+    "lat": 50.791048,
+    "lng": 15.43981
+   },
+   {
+    "lat": 50.791784,
+    "lng": 15.440149
+   },
+   {
+    "lat": 50.79228,
+    "lng": 15.440897
+   },
+   {
+    "lat": 50.793198,
+    "lng": 15.441684
+   },
+   {
+    "lat": 50.793388,
+    "lng": 15.441807
+   },
+   {
+    "lat": 50.793742,
+    "lng": 15.441747
+   },
+   {
+    "lat": 50.79398,
+    "lng": 15.441838
+   },
+   {
+    "lat": 50.794213,
+    "lng": 15.442246
+   },
+   {
+    "lat": 50.794274,
+    "lng": 15.443206
+   },
+   {
+    "lat": 50.794257,
+    "lng": 15.443993
+   },
+   {
+    "lat": 50.79418,
+    "lng": 15.444363
+   },
+   {
+    "lat": 50.793964,
+    "lng": 15.444807
+   },
+   {
+    "lat": 50.793863,
+    "lng": 15.4452
+   },
+   {
+    "lat": 50.793879,
+    "lng": 15.446953
+   },
+   {
+    "lat": 50.7933,
+    "lng": 15.449551
+   },
+   {
+    "lat": 50.793223,
+    "lng": 15.450111
+   },
+   {
+    "lat": 50.79297,
+    "lng": 15.450969
+   },
+   {
+    "lat": 50.792768,
+    "lng": 15.452293
+   },
+   {
+    "lat": 50.792693,
+    "lng": 15.454209
+   },
+   {
+    "lat": 50.792732,
+    "lng": 15.454961
+   },
+   {
+    "lat": 50.792903,
+    "lng": 15.455843
+   },
+   {
+    "lat": 50.79303,
+    "lng": 15.455746
+   },
+   {
+    "lat": 50.793362,
+    "lng": 15.454603
+   },
+   {
+    "lat": 50.793689,
+    "lng": 15.453976
+   },
+   {
+    "lat": 50.794424,
+    "lng": 15.453136
+   },
+   {
+    "lat": 50.795613,
+    "lng": 15.452161
+   },
+   {
+    "lat": 50.796926,
+    "lng": 15.451718
+   },
+   {
+    "lat": 50.798243,
+    "lng": 15.451064
+   },
+   {
+    "lat": 50.79965,
+    "lng": 15.450528
+   },
+   {
+    "lat": 50.800681,
+    "lng": 15.450157
+   },
+   {
+    "lat": 50.800938,
+    "lng": 15.450171
+   },
+   {
+    "lat": 50.801489,
+    "lng": 15.449775
+   },
+   {
+    "lat": 50.801917,
+    "lng": 15.449266
+   },
+   {
+    "lat": 50.803159,
+    "lng": 15.447397
+   },
+   {
+    "lat": 50.803396,
+    "lng": 15.446654
+   },
+   {
+    "lat": 50.803505,
+    "lng": 15.445783
+   },
+   {
+    "lat": 50.806119,
+    "lng": 15.445982
+   },
+   {
+    "lat": 50.80638,
+    "lng": 15.44579
+   },
+   {
+    "lat": 50.807627,
+    "lng": 15.441901
+   },
+   {
+    "lat": 50.807813,
+    "lng": 15.441138
+   },
+   {
+    "lat": 50.80788,
+    "lng": 15.440317
+   },
+   {
+    "lat": 50.807641,
+    "lng": 15.438588
+   },
+   {
+    "lat": 50.807594,
+    "lng": 15.436384
+   },
+   {
+    "lat": 50.80763,
+    "lng": 15.435415
+   },
+   {
+    "lat": 50.807809,
+    "lng": 15.433977
+   },
+   {
+    "lat": 50.807682,
+    "lng": 15.433006
+   },
+   {
+    "lat": 50.80713,
+    "lng": 15.431105
+   },
+   {
+    "lat": 50.807581,
+    "lng": 15.430963
+   },
+   {
+    "lat": 50.807331,
+    "lng": 15.430288
+   },
+   {
+    "lat": 50.807099,
+    "lng": 15.42909
+   },
+   {
+    "lat": 50.806865,
+    "lng": 15.428282
+   },
+   {
+    "lat": 50.806586,
+    "lng": 15.426542
+   },
+   {
+    "lat": 50.80632,
+    "lng": 15.425479
+   }
+  ],
+  "description": "Harrachov (camp) - Harrachov (cz/pl): a waymarked trail with blue markings, maintained by cz:KČT. 6.6 km one way, 372 m of ascent, highest point 1,066 m. Mapped along the way: a hut or camp spot. Allow about 2 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/326662.\nCover photo: krysi@ / CC BY 3.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Minor road",
+   "distance_km": 0.03,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 6.11,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 0.46,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 50.781727,
+   "lng": 15.42184,
+   "category": "camp",
+   "title": "Camping Jiskra",
+   "note": null
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "drop.fill",
+   "title": "Carry your water",
+   "subtitle": "No mapped spring or drinking water within 150 m of the track.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Czechy - panoramio.jpg",
+  "license": "CC BY 3.0",
+  "author": "krysi@",
+  "page": "https://commons.wikimedia.org/wiki/File:Czechy_-_panoramio.jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/8/84/Czechy_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Czechy_-_panoramio.jpg/500px-Czechy_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 2816,
+  "h": 2112,
+  "km": 0.0
+ }
+}

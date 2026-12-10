@@ -1,0 +1,746 @@
+{
+ "slug": "osm-14702566",
+ "route": {
+  "title": "Wasserweg Ils Lejins",
+  "place": "ENGADIN, SWITZERLAND",
+  "difficulty": "easy",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 5.86,
+  "ascent_m": 351,
+  "high_point_m": 2654,
+  "duration": "2 H",
+  "season": null,
+  "elevation_profile": [
+   0.208,
+   0.306,
+   0.354,
+   0.451,
+   0.515,
+   0.686,
+   0.768,
+   0.858,
+   0.896,
+   0.982,
+   1.0,
+   0.986,
+   0.954,
+   0.891,
+   0.862,
+   0.74,
+   0.675,
+   0.614,
+   0.598,
+   0.534,
+   0.493,
+   0.398,
+   0.362,
+   0.349,
+   0.355,
+   0.379,
+   0.401,
+   0.457,
+   0.467,
+   0.424,
+   0.37,
+   0.288,
+   0.269,
+   0.186,
+   0.136,
+   0.027,
+   0.0,
+   0.075,
+   0.128,
+   0.208
+  ],
+  "elevation_peak_label": "2654 M",
+  "coordinates": "46.4212° N, 9.7860° E",
+  "track_points": [
+   {
+    "lat": 46.421186,
+    "lng": 9.785968
+   },
+   {
+    "lat": 46.420603,
+    "lng": 9.785819
+   },
+   {
+    "lat": 46.420199,
+    "lng": 9.785489
+   },
+   {
+    "lat": 46.419795,
+    "lng": 9.785353
+   },
+   {
+    "lat": 46.419284,
+    "lng": 9.784983
+   },
+   {
+    "lat": 46.419145,
+    "lng": 9.784985
+   },
+   {
+    "lat": 46.418736,
+    "lng": 9.784746
+   },
+   {
+    "lat": 46.418044,
+    "lng": 9.783803
+   },
+   {
+    "lat": 46.418031,
+    "lng": 9.784383
+   },
+   {
+    "lat": 46.418209,
+    "lng": 9.785688
+   },
+   {
+    "lat": 46.418186,
+    "lng": 9.785892
+   },
+   {
+    "lat": 46.418238,
+    "lng": 9.785943
+   },
+   {
+    "lat": 46.418216,
+    "lng": 9.786096
+   },
+   {
+    "lat": 46.418376,
+    "lng": 9.786317
+   },
+   {
+    "lat": 46.418468,
+    "lng": 9.786225
+   },
+   {
+    "lat": 46.418535,
+    "lng": 9.786732
+   },
+   {
+    "lat": 46.418374,
+    "lng": 9.78718
+   },
+   {
+    "lat": 46.418258,
+    "lng": 9.787186
+   },
+   {
+    "lat": 46.418173,
+    "lng": 9.787096
+   },
+   {
+    "lat": 46.418111,
+    "lng": 9.787218
+   },
+   {
+    "lat": 46.418026,
+    "lng": 9.787158
+   },
+   {
+    "lat": 46.417661,
+    "lng": 9.787384
+   },
+   {
+    "lat": 46.417574,
+    "lng": 9.787263
+   },
+   {
+    "lat": 46.417362,
+    "lng": 9.787346
+   },
+   {
+    "lat": 46.417219,
+    "lng": 9.787504
+   },
+   {
+    "lat": 46.416735,
+    "lng": 9.788614
+   },
+   {
+    "lat": 46.416749,
+    "lng": 9.789046
+   },
+   {
+    "lat": 46.416457,
+    "lng": 9.789887
+   },
+   {
+    "lat": 46.41643,
+    "lng": 9.790202
+   },
+   {
+    "lat": 46.416116,
+    "lng": 9.790741
+   },
+   {
+    "lat": 46.416042,
+    "lng": 9.791438
+   },
+   {
+    "lat": 46.416068,
+    "lng": 9.791653
+   },
+   {
+    "lat": 46.41575,
+    "lng": 9.792725
+   },
+   {
+    "lat": 46.415721,
+    "lng": 9.793414
+   },
+   {
+    "lat": 46.415649,
+    "lng": 9.793653
+   },
+   {
+    "lat": 46.415729,
+    "lng": 9.793891
+   },
+   {
+    "lat": 46.415584,
+    "lng": 9.794491
+   },
+   {
+    "lat": 46.415545,
+    "lng": 9.794984
+   },
+   {
+    "lat": 46.415686,
+    "lng": 9.795915
+   },
+   {
+    "lat": 46.41564,
+    "lng": 9.796916
+   },
+   {
+    "lat": 46.415868,
+    "lng": 9.797091
+   },
+   {
+    "lat": 46.41594,
+    "lng": 9.797428
+   },
+   {
+    "lat": 46.416898,
+    "lng": 9.797075
+   },
+   {
+    "lat": 46.417224,
+    "lng": 9.796792
+   },
+   {
+    "lat": 46.41769,
+    "lng": 9.796723
+   },
+   {
+    "lat": 46.417784,
+    "lng": 9.796826
+   },
+   {
+    "lat": 46.4178,
+    "lng": 9.797334
+   },
+   {
+    "lat": 46.417646,
+    "lng": 9.797763
+   },
+   {
+    "lat": 46.417649,
+    "lng": 9.797927
+   },
+   {
+    "lat": 46.417566,
+    "lng": 9.798009
+   },
+   {
+    "lat": 46.417792,
+    "lng": 9.799332
+   },
+   {
+    "lat": 46.417772,
+    "lng": 9.799585
+   },
+   {
+    "lat": 46.418262,
+    "lng": 9.799772
+   },
+   {
+    "lat": 46.418484,
+    "lng": 9.799732
+   },
+   {
+    "lat": 46.418661,
+    "lng": 9.799591
+   },
+   {
+    "lat": 46.418757,
+    "lng": 9.799646
+   },
+   {
+    "lat": 46.418843,
+    "lng": 9.799468
+   },
+   {
+    "lat": 46.418956,
+    "lng": 9.799438
+   },
+   {
+    "lat": 46.419075,
+    "lng": 9.799171
+   },
+   {
+    "lat": 46.41918,
+    "lng": 9.799175
+   },
+   {
+    "lat": 46.41921,
+    "lng": 9.799058
+   },
+   {
+    "lat": 46.419564,
+    "lng": 9.798918
+   },
+   {
+    "lat": 46.420024,
+    "lng": 9.798594
+   },
+   {
+    "lat": 46.420633,
+    "lng": 9.798788
+   },
+   {
+    "lat": 46.420941,
+    "lng": 9.798558
+   },
+   {
+    "lat": 46.421082,
+    "lng": 9.798298
+   },
+   {
+    "lat": 46.421296,
+    "lng": 9.798135
+   },
+   {
+    "lat": 46.421703,
+    "lng": 9.798244
+   },
+   {
+    "lat": 46.421956,
+    "lng": 9.798735
+   },
+   {
+    "lat": 46.422186,
+    "lng": 9.798911
+   },
+   {
+    "lat": 46.422347,
+    "lng": 9.799376
+   },
+   {
+    "lat": 46.422458,
+    "lng": 9.799482
+   },
+   {
+    "lat": 46.422939,
+    "lng": 9.799352
+   },
+   {
+    "lat": 46.422996,
+    "lng": 9.799314
+   },
+   {
+    "lat": 46.423109,
+    "lng": 9.79882
+   },
+   {
+    "lat": 46.423231,
+    "lng": 9.798585
+   },
+   {
+    "lat": 46.423172,
+    "lng": 9.798412
+   },
+   {
+    "lat": 46.423409,
+    "lng": 9.798094
+   },
+   {
+    "lat": 46.424003,
+    "lng": 9.797925
+   },
+   {
+    "lat": 46.424126,
+    "lng": 9.798053
+   },
+   {
+    "lat": 46.424302,
+    "lng": 9.798074
+   },
+   {
+    "lat": 46.42468,
+    "lng": 9.797932
+   },
+   {
+    "lat": 46.424785,
+    "lng": 9.797716
+   },
+   {
+    "lat": 46.424974,
+    "lng": 9.797704
+   },
+   {
+    "lat": 46.425195,
+    "lng": 9.797504
+   },
+   {
+    "lat": 46.425328,
+    "lng": 9.797613
+   },
+   {
+    "lat": 46.425557,
+    "lng": 9.797615
+   },
+   {
+    "lat": 46.425894,
+    "lng": 9.797824
+   },
+   {
+    "lat": 46.426004,
+    "lng": 9.798243
+   },
+   {
+    "lat": 46.426325,
+    "lng": 9.798899
+   },
+   {
+    "lat": 46.426625,
+    "lng": 9.799055
+   },
+   {
+    "lat": 46.427126,
+    "lng": 9.799166
+   },
+   {
+    "lat": 46.427217,
+    "lng": 9.799074
+   },
+   {
+    "lat": 46.427285,
+    "lng": 9.798628
+   },
+   {
+    "lat": 46.427044,
+    "lng": 9.797704
+   },
+   {
+    "lat": 46.42705,
+    "lng": 9.79687
+   },
+   {
+    "lat": 46.427244,
+    "lng": 9.796433
+   },
+   {
+    "lat": 46.427171,
+    "lng": 9.796244
+   },
+   {
+    "lat": 46.426862,
+    "lng": 9.795865
+   },
+   {
+    "lat": 46.426715,
+    "lng": 9.795475
+   },
+   {
+    "lat": 46.4266,
+    "lng": 9.795371
+   },
+   {
+    "lat": 46.426228,
+    "lng": 9.795313
+   },
+   {
+    "lat": 46.425934,
+    "lng": 9.794986
+   },
+   {
+    "lat": 46.425729,
+    "lng": 9.794878
+   },
+   {
+    "lat": 46.425728,
+    "lng": 9.794605
+   },
+   {
+    "lat": 46.425643,
+    "lng": 9.794552
+   },
+   {
+    "lat": 46.425529,
+    "lng": 9.793753
+   },
+   {
+    "lat": 46.425031,
+    "lng": 9.792693
+   },
+   {
+    "lat": 46.424568,
+    "lng": 9.792115
+   },
+   {
+    "lat": 46.424208,
+    "lng": 9.79189
+   },
+   {
+    "lat": 46.424034,
+    "lng": 9.791459
+   },
+   {
+    "lat": 46.423955,
+    "lng": 9.791396
+   },
+   {
+    "lat": 46.423798,
+    "lng": 9.791414
+   },
+   {
+    "lat": 46.423478,
+    "lng": 9.791728
+   },
+   {
+    "lat": 46.422971,
+    "lng": 9.79164
+   },
+   {
+    "lat": 46.422481,
+    "lng": 9.790917
+   },
+   {
+    "lat": 46.422489,
+    "lng": 9.790706
+   },
+   {
+    "lat": 46.422786,
+    "lng": 9.790392
+   },
+   {
+    "lat": 46.422756,
+    "lng": 9.790148
+   },
+   {
+    "lat": 46.422608,
+    "lng": 9.789983
+   },
+   {
+    "lat": 46.421991,
+    "lng": 9.789697
+   },
+   {
+    "lat": 46.42184,
+    "lng": 9.789328
+   },
+   {
+    "lat": 46.421409,
+    "lng": 9.788943
+   },
+   {
+    "lat": 46.421362,
+    "lng": 9.788331
+   },
+   {
+    "lat": 46.42124,
+    "lng": 9.787815
+   },
+   {
+    "lat": 46.421177,
+    "lng": 9.785782
+   },
+   {
+    "lat": 46.420533,
+    "lng": 9.784228
+   },
+   {
+    "lat": 46.421149,
+    "lng": 9.784646
+   },
+   {
+    "lat": 46.421086,
+    "lng": 9.784441
+   },
+   {
+    "lat": 46.421275,
+    "lng": 9.784472
+   },
+   {
+    "lat": 46.421382,
+    "lng": 9.784596
+   },
+   {
+    "lat": 46.421376,
+    "lng": 9.784416
+   },
+   {
+    "lat": 46.42124,
+    "lng": 9.784214
+   },
+   {
+    "lat": 46.421267,
+    "lng": 9.784097
+   },
+   {
+    "lat": 46.421351,
+    "lng": 9.783959
+   },
+   {
+    "lat": 46.421797,
+    "lng": 9.784113
+   },
+   {
+    "lat": 46.421754,
+    "lng": 9.78381
+   },
+   {
+    "lat": 46.421794,
+    "lng": 9.783472
+   },
+   {
+    "lat": 46.421754,
+    "lng": 9.78381
+   },
+   {
+    "lat": 46.421797,
+    "lng": 9.784113
+   },
+   {
+    "lat": 46.421351,
+    "lng": 9.783959
+   },
+   {
+    "lat": 46.421267,
+    "lng": 9.784097
+   },
+   {
+    "lat": 46.42124,
+    "lng": 9.784214
+   },
+   {
+    "lat": 46.421376,
+    "lng": 9.784416
+   },
+   {
+    "lat": 46.421382,
+    "lng": 9.784596
+   },
+   {
+    "lat": 46.421275,
+    "lng": 9.784472
+   },
+   {
+    "lat": 46.421086,
+    "lng": 9.784441
+   },
+   {
+    "lat": 46.421149,
+    "lng": 9.784646
+   },
+   {
+    "lat": 46.420533,
+    "lng": 9.784228
+   },
+   {
+    "lat": 46.42088,
+    "lng": 9.785149
+   },
+   {
+    "lat": 46.421091,
+    "lng": 9.78551
+   },
+   {
+    "lat": 46.421186,
+    "lng": 9.785968
+   }
+  ],
+  "description": "Wasserweg Ils Lejins: a waymarked trail with green markings, maintained by SchweizMobil. A 5.86 km loop with 351 m of ascent and a high point of 2,654 m. OpenStreetMap rates the hardest part as mountain hiking (SAC T2). Mapped along the way: 2 mapped springs, taps or lakes. Allow about 2 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/14702566.\nCover photo: Hansueli Krapf  This   file was uploaded  with Commonist. / CC BY-SA 3.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 2.78,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 1.67,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 0.42,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 0.99,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 46.415433,
+   "lng": 9.796881,
+   "category": "water",
+   "title": "Lejin Magnetit",
+   "note": null
+  },
+  {
+   "lat": 46.42632,
+   "lng": 9.795601,
+   "category": "water",
+   "title": "Lejin S-chaglia",
+   "note": null
+  },
+  {
+   "lat": 46.421069,
+   "lng": 9.781834,
+   "category": "viewpoint",
+   "title": "Viewpoint",
+   "note": null
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "shoeprints.fill",
+   "title": "Sturdy hiking boots",
+   "subtitle": "OSM rates part of this trail mountain hiking (SAC T2+) — steep, partly exposed ground.",
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "drop.fill",
+   "title": "Water on route",
+   "subtitle": "2 mapped water point(s) near the track — treat before drinking.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:2011-07-31 15-03-37 Switzerland Crasta.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Hansueli Krapf  This   file was uploaded  with Commonist.",
+  "page": "https://commons.wikimedia.org/wiki/File:2011-07-31_15-03-37_Switzerland_Crasta.jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/9/9b/2011-07-31_15-03-37_Switzerland_Crasta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/2011-07-31_15-03-37_Switzerland_Crasta.jpg/500px-2011-07-31_15-03-37_Switzerland_Crasta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 4043,
+  "h": 2685,
+  "km": 0.0
+ }
+}

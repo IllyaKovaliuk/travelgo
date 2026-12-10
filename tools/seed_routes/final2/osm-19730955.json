@@ -1,0 +1,422 @@
+{
+ "slug": "osm-19730955",
+ "route": {
+  "title": "Zermatt Furi-Zermatt",
+  "place": "ZERMATT, SWITZERLAND",
+  "difficulty": "easy",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 4.9,
+  "ascent_m": 246,
+  "high_point_m": 1853,
+  "duration": "1.5 H",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.02,
+   0.05,
+   0.052,
+   0.039,
+   0.027,
+   0.039,
+   0.067,
+   0.094,
+   0.108,
+   0.12,
+   0.152,
+   0.182,
+   0.201,
+   0.241,
+   0.261,
+   0.302,
+   0.331,
+   0.37,
+   0.396,
+   0.455,
+   0.509,
+   0.593,
+   0.633,
+   0.656,
+   0.685,
+   0.741,
+   0.746,
+   0.765,
+   0.782,
+   0.881,
+   0.896,
+   0.909,
+   0.914,
+   0.954,
+   0.96,
+   0.939,
+   0.92,
+   0.968,
+   1.0
+  ],
+  "elevation_peak_label": "1853 M",
+  "coordinates": "46.0235° N, 7.7480° E",
+  "track_points": [
+   {
+    "lat": 46.023475,
+    "lng": 7.747957
+   },
+   {
+    "lat": 46.022311,
+    "lng": 7.747267
+   },
+   {
+    "lat": 46.021208,
+    "lng": 7.746818
+   },
+   {
+    "lat": 46.020736,
+    "lng": 7.746429
+   },
+   {
+    "lat": 46.019709,
+    "lng": 7.746171
+   },
+   {
+    "lat": 46.019554,
+    "lng": 7.746982
+   },
+   {
+    "lat": 46.018819,
+    "lng": 7.748223
+   },
+   {
+    "lat": 46.018398,
+    "lng": 7.747687
+   },
+   {
+    "lat": 46.017231,
+    "lng": 7.745695
+   },
+   {
+    "lat": 46.016725,
+    "lng": 7.744684
+   },
+   {
+    "lat": 46.016509,
+    "lng": 7.744418
+   },
+   {
+    "lat": 46.016135,
+    "lng": 7.743539
+   },
+   {
+    "lat": 46.015788,
+    "lng": 7.743161
+   },
+   {
+    "lat": 46.015079,
+    "lng": 7.742638
+   },
+   {
+    "lat": 46.013533,
+    "lng": 7.741828
+   },
+   {
+    "lat": 46.01322,
+    "lng": 7.741914
+   },
+   {
+    "lat": 46.012866,
+    "lng": 7.7423
+   },
+   {
+    "lat": 46.012471,
+    "lng": 7.74328
+   },
+   {
+    "lat": 46.012413,
+    "lng": 7.745434
+   },
+   {
+    "lat": 46.01233,
+    "lng": 7.745773
+   },
+   {
+    "lat": 46.012217,
+    "lng": 7.745908
+   },
+   {
+    "lat": 46.011393,
+    "lng": 7.745507
+   },
+   {
+    "lat": 46.010398,
+    "lng": 7.745622
+   },
+   {
+    "lat": 46.010301,
+    "lng": 7.745563
+   },
+   {
+    "lat": 46.01006,
+    "lng": 7.744888
+   },
+   {
+    "lat": 46.009947,
+    "lng": 7.744302
+   },
+   {
+    "lat": 46.009985,
+    "lng": 7.743098
+   },
+   {
+    "lat": 46.009565,
+    "lng": 7.742197
+   },
+   {
+    "lat": 46.009271,
+    "lng": 7.742148
+   },
+   {
+    "lat": 46.009013,
+    "lng": 7.742223
+   },
+   {
+    "lat": 46.008939,
+    "lng": 7.742381
+   },
+   {
+    "lat": 46.008986,
+    "lng": 7.74279
+   },
+   {
+    "lat": 46.008947,
+    "lng": 7.743039
+   },
+   {
+    "lat": 46.008741,
+    "lng": 7.743228
+   },
+   {
+    "lat": 46.008578,
+    "lng": 7.743217
+   },
+   {
+    "lat": 46.007926,
+    "lng": 7.742935
+   },
+   {
+    "lat": 46.007576,
+    "lng": 7.742303
+   },
+   {
+    "lat": 46.007284,
+    "lng": 7.742151
+   },
+   {
+    "lat": 46.007114,
+    "lng": 7.741546
+   },
+   {
+    "lat": 46.007004,
+    "lng": 7.741504
+   },
+   {
+    "lat": 46.006944,
+    "lng": 7.741696
+   },
+   {
+    "lat": 46.007708,
+    "lng": 7.744421
+   },
+   {
+    "lat": 46.007851,
+    "lng": 7.744765
+   },
+   {
+    "lat": 46.008046,
+    "lng": 7.745028
+   },
+   {
+    "lat": 46.008351,
+    "lng": 7.745257
+   },
+   {
+    "lat": 46.008493,
+    "lng": 7.745512
+   },
+   {
+    "lat": 46.008443,
+    "lng": 7.74574
+   },
+   {
+    "lat": 46.008237,
+    "lng": 7.745666
+   },
+   {
+    "lat": 46.007442,
+    "lng": 7.744958
+   },
+   {
+    "lat": 46.006931,
+    "lng": 7.743781
+   },
+   {
+    "lat": 46.006473,
+    "lng": 7.743489
+   },
+   {
+    "lat": 46.00634,
+    "lng": 7.742636
+   },
+   {
+    "lat": 46.005076,
+    "lng": 7.74152
+   },
+   {
+    "lat": 46.004131,
+    "lng": 7.740118
+   },
+   {
+    "lat": 46.003704,
+    "lng": 7.739646
+   },
+   {
+    "lat": 46.003592,
+    "lng": 7.73904
+   },
+   {
+    "lat": 46.003592,
+    "lng": 7.737854
+   },
+   {
+    "lat": 46.003216,
+    "lng": 7.737776
+   },
+   {
+    "lat": 46.002471,
+    "lng": 7.737778
+   },
+   {
+    "lat": 46.002169,
+    "lng": 7.737201
+   },
+   {
+    "lat": 46.001836,
+    "lng": 7.73732
+   },
+   {
+    "lat": 46.001644,
+    "lng": 7.737304
+   },
+   {
+    "lat": 46.000391,
+    "lng": 7.736712
+   },
+   {
+    "lat": 46.000186,
+    "lng": 7.736488
+   },
+   {
+    "lat": 45.999995,
+    "lng": 7.735591
+   },
+   {
+    "lat": 45.99999,
+    "lng": 7.73524
+   },
+   {
+    "lat": 46.000425,
+    "lng": 7.733835
+   },
+   {
+    "lat": 46.000401,
+    "lng": 7.733379
+   },
+   {
+    "lat": 46.000452,
+    "lng": 7.733116
+   },
+   {
+    "lat": 46.001008,
+    "lng": 7.732492
+   },
+   {
+    "lat": 46.001639,
+    "lng": 7.732525
+   },
+   {
+    "lat": 46.001926,
+    "lng": 7.732375
+   },
+   {
+    "lat": 46.00199,
+    "lng": 7.732274
+   },
+   {
+    "lat": 46.001983,
+    "lng": 7.732152
+   }
+  ],
+  "description": "Zermatt Furi-Zermatt: a waymarked trail with red markings, maintained by Wanderland Schweiz. 4.9 km one way, 246 m of ascent, highest point 1,853 m. Mapped along the way: 1 mapped spring, tap or lake. Allow about 1.5 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/19730955.\nCover photo: Tatiana Bashinskaya / CC BY 3.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Pedestrian way · Schluhmattstrasse",
+   "distance_km": 1.81,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Minor road · Moosstrasse",
+   "distance_km": 2.8,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Minor road",
+   "distance_km": 0.29,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 46.019237,
+   "lng": 7.746007,
+   "category": "viewpoint",
+   "title": "Viewpoint",
+   "note": null
+  },
+  {
+   "lat": 46.015225,
+   "lng": 7.741554,
+   "category": "viewpoint",
+   "title": "Viewpoint",
+   "note": null
+  },
+  {
+   "lat": 46.007358,
+   "lng": 7.74199,
+   "category": "water",
+   "title": "Drinking water",
+   "note": null
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "drop.fill",
+   "title": "Water on route",
+   "subtitle": "1 mapped water point(s) near the track — treat before drinking.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:3920 Zermatt, Switzerland - panoramio (4).jpg",
+  "license": "CC BY 3.0",
+  "author": "Tatiana Bashinskaya",
+  "page": "https://commons.wikimedia.org/wiki/File:3920_Zermatt,_Switzerland_-_panoramio_(4).jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/3/36/3920_Zermatt%2C_Switzerland_-_panoramio_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/3920_Zermatt%2C_Switzerland_-_panoramio_%284%29.jpg/500px-3920_Zermatt%2C_Switzerland_-_panoramio_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 3872,
+  "h": 2592,
+  "km": 0.0
+ }
+}

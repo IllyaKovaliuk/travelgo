@@ -1,0 +1,438 @@
+{
+ "slug": "osm-11174124",
+ "route": {
+  "title": "Zhovtyi na Pozheratul",
+  "place": "CARPATHIANS, UKRAINE",
+  "difficulty": "easy",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 5.98,
+  "ascent_m": 630,
+  "high_point_m": 1413,
+  "duration": "2.5 H",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.048,
+   0.085,
+   0.163,
+   0.198,
+   0.264,
+   0.294,
+   0.363,
+   0.396,
+   0.437,
+   0.465,
+   0.541,
+   0.568,
+   0.595,
+   0.602,
+   0.597,
+   0.59,
+   0.603,
+   0.641,
+   0.658,
+   0.722,
+   0.745,
+   0.78,
+   0.807,
+   0.824,
+   0.824,
+   0.863,
+   0.927,
+   0.955,
+   0.983,
+   0.985,
+   0.992,
+   0.992,
+   0.997,
+   1.0,
+   1.0,
+   0.996,
+   0.976,
+   0.961,
+   0.938
+  ],
+  "elevation_peak_label": "1413 M",
+  "coordinates": "48.2923° N, 24.7719° E",
+  "track_points": [
+   {
+    "lat": 48.292261,
+    "lng": 24.771891
+   },
+   {
+    "lat": 48.292051,
+    "lng": 24.768468
+   },
+   {
+    "lat": 48.292266,
+    "lng": 24.767582
+   },
+   {
+    "lat": 48.292627,
+    "lng": 24.76681
+   },
+   {
+    "lat": 48.29328,
+    "lng": 24.766323
+   },
+   {
+    "lat": 48.293576,
+    "lng": 24.766274
+   },
+   {
+    "lat": 48.293765,
+    "lng": 24.766267
+   },
+   {
+    "lat": 48.294531,
+    "lng": 24.766539
+   },
+   {
+    "lat": 48.29517,
+    "lng": 24.766013
+   },
+   {
+    "lat": 48.295803,
+    "lng": 24.765706
+   },
+   {
+    "lat": 48.296387,
+    "lng": 24.765295
+   },
+   {
+    "lat": 48.297493,
+    "lng": 24.764025
+   },
+   {
+    "lat": 48.298437,
+    "lng": 24.762643
+   },
+   {
+    "lat": 48.299034,
+    "lng": 24.762082
+   },
+   {
+    "lat": 48.299556,
+    "lng": 24.76126
+   },
+   {
+    "lat": 48.300065,
+    "lng": 24.760439
+   },
+   {
+    "lat": 48.300469,
+    "lng": 24.759455
+   },
+   {
+    "lat": 48.300532,
+    "lng": 24.758961
+   },
+   {
+    "lat": 48.300652,
+    "lng": 24.758718
+   },
+   {
+    "lat": 48.300711,
+    "lng": 24.758057
+   },
+   {
+    "lat": 48.301072,
+    "lng": 24.757483
+   },
+   {
+    "lat": 48.301421,
+    "lng": 24.757179
+   },
+   {
+    "lat": 48.302136,
+    "lng": 24.756052
+   },
+   {
+    "lat": 48.302059,
+    "lng": 24.755496
+   },
+   {
+    "lat": 48.302056,
+    "lng": 24.754401
+   },
+   {
+    "lat": 48.302155,
+    "lng": 24.753968
+   },
+   {
+    "lat": 48.302198,
+    "lng": 24.753367
+   },
+   {
+    "lat": 48.302555,
+    "lng": 24.752562
+   },
+   {
+    "lat": 48.302612,
+    "lng": 24.75224
+   },
+   {
+    "lat": 48.302841,
+    "lng": 24.751806
+   },
+   {
+    "lat": 48.302861,
+    "lng": 24.75164
+   },
+   {
+    "lat": 48.30313,
+    "lng": 24.751323
+   },
+   {
+    "lat": 48.303825,
+    "lng": 24.750057
+   },
+   {
+    "lat": 48.304311,
+    "lng": 24.7487
+   },
+   {
+    "lat": 48.304514,
+    "lng": 24.748444
+   },
+   {
+    "lat": 48.304688,
+    "lng": 24.747605
+   },
+   {
+    "lat": 48.305871,
+    "lng": 24.744724
+   },
+   {
+    "lat": 48.306023,
+    "lng": 24.742133
+   },
+   {
+    "lat": 48.306284,
+    "lng": 24.740473
+   },
+   {
+    "lat": 48.305692,
+    "lng": 24.739168
+   },
+   {
+    "lat": 48.304978,
+    "lng": 24.737874
+   },
+   {
+    "lat": 48.304461,
+    "lng": 24.7367
+   },
+   {
+    "lat": 48.303808,
+    "lng": 24.735634
+   },
+   {
+    "lat": 48.303432,
+    "lng": 24.735781
+   },
+   {
+    "lat": 48.302103,
+    "lng": 24.736575
+   },
+   {
+    "lat": 48.300181,
+    "lng": 24.737428
+   },
+   {
+    "lat": 48.299374,
+    "lng": 24.736857
+   },
+   {
+    "lat": 48.298682,
+    "lng": 24.735983
+   },
+   {
+    "lat": 48.296784,
+    "lng": 24.734321
+   },
+   {
+    "lat": 48.296007,
+    "lng": 24.734094
+   },
+   {
+    "lat": 48.295932,
+    "lng": 24.733896
+   },
+   {
+    "lat": 48.295452,
+    "lng": 24.733499
+   },
+   {
+    "lat": 48.295098,
+    "lng": 24.733467
+   },
+   {
+    "lat": 48.29396,
+    "lng": 24.733614
+   },
+   {
+    "lat": 48.29328,
+    "lng": 24.734462
+   },
+   {
+    "lat": 48.29308,
+    "lng": 24.734602
+   },
+   {
+    "lat": 48.292818,
+    "lng": 24.73503
+   },
+   {
+    "lat": 48.292239,
+    "lng": 24.735716
+   },
+   {
+    "lat": 48.291983,
+    "lng": 24.736128
+   },
+   {
+    "lat": 48.292028,
+    "lng": 24.736219
+   },
+   {
+    "lat": 48.29165,
+    "lng": 24.736882
+   },
+   {
+    "lat": 48.291378,
+    "lng": 24.737177
+   },
+   {
+    "lat": 48.291246,
+    "lng": 24.737611
+   },
+   {
+    "lat": 48.290771,
+    "lng": 24.738373
+   },
+   {
+    "lat": 48.290308,
+    "lng": 24.738611
+   },
+   {
+    "lat": 48.289616,
+    "lng": 24.739642
+   },
+   {
+    "lat": 48.288967,
+    "lng": 24.739882
+   },
+   {
+    "lat": 48.288647,
+    "lng": 24.740181
+   },
+   {
+    "lat": 48.288351,
+    "lng": 24.740235
+   },
+   {
+    "lat": 48.287792,
+    "lng": 24.740038
+   },
+   {
+    "lat": 48.28667,
+    "lng": 24.739387
+   },
+   {
+    "lat": 48.286505,
+    "lng": 24.739091
+   },
+   {
+    "lat": 48.286306,
+    "lng": 24.738918
+   },
+   {
+    "lat": 48.286015,
+    "lng": 24.738857
+   },
+   {
+    "lat": 48.285586,
+    "lng": 24.738947
+   },
+   {
+    "lat": 48.285013,
+    "lng": 24.738872
+   }
+  ],
+  "description": "Zhovtyi na Pozheratul: a waymarked trail with yellow markings, maintained by Карпатські стежки. 5.98 km one way, 630 m of ascent, highest point 1,413 m. Mapped along the way: summits such as Pozheretul (1 413 m); a hut or camp spot; 2 mapped springs, taps or lakes. Allow about 2.5 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/11174124.\nCover photo: Педагог Світлана / CC BY-SA 4.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 0.24,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 5.74,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 48.307383,
+   "lng": 24.740071,
+   "category": "water",
+   "title": "Ненадійний",
+   "note": null
+  },
+  {
+   "lat": 48.297475,
+   "lng": 24.732924,
+   "category": "viewpoint",
+   "title": "Viewpoint",
+   "note": null
+  },
+  {
+   "lat": 48.290158,
+   "lng": 24.738815,
+   "category": "viewpoint",
+   "title": "Pozheretul",
+   "note": "1 413 m"
+  },
+  {
+   "lat": 48.286284,
+   "lng": 24.740834,
+   "category": "water",
+   "title": "Пересихає",
+   "note": null
+  },
+  {
+   "lat": 48.285213,
+   "lng": 24.738907,
+   "category": "camp",
+   "title": "Campsite",
+   "note": null
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "drop.fill",
+   "title": "Water on route",
+   "subtitle": "2 mapped water point(s) near the track — treat before drinking.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Грегіт (ландшафтний заказник).jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Педагог Світлана",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%93%D1%80%D0%B5%D0%B3%D1%96%D1%82_(%D0%BB%D0%B0%D0%BD%D0%B4%D1%88%D0%B0%D1%84%D1%82%D0%BD%D0%B8%D0%B9_%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%BD%D0%B8%D0%BA).jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/a/ac/%D0%93%D1%80%D0%B5%D0%B3%D1%96%D1%82_%28%D0%BB%D0%B0%D0%BD%D0%B4%D1%88%D0%B0%D1%84%D1%82%D0%BD%D0%B8%D0%B9_%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%BD%D0%B8%D0%BA%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/%D0%93%D1%80%D0%B5%D0%B3%D1%96%D1%82_%28%D0%BB%D0%B0%D0%BD%D0%B4%D1%88%D0%B0%D1%84%D1%82%D0%BD%D0%B8%D0%B9_%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%BD%D0%B8%D0%BA%29.jpg/500px-%D0%93%D1%80%D0%B5%D0%B3%D1%96%D1%82_%28%D0%BB%D0%B0%D0%BD%D0%B4%D1%88%D0%B0%D1%84%D1%82%D0%BD%D0%B8%D0%B9_%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%BD%D0%B8%D0%BA%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 1600,
+  "h": 1200,
+  "km": 0.0
+ }
+}

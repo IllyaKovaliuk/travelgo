@@ -1,0 +1,538 @@
+{
+ "slug": "osm-18912178",
+ "route": {
+  "title": "Kvitka polonyny",
+  "place": "CARPATHIANS, UKRAINE",
+  "difficulty": "easy",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 8.16,
+  "ascent_m": 456,
+  "high_point_m": 1371,
+  "duration": "2.5 H",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.056,
+   0.108,
+   0.158,
+   0.23,
+   0.353,
+   0.405,
+   0.44,
+   0.486,
+   0.525,
+   0.547,
+   0.558,
+   0.56,
+   0.609,
+   0.667,
+   0.792,
+   0.906,
+   0.991,
+   1.0,
+   0.969,
+   0.954,
+   0.934,
+   0.935,
+   0.933,
+   0.903,
+   0.811,
+   0.722,
+   0.626,
+   0.516,
+   0.419,
+   0.361,
+   0.311,
+   0.253,
+   0.215,
+   0.178,
+   0.151,
+   0.143,
+   0.136,
+   0.12,
+   0.101
+  ],
+  "elevation_peak_label": "1371 M",
+  "coordinates": "48.3581° N, 24.4077° E",
+  "track_points": [
+   {
+    "lat": 48.358132,
+    "lng": 24.407695
+   },
+   {
+    "lat": 48.358024,
+    "lng": 24.407626
+   },
+   {
+    "lat": 48.357551,
+    "lng": 24.4079
+   },
+   {
+    "lat": 48.357191,
+    "lng": 24.407636
+   },
+   {
+    "lat": 48.357138,
+    "lng": 24.407446
+   },
+   {
+    "lat": 48.357751,
+    "lng": 24.406179
+   },
+   {
+    "lat": 48.36287,
+    "lng": 24.399591
+   },
+   {
+    "lat": 48.364067,
+    "lng": 24.396823
+   },
+   {
+    "lat": 48.36431,
+    "lng": 24.39427
+   },
+   {
+    "lat": 48.364295,
+    "lng": 24.393264
+   },
+   {
+    "lat": 48.364022,
+    "lng": 24.392493
+   },
+   {
+    "lat": 48.363624,
+    "lng": 24.391791
+   },
+   {
+    "lat": 48.363451,
+    "lng": 24.39131
+   },
+   {
+    "lat": 48.363375,
+    "lng": 24.390526
+   },
+   {
+    "lat": 48.363397,
+    "lng": 24.389994
+   },
+   {
+    "lat": 48.363511,
+    "lng": 24.389313
+   },
+   {
+    "lat": 48.363869,
+    "lng": 24.387946
+   },
+   {
+    "lat": 48.364737,
+    "lng": 24.385773
+   },
+   {
+    "lat": 48.366058,
+    "lng": 24.38328
+   },
+   {
+    "lat": 48.367066,
+    "lng": 24.38238
+   },
+   {
+    "lat": 48.369001,
+    "lng": 24.379663
+   },
+   {
+    "lat": 48.369585,
+    "lng": 24.378697
+   },
+   {
+    "lat": 48.369771,
+    "lng": 24.377667
+   },
+   {
+    "lat": 48.369899,
+    "lng": 24.37668
+   },
+   {
+    "lat": 48.369844,
+    "lng": 24.375579
+   },
+   {
+    "lat": 48.369348,
+    "lng": 24.374488
+   },
+   {
+    "lat": 48.369083,
+    "lng": 24.374135
+   },
+   {
+    "lat": 48.368446,
+    "lng": 24.374215
+   },
+   {
+    "lat": 48.367954,
+    "lng": 24.373317
+   },
+   {
+    "lat": 48.367895,
+    "lng": 24.372984
+   },
+   {
+    "lat": 48.367913,
+    "lng": 24.371686
+   },
+   {
+    "lat": 48.367844,
+    "lng": 24.369768
+   },
+   {
+    "lat": 48.367879,
+    "lng": 24.369007
+   },
+   {
+    "lat": 48.36805,
+    "lng": 24.368554
+   },
+   {
+    "lat": 48.368909,
+    "lng": 24.367429
+   },
+   {
+    "lat": 48.3702,
+    "lng": 24.365874
+   },
+   {
+    "lat": 48.371026,
+    "lng": 24.36508
+   },
+   {
+    "lat": 48.371752,
+    "lng": 24.364137
+   },
+   {
+    "lat": 48.372337,
+    "lng": 24.362244
+   },
+   {
+    "lat": 48.372251,
+    "lng": 24.363279
+   },
+   {
+    "lat": 48.372023,
+    "lng": 24.364116
+   },
+   {
+    "lat": 48.371411,
+    "lng": 24.365381
+   },
+   {
+    "lat": 48.370157,
+    "lng": 24.367139
+   },
+   {
+    "lat": 48.369787,
+    "lng": 24.367825
+   },
+   {
+    "lat": 48.369671,
+    "lng": 24.368342
+   },
+   {
+    "lat": 48.369587,
+    "lng": 24.371556
+   },
+   {
+    "lat": 48.369742,
+    "lng": 24.373129
+   },
+   {
+    "lat": 48.370227,
+    "lng": 24.374022
+   },
+   {
+    "lat": 48.370463,
+    "lng": 24.37436
+   },
+   {
+    "lat": 48.371022,
+    "lng": 24.374918
+   },
+   {
+    "lat": 48.371453,
+    "lng": 24.375596
+   },
+   {
+    "lat": 48.371847,
+    "lng": 24.375144
+   },
+   {
+    "lat": 48.371947,
+    "lng": 24.375229
+   },
+   {
+    "lat": 48.372674,
+    "lng": 24.374513
+   },
+   {
+    "lat": 48.372956,
+    "lng": 24.374365
+   },
+   {
+    "lat": 48.373216,
+    "lng": 24.373749
+   },
+   {
+    "lat": 48.373493,
+    "lng": 24.372802
+   },
+   {
+    "lat": 48.373848,
+    "lng": 24.372377
+   },
+   {
+    "lat": 48.374302,
+    "lng": 24.372233
+   },
+   {
+    "lat": 48.374464,
+    "lng": 24.372315
+   },
+   {
+    "lat": 48.375127,
+    "lng": 24.372849
+   },
+   {
+    "lat": 48.375978,
+    "lng": 24.374493
+   },
+   {
+    "lat": 48.3761,
+    "lng": 24.374856
+   },
+   {
+    "lat": 48.376045,
+    "lng": 24.375216
+   },
+   {
+    "lat": 48.376137,
+    "lng": 24.375672
+   },
+   {
+    "lat": 48.376421,
+    "lng": 24.37563
+   },
+   {
+    "lat": 48.37659,
+    "lng": 24.375431
+   },
+   {
+    "lat": 48.377009,
+    "lng": 24.375305
+   },
+   {
+    "lat": 48.377271,
+    "lng": 24.375652
+   },
+   {
+    "lat": 48.377358,
+    "lng": 24.375547
+   },
+   {
+    "lat": 48.377792,
+    "lng": 24.375724
+   },
+   {
+    "lat": 48.37813,
+    "lng": 24.376435
+   },
+   {
+    "lat": 48.378132,
+    "lng": 24.377115
+   },
+   {
+    "lat": 48.37894,
+    "lng": 24.377773
+   },
+   {
+    "lat": 48.379028,
+    "lng": 24.378594
+   },
+   {
+    "lat": 48.379449,
+    "lng": 24.379011
+   },
+   {
+    "lat": 48.379835,
+    "lng": 24.379632
+   },
+   {
+    "lat": 48.380036,
+    "lng": 24.380156
+   },
+   {
+    "lat": 48.379808,
+    "lng": 24.380558
+   },
+   {
+    "lat": 48.379391,
+    "lng": 24.380867
+   },
+   {
+    "lat": 48.379229,
+    "lng": 24.381167
+   },
+   {
+    "lat": 48.378976,
+    "lng": 24.381709
+   },
+   {
+    "lat": 48.379036,
+    "lng": 24.382181
+   },
+   {
+    "lat": 48.378559,
+    "lng": 24.38279
+   },
+   {
+    "lat": 48.378161,
+    "lng": 24.383863
+   },
+   {
+    "lat": 48.378006,
+    "lng": 24.383643
+   },
+   {
+    "lat": 48.377917,
+    "lng": 24.383715
+   },
+   {
+    "lat": 48.3778,
+    "lng": 24.384091
+   },
+   {
+    "lat": 48.377654,
+    "lng": 24.385096
+   },
+   {
+    "lat": 48.377595,
+    "lng": 24.385159
+   },
+   {
+    "lat": 48.377479,
+    "lng": 24.385717
+   },
+   {
+    "lat": 48.37746,
+    "lng": 24.38653
+   },
+   {
+    "lat": 48.377232,
+    "lng": 24.387363
+   },
+   {
+    "lat": 48.377328,
+    "lng": 24.38791
+   },
+   {
+    "lat": 48.377153,
+    "lng": 24.388476
+   },
+   {
+    "lat": 48.37693,
+    "lng": 24.388895
+   },
+   {
+    "lat": 48.376366,
+    "lng": 24.389579
+   },
+   {
+    "lat": 48.375288,
+    "lng": 24.390338
+   },
+   {
+    "lat": 48.37496,
+    "lng": 24.390871
+   },
+   {
+    "lat": 48.374797,
+    "lng": 24.390989
+   }
+  ],
+  "description": "Kvitka polonyny: a waymarked trail with purple markings, maintained by ТК \"Буковель\". 8.16 km one way, 456 m of ascent, highest point 1,371 m. OpenStreetMap rates the hardest part as easy hiking ground (SAC T1). Mapped along the way: summits such as Dovha (1 371 m); 1 mapped spring, tap or lake. Allow about 2.5 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/18912178.\nCover photo: Szodorai Imre [Hun] / CC BY 3.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 2.36,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 2.09,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 2.6,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 0.37,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 0.74,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 48.357167,
+   "lng": 24.406036,
+   "category": "vehicle",
+   "title": "Parking",
+   "note": null
+  },
+  {
+   "lat": 48.363277,
+   "lng": 24.391029,
+   "category": "water",
+   "title": "Spring",
+   "note": null
+  },
+  {
+   "lat": 48.368171,
+   "lng": 24.36924,
+   "category": "viewpoint",
+   "title": "Dovha",
+   "note": "1 371 m"
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "drop.fill",
+   "title": "Water on route",
+   "subtitle": "1 mapped water point(s) near the track — treat before drinking.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Bukovel - panoramio (2).jpg",
+  "license": "CC BY 3.0",
+  "author": "Szodorai Imre [Hun]",
+  "page": "https://commons.wikimedia.org/wiki/File:Bukovel_-_panoramio_(2).jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Bukovel_-_panoramio_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Bukovel_-_panoramio_%282%29.jpg/500px-Bukovel_-_panoramio_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 3264,
+  "h": 1836,
+  "km": 0.0
+ }
+}

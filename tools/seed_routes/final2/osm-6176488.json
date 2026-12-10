@@ -1,0 +1,460 @@
+{
+ "slug": "osm-6176488",
+ "route": {
+  "title": "Great Notch Trail",
+  "place": "ACADIA, MAINE",
+  "difficulty": "easy",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 4.12,
+  "ascent_m": 139,
+  "high_point_m": 188,
+  "duration": "1 H",
+  "season": null,
+  "elevation_profile": [
+   0.034,
+   0.057,
+   0.079,
+   0.095,
+   0.112,
+   0.146,
+   0.193,
+   0.306,
+   0.384,
+   0.481,
+   0.584,
+   0.699,
+   0.811,
+   0.912,
+   0.983,
+   1.0,
+   0.964,
+   0.932,
+   0.9,
+   0.888,
+   0.801,
+   0.764,
+   0.727,
+   0.71,
+   0.694,
+   0.669,
+   0.614,
+   0.546,
+   0.496,
+   0.473,
+   0.449,
+   0.401,
+   0.322,
+   0.23,
+   0.224,
+   0.189,
+   0.133,
+   0.062,
+   0.021,
+   0.0
+  ],
+  "elevation_peak_label": "188 M",
+  "coordinates": "44.2967° N, -68.3572° E",
+  "track_points": [
+   {
+    "lat": 44.29665,
+    "lng": -68.357157
+   },
+   {
+    "lat": 44.29669,
+    "lng": -68.357726
+   },
+   {
+    "lat": 44.296926,
+    "lng": -68.357966
+   },
+   {
+    "lat": 44.29724,
+    "lng": -68.358694
+   },
+   {
+    "lat": 44.297092,
+    "lng": -68.359467
+   },
+   {
+    "lat": 44.297134,
+    "lng": -68.359876
+   },
+   {
+    "lat": 44.296855,
+    "lng": -68.360628
+   },
+   {
+    "lat": 44.296765,
+    "lng": -68.361319
+   },
+   {
+    "lat": 44.296768,
+    "lng": -68.361905
+   },
+   {
+    "lat": 44.297142,
+    "lng": -68.362882
+   },
+   {
+    "lat": 44.297241,
+    "lng": -68.362912
+   },
+   {
+    "lat": 44.2976,
+    "lng": -68.363363
+   },
+   {
+    "lat": 44.297973,
+    "lng": -68.363624
+   },
+   {
+    "lat": 44.298206,
+    "lng": -68.363914
+   },
+   {
+    "lat": 44.298625,
+    "lng": -68.364003
+   },
+   {
+    "lat": 44.298788,
+    "lng": -68.364127
+   },
+   {
+    "lat": 44.299598,
+    "lng": -68.364978
+   },
+   {
+    "lat": 44.299873,
+    "lng": -68.365037
+   },
+   {
+    "lat": 44.300107,
+    "lng": -68.364967
+   },
+   {
+    "lat": 44.300278,
+    "lng": -68.364998
+   },
+   {
+    "lat": 44.300387,
+    "lng": -68.365112
+   },
+   {
+    "lat": 44.300643,
+    "lng": -68.365058
+   },
+   {
+    "lat": 44.301378,
+    "lng": -68.365311
+   },
+   {
+    "lat": 44.301855,
+    "lng": -68.365218
+   },
+   {
+    "lat": 44.302371,
+    "lng": -68.364982
+   },
+   {
+    "lat": 44.302751,
+    "lng": -68.36521
+   },
+   {
+    "lat": 44.303111,
+    "lng": -68.365216
+   },
+   {
+    "lat": 44.303616,
+    "lng": -68.365472
+   },
+   {
+    "lat": 44.303945,
+    "lng": -68.365487
+   },
+   {
+    "lat": 44.304171,
+    "lng": -68.365663
+   },
+   {
+    "lat": 44.304784,
+    "lng": -68.365849
+   },
+   {
+    "lat": 44.305465,
+    "lng": -68.365986
+   },
+   {
+    "lat": 44.306219,
+    "lng": -68.365967
+   },
+   {
+    "lat": 44.306497,
+    "lng": -68.366142
+   },
+   {
+    "lat": 44.306808,
+    "lng": -68.366153
+   },
+   {
+    "lat": 44.307216,
+    "lng": -68.366354
+   },
+   {
+    "lat": 44.307406,
+    "lng": -68.366342
+   },
+   {
+    "lat": 44.307959,
+    "lng": -68.367031
+   },
+   {
+    "lat": 44.30785,
+    "lng": -68.36748
+   },
+   {
+    "lat": 44.30805,
+    "lng": -68.36797
+   },
+   {
+    "lat": 44.308049,
+    "lng": -68.368388
+   },
+   {
+    "lat": 44.308112,
+    "lng": -68.368505
+   },
+   {
+    "lat": 44.308203,
+    "lng": -68.368627
+   },
+   {
+    "lat": 44.308451,
+    "lng": -68.368729
+   },
+   {
+    "lat": 44.309171,
+    "lng": -68.369423
+   },
+   {
+    "lat": 44.309344,
+    "lng": -68.36987
+   },
+   {
+    "lat": 44.309762,
+    "lng": -68.370443
+   },
+   {
+    "lat": 44.310167,
+    "lng": -68.371383
+   },
+   {
+    "lat": 44.310657,
+    "lng": -68.372095
+   },
+   {
+    "lat": 44.310813,
+    "lng": -68.372496
+   },
+   {
+    "lat": 44.31157,
+    "lng": -68.37274
+   },
+   {
+    "lat": 44.312014,
+    "lng": -68.373206
+   },
+   {
+    "lat": 44.312107,
+    "lng": -68.373695
+   },
+   {
+    "lat": 44.311991,
+    "lng": -68.37401
+   },
+   {
+    "lat": 44.311997,
+    "lng": -68.374265
+   },
+   {
+    "lat": 44.311874,
+    "lng": -68.374771
+   },
+   {
+    "lat": 44.312048,
+    "lng": -68.375371
+   },
+   {
+    "lat": 44.311879,
+    "lng": -68.375752
+   },
+   {
+    "lat": 44.311957,
+    "lng": -68.37589
+   },
+   {
+    "lat": 44.311931,
+    "lng": -68.376068
+   },
+   {
+    "lat": 44.312094,
+    "lng": -68.376383
+   },
+   {
+    "lat": 44.312384,
+    "lng": -68.376687
+   },
+   {
+    "lat": 44.313423,
+    "lng": -68.377271
+   },
+   {
+    "lat": 44.313686,
+    "lng": -68.377649
+   },
+   {
+    "lat": 44.313743,
+    "lng": -68.378171
+   },
+   {
+    "lat": 44.313631,
+    "lng": -68.378293
+   },
+   {
+    "lat": 44.313654,
+    "lng": -68.378528
+   },
+   {
+    "lat": 44.313593,
+    "lng": -68.378835
+   },
+   {
+    "lat": 44.313526,
+    "lng": -68.378866
+   },
+   {
+    "lat": 44.313479,
+    "lng": -68.37945
+   },
+   {
+    "lat": 44.313377,
+    "lng": -68.37968
+   },
+   {
+    "lat": 44.313534,
+    "lng": -68.380316
+   },
+   {
+    "lat": 44.313747,
+    "lng": -68.380663
+   },
+   {
+    "lat": 44.31367,
+    "lng": -68.381344
+   },
+   {
+    "lat": 44.313726,
+    "lng": -68.381816
+   },
+   {
+    "lat": 44.314015,
+    "lng": -68.382766
+   },
+   {
+    "lat": 44.314038,
+    "lng": -68.383612
+   },
+   {
+    "lat": 44.313962,
+    "lng": -68.383796
+   },
+   {
+    "lat": 44.313995,
+    "lng": -68.384972
+   },
+   {
+    "lat": 44.313769,
+    "lng": -68.385463
+   },
+   {
+    "lat": 44.313748,
+    "lng": -68.385778
+   },
+   {
+    "lat": 44.313885,
+    "lng": -68.386103
+   },
+   {
+    "lat": 44.314278,
+    "lng": -68.386475
+   },
+   {
+    "lat": 44.314397,
+    "lng": -68.386726
+   },
+   {
+    "lat": 44.314459,
+    "lng": -68.387406
+   },
+   {
+    "lat": 44.314704,
+    "lng": -68.387846
+   },
+   {
+    "lat": 44.314693,
+    "lng": -68.388271
+   },
+   {
+    "lat": 44.314909,
+    "lng": -68.389098
+   },
+   {
+    "lat": 44.314944,
+    "lng": -68.389717
+   },
+   {
+    "lat": 44.315165,
+    "lng": -68.39003
+   }
+  ],
+  "description": "Great Notch Trail: a waymarked trail. 4.12 km one way, 139 m of ascent, highest point 188 m. Mapped along the way: 1 mapped spring, tap or lake. Allow about 1 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/6176488.\nCover photo: Aaron Zhu / CC BY-SA 3.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath · Great Notch Trail",
+   "distance_km": 4.12,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 44.297136,
+   "lng": -68.363696,
+   "category": "water",
+   "title": "The Resevoir",
+   "note": null
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "drop.fill",
+   "title": "Water on route",
+   "subtitle": "1 mapped water point(s) near the track — treat before drinking.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Valley Cove, Southwest Harbor, ME - panoramio (1).jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Aaron Zhu",
+  "page": "https://commons.wikimedia.org/wiki/File:Valley_Cove,_Southwest_Harbor,_ME_-_panoramio_(1).jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/5/52/Valley_Cove%2C_Southwest_Harbor%2C_ME_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Valley_Cove%2C_Southwest_Harbor%2C_ME_-_panoramio_%281%29.jpg/500px-Valley_Cove%2C_Southwest_Harbor%2C_ME_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 5184,
+  "h": 3456,
+  "km": 0.0
+ }
+}

@@ -1,0 +1,507 @@
+{
+ "slug": "osm-10330737",
+ "route": {
+  "title": "Yasynia (Svydovets') –\nPolonyna Shysa",
+  "place": "CARPATHIANS, UKRAINE",
+  "difficulty": "moderate",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 4.84,
+  "ascent_m": 636,
+  "high_point_m": 1264,
+  "duration": "2.5 H",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.002,
+   0.032,
+   0.058,
+   0.087,
+   0.111,
+   0.161,
+   0.186,
+   0.207,
+   0.232,
+   0.265,
+   0.268,
+   0.272,
+   0.285,
+   0.324,
+   0.342,
+   0.357,
+   0.382,
+   0.432,
+   0.453,
+   0.472,
+   0.492,
+   0.523,
+   0.539,
+   0.564,
+   0.594,
+   0.662,
+   0.701,
+   0.739,
+   0.777,
+   0.851,
+   0.876,
+   0.892,
+   0.906,
+   0.943,
+   0.957,
+   0.963,
+   0.968,
+   0.989,
+   1.0
+  ],
+  "elevation_peak_label": "1264 M",
+  "coordinates": "48.2340° N, 24.3327° E",
+  "track_points": [
+   {
+    "lat": 48.234037,
+    "lng": 24.332697
+   },
+   {
+    "lat": 48.233665,
+    "lng": 24.33214
+   },
+   {
+    "lat": 48.232994,
+    "lng": 24.331606
+   },
+   {
+    "lat": 48.232959,
+    "lng": 24.331857
+   },
+   {
+    "lat": 48.232831,
+    "lng": 24.331787
+   },
+   {
+    "lat": 48.23262,
+    "lng": 24.331837
+   },
+   {
+    "lat": 48.232385,
+    "lng": 24.332041
+   },
+   {
+    "lat": 48.232379,
+    "lng": 24.332361
+   },
+   {
+    "lat": 48.232518,
+    "lng": 24.33276
+   },
+   {
+    "lat": 48.232421,
+    "lng": 24.332918
+   },
+   {
+    "lat": 48.231344,
+    "lng": 24.332861
+   },
+   {
+    "lat": 48.23119,
+    "lng": 24.333137
+   },
+   {
+    "lat": 48.23099,
+    "lng": 24.333256
+   },
+   {
+    "lat": 48.230716,
+    "lng": 24.333832
+   },
+   {
+    "lat": 48.230552,
+    "lng": 24.334028
+   },
+   {
+    "lat": 48.230435,
+    "lng": 24.334413
+   },
+   {
+    "lat": 48.229717,
+    "lng": 24.334945
+   },
+   {
+    "lat": 48.229382,
+    "lng": 24.334758
+   },
+   {
+    "lat": 48.228883,
+    "lng": 24.334728
+   },
+   {
+    "lat": 48.22851,
+    "lng": 24.33458
+   },
+   {
+    "lat": 48.227351,
+    "lng": 24.333102
+   },
+   {
+    "lat": 48.227108,
+    "lng": 24.333418
+   },
+   {
+    "lat": 48.226954,
+    "lng": 24.333437
+   },
+   {
+    "lat": 48.226161,
+    "lng": 24.333437
+   },
+   {
+    "lat": 48.225683,
+    "lng": 24.333189
+   },
+   {
+    "lat": 48.224875,
+    "lng": 24.333346
+   },
+   {
+    "lat": 48.224618,
+    "lng": 24.333775
+   },
+   {
+    "lat": 48.22441,
+    "lng": 24.334579
+   },
+   {
+    "lat": 48.224403,
+    "lng": 24.334955
+   },
+   {
+    "lat": 48.224239,
+    "lng": 24.335802
+   },
+   {
+    "lat": 48.224353,
+    "lng": 24.336725
+   },
+   {
+    "lat": 48.224131,
+    "lng": 24.337691
+   },
+   {
+    "lat": 48.223896,
+    "lng": 24.338163
+   },
+   {
+    "lat": 48.222809,
+    "lng": 24.33945
+   },
+   {
+    "lat": 48.222123,
+    "lng": 24.339536
+   },
+   {
+    "lat": 48.221823,
+    "lng": 24.339794
+   },
+   {
+    "lat": 48.220615,
+    "lng": 24.341145
+   },
+   {
+    "lat": 48.22025,
+    "lng": 24.341864
+   },
+   {
+    "lat": 48.219934,
+    "lng": 24.34301
+   },
+   {
+    "lat": 48.219415,
+    "lng": 24.345581
+   },
+   {
+    "lat": 48.21942,
+    "lng": 24.346323
+   },
+   {
+    "lat": 48.219521,
+    "lng": 24.346789
+   },
+   {
+    "lat": 48.219464,
+    "lng": 24.347046
+   },
+   {
+    "lat": 48.219186,
+    "lng": 24.347655
+   },
+   {
+    "lat": 48.219309,
+    "lng": 24.34803
+   },
+   {
+    "lat": 48.219302,
+    "lng": 24.348265
+   },
+   {
+    "lat": 48.218863,
+    "lng": 24.348548
+   },
+   {
+    "lat": 48.218577,
+    "lng": 24.348838
+   },
+   {
+    "lat": 48.218549,
+    "lng": 24.349063
+   },
+   {
+    "lat": 48.218263,
+    "lng": 24.34945
+   },
+   {
+    "lat": 48.217575,
+    "lng": 24.349735
+   },
+   {
+    "lat": 48.217413,
+    "lng": 24.350114
+   },
+   {
+    "lat": 48.216676,
+    "lng": 24.35137
+   },
+   {
+    "lat": 48.216352,
+    "lng": 24.351781
+   },
+   {
+    "lat": 48.216009,
+    "lng": 24.351979
+   },
+   {
+    "lat": 48.21577,
+    "lng": 24.352268
+   },
+   {
+    "lat": 48.215624,
+    "lng": 24.352849
+   },
+   {
+    "lat": 48.214788,
+    "lng": 24.353393
+   },
+   {
+    "lat": 48.214752,
+    "lng": 24.353553
+   },
+   {
+    "lat": 48.214877,
+    "lng": 24.354128
+   },
+   {
+    "lat": 48.21447,
+    "lng": 24.355402
+   },
+   {
+    "lat": 48.214226,
+    "lng": 24.355402
+   },
+   {
+    "lat": 48.213905,
+    "lng": 24.355031
+   },
+   {
+    "lat": 48.213767,
+    "lng": 24.35502
+   },
+   {
+    "lat": 48.213554,
+    "lng": 24.35557
+   },
+   {
+    "lat": 48.213216,
+    "lng": 24.35594
+   },
+   {
+    "lat": 48.213101,
+    "lng": 24.355855
+   },
+   {
+    "lat": 48.213019,
+    "lng": 24.355584
+   },
+   {
+    "lat": 48.212932,
+    "lng": 24.355572
+   },
+   {
+    "lat": 48.212704,
+    "lng": 24.355918
+   },
+   {
+    "lat": 48.212203,
+    "lng": 24.356975
+   },
+   {
+    "lat": 48.212044,
+    "lng": 24.358079
+   },
+   {
+    "lat": 48.211934,
+    "lng": 24.358457
+   },
+   {
+    "lat": 48.211741,
+    "lng": 24.35878
+   },
+   {
+    "lat": 48.211579,
+    "lng": 24.358908
+   },
+   {
+    "lat": 48.211511,
+    "lng": 24.359184
+   },
+   {
+    "lat": 48.21148,
+    "lng": 24.360057
+   },
+   {
+    "lat": 48.211315,
+    "lng": 24.36062
+   },
+   {
+    "lat": 48.21135,
+    "lng": 24.361069
+   },
+   {
+    "lat": 48.211228,
+    "lng": 24.361251
+   },
+   {
+    "lat": 48.211014,
+    "lng": 24.361391
+   },
+   {
+    "lat": 48.210516,
+    "lng": 24.361476
+   },
+   {
+    "lat": 48.210336,
+    "lng": 24.361654
+   },
+   {
+    "lat": 48.210305,
+    "lng": 24.361902
+   },
+   {
+    "lat": 48.209928,
+    "lng": 24.361796
+   },
+   {
+    "lat": 48.209525,
+    "lng": 24.361856
+   },
+   {
+    "lat": 48.209384,
+    "lng": 24.362389
+   },
+   {
+    "lat": 48.209133,
+    "lng": 24.362893
+   },
+   {
+    "lat": 48.209033,
+    "lng": 24.363258
+   },
+   {
+    "lat": 48.208681,
+    "lng": 24.363893
+   },
+   {
+    "lat": 48.208719,
+    "lng": 24.364642
+   },
+   {
+    "lat": 48.20879,
+    "lng": 24.364835
+   },
+   {
+    "lat": 48.208754,
+    "lng": 24.365232
+   },
+   {
+    "lat": 48.208583,
+    "lng": 24.365618
+   },
+   {
+    "lat": 48.208318,
+    "lng": 24.365875
+   },
+   {
+    "lat": 48.20819,
+    "lng": 24.366358
+   },
+   {
+    "lat": 48.208007,
+    "lng": 24.366623
+   }
+  ],
+  "description": "Yasynia (Svydovets') ― Polonyna Shysa: a waymarked trail with green markings. 4.84 km one way, 636 m of ascent, highest point 1,264 m. Mapped along the way: a hut or camp spot; 1 mapped spring, tap or lake. Allow about 2.5 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/10330737.\nCover photo: Igor1972P / CC BY 3.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Minor road",
+   "distance_km": 0.2,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Minor road",
+   "distance_km": 0.98,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 3.65,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 48.208839,
+   "lng": 24.362122,
+   "category": "water",
+   "title": "Добре джерело",
+   "note": null
+  },
+  {
+   "lat": 48.206997,
+   "lng": 24.367291,
+   "category": "camp",
+   "title": "Campsite",
+   "note": null
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "drop.fill",
+   "title": "Water on route",
+   "subtitle": "1 mapped water point(s) near the track — treat before drinking.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Yasinya, Zakarpats'ka oblast, Ukraine, 90630 - panoramio - Igor1972P (2).jpg",
+  "license": "CC BY 3.0",
+  "author": "Igor1972P",
+  "page": "https://commons.wikimedia.org/wiki/File:Yasinya,_Zakarpats%27ka_oblast,_Ukraine,_90630_-_panoramio_-_Igor1972P_(2).jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/7/78/Yasinya%2C_Zakarpats%27ka_oblast%2C_Ukraine%2C_90630_-_panoramio_-_Igor1972P_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Yasinya%2C_Zakarpats%27ka_oblast%2C_Ukraine%2C_90630_-_panoramio_-_Igor1972P_%282%29.jpg/500px-Yasinya%2C_Zakarpats%27ka_oblast%2C_Ukraine%2C_90630_-_panoramio_-_Igor1972P_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 2048,
+  "h": 1536,
+  "km": 0.0
+ }
+}

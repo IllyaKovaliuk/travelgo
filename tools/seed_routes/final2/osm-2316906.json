@@ -1,0 +1,809 @@
+{
+ "slug": "osm-2316906",
+ "route": {
+  "title": "Růžová",
+  "place": "BOHEMIAN SWITZERLAND, CZECHIA",
+  "difficulty": "easy",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 10.45,
+  "ascent_m": 224,
+  "high_point_m": 402,
+  "duration": "3 H",
+  "season": null,
+  "elevation_profile": [
+   0.476,
+   0.433,
+   0.35,
+   0.252,
+   0.0,
+   0.087,
+   0.311,
+   0.377,
+   0.463,
+   0.508,
+   0.622,
+   0.694,
+   0.799,
+   1.0,
+   0.976,
+   0.989,
+   0.917,
+   0.815,
+   0.779,
+   0.717,
+   0.674,
+   0.697,
+   0.764,
+   0.883,
+   0.972,
+   0.875,
+   0.793,
+   0.734,
+   0.664,
+   0.607,
+   0.546,
+   0.525,
+   0.483,
+   0.482,
+   0.627,
+   0.653,
+   0.613,
+   0.52,
+   0.505,
+   0.476
+  ],
+  "elevation_peak_label": "402 M",
+  "coordinates": "50.8508° N, 14.3335° E",
+  "track_points": [
+   {
+    "lat": 50.850781,
+    "lng": 14.333479
+   },
+   {
+    "lat": 50.850557,
+    "lng": 14.335061
+   },
+   {
+    "lat": 50.850386,
+    "lng": 14.33576
+   },
+   {
+    "lat": 50.849913,
+    "lng": 14.337196
+   },
+   {
+    "lat": 50.849482,
+    "lng": 14.338162
+   },
+   {
+    "lat": 50.848609,
+    "lng": 14.340631
+   },
+   {
+    "lat": 50.847921,
+    "lng": 14.342237
+   },
+   {
+    "lat": 50.847727,
+    "lng": 14.343204
+   },
+   {
+    "lat": 50.847838,
+    "lng": 14.344167
+   },
+   {
+    "lat": 50.847814,
+    "lng": 14.344806
+   },
+   {
+    "lat": 50.847938,
+    "lng": 14.345401
+   },
+   {
+    "lat": 50.847913,
+    "lng": 14.346512
+   },
+   {
+    "lat": 50.848253,
+    "lng": 14.347419
+   },
+   {
+    "lat": 50.848417,
+    "lng": 14.347603
+   },
+   {
+    "lat": 50.84837,
+    "lng": 14.347669
+   },
+   {
+    "lat": 50.848223,
+    "lng": 14.347837
+   },
+   {
+    "lat": 50.847832,
+    "lng": 14.348007
+   },
+   {
+    "lat": 50.847529,
+    "lng": 14.347967
+   },
+   {
+    "lat": 50.847336,
+    "lng": 14.348187
+   },
+   {
+    "lat": 50.847276,
+    "lng": 14.348156
+   },
+   {
+    "lat": 50.84679,
+    "lng": 14.348489
+   },
+   {
+    "lat": 50.846327,
+    "lng": 14.349293
+   },
+   {
+    "lat": 50.846263,
+    "lng": 14.349732
+   },
+   {
+    "lat": 50.846078,
+    "lng": 14.34962
+   },
+   {
+    "lat": 50.845918,
+    "lng": 14.349183
+   },
+   {
+    "lat": 50.845768,
+    "lng": 14.349082
+   },
+   {
+    "lat": 50.845417,
+    "lng": 14.349132
+   },
+   {
+    "lat": 50.845135,
+    "lng": 14.349064
+   },
+   {
+    "lat": 50.844791,
+    "lng": 14.348732
+   },
+   {
+    "lat": 50.844218,
+    "lng": 14.34848
+   },
+   {
+    "lat": 50.844165,
+    "lng": 14.348376
+   },
+   {
+    "lat": 50.843703,
+    "lng": 14.348107
+   },
+   {
+    "lat": 50.843088,
+    "lng": 14.347034
+   },
+   {
+    "lat": 50.842734,
+    "lng": 14.346862
+   },
+   {
+    "lat": 50.842592,
+    "lng": 14.346869
+   },
+   {
+    "lat": 50.842247,
+    "lng": 14.347143
+   },
+   {
+    "lat": 50.84186,
+    "lng": 14.347903
+   },
+   {
+    "lat": 50.841683,
+    "lng": 14.348111
+   },
+   {
+    "lat": 50.841544,
+    "lng": 14.348032
+   },
+   {
+    "lat": 50.841299,
+    "lng": 14.347518
+   },
+   {
+    "lat": 50.840871,
+    "lng": 14.34791
+   },
+   {
+    "lat": 50.839539,
+    "lng": 14.348477
+   },
+   {
+    "lat": 50.839494,
+    "lng": 14.34776
+   },
+   {
+    "lat": 50.839875,
+    "lng": 14.346516
+   },
+   {
+    "lat": 50.839635,
+    "lng": 14.344963
+   },
+   {
+    "lat": 50.839339,
+    "lng": 14.344196
+   },
+   {
+    "lat": 50.838981,
+    "lng": 14.34244
+   },
+   {
+    "lat": 50.839074,
+    "lng": 14.342248
+   },
+   {
+    "lat": 50.839678,
+    "lng": 14.341721
+   },
+   {
+    "lat": 50.839745,
+    "lng": 14.341339
+   },
+   {
+    "lat": 50.83925,
+    "lng": 14.340624
+   },
+   {
+    "lat": 50.839009,
+    "lng": 14.340112
+   },
+   {
+    "lat": 50.838992,
+    "lng": 14.339763
+   },
+   {
+    "lat": 50.839229,
+    "lng": 14.338566
+   },
+   {
+    "lat": 50.839242,
+    "lng": 14.337992
+   },
+   {
+    "lat": 50.839093,
+    "lng": 14.337462
+   },
+   {
+    "lat": 50.838945,
+    "lng": 14.335729
+   },
+   {
+    "lat": 50.83901,
+    "lng": 14.335031
+   },
+   {
+    "lat": 50.838763,
+    "lng": 14.333935
+   },
+   {
+    "lat": 50.838707,
+    "lng": 14.333179
+   },
+   {
+    "lat": 50.838733,
+    "lng": 14.332559
+   },
+   {
+    "lat": 50.838976,
+    "lng": 14.330798
+   },
+   {
+    "lat": 50.838854,
+    "lng": 14.329849
+   },
+   {
+    "lat": 50.838814,
+    "lng": 14.328816
+   },
+   {
+    "lat": 50.839052,
+    "lng": 14.32812
+   },
+   {
+    "lat": 50.838651,
+    "lng": 14.327951
+   },
+   {
+    "lat": 50.838292,
+    "lng": 14.327325
+   },
+   {
+    "lat": 50.838051,
+    "lng": 14.326348
+   },
+   {
+    "lat": 50.837858,
+    "lng": 14.325072
+   },
+   {
+    "lat": 50.837847,
+    "lng": 14.324489
+   },
+   {
+    "lat": 50.838017,
+    "lng": 14.323244
+   },
+   {
+    "lat": 50.838079,
+    "lng": 14.321185
+   },
+   {
+    "lat": 50.838011,
+    "lng": 14.32057
+   },
+   {
+    "lat": 50.838332,
+    "lng": 14.319168
+   },
+   {
+    "lat": 50.838325,
+    "lng": 14.31861
+   },
+   {
+    "lat": 50.838266,
+    "lng": 14.318098
+   },
+   {
+    "lat": 50.837668,
+    "lng": 14.315213
+   },
+   {
+    "lat": 50.837636,
+    "lng": 14.314815
+   },
+   {
+    "lat": 50.837733,
+    "lng": 14.314487
+   },
+   {
+    "lat": 50.83809,
+    "lng": 14.313768
+   },
+   {
+    "lat": 50.838614,
+    "lng": 14.311431
+   },
+   {
+    "lat": 50.838655,
+    "lng": 14.310809
+   },
+   {
+    "lat": 50.838601,
+    "lng": 14.30899
+   },
+   {
+    "lat": 50.839011,
+    "lng": 14.307054
+   },
+   {
+    "lat": 50.839165,
+    "lng": 14.306606
+   },
+   {
+    "lat": 50.839804,
+    "lng": 14.30543
+   },
+   {
+    "lat": 50.840324,
+    "lng": 14.304194
+   },
+   {
+    "lat": 50.840754,
+    "lng": 14.301989
+   },
+   {
+    "lat": 50.840826,
+    "lng": 14.30268
+   },
+   {
+    "lat": 50.84144,
+    "lng": 14.303606
+   },
+   {
+    "lat": 50.841853,
+    "lng": 14.303073
+   },
+   {
+    "lat": 50.842011,
+    "lng": 14.302346
+   },
+   {
+    "lat": 50.842041,
+    "lng": 14.301038
+   },
+   {
+    "lat": 50.842932,
+    "lng": 14.300517
+   },
+   {
+    "lat": 50.843636,
+    "lng": 14.300485
+   },
+   {
+    "lat": 50.843507,
+    "lng": 14.299382
+   },
+   {
+    "lat": 50.843858,
+    "lng": 14.299095
+   },
+   {
+    "lat": 50.844213,
+    "lng": 14.298961
+   },
+   {
+    "lat": 50.845235,
+    "lng": 14.299169
+   },
+   {
+    "lat": 50.845351,
+    "lng": 14.300573
+   },
+   {
+    "lat": 50.845345,
+    "lng": 14.302484
+   },
+   {
+    "lat": 50.84527,
+    "lng": 14.302998
+   },
+   {
+    "lat": 50.844629,
+    "lng": 14.305065
+   },
+   {
+    "lat": 50.843674,
+    "lng": 14.305726
+   },
+   {
+    "lat": 50.843463,
+    "lng": 14.306314
+   },
+   {
+    "lat": 50.843306,
+    "lng": 14.306586
+   },
+   {
+    "lat": 50.843174,
+    "lng": 14.306678
+   },
+   {
+    "lat": 50.842551,
+    "lng": 14.308157
+   },
+   {
+    "lat": 50.842645,
+    "lng": 14.308089
+   },
+   {
+    "lat": 50.843657,
+    "lng": 14.309063
+   },
+   {
+    "lat": 50.844064,
+    "lng": 14.30923
+   },
+   {
+    "lat": 50.844361,
+    "lng": 14.309165
+   },
+   {
+    "lat": 50.845019,
+    "lng": 14.308629
+   },
+   {
+    "lat": 50.846007,
+    "lng": 14.308931
+   },
+   {
+    "lat": 50.846124,
+    "lng": 14.308457
+   },
+   {
+    "lat": 50.846225,
+    "lng": 14.308359
+   },
+   {
+    "lat": 50.847231,
+    "lng": 14.308741
+   },
+   {
+    "lat": 50.848008,
+    "lng": 14.308646
+   },
+   {
+    "lat": 50.847899,
+    "lng": 14.309307
+   },
+   {
+    "lat": 50.848069,
+    "lng": 14.311413
+   },
+   {
+    "lat": 50.848142,
+    "lng": 14.311686
+   },
+   {
+    "lat": 50.848232,
+    "lng": 14.312667
+   },
+   {
+    "lat": 50.848436,
+    "lng": 14.31337
+   },
+   {
+    "lat": 50.848685,
+    "lng": 14.313691
+   },
+   {
+    "lat": 50.848943,
+    "lng": 14.31492
+   },
+   {
+    "lat": 50.848833,
+    "lng": 14.315534
+   },
+   {
+    "lat": 50.848685,
+    "lng": 14.315856
+   },
+   {
+    "lat": 50.848666,
+    "lng": 14.316763
+   },
+   {
+    "lat": 50.848521,
+    "lng": 14.317315
+   },
+   {
+    "lat": 50.848999,
+    "lng": 14.318196
+   },
+   {
+    "lat": 50.849584,
+    "lng": 14.318452
+   },
+   {
+    "lat": 50.849876,
+    "lng": 14.319321
+   },
+   {
+    "lat": 50.850004,
+    "lng": 14.320029
+   },
+   {
+    "lat": 50.850066,
+    "lng": 14.320089
+   },
+   {
+    "lat": 50.849641,
+    "lng": 14.320796
+   },
+   {
+    "lat": 50.849096,
+    "lng": 14.321293
+   },
+   {
+    "lat": 50.848902,
+    "lng": 14.322083
+   },
+   {
+    "lat": 50.8482,
+    "lng": 14.32318
+   },
+   {
+    "lat": 50.847729,
+    "lng": 14.32435
+   },
+   {
+    "lat": 50.847031,
+    "lng": 14.325532
+   },
+   {
+    "lat": 50.846891,
+    "lng": 14.325984
+   },
+   {
+    "lat": 50.846889,
+    "lng": 14.326515
+   },
+   {
+    "lat": 50.846979,
+    "lng": 14.326833
+   },
+   {
+    "lat": 50.84743,
+    "lng": 14.3272
+   },
+   {
+    "lat": 50.847504,
+    "lng": 14.327728
+   },
+   {
+    "lat": 50.847592,
+    "lng": 14.327929
+   },
+   {
+    "lat": 50.847612,
+    "lng": 14.32832
+   },
+   {
+    "lat": 50.847501,
+    "lng": 14.330068
+   },
+   {
+    "lat": 50.84809,
+    "lng": 14.330628
+   },
+   {
+    "lat": 50.849126,
+    "lng": 14.33122
+   },
+   {
+    "lat": 50.849622,
+    "lng": 14.331848
+   },
+   {
+    "lat": 50.850541,
+    "lng": 14.33187
+   },
+   {
+    "lat": 50.850757,
+    "lng": 14.331801
+   },
+   {
+    "lat": 50.850817,
+    "lng": 14.332154
+   },
+   {
+    "lat": 50.850781,
+    "lng": 14.333479
+   }
+  ],
+  "description": "Růžová: a waymarked trail with green markings, maintained by cz:KČT. A 10.45 km loop with 224 m of ascent and a high point of 402 m. OpenStreetMap rates the hardest part as easy hiking ground (SAC T1). Mapped along the way: summits such as Pastevní vrch (Hutberk) (402 m); 2 mapped springs, taps or lakes. Allow about 3 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/2316906.\nCover photo: samsonet dodo / CC BY 3.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 1.68,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 0.47,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 1.77,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 0.36,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 1.8,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 0.61,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 0.64,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 1.71,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 0.89,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Minor road · 25858",
+   "distance_km": 0.52,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 50.851083,
+   "lng": 14.333926,
+   "category": "water",
+   "title": "Spring",
+   "note": null
+  },
+  {
+   "lat": 50.849176,
+   "lng": 14.348098,
+   "category": "viewpoint",
+   "title": "Viewpoint",
+   "note": null
+  },
+  {
+   "lat": 50.846388,
+   "lng": 14.348333,
+   "category": "viewpoint",
+   "title": "Dolská jehla",
+   "note": null
+  },
+  {
+   "lat": 50.846506,
+   "lng": 14.350306,
+   "category": "viewpoint",
+   "title": "Viewpoint",
+   "note": null
+  },
+  {
+   "lat": 50.844127,
+   "lng": 14.301122,
+   "category": "viewpoint",
+   "title": "Pastevní vrch (Hutberk)",
+   "note": "402 m"
+  },
+  {
+   "lat": 50.84409,
+   "lng": 14.298548,
+   "category": "water",
+   "title": "Spring",
+   "note": null
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "drop.fill",
+   "title": "Water on route",
+   "subtitle": "2 mapped water point(s) near the track — treat before drinking.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Dolský Mlýn - panoramio.jpg",
+  "license": "CC BY 3.0",
+  "author": "samsonet dodo",
+  "page": "https://commons.wikimedia.org/wiki/File:Dolsk%C3%BD_Ml%C3%BDn_-_panoramio.jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Dolsk%C3%BD_Ml%C3%BDn_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Dolsk%C3%BD_Ml%C3%BDn_-_panoramio.jpg/500px-Dolsk%C3%BD_Ml%C3%BDn_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 1600,
+  "h": 1200,
+  "km": 0.0
+ }
+}

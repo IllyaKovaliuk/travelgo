@@ -1,0 +1,441 @@
+{
+ "slug": "osm-1737445",
+ "route": {
+  "title": "Altaussee Fischerndorf –\nLoserhütte",
+  "place": "SALZKAMMERGUT, AUSTRIA",
+  "difficulty": "moderate",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 4.46,
+  "ascent_m": 776,
+  "high_point_m": 1498,
+  "duration": "2.5 H",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.015,
+   0.029,
+   0.043,
+   0.072,
+   0.091,
+   0.114,
+   0.133,
+   0.153,
+   0.176,
+   0.23,
+   0.259,
+   0.284,
+   0.304,
+   0.325,
+   0.348,
+   0.375,
+   0.421,
+   0.445,
+   0.474,
+   0.505,
+   0.536,
+   0.566,
+   0.607,
+   0.63,
+   0.661,
+   0.69,
+   0.719,
+   0.749,
+   0.78,
+   0.83,
+   0.842,
+   0.852,
+   0.86,
+   0.872,
+   0.89,
+   0.935,
+   0.961,
+   0.985,
+   1.0
+  ],
+  "elevation_peak_label": "1498 M",
+  "coordinates": "47.6416° N, 13.7703° E",
+  "track_points": [
+   {
+    "lat": 47.641619,
+    "lng": 13.770326
+   },
+   {
+    "lat": 47.641894,
+    "lng": 13.770467
+   },
+   {
+    "lat": 47.642368,
+    "lng": 13.770485
+   },
+   {
+    "lat": 47.643236,
+    "lng": 13.770831
+   },
+   {
+    "lat": 47.643521,
+    "lng": 13.771101
+   },
+   {
+    "lat": 47.64361,
+    "lng": 13.77131
+   },
+   {
+    "lat": 47.64364,
+    "lng": 13.771803
+   },
+   {
+    "lat": 47.643903,
+    "lng": 13.77249
+   },
+   {
+    "lat": 47.643919,
+    "lng": 13.772927
+   },
+   {
+    "lat": 47.644356,
+    "lng": 13.774714
+   },
+   {
+    "lat": 47.644597,
+    "lng": 13.774894
+   },
+   {
+    "lat": 47.644966,
+    "lng": 13.775536
+   },
+   {
+    "lat": 47.645304,
+    "lng": 13.775766
+   },
+   {
+    "lat": 47.645954,
+    "lng": 13.775948
+   },
+   {
+    "lat": 47.646254,
+    "lng": 13.775871
+   },
+   {
+    "lat": 47.646735,
+    "lng": 13.775445
+   },
+   {
+    "lat": 47.646914,
+    "lng": 13.775367
+   },
+   {
+    "lat": 47.647018,
+    "lng": 13.775407
+   },
+   {
+    "lat": 47.647051,
+    "lng": 13.775668
+   },
+   {
+    "lat": 47.646977,
+    "lng": 13.777311
+   },
+   {
+    "lat": 47.647072,
+    "lng": 13.777677
+   },
+   {
+    "lat": 47.647246,
+    "lng": 13.780351
+   },
+   {
+    "lat": 47.647445,
+    "lng": 13.781509
+   },
+   {
+    "lat": 47.647444,
+    "lng": 13.782708
+   },
+   {
+    "lat": 47.647196,
+    "lng": 13.784958
+   },
+   {
+    "lat": 47.647449,
+    "lng": 13.785862
+   },
+   {
+    "lat": 47.648527,
+    "lng": 13.788045
+   },
+   {
+    "lat": 47.64857,
+    "lng": 13.78805
+   },
+   {
+    "lat": 47.648602,
+    "lng": 13.787873
+   },
+   {
+    "lat": 47.648589,
+    "lng": 13.785222
+   },
+   {
+    "lat": 47.648733,
+    "lng": 13.784761
+   },
+   {
+    "lat": 47.649032,
+    "lng": 13.783205
+   },
+   {
+    "lat": 47.649423,
+    "lng": 13.782404
+   },
+   {
+    "lat": 47.649654,
+    "lng": 13.782113
+   },
+   {
+    "lat": 47.649821,
+    "lng": 13.781352
+   },
+   {
+    "lat": 47.649962,
+    "lng": 13.781425
+   },
+   {
+    "lat": 47.650492,
+    "lng": 13.78266
+   },
+   {
+    "lat": 47.650528,
+    "lng": 13.783141
+   },
+   {
+    "lat": 47.650639,
+    "lng": 13.783444
+   },
+   {
+    "lat": 47.650649,
+    "lng": 13.783657
+   },
+   {
+    "lat": 47.650474,
+    "lng": 13.784077
+   },
+   {
+    "lat": 47.650448,
+    "lng": 13.784848
+   },
+   {
+    "lat": 47.650499,
+    "lng": 13.784899
+   },
+   {
+    "lat": 47.65102,
+    "lng": 13.784568
+   },
+   {
+    "lat": 47.65118,
+    "lng": 13.784697
+   },
+   {
+    "lat": 47.651196,
+    "lng": 13.784792
+   },
+   {
+    "lat": 47.65142,
+    "lng": 13.784878
+   },
+   {
+    "lat": 47.651923,
+    "lng": 13.784424
+   },
+   {
+    "lat": 47.652314,
+    "lng": 13.784501
+   },
+   {
+    "lat": 47.652383,
+    "lng": 13.784361
+   },
+   {
+    "lat": 47.653126,
+    "lng": 13.782667
+   },
+   {
+    "lat": 47.653308,
+    "lng": 13.782039
+   },
+   {
+    "lat": 47.653626,
+    "lng": 13.781625
+   },
+   {
+    "lat": 47.653805,
+    "lng": 13.781135
+   },
+   {
+    "lat": 47.653755,
+    "lng": 13.780577
+   },
+   {
+    "lat": 47.653959,
+    "lng": 13.780227
+   },
+   {
+    "lat": 47.654191,
+    "lng": 13.780144
+   },
+   {
+    "lat": 47.65442,
+    "lng": 13.779448
+   },
+   {
+    "lat": 47.65444,
+    "lng": 13.779103
+   },
+   {
+    "lat": 47.654732,
+    "lng": 13.778645
+   },
+   {
+    "lat": 47.65491,
+    "lng": 13.778147
+   },
+   {
+    "lat": 47.655009,
+    "lng": 13.777323
+   },
+   {
+    "lat": 47.655107,
+    "lng": 13.777021
+   },
+   {
+    "lat": 47.655157,
+    "lng": 13.776287
+   },
+   {
+    "lat": 47.655303,
+    "lng": 13.775737
+   },
+   {
+    "lat": 47.655265,
+    "lng": 13.774442
+   },
+   {
+    "lat": 47.655381,
+    "lng": 13.773456
+   },
+   {
+    "lat": 47.655489,
+    "lng": 13.773706
+   },
+   {
+    "lat": 47.655607,
+    "lng": 13.773648
+   },
+   {
+    "lat": 47.655723,
+    "lng": 13.774467
+   },
+   {
+    "lat": 47.6559,
+    "lng": 13.774708
+   },
+   {
+    "lat": 47.656205,
+    "lng": 13.775429
+   },
+   {
+    "lat": 47.656326,
+    "lng": 13.775439
+   },
+   {
+    "lat": 47.656473,
+    "lng": 13.776053
+   },
+   {
+    "lat": 47.656574,
+    "lng": 13.777075
+   },
+   {
+    "lat": 47.656744,
+    "lng": 13.777715
+   },
+   {
+    "lat": 47.656759,
+    "lng": 13.778197
+   },
+   {
+    "lat": 47.656512,
+    "lng": 13.77961
+   },
+   {
+    "lat": 47.656497,
+    "lng": 13.780083
+   }
+  ],
+  "description": "Altaussee Fischerndorf – Loserhütte: a waymarked trail with red markings, maintained by ÖAV Ausseerland. 4.46 km one way, 776 m of ascent, highest point 1,498 m. OpenStreetMap rates the hardest part as easy hiking ground (SAC T1). Mapped along the way: a hut or camp spot; 1 mapped spring, tap or lake. Allow about 2.5 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/1737445.\nCover photo: Bernhard Holub / CC BY-SA 4.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Minor road · Altengasse",
+   "distance_km": 0.5,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track · Kilerweg",
+   "distance_km": 0.26,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath · Kilerweg",
+   "distance_km": 3.2,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 0.5,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 47.641745,
+   "lng": 13.769088,
+   "category": "water",
+   "title": "Fischerbrunnen",
+   "note": null
+  },
+  {
+   "lat": 47.656187,
+   "lng": 13.781053,
+   "category": "camp",
+   "title": "Loserhütte",
+   "note": "1 498 m"
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "drop.fill",
+   "title": "Water on route",
+   "subtitle": "1 mapped water point(s) near the track — treat before drinking.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Altausseersee Kilerweg-BHO-4819.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Bernhard Holub",
+  "page": "https://commons.wikimedia.org/wiki/File:Altausseersee_Kilerweg-BHO-4819.jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/d/db/Altausseersee_Kilerweg-BHO-4819.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Altausseersee_Kilerweg-BHO-4819.jpg/500px-Altausseersee_Kilerweg-BHO-4819.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 2000,
+  "h": 1333,
+  "km": 0.0
+ }
+}

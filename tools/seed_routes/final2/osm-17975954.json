@@ -1,0 +1,414 @@
+{
+ "slug": "osm-17975954",
+ "route": {
+  "title": "Starovikovi Lisy",
+  "place": "CARPATHIANS, UKRAINE",
+  "difficulty": "easy",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 4.54,
+  "ascent_m": 308,
+  "high_point_m": 758,
+  "duration": "1.5 H",
+  "season": null,
+  "elevation_profile": [
+   0.018,
+   0.047,
+   0.066,
+   0.086,
+   0.099,
+   0.11,
+   0.127,
+   0.153,
+   0.193,
+   0.315,
+   0.405,
+   0.514,
+   0.639,
+   0.762,
+   0.954,
+   1.0,
+   0.997,
+   0.967,
+   0.934,
+   0.894,
+   0.755,
+   0.673,
+   0.594,
+   0.513,
+   0.428,
+   0.349,
+   0.195,
+   0.12,
+   0.073,
+   0.055,
+   0.048,
+   0.028,
+   0.034,
+   0.032,
+   0.023,
+   0.006,
+   0.0,
+   0.004,
+   0.004,
+   0.004
+  ],
+  "elevation_peak_label": "758 M",
+  "coordinates": "49.0292° N, 23.5107° E",
+  "track_points": [
+   {
+    "lat": 49.029222,
+    "lng": 23.510666
+   },
+   {
+    "lat": 49.028412,
+    "lng": 23.511547
+   },
+   {
+    "lat": 49.028173,
+    "lng": 23.511599
+   },
+   {
+    "lat": 49.02765,
+    "lng": 23.5121
+   },
+   {
+    "lat": 49.027107,
+    "lng": 23.512018
+   },
+   {
+    "lat": 49.026758,
+    "lng": 23.5122
+   },
+   {
+    "lat": 49.026085,
+    "lng": 23.513122
+   },
+   {
+    "lat": 49.025864,
+    "lng": 23.513563
+   },
+   {
+    "lat": 49.025333,
+    "lng": 23.514221
+   },
+   {
+    "lat": 49.024675,
+    "lng": 23.514111
+   },
+   {
+    "lat": 49.024451,
+    "lng": 23.514693
+   },
+   {
+    "lat": 49.023895,
+    "lng": 23.515025
+   },
+   {
+    "lat": 49.023757,
+    "lng": 23.514916
+   },
+   {
+    "lat": 49.02349,
+    "lng": 23.514917
+   },
+   {
+    "lat": 49.02328,
+    "lng": 23.515095
+   },
+   {
+    "lat": 49.022997,
+    "lng": 23.515184
+   },
+   {
+    "lat": 49.022357,
+    "lng": 23.51601
+   },
+   {
+    "lat": 49.021958,
+    "lng": 23.516341
+   },
+   {
+    "lat": 49.021695,
+    "lng": 23.516371
+   },
+   {
+    "lat": 49.021463,
+    "lng": 23.516042
+   },
+   {
+    "lat": 49.020915,
+    "lng": 23.515849
+   },
+   {
+    "lat": 49.020338,
+    "lng": 23.515999
+   },
+   {
+    "lat": 49.019662,
+    "lng": 23.51587
+   },
+   {
+    "lat": 49.019113,
+    "lng": 23.51542
+   },
+   {
+    "lat": 49.017678,
+    "lng": 23.51351
+   },
+   {
+    "lat": 49.017122,
+    "lng": 23.512631
+   },
+   {
+    "lat": 49.01696,
+    "lng": 23.512073
+   },
+   {
+    "lat": 49.016257,
+    "lng": 23.511204
+   },
+   {
+    "lat": 49.015715,
+    "lng": 23.510774
+   },
+   {
+    "lat": 49.015884,
+    "lng": 23.510327
+   },
+   {
+    "lat": 49.016607,
+    "lng": 23.509085
+   },
+   {
+    "lat": 49.017118,
+    "lng": 23.508775
+   },
+   {
+    "lat": 49.018151,
+    "lng": 23.508755
+   },
+   {
+    "lat": 49.018673,
+    "lng": 23.508384
+   },
+   {
+    "lat": 49.018719,
+    "lng": 23.508257
+   },
+   {
+    "lat": 49.018695,
+    "lng": 23.508051
+   },
+   {
+    "lat": 49.019048,
+    "lng": 23.50749
+   },
+   {
+    "lat": 49.019074,
+    "lng": 23.507306
+   },
+   {
+    "lat": 49.01922,
+    "lng": 23.507129
+   },
+   {
+    "lat": 49.019261,
+    "lng": 23.506857
+   },
+   {
+    "lat": 49.01939,
+    "lng": 23.506736
+   },
+   {
+    "lat": 49.019539,
+    "lng": 23.506392
+   },
+   {
+    "lat": 49.019775,
+    "lng": 23.50548
+   },
+   {
+    "lat": 49.020416,
+    "lng": 23.50473
+   },
+   {
+    "lat": 49.020427,
+    "lng": 23.504511
+   },
+   {
+    "lat": 49.020362,
+    "lng": 23.504294
+   },
+   {
+    "lat": 49.020198,
+    "lng": 23.504203
+   },
+   {
+    "lat": 49.020151,
+    "lng": 23.50399
+   },
+   {
+    "lat": 49.020203,
+    "lng": 23.503563
+   },
+   {
+    "lat": 49.020407,
+    "lng": 23.502946
+   },
+   {
+    "lat": 49.020522,
+    "lng": 23.502875
+   },
+   {
+    "lat": 49.020867,
+    "lng": 23.502091
+   },
+   {
+    "lat": 49.021102,
+    "lng": 23.501995
+   },
+   {
+    "lat": 49.021572,
+    "lng": 23.50045
+   },
+   {
+    "lat": 49.021445,
+    "lng": 23.499931
+   },
+   {
+    "lat": 49.021547,
+    "lng": 23.49947
+   },
+   {
+    "lat": 49.021438,
+    "lng": 23.499161
+   },
+   {
+    "lat": 49.021491,
+    "lng": 23.499014
+   },
+   {
+    "lat": 49.021462,
+    "lng": 23.498833
+   },
+   {
+    "lat": 49.021563,
+    "lng": 23.498022
+   },
+   {
+    "lat": 49.021774,
+    "lng": 23.497261
+   },
+   {
+    "lat": 49.021769,
+    "lng": 23.496924
+   },
+   {
+    "lat": 49.021908,
+    "lng": 23.496798
+   },
+   {
+    "lat": 49.022313,
+    "lng": 23.497126
+   },
+   {
+    "lat": 49.022873,
+    "lng": 23.497848
+   },
+   {
+    "lat": 49.025979,
+    "lng": 23.502075
+   },
+   {
+    "lat": 49.027111,
+    "lng": 23.504187
+   },
+   {
+    "lat": 49.027822,
+    "lng": 23.50572
+   },
+   {
+    "lat": 49.028675,
+    "lng": 23.508146
+   },
+   {
+    "lat": 49.029137,
+    "lng": 23.509766
+   },
+   {
+    "lat": 49.029342,
+    "lng": 23.510192
+   }
+  ],
+  "description": "Starovikovi Lisy: a waymarked trail with yellow markings, maintained by НПП \"Сколівські Бескиди\". A 4.54 km loop with 308 m of ascent and a high point of 758 m. OpenStreetMap rates the hardest part as easy hiking ground (SAC T1). Mapped along the way: 2 huts or camp spots; 3 mapped springs, taps or lakes. Allow about 1.5 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/17975954.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Minor road · урочище Павлів Потік",
+   "distance_km": 0.73,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 2.51,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Minor road",
+   "distance_km": 1.3,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 49.02433,
+   "lng": 23.51536,
+   "category": "water",
+   "title": "\"Iron water\"",
+   "note": null
+  },
+  {
+   "lat": 49.022996,
+   "lng": 23.515274,
+   "category": "camp",
+   "title": "Campsite",
+   "note": null
+  },
+  {
+   "lat": 49.028144,
+   "lng": 23.505953,
+   "category": "camp",
+   "title": "Дитячий наметовий табір „Шалений край“",
+   "note": null
+  },
+  {
+   "lat": 49.028939,
+   "lng": 23.507693,
+   "category": "water",
+   "title": "Сколівське озеро",
+   "note": null
+  },
+  {
+   "lat": 49.028295,
+   "lng": 23.509914,
+   "category": "water",
+   "title": "Spring",
+   "note": null
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "drop.fill",
+   "title": "Water on route",
+   "subtitle": "3 mapped water point(s) near the track — treat before drinking.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": null
+}

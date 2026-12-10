@@ -1,0 +1,671 @@
+{
+ "slug": "osm-3348111",
+ "route": {
+  "title": "Polana Chochołowska –\nPolana Trzydniówka",
+  "place": "TATRAS, POLAND",
+  "difficulty": "moderate",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 7.27,
+  "ascent_m": 626,
+  "high_point_m": 1758,
+  "duration": "3 H",
+  "season": null,
+  "elevation_profile": [
+   0.023,
+   0.049,
+   0.064,
+   0.078,
+   0.083,
+   0.094,
+   0.114,
+   0.135,
+   0.162,
+   0.213,
+   0.251,
+   0.279,
+   0.296,
+   0.323,
+   0.352,
+   0.397,
+   0.447,
+   0.502,
+   0.551,
+   0.61,
+   0.64,
+   0.705,
+   0.751,
+   0.802,
+   0.909,
+   1.0,
+   0.962,
+   0.901,
+   0.878,
+   0.825,
+   0.761,
+   0.705,
+   0.612,
+   0.49,
+   0.354,
+   0.236,
+   0.186,
+   0.115,
+   0.053,
+   0.0
+  ],
+  "elevation_peak_label": "1758 M",
+  "coordinates": "49.2364° N, 19.7938° E",
+  "track_points": [
+   {
+    "lat": 49.236397,
+    "lng": 19.793761
+   },
+   {
+    "lat": 49.236231,
+    "lng": 19.793587
+   },
+   {
+    "lat": 49.236103,
+    "lng": 19.793305
+   },
+   {
+    "lat": 49.235692,
+    "lng": 19.792847
+   },
+   {
+    "lat": 49.235472,
+    "lng": 19.791601
+   },
+   {
+    "lat": 49.234892,
+    "lng": 19.790296
+   },
+   {
+    "lat": 49.234615,
+    "lng": 19.789457
+   },
+   {
+    "lat": 49.234111,
+    "lng": 19.788556
+   },
+   {
+    "lat": 49.233955,
+    "lng": 19.78797
+   },
+   {
+    "lat": 49.233553,
+    "lng": 19.787672
+   },
+   {
+    "lat": 49.233336,
+    "lng": 19.7874
+   },
+   {
+    "lat": 49.232861,
+    "lng": 19.787102
+   },
+   {
+    "lat": 49.232338,
+    "lng": 19.786489
+   },
+   {
+    "lat": 49.230736,
+    "lng": 19.78587
+   },
+   {
+    "lat": 49.230372,
+    "lng": 19.785403
+   },
+   {
+    "lat": 49.229593,
+    "lng": 19.785635
+   },
+   {
+    "lat": 49.229137,
+    "lng": 19.785394
+   },
+   {
+    "lat": 49.228193,
+    "lng": 19.785108
+   },
+   {
+    "lat": 49.227319,
+    "lng": 19.785158
+   },
+   {
+    "lat": 49.226773,
+    "lng": 19.78488
+   },
+   {
+    "lat": 49.226112,
+    "lng": 19.784924
+   },
+   {
+    "lat": 49.225527,
+    "lng": 19.784565
+   },
+   {
+    "lat": 49.224925,
+    "lng": 19.784694
+   },
+   {
+    "lat": 49.224493,
+    "lng": 19.784681
+   },
+   {
+    "lat": 49.224009,
+    "lng": 19.785055
+   },
+   {
+    "lat": 49.223585,
+    "lng": 19.785752
+   },
+   {
+    "lat": 49.223424,
+    "lng": 19.785878
+   },
+   {
+    "lat": 49.222826,
+    "lng": 19.785899
+   },
+   {
+    "lat": 49.221983,
+    "lng": 19.786489
+   },
+   {
+    "lat": 49.221581,
+    "lng": 19.786425
+   },
+   {
+    "lat": 49.220989,
+    "lng": 19.786471
+   },
+   {
+    "lat": 49.220431,
+    "lng": 19.786816
+   },
+   {
+    "lat": 49.219972,
+    "lng": 19.786938
+   },
+   {
+    "lat": 49.219755,
+    "lng": 19.78682
+   },
+   {
+    "lat": 49.219482,
+    "lng": 19.786841
+   },
+   {
+    "lat": 49.218836,
+    "lng": 19.787825
+   },
+   {
+    "lat": 49.21857,
+    "lng": 19.788048
+   },
+   {
+    "lat": 49.218235,
+    "lng": 19.788486
+   },
+   {
+    "lat": 49.217992,
+    "lng": 19.788878
+   },
+   {
+    "lat": 49.217804,
+    "lng": 19.789438
+   },
+   {
+    "lat": 49.217768,
+    "lng": 19.790459
+   },
+   {
+    "lat": 49.218294,
+    "lng": 19.790635
+   },
+   {
+    "lat": 49.219157,
+    "lng": 19.790474
+   },
+   {
+    "lat": 49.219207,
+    "lng": 19.790545
+   },
+   {
+    "lat": 49.218891,
+    "lng": 19.791101
+   },
+   {
+    "lat": 49.218762,
+    "lng": 19.791657
+   },
+   {
+    "lat": 49.218434,
+    "lng": 19.792251
+   },
+   {
+    "lat": 49.218179,
+    "lng": 19.792334
+   },
+   {
+    "lat": 49.217973,
+    "lng": 19.792523
+   },
+   {
+    "lat": 49.217335,
+    "lng": 19.793791
+   },
+   {
+    "lat": 49.217197,
+    "lng": 19.794182
+   },
+   {
+    "lat": 49.21681,
+    "lng": 19.794509
+   },
+   {
+    "lat": 49.216223,
+    "lng": 19.795195
+   },
+   {
+    "lat": 49.215731,
+    "lng": 19.796411
+   },
+   {
+    "lat": 49.215551,
+    "lng": 19.796618
+   },
+   {
+    "lat": 49.215349,
+    "lng": 19.797133
+   },
+   {
+    "lat": 49.215109,
+    "lng": 19.797463
+   },
+   {
+    "lat": 49.214871,
+    "lng": 19.798018
+   },
+   {
+    "lat": 49.214585,
+    "lng": 19.799005
+   },
+   {
+    "lat": 49.214629,
+    "lng": 19.799337
+   },
+   {
+    "lat": 49.214537,
+    "lng": 19.799701
+   },
+   {
+    "lat": 49.21454,
+    "lng": 19.799972
+   },
+   {
+    "lat": 49.214393,
+    "lng": 19.799952
+   },
+   {
+    "lat": 49.213878,
+    "lng": 19.79947
+   },
+   {
+    "lat": 49.213712,
+    "lng": 19.799451
+   },
+   {
+    "lat": 49.213701,
+    "lng": 19.799568
+   },
+   {
+    "lat": 49.214075,
+    "lng": 19.800674
+   },
+   {
+    "lat": 49.214441,
+    "lng": 19.801539
+   },
+   {
+    "lat": 49.214691,
+    "lng": 19.801958
+   },
+   {
+    "lat": 49.214775,
+    "lng": 19.802262
+   },
+   {
+    "lat": 49.21527,
+    "lng": 19.802652
+   },
+   {
+    "lat": 49.215377,
+    "lng": 19.80257
+   },
+   {
+    "lat": 49.215571,
+    "lng": 19.802183
+   },
+   {
+    "lat": 49.215543,
+    "lng": 19.801765
+   },
+   {
+    "lat": 49.215756,
+    "lng": 19.800839
+   },
+   {
+    "lat": 49.215972,
+    "lng": 19.80059
+   },
+   {
+    "lat": 49.216254,
+    "lng": 19.800574
+   },
+   {
+    "lat": 49.216408,
+    "lng": 19.800814
+   },
+   {
+    "lat": 49.21638,
+    "lng": 19.801148
+   },
+   {
+    "lat": 49.216582,
+    "lng": 19.801352
+   },
+   {
+    "lat": 49.216575,
+    "lng": 19.801611
+   },
+   {
+    "lat": 49.216661,
+    "lng": 19.801865
+   },
+   {
+    "lat": 49.216977,
+    "lng": 19.802148
+   },
+   {
+    "lat": 49.217145,
+    "lng": 19.802588
+   },
+   {
+    "lat": 49.217331,
+    "lng": 19.802761
+   },
+   {
+    "lat": 49.217351,
+    "lng": 19.802978
+   },
+   {
+    "lat": 49.217541,
+    "lng": 19.803294
+   },
+   {
+    "lat": 49.217671,
+    "lng": 19.803747
+   },
+   {
+    "lat": 49.217865,
+    "lng": 19.803999
+   },
+   {
+    "lat": 49.218308,
+    "lng": 19.803868
+   },
+   {
+    "lat": 49.218726,
+    "lng": 19.804079
+   },
+   {
+    "lat": 49.219092,
+    "lng": 19.803679
+   },
+   {
+    "lat": 49.21946,
+    "lng": 19.80396
+   },
+   {
+    "lat": 49.220395,
+    "lng": 19.804328
+   },
+   {
+    "lat": 49.22045,
+    "lng": 19.804448
+   },
+   {
+    "lat": 49.220933,
+    "lng": 19.804719
+   },
+   {
+    "lat": 49.221065,
+    "lng": 19.804646
+   },
+   {
+    "lat": 49.221233,
+    "lng": 19.804682
+   },
+   {
+    "lat": 49.221501,
+    "lng": 19.804897
+   },
+   {
+    "lat": 49.222908,
+    "lng": 19.80463
+   },
+   {
+    "lat": 49.223673,
+    "lng": 19.805153
+   },
+   {
+    "lat": 49.225002,
+    "lng": 19.806412
+   },
+   {
+    "lat": 49.225743,
+    "lng": 19.806505
+   },
+   {
+    "lat": 49.225958,
+    "lng": 19.806668
+   },
+   {
+    "lat": 49.226348,
+    "lng": 19.806634
+   },
+   {
+    "lat": 49.226699,
+    "lng": 19.806752
+   },
+   {
+    "lat": 49.227191,
+    "lng": 19.806744
+   },
+   {
+    "lat": 49.227755,
+    "lng": 19.806874
+   },
+   {
+    "lat": 49.228411,
+    "lng": 19.807467
+   },
+   {
+    "lat": 49.228532,
+    "lng": 19.807454
+   },
+   {
+    "lat": 49.228595,
+    "lng": 19.807527
+   },
+   {
+    "lat": 49.228665,
+    "lng": 19.807888
+   },
+   {
+    "lat": 49.228917,
+    "lng": 19.807937
+   },
+   {
+    "lat": 49.229152,
+    "lng": 19.808138
+   },
+   {
+    "lat": 49.229365,
+    "lng": 19.808187
+   },
+   {
+    "lat": 49.229546,
+    "lng": 19.808395
+   },
+   {
+    "lat": 49.229942,
+    "lng": 19.808362
+   },
+   {
+    "lat": 49.230548,
+    "lng": 19.808594
+   },
+   {
+    "lat": 49.23091,
+    "lng": 19.808492
+   },
+   {
+    "lat": 49.231217,
+    "lng": 19.808046
+   },
+   {
+    "lat": 49.231329,
+    "lng": 19.807993
+   },
+   {
+    "lat": 49.231958,
+    "lng": 19.806815
+   },
+   {
+    "lat": 49.23222,
+    "lng": 19.806762
+   },
+   {
+    "lat": 49.232438,
+    "lng": 19.806382
+   },
+   {
+    "lat": 49.232522,
+    "lng": 19.806351
+   },
+   {
+    "lat": 49.232964,
+    "lng": 19.806317
+   },
+   {
+    "lat": 49.233622,
+    "lng": 19.806599
+   },
+   {
+    "lat": 49.234243,
+    "lng": 19.806737
+   },
+   {
+    "lat": 49.235313,
+    "lng": 19.80637
+   },
+   {
+    "lat": 49.236481,
+    "lng": 19.806442
+   },
+   {
+    "lat": 49.237051,
+    "lng": 19.806236
+   },
+   {
+    "lat": 49.237238,
+    "lng": 19.80606
+   },
+   {
+    "lat": 49.238199,
+    "lng": 19.806354
+   },
+   {
+    "lat": 49.238693,
+    "lng": 19.806075
+   },
+   {
+    "lat": 49.239751,
+    "lng": 19.806092
+   }
+  ],
+  "description": "Polana Chochołowska - Polana Trzydniówka: a waymarked trail with red markings, maintained by PTTK. 7.27 km one way, 626 m of ascent, highest point 1,758 m. OpenStreetMap rates the hardest part as mountain hiking (SAC T2). Mapped along the way: summits such as Trzydniowiański Wierch (1 758 m); 1 mapped spring, tap or lake. Allow about 3 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/3348111.\nCover photo: Bartek Bodak / CC BY-SA 3.0 pl / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 2.59,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 0.66,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 3.63,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 0.39,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 49.215311,
+   "lng": 19.802808,
+   "category": "water",
+   "title": "Spring",
+   "note": null
+  },
+  {
+   "lat": 49.219104,
+   "lng": 19.803726,
+   "category": "viewpoint",
+   "title": "Trzydniowiański Wierch",
+   "note": "1 758 m"
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "shoeprints.fill",
+   "title": "Sturdy hiking boots",
+   "subtitle": "OSM rates part of this trail mountain hiking (SAC T2+) — steep, partly exposed ground.",
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "drop.fill",
+   "title": "Water on route",
+   "subtitle": "1 mapped water point(s) near the track — treat before drinking.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Trzydniowiański Wierch, Widok na Starorobociański Wierch.jpg",
+  "license": "CC BY-SA 3.0 pl",
+  "author": "Bartek Bodak",
+  "page": "https://commons.wikimedia.org/wiki/File:Trzydniowia%C5%84ski_Wierch,_Widok_na_Starorobocia%C5%84ski_Wierch.jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/9/96/Trzydniowia%C5%84ski_Wierch%2C_Widok_na_Starorobocia%C5%84ski_Wierch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Trzydniowia%C5%84ski_Wierch%2C_Widok_na_Starorobocia%C5%84ski_Wierch.jpg/500px-Trzydniowia%C5%84ski_Wierch%2C_Widok_na_Starorobocia%C5%84ski_Wierch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 5977,
+  "h": 3947,
+  "km": 0.0
+ }
+}

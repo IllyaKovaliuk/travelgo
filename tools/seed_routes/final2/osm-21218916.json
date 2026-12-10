@@ -1,0 +1,409 @@
+{
+ "slug": "osm-21218916",
+ "route": {
+  "title": "Selyshche Vorokhta –\npolonyna Dil",
+  "place": "CARPATHIANS, UKRAINE",
+  "difficulty": "easy",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 4.03,
+  "ascent_m": 387,
+  "high_point_m": 1320,
+  "duration": "1.5 H",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.043,
+   0.065,
+   0.067,
+   0.062,
+   0.07,
+   0.087,
+   0.117,
+   0.147,
+   0.175,
+   0.182,
+   0.205,
+   0.25,
+   0.3,
+   0.339,
+   0.382,
+   0.446,
+   0.53,
+   0.621,
+   0.689,
+   0.739,
+   0.784,
+   0.841,
+   0.903,
+   0.943,
+   0.96,
+   0.97,
+   0.986,
+   1.0,
+   0.999,
+   0.978,
+   0.986,
+   0.997,
+   0.983,
+   0.957,
+   0.925,
+   0.894,
+   0.855,
+   0.824,
+   0.811
+  ],
+  "elevation_peak_label": "1320 M",
+  "coordinates": "48.2912° N, 24.5758° E",
+  "track_points": [
+   {
+    "lat": 48.291157,
+    "lng": 24.575773
+   },
+   {
+    "lat": 48.291173,
+    "lng": 24.575932
+   },
+   {
+    "lat": 48.290893,
+    "lng": 24.576645
+   },
+   {
+    "lat": 48.290748,
+    "lng": 24.577681
+   },
+   {
+    "lat": 48.290625,
+    "lng": 24.578148
+   },
+   {
+    "lat": 48.29066,
+    "lng": 24.579801
+   },
+   {
+    "lat": 48.290805,
+    "lng": 24.580296
+   },
+   {
+    "lat": 48.291029,
+    "lng": 24.58062
+   },
+   {
+    "lat": 48.291224,
+    "lng": 24.581693
+   },
+   {
+    "lat": 48.291747,
+    "lng": 24.583362
+   },
+   {
+    "lat": 48.291386,
+    "lng": 24.584825
+   },
+   {
+    "lat": 48.291268,
+    "lng": 24.585681
+   },
+   {
+    "lat": 48.290899,
+    "lng": 24.58666
+   },
+   {
+    "lat": 48.290886,
+    "lng": 24.587679
+   },
+   {
+    "lat": 48.291184,
+    "lng": 24.588359
+   },
+   {
+    "lat": 48.291478,
+    "lng": 24.588727
+   },
+   {
+    "lat": 48.29162,
+    "lng": 24.589167
+   },
+   {
+    "lat": 48.29176,
+    "lng": 24.590632
+   },
+   {
+    "lat": 48.291856,
+    "lng": 24.590991
+   },
+   {
+    "lat": 48.29233,
+    "lng": 24.591663
+   },
+   {
+    "lat": 48.29228,
+    "lng": 24.592341
+   },
+   {
+    "lat": 48.292447,
+    "lng": 24.592572
+   },
+   {
+    "lat": 48.292668,
+    "lng": 24.592517
+   },
+   {
+    "lat": 48.292941,
+    "lng": 24.592612
+   },
+   {
+    "lat": 48.293107,
+    "lng": 24.592918
+   },
+   {
+    "lat": 48.293285,
+    "lng": 24.592995
+   },
+   {
+    "lat": 48.29343,
+    "lng": 24.593282
+   },
+   {
+    "lat": 48.293844,
+    "lng": 24.59348
+   },
+   {
+    "lat": 48.29397,
+    "lng": 24.593681
+   },
+   {
+    "lat": 48.294002,
+    "lng": 24.594013
+   },
+   {
+    "lat": 48.294447,
+    "lng": 24.594633
+   },
+   {
+    "lat": 48.295025,
+    "lng": 24.594946
+   },
+   {
+    "lat": 48.295318,
+    "lng": 24.595384
+   },
+   {
+    "lat": 48.295635,
+    "lng": 24.5957
+   },
+   {
+    "lat": 48.296149,
+    "lng": 24.595954
+   },
+   {
+    "lat": 48.296592,
+    "lng": 24.596287
+   },
+   {
+    "lat": 48.297188,
+    "lng": 24.59649
+   },
+   {
+    "lat": 48.297213,
+    "lng": 24.596854
+   },
+   {
+    "lat": 48.297401,
+    "lng": 24.597187
+   },
+   {
+    "lat": 48.297472,
+    "lng": 24.59752
+   },
+   {
+    "lat": 48.297714,
+    "lng": 24.597892
+   },
+   {
+    "lat": 48.297965,
+    "lng": 24.598505
+   },
+   {
+    "lat": 48.298332,
+    "lng": 24.599066
+   },
+   {
+    "lat": 48.298387,
+    "lng": 24.599385
+   },
+   {
+    "lat": 48.298605,
+    "lng": 24.599667
+   },
+   {
+    "lat": 48.298601,
+    "lng": 24.600228
+   },
+   {
+    "lat": 48.298744,
+    "lng": 24.600202
+   },
+   {
+    "lat": 48.298758,
+    "lng": 24.600666
+   },
+   {
+    "lat": 48.298961,
+    "lng": 24.601603
+   },
+   {
+    "lat": 48.299077,
+    "lng": 24.601687
+   },
+   {
+    "lat": 48.299213,
+    "lng": 24.602633
+   },
+   {
+    "lat": 48.299045,
+    "lng": 24.603329
+   },
+   {
+    "lat": 48.298894,
+    "lng": 24.603578
+   },
+   {
+    "lat": 48.298922,
+    "lng": 24.603714
+   },
+   {
+    "lat": 48.297013,
+    "lng": 24.606381
+   },
+   {
+    "lat": 48.296703,
+    "lng": 24.607114
+   },
+   {
+    "lat": 48.296503,
+    "lng": 24.60888
+   },
+   {
+    "lat": 48.295816,
+    "lng": 24.610578
+   },
+   {
+    "lat": 48.295373,
+    "lng": 24.610812
+   },
+   {
+    "lat": 48.295063,
+    "lng": 24.611211
+   },
+   {
+    "lat": 48.294797,
+    "lng": 24.612944
+   },
+   {
+    "lat": 48.29493,
+    "lng": 24.613943
+   },
+   {
+    "lat": 48.294841,
+    "lng": 24.614709
+   },
+   {
+    "lat": 48.294376,
+    "lng": 24.616508
+   },
+   {
+    "lat": 48.293999,
+    "lng": 24.617574
+   },
+   {
+    "lat": 48.293534,
+    "lng": 24.618673
+   },
+   {
+    "lat": 48.293054,
+    "lng": 24.619255
+   }
+  ],
+  "description": "Selyshche Vorokhta - polonyna Dil: a waymarked trail with blue markings, maintained by Карпатський національний природний парк. 4.03 km one way, 387 m of ascent, highest point 1,320 m. Mapped along the way: summits such as Лисинка (986 m), Rebrovach (1 276 m); a hut or camp spot. Allow about 1.5 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/21218916.\nCover photo: ІваннаКеречанин / CC BY-SA 4.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 1.0,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 3.02,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 48.291749,
+   "lng": 24.583359,
+   "category": "viewpoint",
+   "title": "Лиса гора",
+   "note": null
+  },
+  {
+   "lat": 48.291558,
+   "lng": 24.587065,
+   "category": "viewpoint",
+   "title": "Лисинка",
+   "note": "986 m"
+  },
+  {
+   "lat": 48.291692,
+   "lng": 24.590242,
+   "category": "viewpoint",
+   "title": "Viewpoint",
+   "note": null
+  },
+  {
+   "lat": 48.299873,
+   "lng": 24.601283,
+   "category": "viewpoint",
+   "title": "Rebrovach",
+   "note": "1 276 m"
+  },
+  {
+   "lat": 48.293726,
+   "lng": 24.612537,
+   "category": "viewpoint",
+   "title": "Peak",
+   "note": "1 320 m"
+  },
+  {
+   "lat": 48.294057,
+   "lng": 24.617141,
+   "category": "camp",
+   "title": "Camping spot with a view over Chornohora",
+   "note": null
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "drop.fill",
+   "title": "Carry your water",
+   "subtitle": "No mapped spring or drinking water within 150 m of the track.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Віадук Ворохта панорама.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "ІваннаКеречанин",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%92%D1%96%D0%B0%D0%B4%D1%83%D0%BA_%D0%92%D0%BE%D1%80%D0%BE%D1%85%D1%82%D0%B0_%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0.jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/e/eb/%D0%92%D1%96%D0%B0%D0%B4%D1%83%D0%BA_%D0%92%D0%BE%D1%80%D0%BE%D1%85%D1%82%D0%B0_%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/%D0%92%D1%96%D0%B0%D0%B4%D1%83%D0%BA_%D0%92%D0%BE%D1%80%D0%BE%D1%85%D1%82%D0%B0_%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0.jpg/500px-%D0%92%D1%96%D0%B0%D0%B4%D1%83%D0%BA_%D0%92%D0%BE%D1%80%D0%BE%D1%85%D1%82%D0%B0_%D0%BF%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 4608,
+  "h": 2592,
+  "km": 0.0
+ }
+}

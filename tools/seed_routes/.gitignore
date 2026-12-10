@@ -8,3 +8,6 @@ __pycache__/
 .env
 covers_out/
 covers_v2/
+covers2/
+discover*.log
+covers2.log

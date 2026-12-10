@@ -1,0 +1,465 @@
+{
+ "slug": "osm-3351748",
+ "route": {
+  "title": "Przysłop Miętusi –\nMałołączniak",
+  "place": "TATRAS, POLAND",
+  "difficulty": "hard",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 4.31,
+  "ascent_m": 893,
+  "high_point_m": 2096,
+  "duration": "2.5 H",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.003,
+   0.005,
+   0.005,
+   0.014,
+   0.02,
+   0.024,
+   0.025,
+   0.028,
+   0.025,
+   0.03,
+   0.041,
+   0.09,
+   0.12,
+   0.152,
+   0.18,
+   0.205,
+   0.227,
+   0.244,
+   0.258,
+   0.283,
+   0.301,
+   0.328,
+   0.382,
+   0.434,
+   0.494,
+   0.543,
+   0.598,
+   0.685,
+   0.72,
+   0.754,
+   0.781,
+   0.806,
+   0.828,
+   0.859,
+   0.892,
+   0.951,
+   0.977,
+   0.993,
+   1.0
+  ],
+  "elevation_peak_label": "2096 M",
+  "coordinates": "49.2622° N, 19.8934° E",
+  "track_points": [
+   {
+    "lat": 49.262219,
+    "lng": 19.893428
+   },
+   {
+    "lat": 49.26179,
+    "lng": 19.893396
+   },
+   {
+    "lat": 49.261502,
+    "lng": 19.893203
+   },
+   {
+    "lat": 49.261355,
+    "lng": 19.893215
+   },
+   {
+    "lat": 49.261068,
+    "lng": 19.893867
+   },
+   {
+    "lat": 49.259865,
+    "lng": 19.894969
+   },
+   {
+    "lat": 49.259105,
+    "lng": 19.89554
+   },
+   {
+    "lat": 49.257712,
+    "lng": 19.896889
+   },
+   {
+    "lat": 49.257243,
+    "lng": 19.897238
+   },
+   {
+    "lat": 49.256516,
+    "lng": 19.897326
+   },
+   {
+    "lat": 49.25593,
+    "lng": 19.897726
+   },
+   {
+    "lat": 49.255587,
+    "lng": 19.897648
+   },
+   {
+    "lat": 49.253855,
+    "lng": 19.897874
+   },
+   {
+    "lat": 49.253333,
+    "lng": 19.897707
+   },
+   {
+    "lat": 49.252873,
+    "lng": 19.897796
+   },
+   {
+    "lat": 49.251546,
+    "lng": 19.899628
+   },
+   {
+    "lat": 49.251161,
+    "lng": 19.900583
+   },
+   {
+    "lat": 49.251028,
+    "lng": 19.901387
+   },
+   {
+    "lat": 49.250716,
+    "lng": 19.902522
+   },
+   {
+    "lat": 49.250403,
+    "lng": 19.902364
+   },
+   {
+    "lat": 49.250126,
+    "lng": 19.903058
+   },
+   {
+    "lat": 49.249851,
+    "lng": 19.903461
+   },
+   {
+    "lat": 49.2493,
+    "lng": 19.904102
+   },
+   {
+    "lat": 49.249049,
+    "lng": 19.904222
+   },
+   {
+    "lat": 49.248827,
+    "lng": 19.904472
+   },
+   {
+    "lat": 49.248473,
+    "lng": 19.905041
+   },
+   {
+    "lat": 49.248361,
+    "lng": 19.905397
+   },
+   {
+    "lat": 49.248141,
+    "lng": 19.905636
+   },
+   {
+    "lat": 49.248036,
+    "lng": 19.90565
+   },
+   {
+    "lat": 49.247801,
+    "lng": 19.90548
+   },
+   {
+    "lat": 49.247069,
+    "lng": 19.904491
+   },
+   {
+    "lat": 49.246542,
+    "lng": 19.90422
+   },
+   {
+    "lat": 49.246143,
+    "lng": 19.903793
+   },
+   {
+    "lat": 49.245973,
+    "lng": 19.903828
+   },
+   {
+    "lat": 49.245556,
+    "lng": 19.904542
+   },
+   {
+    "lat": 49.245462,
+    "lng": 19.904839
+   },
+   {
+    "lat": 49.244933,
+    "lng": 19.905537
+   },
+   {
+    "lat": 49.244735,
+    "lng": 19.905931
+   },
+   {
+    "lat": 49.244101,
+    "lng": 19.90654
+   },
+   {
+    "lat": 49.243959,
+    "lng": 19.906519
+   },
+   {
+    "lat": 49.243845,
+    "lng": 19.90665
+   },
+   {
+    "lat": 49.243662,
+    "lng": 19.907277
+   },
+   {
+    "lat": 49.243544,
+    "lng": 19.907425
+   },
+   {
+    "lat": 49.24349,
+    "lng": 19.907634
+   },
+   {
+    "lat": 49.24356,
+    "lng": 19.908329
+   },
+   {
+    "lat": 49.243695,
+    "lng": 19.908452
+   },
+   {
+    "lat": 49.243719,
+    "lng": 19.909002
+   },
+   {
+    "lat": 49.243857,
+    "lng": 19.909443
+   },
+   {
+    "lat": 49.244106,
+    "lng": 19.909659
+   },
+   {
+    "lat": 49.243977,
+    "lng": 19.910319
+   },
+   {
+    "lat": 49.244033,
+    "lng": 19.910952
+   },
+   {
+    "lat": 49.243972,
+    "lng": 19.910984
+   },
+   {
+    "lat": 49.24395,
+    "lng": 19.911226
+   },
+   {
+    "lat": 49.244099,
+    "lng": 19.91177
+   },
+   {
+    "lat": 49.24427,
+    "lng": 19.912003
+   },
+   {
+    "lat": 49.24436,
+    "lng": 19.911911
+   },
+   {
+    "lat": 49.244444,
+    "lng": 19.912119
+   },
+   {
+    "lat": 49.244506,
+    "lng": 19.912592
+   },
+   {
+    "lat": 49.244468,
+    "lng": 19.912797
+   },
+   {
+    "lat": 49.244404,
+    "lng": 19.912836
+   },
+   {
+    "lat": 49.244459,
+    "lng": 19.912916
+   },
+   {
+    "lat": 49.244386,
+    "lng": 19.913212
+   },
+   {
+    "lat": 49.244338,
+    "lng": 19.913189
+   },
+   {
+    "lat": 49.244301,
+    "lng": 19.913388
+   },
+   {
+    "lat": 49.244459,
+    "lng": 19.913781
+   },
+   {
+    "lat": 49.24441,
+    "lng": 19.913928
+   },
+   {
+    "lat": 49.244109,
+    "lng": 19.914263
+   },
+   {
+    "lat": 49.243968,
+    "lng": 19.91432
+   },
+   {
+    "lat": 49.243373,
+    "lng": 19.914202
+   },
+   {
+    "lat": 49.243208,
+    "lng": 19.914609
+   },
+   {
+    "lat": 49.242967,
+    "lng": 19.91471
+   },
+   {
+    "lat": 49.242407,
+    "lng": 19.915327
+   },
+   {
+    "lat": 49.242108,
+    "lng": 19.915932
+   },
+   {
+    "lat": 49.240672,
+    "lng": 19.916759
+   },
+   {
+    "lat": 49.23879,
+    "lng": 19.917183
+   },
+   {
+    "lat": 49.238537,
+    "lng": 19.917427
+   },
+   {
+    "lat": 49.238341,
+    "lng": 19.917454
+   },
+   {
+    "lat": 49.237664,
+    "lng": 19.917878
+   },
+   {
+    "lat": 49.237265,
+    "lng": 19.918336
+   },
+   {
+    "lat": 49.236694,
+    "lng": 19.918575
+   },
+   {
+    "lat": 49.235954,
+    "lng": 19.919139
+   }
+  ],
+  "description": "Przysłop Miętusi - Małołączniak: a waymarked trail with blue markings. 4.31 km one way, 893 m of ascent, highest point 2,096 m. OpenStreetMap rates the hardest part as demanding mountain hiking (SAC T3). Mapped along the way: summits such as Kobylarz (1 430 m), Ratusz Litworowy (1 670 m); 2 mapped springs, taps or lakes. Allow about 2.5 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/3351748.\nCover photo: Aknyrtyc / CC BY-SA 3.0 pl / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 4.31,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 49.262229,
+   "lng": 19.893379,
+   "category": "viewpoint",
+   "title": "Viewpoint",
+   "note": null
+  },
+  {
+   "lat": 49.253235,
+   "lng": 19.895819,
+   "category": "water",
+   "title": "Spring",
+   "note": null
+  },
+  {
+   "lat": 49.246196,
+   "lng": 19.903125,
+   "category": "viewpoint",
+   "title": "Kobylarz",
+   "note": "1 430 m"
+  },
+  {
+   "lat": 49.243278,
+   "lng": 19.906564,
+   "category": "viewpoint",
+   "title": "Ratusz Litworowy",
+   "note": "1 670 m"
+  },
+  {
+   "lat": 49.242964,
+   "lng": 19.917223,
+   "category": "water",
+   "title": "Ratuszowe Źródło",
+   "note": null
+  },
+  {
+   "lat": 49.23583,
+   "lng": 19.919223,
+   "category": "viewpoint",
+   "title": "Malolučniak / Małołączniak",
+   "note": "2 096 m"
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "shoeprints.fill",
+   "title": "Sturdy hiking boots",
+   "subtitle": "OSM rates part of this trail mountain hiking (SAC T2+) — steep, partly exposed ground.",
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "drop.fill",
+   "title": "Water on route",
+   "subtitle": "2 mapped water point(s) near the track — treat before drinking.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:WP 20140913 164.jpg",
+  "license": "CC BY-SA 3.0 pl",
+  "author": "Aknyrtyc",
+  "page": "https://commons.wikimedia.org/wiki/File:WP_20140913_164.jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/e/e0/WP_20140913_164.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/WP_20140913_164.jpg/500px-WP_20140913_164.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 2592,
+  "h": 1456,
+  "km": 0.0
+ }
+}

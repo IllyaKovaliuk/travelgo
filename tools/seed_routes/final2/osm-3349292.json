@@ -1,0 +1,375 @@
+{
+ "slug": "osm-3349292",
+ "route": {
+  "title": "Przełęcz pod Kopą Kondracką –\nKasprowy Wierch",
+  "place": "TATRAS, POLAND",
+  "difficulty": "easy",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 3.5,
+  "ascent_m": 240,
+  "high_point_m": 1987,
+  "duration": "1.5 H",
+  "season": null,
+  "elevation_profile": [
+   0.398,
+   0.438,
+   0.443,
+   0.383,
+   0.283,
+   0.163,
+   0.047,
+   0.047,
+   0.002,
+   0.0,
+   0.031,
+   0.043,
+   0.071,
+   0.145,
+   0.248,
+   0.33,
+   0.362,
+   0.321,
+   0.22,
+   0.108,
+   0.108,
+   0.042,
+   0.059,
+   0.113,
+   0.155,
+   0.149,
+   0.138,
+   0.143,
+   0.183,
+   0.249,
+   0.344,
+   0.438,
+   0.518,
+   0.518,
+   0.611,
+   0.737,
+   0.875,
+   0.962,
+   1.0,
+   0.999
+  ],
+  "elevation_peak_label": "1987 M",
+  "coordinates": "49.2345° N, 19.9388° E",
+  "track_points": [
+   {
+    "lat": 49.234471,
+    "lng": 19.9388
+   },
+   {
+    "lat": 49.234335,
+    "lng": 19.939001
+   },
+   {
+    "lat": 49.234205,
+    "lng": 19.939469
+   },
+   {
+    "lat": 49.234104,
+    "lng": 19.941044
+   },
+   {
+    "lat": 49.234139,
+    "lng": 19.94195
+   },
+   {
+    "lat": 49.234365,
+    "lng": 19.943178
+   },
+   {
+    "lat": 49.234176,
+    "lng": 19.943231
+   },
+   {
+    "lat": 49.234075,
+    "lng": 19.944194
+   },
+   {
+    "lat": 49.23411,
+    "lng": 19.944288
+   },
+   {
+    "lat": 49.234034,
+    "lng": 19.944503
+   },
+   {
+    "lat": 49.233967,
+    "lng": 19.945215
+   },
+   {
+    "lat": 49.233869,
+    "lng": 19.945325
+   },
+   {
+    "lat": 49.233811,
+    "lng": 19.945664
+   },
+   {
+    "lat": 49.233718,
+    "lng": 19.945823
+   },
+   {
+    "lat": 49.233642,
+    "lng": 19.945785
+   },
+   {
+    "lat": 49.233508,
+    "lng": 19.946109
+   },
+   {
+    "lat": 49.233277,
+    "lng": 19.946361
+   },
+   {
+    "lat": 49.232983,
+    "lng": 19.946985
+   },
+   {
+    "lat": 49.232888,
+    "lng": 19.947901
+   },
+   {
+    "lat": 49.232703,
+    "lng": 19.948199
+   },
+   {
+    "lat": 49.232563,
+    "lng": 19.948999
+   },
+   {
+    "lat": 49.232453,
+    "lng": 19.949323
+   },
+   {
+    "lat": 49.232353,
+    "lng": 19.950851
+   },
+   {
+    "lat": 49.232131,
+    "lng": 19.952473
+   },
+   {
+    "lat": 49.231929,
+    "lng": 19.953057
+   },
+   {
+    "lat": 49.231729,
+    "lng": 19.953314
+   },
+   {
+    "lat": 49.231793,
+    "lng": 19.953751
+   },
+   {
+    "lat": 49.231987,
+    "lng": 19.954274
+   },
+   {
+    "lat": 49.232237,
+    "lng": 19.954633
+   },
+   {
+    "lat": 49.232322,
+    "lng": 19.955297
+   },
+   {
+    "lat": 49.232061,
+    "lng": 19.956167
+   },
+   {
+    "lat": 49.231871,
+    "lng": 19.956393
+   },
+   {
+    "lat": 49.23194,
+    "lng": 19.956614
+   },
+   {
+    "lat": 49.231877,
+    "lng": 19.957094
+   },
+   {
+    "lat": 49.231879,
+    "lng": 19.957898
+   },
+   {
+    "lat": 49.231799,
+    "lng": 19.958395
+   },
+   {
+    "lat": 49.231874,
+    "lng": 19.958681
+   },
+   {
+    "lat": 49.231806,
+    "lng": 19.959384
+   },
+   {
+    "lat": 49.231847,
+    "lng": 19.959449
+   },
+   {
+    "lat": 49.231485,
+    "lng": 19.961633
+   },
+   {
+    "lat": 49.231351,
+    "lng": 19.962963
+   },
+   {
+    "lat": 49.231086,
+    "lng": 19.963751
+   },
+   {
+    "lat": 49.230895,
+    "lng": 19.964132
+   },
+   {
+    "lat": 49.230752,
+    "lng": 19.964775
+   },
+   {
+    "lat": 49.230607,
+    "lng": 19.966385
+   },
+   {
+    "lat": 49.230396,
+    "lng": 19.967308
+   },
+   {
+    "lat": 49.230437,
+    "lng": 19.968723
+   },
+   {
+    "lat": 49.230321,
+    "lng": 19.970014
+   },
+   {
+    "lat": 49.230036,
+    "lng": 19.97082
+   },
+   {
+    "lat": 49.230012,
+    "lng": 19.971837
+   },
+   {
+    "lat": 49.230128,
+    "lng": 19.973497
+   },
+   {
+    "lat": 49.230383,
+    "lng": 19.974731
+   },
+   {
+    "lat": 49.230486,
+    "lng": 19.975911
+   },
+   {
+    "lat": 49.230723,
+    "lng": 19.977106
+   },
+   {
+    "lat": 49.230835,
+    "lng": 19.97796
+   },
+   {
+    "lat": 49.230874,
+    "lng": 19.978846
+   },
+   {
+    "lat": 49.23103,
+    "lng": 19.979544
+   },
+   {
+    "lat": 49.231466,
+    "lng": 19.980893
+   },
+   {
+    "lat": 49.231637,
+    "lng": 19.980934
+   },
+   {
+    "lat": 49.23237,
+    "lng": 19.981656
+   },
+   {
+    "lat": 49.232356,
+    "lng": 19.981764
+   },
+   {
+    "lat": 49.231801,
+    "lng": 19.981561
+   }
+  ],
+  "description": "Przełęcz pod Kopą Kondracką - Kasprowy Wierch: a waymarked trail with red markings. 3.5 km one way, 240 m of ascent, highest point 1,987 m. OpenStreetMap rates the hardest part as mountain hiking (SAC T2). Mapped along the way: summits such as Mała Sucha Czuba Kondracka (1 832 m), Wysoka Sucha Czuba Kondracka (1 876 m). Allow about 1.5 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/3349292.\nCover photo: R.Mendakiewicz / CC BY-SA 3.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 3.5,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 49.233029,
+   "lng": 19.94844,
+   "category": "viewpoint",
+   "title": "Mała Sucha Czuba Kondracka",
+   "note": "1 832 m"
+  },
+  {
+   "lat": 49.232271,
+   "lng": 19.954076,
+   "category": "viewpoint",
+   "title": "Wysoka Sucha Czuba Kondracka",
+   "note": "1 876 m"
+  },
+  {
+   "lat": 49.230762,
+   "lng": 19.964635,
+   "category": "viewpoint",
+   "title": "Tichá dolina",
+   "note": null
+  },
+  {
+   "lat": 49.231801,
+   "lng": 19.981561,
+   "category": "viewpoint",
+   "title": "Kasprov vrch / Kasprowy Wierch",
+   "note": "1 987 m"
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "shoeprints.fill",
+   "title": "Sturdy hiking boots",
+   "subtitle": "OSM rates part of this trail mountain hiking (SAC T2+) — steep, partly exposed ground.",
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "drop.fill",
+   "title": "Carry your water",
+   "subtitle": "No mapped spring or drinking water within 150 m of the track.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Widok z Kasprowego Wierchu w kierunku zachodnim - panoramio.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "R.Mendakiewicz",
+  "page": "https://commons.wikimedia.org/wiki/File:Widok_z_Kasprowego_Wierchu_w_kierunku_zachodnim_-_panoramio.jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Widok_z_Kasprowego_Wierchu_w_kierunku_zachodnim_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Widok_z_Kasprowego_Wierchu_w_kierunku_zachodnim_-_panoramio.jpg/500px-Widok_z_Kasprowego_Wierchu_w_kierunku_zachodnim_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 3072,
+  "h": 2304,
+  "km": 0.0
+ }
+}

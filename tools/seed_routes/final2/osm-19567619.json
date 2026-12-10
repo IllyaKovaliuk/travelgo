@@ -1,0 +1,454 @@
+{
+ "slug": "osm-19567619",
+ "route": {
+  "title": "Mickleden Valley Trail,\nGrasmere Great Langdale",
+  "place": "LAKE DISTRICT, UK",
+  "difficulty": "easy",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 5.99,
+  "ascent_m": 62,
+  "high_point_m": 164,
+  "duration": "1.5 H",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.246,
+   0.31,
+   0.296,
+   0.286,
+   0.324,
+   0.32,
+   0.325,
+   0.351,
+   0.391,
+   0.407,
+   0.401,
+   0.4,
+   0.457,
+   0.547,
+   0.603,
+   0.766,
+   0.822,
+   0.914,
+   1.0,
+   0.988,
+   0.9,
+   0.816,
+   0.759,
+   0.598,
+   0.544,
+   0.452,
+   0.406,
+   0.405,
+   0.411,
+   0.39,
+   0.349,
+   0.324,
+   0.313,
+   0.32,
+   0.296,
+   0.306,
+   0.305,
+   0.237,
+   0.0
+  ],
+  "elevation_peak_label": "164 M",
+  "coordinates": "54.4453° N, -3.1025° E",
+  "track_points": [
+   {
+    "lat": 54.445334,
+    "lng": -3.10249
+   },
+   {
+    "lat": 54.445472,
+    "lng": -3.102421
+   },
+   {
+    "lat": 54.445598,
+    "lng": -3.102636
+   },
+   {
+    "lat": 54.445532,
+    "lng": -3.102989
+   },
+   {
+    "lat": 54.445571,
+    "lng": -3.103573
+   },
+   {
+    "lat": 54.445511,
+    "lng": -3.103897
+   },
+   {
+    "lat": 54.44544,
+    "lng": -3.105483
+   },
+   {
+    "lat": 54.445349,
+    "lng": -3.109153
+   },
+   {
+    "lat": 54.445226,
+    "lng": -3.110269
+   },
+   {
+    "lat": 54.445189,
+    "lng": -3.111383
+   },
+   {
+    "lat": 54.445282,
+    "lng": -3.112058
+   },
+   {
+    "lat": 54.445391,
+    "lng": -3.115127
+   },
+   {
+    "lat": 54.445493,
+    "lng": -3.116286
+   },
+   {
+    "lat": 54.44542,
+    "lng": -3.116708
+   },
+   {
+    "lat": 54.445431,
+    "lng": -3.117096
+   },
+   {
+    "lat": 54.446008,
+    "lng": -3.118564
+   },
+   {
+    "lat": 54.44618,
+    "lng": -3.119732
+   },
+   {
+    "lat": 54.446651,
+    "lng": -3.120891
+   },
+   {
+    "lat": 54.447075,
+    "lng": -3.121533
+   },
+   {
+    "lat": 54.447461,
+    "lng": -3.122443
+   },
+   {
+    "lat": 54.447525,
+    "lng": -3.122797
+   },
+   {
+    "lat": 54.447786,
+    "lng": -3.123489
+   },
+   {
+    "lat": 54.44814,
+    "lng": -3.125232
+   },
+   {
+    "lat": 54.448465,
+    "lng": -3.125938
+   },
+   {
+    "lat": 54.448491,
+    "lng": -3.126366
+   },
+   {
+    "lat": 54.449222,
+    "lng": -3.127411
+   },
+   {
+    "lat": 54.450419,
+    "lng": -3.130019
+   },
+   {
+    "lat": 54.451325,
+    "lng": -3.13158
+   },
+   {
+    "lat": 54.451562,
+    "lng": -3.131818
+   },
+   {
+    "lat": 54.451787,
+    "lng": -3.132316
+   },
+   {
+    "lat": 54.452331,
+    "lng": -3.133002
+   },
+   {
+    "lat": 54.452781,
+    "lng": -3.133843
+   },
+   {
+    "lat": 54.453233,
+    "lng": -3.134237
+   },
+   {
+    "lat": 54.453449,
+    "lng": -3.134552
+   },
+   {
+    "lat": 54.454515,
+    "lng": -3.136305
+   },
+   {
+    "lat": 54.454801,
+    "lng": -3.13697
+   },
+   {
+    "lat": 54.455117,
+    "lng": -3.138107
+   },
+   {
+    "lat": 54.455357,
+    "lng": -3.138396
+   },
+   {
+    "lat": 54.455794,
+    "lng": -3.139283
+   },
+   {
+    "lat": 54.455987,
+    "lng": -3.139542
+   },
+   {
+    "lat": 54.456103,
+    "lng": -3.140136
+   },
+   {
+    "lat": 54.456222,
+    "lng": -3.140443
+   },
+   {
+    "lat": 54.456391,
+    "lng": -3.140603
+   },
+   {
+    "lat": 54.456391,
+    "lng": -3.140716
+   },
+   {
+    "lat": 54.456391,
+    "lng": -3.140603
+   },
+   {
+    "lat": 54.456222,
+    "lng": -3.140443
+   },
+   {
+    "lat": 54.456103,
+    "lng": -3.140136
+   },
+   {
+    "lat": 54.455987,
+    "lng": -3.139542
+   },
+   {
+    "lat": 54.455794,
+    "lng": -3.139283
+   },
+   {
+    "lat": 54.455357,
+    "lng": -3.138396
+   },
+   {
+    "lat": 54.455117,
+    "lng": -3.138107
+   },
+   {
+    "lat": 54.454801,
+    "lng": -3.13697
+   },
+   {
+    "lat": 54.454515,
+    "lng": -3.136305
+   },
+   {
+    "lat": 54.453449,
+    "lng": -3.134552
+   },
+   {
+    "lat": 54.453233,
+    "lng": -3.134237
+   },
+   {
+    "lat": 54.452781,
+    "lng": -3.133843
+   },
+   {
+    "lat": 54.452331,
+    "lng": -3.133002
+   },
+   {
+    "lat": 54.451787,
+    "lng": -3.132316
+   },
+   {
+    "lat": 54.451562,
+    "lng": -3.131818
+   },
+   {
+    "lat": 54.451325,
+    "lng": -3.13158
+   },
+   {
+    "lat": 54.450419,
+    "lng": -3.130019
+   },
+   {
+    "lat": 54.449222,
+    "lng": -3.127411
+   },
+   {
+    "lat": 54.448491,
+    "lng": -3.126366
+   },
+   {
+    "lat": 54.448465,
+    "lng": -3.125938
+   },
+   {
+    "lat": 54.44814,
+    "lng": -3.125232
+   },
+   {
+    "lat": 54.447786,
+    "lng": -3.123489
+   },
+   {
+    "lat": 54.447525,
+    "lng": -3.122797
+   },
+   {
+    "lat": 54.447461,
+    "lng": -3.122443
+   },
+   {
+    "lat": 54.447075,
+    "lng": -3.121533
+   },
+   {
+    "lat": 54.446651,
+    "lng": -3.120891
+   },
+   {
+    "lat": 54.44618,
+    "lng": -3.119732
+   },
+   {
+    "lat": 54.446008,
+    "lng": -3.118564
+   },
+   {
+    "lat": 54.445431,
+    "lng": -3.117096
+   },
+   {
+    "lat": 54.44542,
+    "lng": -3.116708
+   },
+   {
+    "lat": 54.445493,
+    "lng": -3.116286
+   },
+   {
+    "lat": 54.445391,
+    "lng": -3.115127
+   },
+   {
+    "lat": 54.445282,
+    "lng": -3.112058
+   },
+   {
+    "lat": 54.445189,
+    "lng": -3.111383
+   },
+   {
+    "lat": 54.445226,
+    "lng": -3.110269
+   },
+   {
+    "lat": 54.445349,
+    "lng": -3.109153
+   },
+   {
+    "lat": 54.44544,
+    "lng": -3.105483
+   },
+   {
+    "lat": 54.445511,
+    "lng": -3.103897
+   },
+   {
+    "lat": 54.445571,
+    "lng": -3.103573
+   },
+   {
+    "lat": 54.445532,
+    "lng": -3.102989
+   },
+   {
+    "lat": 54.445598,
+    "lng": -3.102636
+   },
+   {
+    "lat": 54.445472,
+    "lng": -3.102421
+   },
+   {
+    "lat": 54.445334,
+    "lng": -3.10249
+   }
+  ],
+  "description": "Mickleden Valley Trail, Grasmere Great Langdale: a waymarked trail, maintained by National Trust. A 5.99 km loop with 62 m of ascent and a high point of 164 m. No water source is mapped near the track, so carry what you need. Allow about 1.5 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/19567619.\nCover photo: mhx from London, United Kingdom / CC BY-SA 2.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Minor road",
+   "distance_km": 0.06,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Bridleway",
+   "distance_km": 5.93,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 54.445306,
+   "lng": -3.102265,
+   "category": "vehicle",
+   "title": "Parking · Old Dungeon Ghyll",
+   "note": null
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "drop.fill",
+   "title": "Carry your water",
+   "subtitle": "No mapped spring or drinking water within 150 m of the track.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Mickleden Valley (14848579388).jpg",
+  "license": "CC BY-SA 2.0",
+  "author": "mhx from London, United Kingdom",
+  "page": "https://commons.wikimedia.org/wiki/File:Mickleden_Valley_(14848579388).jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Mickleden_Valley_%2814848579388%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Mickleden_Valley_%2814848579388%29.jpg/500px-Mickleden_Valley_%2814848579388%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 2400,
+  "h": 1600,
+  "km": 0.0
+ }
+}

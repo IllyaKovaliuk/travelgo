@@ -1,0 +1,538 @@
+{
+ "slug": "osm-15713414",
+ "route": {
+  "title": "Kal-Koritnica –\nSvinjak",
+  "place": "JULIAN ALPS, SLOVENIA",
+  "difficulty": "hard",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 3.68,
+  "ascent_m": 1150,
+  "high_point_m": 1653,
+  "duration": "HALF DAY",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.021,
+   0.038,
+   0.053,
+   0.071,
+   0.097,
+   0.124,
+   0.147,
+   0.168,
+   0.19,
+   0.19,
+   0.215,
+   0.235,
+   0.254,
+   0.268,
+   0.285,
+   0.306,
+   0.34,
+   0.363,
+   0.386,
+   0.403,
+   0.433,
+   0.465,
+   0.497,
+   0.527,
+   0.557,
+   0.589,
+   0.618,
+   0.645,
+   0.672,
+   0.672,
+   0.702,
+   0.737,
+   0.775,
+   0.818,
+   0.859,
+   0.89,
+   0.919,
+   0.953,
+   1.0
+  ],
+  "elevation_peak_label": "1653 M",
+  "coordinates": "46.3380° N, 13.5784° E",
+  "track_points": [
+   {
+    "lat": 46.338044,
+    "lng": 13.578434
+   },
+   {
+    "lat": 46.338316,
+    "lng": 13.578748
+   },
+   {
+    "lat": 46.33823,
+    "lng": 13.579027
+   },
+   {
+    "lat": 46.338348,
+    "lng": 13.579449
+   },
+   {
+    "lat": 46.338817,
+    "lng": 13.580089
+   },
+   {
+    "lat": 46.339026,
+    "lng": 13.580553
+   },
+   {
+    "lat": 46.338982,
+    "lng": 13.581255
+   },
+   {
+    "lat": 46.33927,
+    "lng": 13.58208
+   },
+   {
+    "lat": 46.339499,
+    "lng": 13.582339
+   },
+   {
+    "lat": 46.339698,
+    "lng": 13.583093
+   },
+   {
+    "lat": 46.339742,
+    "lng": 13.583599
+   },
+   {
+    "lat": 46.340014,
+    "lng": 13.58397
+   },
+   {
+    "lat": 46.340176,
+    "lng": 13.58439
+   },
+   {
+    "lat": 46.340479,
+    "lng": 13.584857
+   },
+   {
+    "lat": 46.340758,
+    "lng": 13.585113
+   },
+   {
+    "lat": 46.340871,
+    "lng": 13.58552
+   },
+   {
+    "lat": 46.341084,
+    "lng": 13.585972
+   },
+   {
+    "lat": 46.341091,
+    "lng": 13.587507
+   },
+   {
+    "lat": 46.341354,
+    "lng": 13.588069
+   },
+   {
+    "lat": 46.341552,
+    "lng": 13.588205
+   },
+   {
+    "lat": 46.341884,
+    "lng": 13.588744
+   },
+   {
+    "lat": 46.342061,
+    "lng": 13.589341
+   },
+   {
+    "lat": 46.342284,
+    "lng": 13.589369
+   },
+   {
+    "lat": 46.342752,
+    "lng": 13.589759
+   },
+   {
+    "lat": 46.343155,
+    "lng": 13.590325
+   },
+   {
+    "lat": 46.343511,
+    "lng": 13.590185
+   },
+   {
+    "lat": 46.343962,
+    "lng": 13.589296
+   },
+   {
+    "lat": 46.344031,
+    "lng": 13.589257
+   },
+   {
+    "lat": 46.344182,
+    "lng": 13.589787
+   },
+   {
+    "lat": 46.34441,
+    "lng": 13.591066
+   },
+   {
+    "lat": 46.344571,
+    "lng": 13.591489
+   },
+   {
+    "lat": 46.344853,
+    "lng": 13.591832
+   },
+   {
+    "lat": 46.344951,
+    "lng": 13.592428
+   },
+   {
+    "lat": 46.344955,
+    "lng": 13.593
+   },
+   {
+    "lat": 46.344857,
+    "lng": 13.593352
+   },
+   {
+    "lat": 46.345021,
+    "lng": 13.593362
+   },
+   {
+    "lat": 46.34502,
+    "lng": 13.59347
+   },
+   {
+    "lat": 46.345131,
+    "lng": 13.59357
+   },
+   {
+    "lat": 46.345326,
+    "lng": 13.593443
+   },
+   {
+    "lat": 46.345672,
+    "lng": 13.592433
+   },
+   {
+    "lat": 46.345774,
+    "lng": 13.592196
+   },
+   {
+    "lat": 46.345828,
+    "lng": 13.592247
+   },
+   {
+    "lat": 46.345902,
+    "lng": 13.592623
+   },
+   {
+    "lat": 46.346122,
+    "lng": 13.593129
+   },
+   {
+    "lat": 46.346478,
+    "lng": 13.594768
+   },
+   {
+    "lat": 46.346442,
+    "lng": 13.596119
+   },
+   {
+    "lat": 46.346293,
+    "lng": 13.5967
+   },
+   {
+    "lat": 46.346337,
+    "lng": 13.596664
+   },
+   {
+    "lat": 46.346406,
+    "lng": 13.596808
+   },
+   {
+    "lat": 46.346586,
+    "lng": 13.596554
+   },
+   {
+    "lat": 46.346838,
+    "lng": 13.596436
+   },
+   {
+    "lat": 46.347032,
+    "lng": 13.596493
+   },
+   {
+    "lat": 46.347052,
+    "lng": 13.596601
+   },
+   {
+    "lat": 46.346939,
+    "lng": 13.597273
+   },
+   {
+    "lat": 46.347315,
+    "lng": 13.599442
+   },
+   {
+    "lat": 46.347437,
+    "lng": 13.599585
+   },
+   {
+    "lat": 46.3474,
+    "lng": 13.599699
+   },
+   {
+    "lat": 46.347472,
+    "lng": 13.599929
+   },
+   {
+    "lat": 46.347439,
+    "lng": 13.600226
+   },
+   {
+    "lat": 46.347222,
+    "lng": 13.600611
+   },
+   {
+    "lat": 46.347244,
+    "lng": 13.600704
+   },
+   {
+    "lat": 46.347732,
+    "lng": 13.601084
+   },
+   {
+    "lat": 46.347953,
+    "lng": 13.601491
+   },
+   {
+    "lat": 46.34795,
+    "lng": 13.601671
+   },
+   {
+    "lat": 46.34824,
+    "lng": 13.602
+   },
+   {
+    "lat": 46.348307,
+    "lng": 13.602261
+   },
+   {
+    "lat": 46.348538,
+    "lng": 13.602668
+   },
+   {
+    "lat": 46.348601,
+    "lng": 13.603338
+   },
+   {
+    "lat": 46.348737,
+    "lng": 13.603853
+   },
+   {
+    "lat": 46.34886,
+    "lng": 13.604022
+   },
+   {
+    "lat": 46.349022,
+    "lng": 13.603982
+   },
+   {
+    "lat": 46.349263,
+    "lng": 13.604798
+   },
+   {
+    "lat": 46.349575,
+    "lng": 13.605303
+   },
+   {
+    "lat": 46.349586,
+    "lng": 13.605427
+   },
+   {
+    "lat": 46.349398,
+    "lng": 13.60584
+   },
+   {
+    "lat": 46.349513,
+    "lng": 13.605983
+   },
+   {
+    "lat": 46.34951,
+    "lng": 13.606185
+   },
+   {
+    "lat": 46.349438,
+    "lng": 13.606315
+   },
+   {
+    "lat": 46.349537,
+    "lng": 13.60657
+   },
+   {
+    "lat": 46.349528,
+    "lng": 13.606895
+   },
+   {
+    "lat": 46.34958,
+    "lng": 13.606903
+   },
+   {
+    "lat": 46.349558,
+    "lng": 13.606999
+   },
+   {
+    "lat": 46.349735,
+    "lng": 13.607399
+   },
+   {
+    "lat": 46.349745,
+    "lng": 13.607589
+   },
+   {
+    "lat": 46.349839,
+    "lng": 13.607763
+   },
+   {
+    "lat": 46.34983,
+    "lng": 13.607951
+   },
+   {
+    "lat": 46.349921,
+    "lng": 13.608113
+   },
+   {
+    "lat": 46.349894,
+    "lng": 13.608303
+   },
+   {
+    "lat": 46.350011,
+    "lng": 13.608422
+   },
+   {
+    "lat": 46.350021,
+    "lng": 13.608553
+   },
+   {
+    "lat": 46.350197,
+    "lng": 13.608553
+   },
+   {
+    "lat": 46.350285,
+    "lng": 13.608736
+   },
+   {
+    "lat": 46.350181,
+    "lng": 13.608908
+   },
+   {
+    "lat": 46.350263,
+    "lng": 13.60913
+   },
+   {
+    "lat": 46.350212,
+    "lng": 13.60917
+   },
+   {
+    "lat": 46.350265,
+    "lng": 13.609567
+   },
+   {
+    "lat": 46.350218,
+    "lng": 13.609658
+   },
+   {
+    "lat": 46.35022,
+    "lng": 13.610056
+   },
+   {
+    "lat": 46.350321,
+    "lng": 13.610448
+   },
+   {
+    "lat": 46.350415,
+    "lng": 13.610551
+   },
+   {
+    "lat": 46.350421,
+    "lng": 13.610769
+   }
+  ],
+  "description": "Kal-Koritnica - Svinjak: a waymarked trail with red markings, maintained by PD Bovec. 3.68 km one way, 1,150 m of ascent, highest point 1,653 m. OpenStreetMap rates the hardest part as demanding mountain hiking (SAC T3). Mapped along the way: summits such as Veliko Čelo (784 m), Smrekova glava (1 320 m); 1 mapped spring, tap or lake. Allow about half a day at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/15713414.\nCover photo: Tiia Monto / CC BY-SA 3.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 3.68,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 46.338103,
+   "lng": 13.578515,
+   "category": "water",
+   "title": "Drinking water",
+   "note": null
+  },
+  {
+   "lat": 46.341647,
+   "lng": 13.58457,
+   "category": "viewpoint",
+   "title": "Viewpoint",
+   "note": null
+  },
+  {
+   "lat": 46.343503,
+   "lng": 13.589404,
+   "category": "viewpoint",
+   "title": "Veliko Čelo",
+   "note": "784 m"
+  },
+  {
+   "lat": 46.349191,
+   "lng": 13.603227,
+   "category": "viewpoint",
+   "title": "Smrekova glava",
+   "note": "1 320 m"
+  },
+  {
+   "lat": 46.350419,
+   "lng": 13.610789,
+   "category": "viewpoint",
+   "title": "Svinjak",
+   "note": "1 653 m"
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "shoeprints.fill",
+   "title": "Sturdy hiking boots",
+   "subtitle": "OSM rates part of this trail mountain hiking (SAC T2+) — steep, partly exposed ground.",
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "drop.fill",
+   "title": "Water on route",
+   "subtitle": "1 mapped water point(s) near the track — treat before drinking.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Trail in Slovenia 6.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Tiia Monto",
+  "page": "https://commons.wikimedia.org/wiki/File:Trail_in_Slovenia_6.jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/8/84/Trail_in_Slovenia_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Trail_in_Slovenia_6.jpg/500px-Trail_in_Slovenia_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 5456,
+  "h": 3632,
+  "km": 0.0
+ }
+}

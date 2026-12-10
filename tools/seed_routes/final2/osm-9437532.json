@@ -1,0 +1,380 @@
+{
+ "slug": "osm-9437532",
+ "route": {
+  "title": "Checkpoint –\nMt Kukul",
+  "place": "CARPATHIANS, UKRAINE",
+  "difficulty": "moderate",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 4.8,
+  "ascent_m": 627,
+  "high_point_m": 1540,
+  "duration": "2.5 H",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.006,
+   0.007,
+   0.008,
+   0.011,
+   0.014,
+   0.017,
+   0.057,
+   0.101,
+   0.151,
+   0.2,
+   0.291,
+   0.328,
+   0.36,
+   0.393,
+   0.425,
+   0.492,
+   0.534,
+   0.574,
+   0.613,
+   0.657,
+   0.675,
+   0.696,
+   0.711,
+   0.73,
+   0.739,
+   0.75,
+   0.762,
+   0.773,
+   0.787,
+   0.8,
+   0.819,
+   0.835,
+   0.859,
+   0.875,
+   0.899,
+   0.93,
+   0.985,
+   0.998,
+   1.0
+  ],
+  "elevation_peak_label": "1540 M",
+  "coordinates": "48.2076° N, 24.5914° E",
+  "track_points": [
+   {
+    "lat": 48.207593,
+    "lng": 24.59145
+   },
+   {
+    "lat": 48.206682,
+    "lng": 24.589125
+   },
+   {
+    "lat": 48.205603,
+    "lng": 24.588059
+   },
+   {
+    "lat": 48.204523,
+    "lng": 24.586513
+   },
+   {
+    "lat": 48.203459,
+    "lng": 24.584372
+   },
+   {
+    "lat": 48.202978,
+    "lng": 24.583747
+   },
+   {
+    "lat": 48.203349,
+    "lng": 24.582743
+   },
+   {
+    "lat": 48.20321,
+    "lng": 24.582464
+   },
+   {
+    "lat": 48.203051,
+    "lng": 24.581804
+   },
+   {
+    "lat": 48.202489,
+    "lng": 24.580554
+   },
+   {
+    "lat": 48.20209,
+    "lng": 24.580153
+   },
+   {
+    "lat": 48.201916,
+    "lng": 24.5798
+   },
+   {
+    "lat": 48.201366,
+    "lng": 24.577769
+   },
+   {
+    "lat": 48.201214,
+    "lng": 24.576563
+   },
+   {
+    "lat": 48.200512,
+    "lng": 24.572981
+   },
+   {
+    "lat": 48.200464,
+    "lng": 24.57226
+   },
+   {
+    "lat": 48.200494,
+    "lng": 24.571466
+   },
+   {
+    "lat": 48.200428,
+    "lng": 24.57074
+   },
+   {
+    "lat": 48.200707,
+    "lng": 24.569688
+   },
+   {
+    "lat": 48.200829,
+    "lng": 24.568779
+   },
+   {
+    "lat": 48.200706,
+    "lng": 24.568202
+   },
+   {
+    "lat": 48.201009,
+    "lng": 24.567549
+   },
+   {
+    "lat": 48.201377,
+    "lng": 24.566367
+   },
+   {
+    "lat": 48.201595,
+    "lng": 24.566103
+   },
+   {
+    "lat": 48.20167,
+    "lng": 24.565767
+   },
+   {
+    "lat": 48.201755,
+    "lng": 24.565654
+   },
+   {
+    "lat": 48.201992,
+    "lng": 24.564493
+   },
+   {
+    "lat": 48.202001,
+    "lng": 24.564185
+   },
+   {
+    "lat": 48.201684,
+    "lng": 24.562855
+   },
+   {
+    "lat": 48.20165,
+    "lng": 24.562401
+   },
+   {
+    "lat": 48.201712,
+    "lng": 24.562108
+   },
+   {
+    "lat": 48.202098,
+    "lng": 24.561769
+   },
+   {
+    "lat": 48.202726,
+    "lng": 24.560996
+   },
+   {
+    "lat": 48.203146,
+    "lng": 24.560682
+   },
+   {
+    "lat": 48.205414,
+    "lng": 24.559511
+   },
+   {
+    "lat": 48.205718,
+    "lng": 24.558678
+   },
+   {
+    "lat": 48.205673,
+    "lng": 24.558438
+   },
+   {
+    "lat": 48.205929,
+    "lng": 24.557454
+   },
+   {
+    "lat": 48.206104,
+    "lng": 24.5563
+   },
+   {
+    "lat": 48.206255,
+    "lng": 24.555785
+   },
+   {
+    "lat": 48.206448,
+    "lng": 24.555398
+   },
+   {
+    "lat": 48.207198,
+    "lng": 24.554519
+   },
+   {
+    "lat": 48.207772,
+    "lng": 24.554112
+   },
+   {
+    "lat": 48.208056,
+    "lng": 24.553768
+   },
+   {
+    "lat": 48.208478,
+    "lng": 24.553467
+   },
+   {
+    "lat": 48.208881,
+    "lng": 24.553445
+   },
+   {
+    "lat": 48.209932,
+    "lng": 24.553928
+   },
+   {
+    "lat": 48.211219,
+    "lng": 24.553405
+   },
+   {
+    "lat": 48.212019,
+    "lng": 24.552939
+   },
+   {
+    "lat": 48.212317,
+    "lng": 24.552671
+   },
+   {
+    "lat": 48.21253,
+    "lng": 24.552606
+   },
+   {
+    "lat": 48.212759,
+    "lng": 24.552379
+   },
+   {
+    "lat": 48.213438,
+    "lng": 24.551127
+   },
+   {
+    "lat": 48.213647,
+    "lng": 24.550404
+   },
+   {
+    "lat": 48.213726,
+    "lng": 24.549723
+   },
+   {
+    "lat": 48.214287,
+    "lng": 24.548825
+   },
+   {
+    "lat": 48.214456,
+    "lng": 24.548636
+   },
+   {
+    "lat": 48.214627,
+    "lng": 24.54869
+   },
+   {
+    "lat": 48.214688,
+    "lng": 24.54863
+   },
+   {
+    "lat": 48.214519,
+    "lng": 24.54802
+   },
+   {
+    "lat": 48.214544,
+    "lng": 24.547757
+   },
+   {
+    "lat": 48.214702,
+    "lng": 24.547502
+   },
+   {
+    "lat": 48.214943,
+    "lng": 24.547442
+   },
+   {
+    "lat": 48.2151,
+    "lng": 24.547243
+   },
+   {
+    "lat": 48.216145,
+    "lng": 24.545495
+   }
+  ],
+  "description": "Checkpoint - Mt Kukul: a waymarked trail with blue markings. 4.8 km one way, 627 m of ascent, highest point 1,540 m. Mapped along the way: summits such as Kukul (1 540 m); a hut or camp spot. Allow about 2.5 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/9437532.\nCover photo: Valentin Lupul / CC BY 3.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Minor road",
+   "distance_km": 0.85,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath · blue",
+   "distance_km": 3.95,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 48.208222,
+   "lng": 24.592428,
+   "category": "vehicle",
+   "title": "Parking",
+   "note": null
+  },
+  {
+   "lat": 48.213891,
+   "lng": 24.549577,
+   "category": "camp",
+   "title": "Place for spending a night in camp",
+   "note": null
+  },
+  {
+   "lat": 48.216145,
+   "lng": 24.545495,
+   "category": "viewpoint",
+   "title": "Kukul",
+   "note": "1 540 m"
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "drop.fill",
+   "title": "Carry your water",
+   "subtitle": "No mapped spring or drinking water within 150 m of the track.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Rakhivs'kyi district, Zakarpats'ka oblast, Ukraine - panoramio (42).jpg",
+  "license": "CC BY 3.0",
+  "author": "Valentin Lupul",
+  "page": "https://commons.wikimedia.org/wiki/File:Rakhivs%27kyi_district,_Zakarpats%27ka_oblast,_Ukraine_-_panoramio_(42).jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Rakhivs%27kyi_district%2C_Zakarpats%27ka_oblast%2C_Ukraine_-_panoramio_%2842%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Rakhivs%27kyi_district%2C_Zakarpats%27ka_oblast%2C_Ukraine_-_panoramio_%2842%29.jpg/500px-Rakhivs%27kyi_district%2C_Zakarpats%27ka_oblast%2C_Ukraine_-_panoramio_%2842%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 3264,
+  "h": 2337,
+  "km": 0.0
+ }
+}

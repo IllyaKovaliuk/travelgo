@@ -1,0 +1,447 @@
+{
+ "slug": "osm-7754320",
+ "route": {
+  "title": "Kearsarge North Trail",
+  "place": "WHITE MOUNTAINS, NEW HAMPSHIRE",
+  "difficulty": "moderate",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 4.59,
+  "ascent_m": 788,
+  "high_point_m": 996,
+  "duration": "2.5 H",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.009,
+   0.021,
+   0.043,
+   0.054,
+   0.065,
+   0.073,
+   0.081,
+   0.094,
+   0.13,
+   0.148,
+   0.171,
+   0.198,
+   0.228,
+   0.276,
+   0.302,
+   0.332,
+   0.364,
+   0.391,
+   0.409,
+   0.45,
+   0.477,
+   0.504,
+   0.529,
+   0.551,
+   0.576,
+   0.635,
+   0.668,
+   0.702,
+   0.728,
+   0.744,
+   0.781,
+   0.806,
+   0.831,
+   0.855,
+   0.879,
+   0.902,
+   0.948,
+   0.973,
+   1.0
+  ],
+  "elevation_peak_label": "996 M",
+  "coordinates": "44.0753° N, -71.1091° E",
+  "track_points": [
+   {
+    "lat": 44.075281,
+    "lng": -71.109084
+   },
+   {
+    "lat": 44.075978,
+    "lng": -71.108678
+   },
+   {
+    "lat": 44.076468,
+    "lng": -71.108711
+   },
+   {
+    "lat": 44.078117,
+    "lng": -71.108501
+   },
+   {
+    "lat": 44.078364,
+    "lng": -71.108587
+   },
+   {
+    "lat": 44.079293,
+    "lng": -71.108501
+   },
+   {
+    "lat": 44.07985,
+    "lng": -71.108289
+   },
+   {
+    "lat": 44.080144,
+    "lng": -71.108093
+   },
+   {
+    "lat": 44.080445,
+    "lng": -71.1076
+   },
+   {
+    "lat": 44.080969,
+    "lng": -71.107096
+   },
+   {
+    "lat": 44.082237,
+    "lng": -71.106495
+   },
+   {
+    "lat": 44.083235,
+    "lng": -71.106538
+   },
+   {
+    "lat": 44.083747,
+    "lng": -71.106715
+   },
+   {
+    "lat": 44.084456,
+    "lng": -71.106726
+   },
+   {
+    "lat": 44.085069,
+    "lng": -71.107026
+   },
+   {
+    "lat": 44.085289,
+    "lng": -71.106838
+   },
+   {
+    "lat": 44.086009,
+    "lng": -71.106785
+   },
+   {
+    "lat": 44.086221,
+    "lng": -71.106956
+   },
+   {
+    "lat": 44.086932,
+    "lng": -71.106759
+   },
+   {
+    "lat": 44.087369,
+    "lng": -71.106511
+   },
+   {
+    "lat": 44.087593,
+    "lng": -71.106559
+   },
+   {
+    "lat": 44.088148,
+    "lng": -71.106184
+   },
+   {
+    "lat": 44.089076,
+    "lng": -71.105803
+   },
+   {
+    "lat": 44.089323,
+    "lng": -71.105787
+   },
+   {
+    "lat": 44.089743,
+    "lng": -71.105368
+   },
+   {
+    "lat": 44.09044,
+    "lng": -71.105127
+   },
+   {
+    "lat": 44.090706,
+    "lng": -71.104886
+   },
+   {
+    "lat": 44.09081,
+    "lng": -71.104628
+   },
+   {
+    "lat": 44.091978,
+    "lng": -71.103228
+   },
+   {
+    "lat": 44.092178,
+    "lng": -71.102729
+   },
+   {
+    "lat": 44.092282,
+    "lng": -71.102236
+   },
+   {
+    "lat": 44.092417,
+    "lng": -71.101917
+   },
+   {
+    "lat": 44.092621,
+    "lng": -71.101694
+   },
+   {
+    "lat": 44.092467,
+    "lng": -71.100995
+   },
+   {
+    "lat": 44.092486,
+    "lng": -71.10068
+   },
+   {
+    "lat": 44.092628,
+    "lng": -71.100438
+   },
+   {
+    "lat": 44.093153,
+    "lng": -71.100084
+   },
+   {
+    "lat": 44.093655,
+    "lng": -71.100558
+   },
+   {
+    "lat": 44.093881,
+    "lng": -71.100905
+   },
+   {
+    "lat": 44.095218,
+    "lng": -71.10053
+   },
+   {
+    "lat": 44.095368,
+    "lng": -71.100691
+   },
+   {
+    "lat": 44.096011,
+    "lng": -71.10075
+   },
+   {
+    "lat": 44.096271,
+    "lng": -71.100542
+   },
+   {
+    "lat": 44.096639,
+    "lng": -71.100728
+   },
+   {
+    "lat": 44.097364,
+    "lng": -71.100326
+   },
+   {
+    "lat": 44.097641,
+    "lng": -71.100363
+   },
+   {
+    "lat": 44.097857,
+    "lng": -71.100255
+   },
+   {
+    "lat": 44.098843,
+    "lng": -71.10017
+   },
+   {
+    "lat": 44.099187,
+    "lng": -71.100072
+   },
+   {
+    "lat": 44.099648,
+    "lng": -71.099811
+   },
+   {
+    "lat": 44.099781,
+    "lng": -71.099865
+   },
+   {
+    "lat": 44.099953,
+    "lng": -71.100101
+   },
+   {
+    "lat": 44.100255,
+    "lng": -71.10018
+   },
+   {
+    "lat": 44.100453,
+    "lng": -71.100106
+   },
+   {
+    "lat": 44.100598,
+    "lng": -71.100153
+   },
+   {
+    "lat": 44.101027,
+    "lng": -71.100455
+   },
+   {
+    "lat": 44.101219,
+    "lng": -71.100496
+   },
+   {
+    "lat": 44.10143,
+    "lng": -71.100811
+   },
+   {
+    "lat": 44.101883,
+    "lng": -71.100948
+   },
+   {
+    "lat": 44.102102,
+    "lng": -71.101255
+   },
+   {
+    "lat": 44.102322,
+    "lng": -71.101302
+   },
+   {
+    "lat": 44.102525,
+    "lng": -71.10159
+   },
+   {
+    "lat": 44.102689,
+    "lng": -71.101987
+   },
+   {
+    "lat": 44.102834,
+    "lng": -71.102131
+   },
+   {
+    "lat": 44.103069,
+    "lng": -71.102168
+   },
+   {
+    "lat": 44.103314,
+    "lng": -71.101931
+   },
+   {
+    "lat": 44.103916,
+    "lng": -71.101753
+   },
+   {
+    "lat": 44.104532,
+    "lng": -71.101223
+   },
+   {
+    "lat": 44.105218,
+    "lng": -71.099146
+   },
+   {
+    "lat": 44.105353,
+    "lng": -71.09855
+   },
+   {
+    "lat": 44.1056,
+    "lng": -71.098127
+   },
+   {
+    "lat": 44.106016,
+    "lng": -71.098067
+   },
+   {
+    "lat": 44.106278,
+    "lng": -71.097805
+   },
+   {
+    "lat": 44.10662,
+    "lng": -71.096994
+   },
+   {
+    "lat": 44.106609,
+    "lng": -71.096453
+   },
+   {
+    "lat": 44.106717,
+    "lng": -71.096002
+   },
+   {
+    "lat": 44.106948,
+    "lng": -71.095568
+   },
+   {
+    "lat": 44.106948,
+    "lng": -71.09509
+   },
+   {
+    "lat": 44.106651,
+    "lng": -71.095197
+   },
+   {
+    "lat": 44.106466,
+    "lng": -71.095546
+   },
+   {
+    "lat": 44.106278,
+    "lng": -71.095648
+   },
+   {
+    "lat": 44.105908,
+    "lng": -71.095616
+   },
+   {
+    "lat": 44.105846,
+    "lng": -71.09494
+   },
+   {
+    "lat": 44.105721,
+    "lng": -71.094722
+   },
+   {
+    "lat": 44.105803,
+    "lng": -71.094219
+   }
+  ],
+  "description": "Kearsarge North Trail: a waymarked trail, maintained by United States Forest Service. 4.59 km one way, 788 m of ascent, highest point 996 m. Mapped along the way: summits such as Kearsarge North (991 m). Allow about 2.5 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/7754320.\nCover photo: KimonBerlin / CC BY-SA 2.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath · Kearsarge North Trail",
+   "distance_km": 4.59,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 44.075319,
+   "lng": -71.109213,
+   "category": "vehicle",
+   "title": "Parking · Kearsarge North Parking",
+   "note": null
+  },
+  {
+   "lat": 44.105745,
+   "lng": -71.093939,
+   "category": "viewpoint",
+   "title": "Kearsarge North",
+   "note": "991 m"
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "drop.fill",
+   "title": "Carry your water",
+   "subtitle": "No mapped spring or drinking water within 150 m of the track.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:The White Mountains (8101432505).jpg",
+  "license": "CC BY-SA 2.0",
+  "author": "KimonBerlin",
+  "page": "https://commons.wikimedia.org/wiki/File:The_White_Mountains_(8101432505).jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/8/8c/The_White_Mountains_%288101432505%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/The_White_Mountains_%288101432505%29.jpg/500px-The_White_Mountains_%288101432505%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 5184,
+  "h": 3456,
+  "km": 0.0
+ }
+}

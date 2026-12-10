@@ -6,11 +6,11 @@ import hashlib, json, os, time, requests
 ENDPOINTS = ["https://overpass-api.de/api/interpreter",
              "https://overpass.private.coffee/api/interpreter",
              "https://overpass.kumi.systems/api/interpreter",
-             "https://maps.mail.ru/osm/tools/overpass/api/interpreter"]
+]
 UA = {"User-Agent": "NomadSeedRoutes/1.0 (contact: illyakovaliuk@gmail.com)"}
 CACHE = os.path.join(os.path.dirname(__file__), "cache")
 
-def query(ql: str, retries: int = 8, timeout: int = 100):
+def query(ql: str, retries: int = 12, timeout: int = 100):
     key = hashlib.sha1(ql.encode()).hexdigest()
     path = os.path.join(CACHE, key + ".json")
     if os.path.exists(path):
@@ -28,5 +28,5 @@ def query(ql: str, retries: int = 8, timeout: int = 100):
             last = f"{ep} -> {r.status_code}"
         except Exception as e:
             last = f"{ep} -> {e}"
-        time.sleep(3)
+        time.sleep(min(60, 5 * (i + 1)))
     raise RuntimeError(f"Overpass failed: {last}")

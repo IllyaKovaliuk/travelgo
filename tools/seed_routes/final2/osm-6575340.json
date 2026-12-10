@@ -1,0 +1,535 @@
+{
+ "slug": "osm-6575340",
+ "route": {
+  "title": "Okole –\nVelyka Bratkivska",
+  "place": "CARPATHIANS, UKRAINE",
+  "difficulty": "moderate",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 5.18,
+  "ascent_m": 624,
+  "high_point_m": 1788,
+  "duration": "2.5 H",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.016,
+   0.063,
+   0.077,
+   0.081,
+   0.083,
+   0.084,
+   0.087,
+   0.086,
+   0.086,
+   0.095,
+   0.118,
+   0.115,
+   0.109,
+   0.125,
+   0.129,
+   0.112,
+   0.064,
+   0.072,
+   0.097,
+   0.12,
+   0.114,
+   0.112,
+   0.122,
+   0.132,
+   0.137,
+   0.175,
+   0.232,
+   0.302,
+   0.402,
+   0.431,
+   0.468,
+   0.593,
+   0.666,
+   0.737,
+   0.847,
+   0.887,
+   0.924,
+   0.982,
+   1.0
+  ],
+  "elevation_peak_label": "1788 M",
+  "coordinates": "48.3295° N, 24.1570° E",
+  "track_points": [
+   {
+    "lat": 48.329513,
+    "lng": 24.157009
+   },
+   {
+    "lat": 48.3297,
+    "lng": 24.157293
+   },
+   {
+    "lat": 48.330233,
+    "lng": 24.157666
+   },
+   {
+    "lat": 48.330426,
+    "lng": 24.158207
+   },
+   {
+    "lat": 48.33133,
+    "lng": 24.159759
+   },
+   {
+    "lat": 48.331438,
+    "lng": 24.160025
+   },
+   {
+    "lat": 48.331557,
+    "lng": 24.160652
+   },
+   {
+    "lat": 48.331808,
+    "lng": 24.161042
+   },
+   {
+    "lat": 48.331988,
+    "lng": 24.160974
+   },
+   {
+    "lat": 48.332575,
+    "lng": 24.160121
+   },
+   {
+    "lat": 48.333889,
+    "lng": 24.158701
+   },
+   {
+    "lat": 48.334945,
+    "lng": 24.15791
+   },
+   {
+    "lat": 48.335407,
+    "lng": 24.157994
+   },
+   {
+    "lat": 48.335713,
+    "lng": 24.157952
+   },
+   {
+    "lat": 48.335986,
+    "lng": 24.158079
+   },
+   {
+    "lat": 48.336681,
+    "lng": 24.158093
+   },
+   {
+    "lat": 48.336847,
+    "lng": 24.158208
+   },
+   {
+    "lat": 48.33739,
+    "lng": 24.159852
+   },
+   {
+    "lat": 48.337791,
+    "lng": 24.16065
+   },
+   {
+    "lat": 48.338085,
+    "lng": 24.160964
+   },
+   {
+    "lat": 48.33841,
+    "lng": 24.161956
+   },
+   {
+    "lat": 48.338639,
+    "lng": 24.162173
+   },
+   {
+    "lat": 48.338936,
+    "lng": 24.16282
+   },
+   {
+    "lat": 48.339065,
+    "lng": 24.163636
+   },
+   {
+    "lat": 48.339029,
+    "lng": 24.163986
+   },
+   {
+    "lat": 48.339081,
+    "lng": 24.164524
+   },
+   {
+    "lat": 48.339189,
+    "lng": 24.164887
+   },
+   {
+    "lat": 48.339326,
+    "lng": 24.165086
+   },
+   {
+    "lat": 48.339609,
+    "lng": 24.165308
+   },
+   {
+    "lat": 48.340318,
+    "lng": 24.16566
+   },
+   {
+    "lat": 48.34162,
+    "lng": 24.166585
+   },
+   {
+    "lat": 48.341993,
+    "lng": 24.166615
+   },
+   {
+    "lat": 48.342174,
+    "lng": 24.166488
+   },
+   {
+    "lat": 48.342367,
+    "lng": 24.166075
+   },
+   {
+    "lat": 48.342914,
+    "lng": 24.166134
+   },
+   {
+    "lat": 48.343749,
+    "lng": 24.166512
+   },
+   {
+    "lat": 48.344945,
+    "lng": 24.167437
+   },
+   {
+    "lat": 48.345826,
+    "lng": 24.168251
+   },
+   {
+    "lat": 48.34617,
+    "lng": 24.168416
+   },
+   {
+    "lat": 48.346512,
+    "lng": 24.168482
+   },
+   {
+    "lat": 48.346689,
+    "lng": 24.168422
+   },
+   {
+    "lat": 48.347142,
+    "lng": 24.167993
+   },
+   {
+    "lat": 48.347485,
+    "lng": 24.167918
+   },
+   {
+    "lat": 48.348468,
+    "lng": 24.168331
+   },
+   {
+    "lat": 48.348918,
+    "lng": 24.16838
+   },
+   {
+    "lat": 48.349769,
+    "lng": 24.16873
+   },
+   {
+    "lat": 48.35048,
+    "lng": 24.168163
+   },
+   {
+    "lat": 48.351848,
+    "lng": 24.1674
+   },
+   {
+    "lat": 48.353189,
+    "lng": 24.16605
+   },
+   {
+    "lat": 48.353337,
+    "lng": 24.16607
+   },
+   {
+    "lat": 48.353606,
+    "lng": 24.16651
+   },
+   {
+    "lat": 48.353964,
+    "lng": 24.166903
+   },
+   {
+    "lat": 48.354509,
+    "lng": 24.16725
+   },
+   {
+    "lat": 48.355066,
+    "lng": 24.167792
+   },
+   {
+    "lat": 48.355631,
+    "lng": 24.168044
+   },
+   {
+    "lat": 48.356094,
+    "lng": 24.168408
+   },
+   {
+    "lat": 48.356523,
+    "lng": 24.169014
+   },
+   {
+    "lat": 48.356733,
+    "lng": 24.169467
+   },
+   {
+    "lat": 48.357213,
+    "lng": 24.170121
+   },
+   {
+    "lat": 48.357667,
+    "lng": 24.17042
+   },
+   {
+    "lat": 48.358039,
+    "lng": 24.170788
+   },
+   {
+    "lat": 48.358113,
+    "lng": 24.171083
+   },
+   {
+    "lat": 48.358382,
+    "lng": 24.171369
+   },
+   {
+    "lat": 48.358638,
+    "lng": 24.172006
+   },
+   {
+    "lat": 48.359129,
+    "lng": 24.17245
+   },
+   {
+    "lat": 48.359507,
+    "lng": 24.173006
+   },
+   {
+    "lat": 48.360115,
+    "lng": 24.173429
+   },
+   {
+    "lat": 48.360424,
+    "lng": 24.173843
+   },
+   {
+    "lat": 48.360549,
+    "lng": 24.174151
+   },
+   {
+    "lat": 48.361083,
+    "lng": 24.174247
+   },
+   {
+    "lat": 48.361723,
+    "lng": 24.174999
+   },
+   {
+    "lat": 48.361833,
+    "lng": 24.174982
+   },
+   {
+    "lat": 48.362001,
+    "lng": 24.174781
+   },
+   {
+    "lat": 48.362213,
+    "lng": 24.175032
+   },
+   {
+    "lat": 48.362221,
+    "lng": 24.175173
+   },
+   {
+    "lat": 48.362375,
+    "lng": 24.175266
+   },
+   {
+    "lat": 48.363286,
+    "lng": 24.174715
+   },
+   {
+    "lat": 48.363516,
+    "lng": 24.174659
+   },
+   {
+    "lat": 48.363684,
+    "lng": 24.174971
+   },
+   {
+    "lat": 48.36382,
+    "lng": 24.175061
+   },
+   {
+    "lat": 48.363797,
+    "lng": 24.175228
+   },
+   {
+    "lat": 48.363916,
+    "lng": 24.175292
+   },
+   {
+    "lat": 48.363888,
+    "lng": 24.175399
+   },
+   {
+    "lat": 48.363956,
+    "lng": 24.175582
+   },
+   {
+    "lat": 48.364098,
+    "lng": 24.175646
+   },
+   {
+    "lat": 48.364118,
+    "lng": 24.176211
+   },
+   {
+    "lat": 48.364243,
+    "lng": 24.176676
+   },
+   {
+    "lat": 48.364592,
+    "lng": 24.177416
+   },
+   {
+    "lat": 48.364569,
+    "lng": 24.177531
+   },
+   {
+    "lat": 48.36508,
+    "lng": 24.178328
+   },
+   {
+    "lat": 48.365222,
+    "lng": 24.17871
+   },
+   {
+    "lat": 48.365336,
+    "lng": 24.178764
+   }
+  ],
+  "description": "Okole - Velyka Bratkivska: a waymarked trail with green markings. 5.18 km one way, 624 m of ascent, highest point 1,788 m. OpenStreetMap rates the hardest part as mountain hiking (SAC T2). Mapped along the way: summits such as Peak (1 251 m), Peak (1 278 m); 3 huts or camp spots; 2 mapped springs, taps or lakes. Allow about 2.5 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/6575340.\nCover photo: ЯдвигаВереск / CC BY-SA 4.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath · Стежка заросла",
+   "distance_km": 0.77,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 0.53,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 3.89,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 48.329974,
+   "lng": 24.157952,
+   "category": "camp",
+   "title": "Пер. Околе",
+   "note": null
+  },
+  {
+   "lat": 48.334139,
+   "lng": 24.158358,
+   "category": "viewpoint",
+   "title": "Peak",
+   "note": "1 251 m"
+  },
+  {
+   "lat": 48.336683,
+   "lng": 24.160432,
+   "category": "water",
+   "title": "Витік річки Чорна Тиса",
+   "note": null
+  },
+  {
+   "lat": 48.337986,
+   "lng": 24.160921,
+   "category": "camp",
+   "title": "Чудове місце",
+   "note": null
+  },
+  {
+   "lat": 48.342015,
+   "lng": 24.166357,
+   "category": "viewpoint",
+   "title": "Peak",
+   "note": "1 278 m"
+  },
+  {
+   "lat": 48.353054,
+   "lng": 24.16753,
+   "category": "water",
+   "title": "Spring",
+   "note": null
+  },
+  {
+   "lat": 48.35809,
+   "lng": 24.170935,
+   "category": "camp",
+   "title": "Невелика поляна без води, є пара рознесених місць під намет",
+   "note": null
+  },
+  {
+   "lat": 48.365317,
+   "lng": 24.178727,
+   "category": "viewpoint",
+   "title": "Bratkivska Velyka",
+   "note": "1 788 m"
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "shoeprints.fill",
+   "title": "Sturdy hiking boots",
+   "subtitle": "OSM rates part of this trail mountain hiking (SAC T2+) — steep, partly exposed ground.",
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "drop.fill",
+   "title": "Water on route",
+   "subtitle": "2 mapped water point(s) near the track — treat before drinking.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:21-236-5036 Апшинецький ліс.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "ЯдвигаВереск",
+  "page": "https://commons.wikimedia.org/wiki/File:21-236-5036_%D0%90%D0%BF%D1%88%D0%B8%D0%BD%D0%B5%D1%86%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BB%D1%96%D1%81.jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/5/5a/21-236-5036_%D0%90%D0%BF%D1%88%D0%B8%D0%BD%D0%B5%D1%86%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BB%D1%96%D1%81.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/21-236-5036_%D0%90%D0%BF%D1%88%D0%B8%D0%BD%D0%B5%D1%86%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BB%D1%96%D1%81.jpg/500px-21-236-5036_%D0%90%D0%BF%D1%88%D0%B8%D0%BD%D0%B5%D1%86%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BB%D1%96%D1%81.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 4699,
+  "h": 2954,
+  "km": 0.0
+ }
+}

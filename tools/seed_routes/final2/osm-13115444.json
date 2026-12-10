@@ -1,0 +1,611 @@
+{
+ "slug": "osm-13115444",
+ "route": {
+  "title": "Ilnytsia – Zacharovana dolyna –\nMt Buzhora",
+  "place": "CARPATHIANS, UKRAINE",
+  "difficulty": "moderate",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 12.81,
+  "ascent_m": 884,
+  "high_point_m": 1081,
+  "duration": "HALF DAY",
+  "season": null,
+  "elevation_profile": [
+   0.0,
+   0.024,
+   0.067,
+   0.091,
+   0.125,
+   0.166,
+   0.203,
+   0.256,
+   0.288,
+   0.346,
+   0.377,
+   0.401,
+   0.44,
+   0.462,
+   0.471,
+   0.511,
+   0.555,
+   0.597,
+   0.66,
+   0.702,
+   0.73,
+   0.754,
+   0.777,
+   0.78,
+   0.8,
+   0.795,
+   0.775,
+   0.749,
+   0.735,
+   0.743,
+   0.783,
+   0.813,
+   0.818,
+   0.842,
+   0.88,
+   0.952,
+   0.987,
+   0.988,
+   0.992,
+   1.0
+  ],
+  "elevation_peak_label": "1081 M",
+  "coordinates": "48.3629° N, 23.0671° E",
+  "track_points": [
+   {
+    "lat": 48.362928,
+    "lng": 23.06706
+   },
+   {
+    "lat": 48.363706,
+    "lng": 23.067236
+   },
+   {
+    "lat": 48.364176,
+    "lng": 23.067129
+   },
+   {
+    "lat": 48.364657,
+    "lng": 23.067274
+   },
+   {
+    "lat": 48.365873,
+    "lng": 23.067853
+   },
+   {
+    "lat": 48.366575,
+    "lng": 23.068011
+   },
+   {
+    "lat": 48.366928,
+    "lng": 23.067952
+   },
+   {
+    "lat": 48.367165,
+    "lng": 23.068078
+   },
+   {
+    "lat": 48.369158,
+    "lng": 23.068566
+   },
+   {
+    "lat": 48.36965,
+    "lng": 23.068739
+   },
+   {
+    "lat": 48.369746,
+    "lng": 23.068966
+   },
+   {
+    "lat": 48.370025,
+    "lng": 23.069178
+   },
+   {
+    "lat": 48.370416,
+    "lng": 23.069132
+   },
+   {
+    "lat": 48.371334,
+    "lng": 23.068487
+   },
+   {
+    "lat": 48.37278,
+    "lng": 23.068048
+   },
+   {
+    "lat": 48.373378,
+    "lng": 23.068255
+   },
+   {
+    "lat": 48.374341,
+    "lng": 23.068289
+   },
+   {
+    "lat": 48.37479,
+    "lng": 23.068523
+   },
+   {
+    "lat": 48.374986,
+    "lng": 23.068551
+   },
+   {
+    "lat": 48.375132,
+    "lng": 23.06842
+   },
+   {
+    "lat": 48.375547,
+    "lng": 23.068621
+   },
+   {
+    "lat": 48.376475,
+    "lng": 23.068729
+   },
+   {
+    "lat": 48.376563,
+    "lng": 23.069036
+   },
+   {
+    "lat": 48.376414,
+    "lng": 23.069428
+   },
+   {
+    "lat": 48.375983,
+    "lng": 23.070039
+   },
+   {
+    "lat": 48.375926,
+    "lng": 23.070608
+   },
+   {
+    "lat": 48.375599,
+    "lng": 23.071639
+   },
+   {
+    "lat": 48.376086,
+    "lng": 23.071732
+   },
+   {
+    "lat": 48.376813,
+    "lng": 23.071732
+   },
+   {
+    "lat": 48.377771,
+    "lng": 23.072383
+   },
+   {
+    "lat": 48.378981,
+    "lng": 23.071721
+   },
+   {
+    "lat": 48.379973,
+    "lng": 23.071316
+   },
+   {
+    "lat": 48.38052,
+    "lng": 23.070914
+   },
+   {
+    "lat": 48.38098,
+    "lng": 23.070747
+   },
+   {
+    "lat": 48.381475,
+    "lng": 23.070812
+   },
+   {
+    "lat": 48.381906,
+    "lng": 23.070656
+   },
+   {
+    "lat": 48.382136,
+    "lng": 23.070433
+   },
+   {
+    "lat": 48.38236,
+    "lng": 23.070838
+   },
+   {
+    "lat": 48.383458,
+    "lng": 23.07159
+   },
+   {
+    "lat": 48.383647,
+    "lng": 23.072496
+   },
+   {
+    "lat": 48.383818,
+    "lng": 23.072737
+   },
+   {
+    "lat": 48.384445,
+    "lng": 23.072885
+   },
+   {
+    "lat": 48.38461,
+    "lng": 23.072711
+   },
+   {
+    "lat": 48.384571,
+    "lng": 23.07234
+   },
+   {
+    "lat": 48.384806,
+    "lng": 23.072045
+   },
+   {
+    "lat": 48.385481,
+    "lng": 23.072171
+   },
+   {
+    "lat": 48.38597,
+    "lng": 23.072126
+   },
+   {
+    "lat": 48.386529,
+    "lng": 23.071871
+   },
+   {
+    "lat": 48.386842,
+    "lng": 23.071858
+   },
+   {
+    "lat": 48.387143,
+    "lng": 23.072019
+   },
+   {
+    "lat": 48.387254,
+    "lng": 23.072408
+   },
+   {
+    "lat": 48.388007,
+    "lng": 23.072754
+   },
+   {
+    "lat": 48.389226,
+    "lng": 23.073011
+   },
+   {
+    "lat": 48.390946,
+    "lng": 23.073998
+   },
+   {
+    "lat": 48.392232,
+    "lng": 23.074331
+   },
+   {
+    "lat": 48.392706,
+    "lng": 23.075264
+   },
+   {
+    "lat": 48.393952,
+    "lng": 23.075999
+   },
+   {
+    "lat": 48.394911,
+    "lng": 23.076224
+   },
+   {
+    "lat": 48.39562,
+    "lng": 23.075999
+   },
+   {
+    "lat": 48.396382,
+    "lng": 23.075525
+   },
+   {
+    "lat": 48.396873,
+    "lng": 23.075162
+   },
+   {
+    "lat": 48.397254,
+    "lng": 23.074669
+   },
+   {
+    "lat": 48.397653,
+    "lng": 23.074411
+   },
+   {
+    "lat": 48.400966,
+    "lng": 23.073982
+   },
+   {
+    "lat": 48.401956,
+    "lng": 23.074873
+   },
+   {
+    "lat": 48.40259,
+    "lng": 23.075135
+   },
+   {
+    "lat": 48.403523,
+    "lng": 23.075012
+   },
+   {
+    "lat": 48.404328,
+    "lng": 23.074706
+   },
+   {
+    "lat": 48.404677,
+    "lng": 23.07487
+   },
+   {
+    "lat": 48.405123,
+    "lng": 23.075626
+   },
+   {
+    "lat": 48.405627,
+    "lng": 23.07717
+   },
+   {
+    "lat": 48.406554,
+    "lng": 23.080466
+   },
+   {
+    "lat": 48.40682,
+    "lng": 23.080607
+   },
+   {
+    "lat": 48.408885,
+    "lng": 23.080246
+   },
+   {
+    "lat": 48.409456,
+    "lng": 23.079582
+   },
+   {
+    "lat": 48.40986,
+    "lng": 23.07927
+   },
+   {
+    "lat": 48.410367,
+    "lng": 23.079062
+   },
+   {
+    "lat": 48.411186,
+    "lng": 23.077903
+   },
+   {
+    "lat": 48.412094,
+    "lng": 23.076825
+   },
+   {
+    "lat": 48.412382,
+    "lng": 23.076026
+   },
+   {
+    "lat": 48.412432,
+    "lng": 23.075548
+   },
+   {
+    "lat": 48.412692,
+    "lng": 23.07491
+   },
+   {
+    "lat": 48.412703,
+    "lng": 23.074382
+   },
+   {
+    "lat": 48.413372,
+    "lng": 23.075033
+   },
+   {
+    "lat": 48.413825,
+    "lng": 23.076214
+   },
+   {
+    "lat": 48.413896,
+    "lng": 23.076991
+   },
+   {
+    "lat": 48.413917,
+    "lng": 23.077871
+   },
+   {
+    "lat": 48.413867,
+    "lng": 23.078209
+   },
+   {
+    "lat": 48.413547,
+    "lng": 23.079003
+   },
+   {
+    "lat": 48.413566,
+    "lng": 23.079385
+   },
+   {
+    "lat": 48.413751,
+    "lng": 23.080021
+   },
+   {
+    "lat": 48.413778,
+    "lng": 23.080634
+   },
+   {
+    "lat": 48.413876,
+    "lng": 23.081121
+   },
+   {
+    "lat": 48.414277,
+    "lng": 23.082045
+   },
+   {
+    "lat": 48.41469,
+    "lng": 23.083724
+   },
+   {
+    "lat": 48.41548,
+    "lng": 23.085183
+   },
+   {
+    "lat": 48.415879,
+    "lng": 23.085741
+   },
+   {
+    "lat": 48.417535,
+    "lng": 23.087334
+   },
+   {
+    "lat": 48.419746,
+    "lng": 23.088949
+   },
+   {
+    "lat": 48.419931,
+    "lng": 23.090569
+   },
+   {
+    "lat": 48.421397,
+    "lng": 23.09191
+   },
+   {
+    "lat": 48.421963,
+    "lng": 23.093567
+   },
+   {
+    "lat": 48.422081,
+    "lng": 23.094077
+   },
+   {
+    "lat": 48.422017,
+    "lng": 23.094748
+   },
+   {
+    "lat": 48.422255,
+    "lng": 23.096126
+   },
+   {
+    "lat": 48.422191,
+    "lng": 23.097242
+   },
+   {
+    "lat": 48.422003,
+    "lng": 23.097961
+   },
+   {
+    "lat": 48.422135,
+    "lng": 23.098514
+   },
+   {
+    "lat": 48.4225,
+    "lng": 23.098879
+   },
+   {
+    "lat": 48.423355,
+    "lng": 23.102263
+   },
+   {
+    "lat": 48.427446,
+    "lng": 23.110605
+   },
+   {
+    "lat": 48.427595,
+    "lng": 23.111222
+   },
+   {
+    "lat": 48.426588,
+    "lng": 23.128849
+   },
+   {
+    "lat": 48.433308,
+    "lng": 23.14078
+   },
+   {
+    "lat": 48.433707,
+    "lng": 23.142014
+   },
+   {
+    "lat": 48.433685,
+    "lng": 23.143151
+   }
+  ],
+  "description": "Ilnytsia - Zacharovana dolyna - Mt Buzhora: a waymarked trail with red markings, maintained by Національний природний парк «Зачарований край». 12.81 km one way, 884 m of ascent, highest point 1,081 m. Mapped along the way: summits such as Buzhora (1 081 m); 3 huts or camp spots; 2 mapped springs, taps or lakes. Allow about half a day at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/13115444.\nCover photo: PhotoDocumentalist / CC BY-SA 4.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Minor road",
+   "distance_km": 0.51,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 1.23,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 11.06,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 48.383582,
+   "lng": 23.070673,
+   "category": "camp",
+   "title": "Хатина (без пічки)",
+   "note": null
+  },
+  {
+   "lat": 48.385712,
+   "lng": 23.07223,
+   "category": "water",
+   "title": "Spring",
+   "note": null
+  },
+  {
+   "lat": 48.399376,
+   "lng": 23.073891,
+   "category": "water",
+   "title": "Spring",
+   "note": null
+  },
+  {
+   "lat": 48.404244,
+   "lng": 23.073878,
+   "category": "camp",
+   "title": "Campsite",
+   "note": null
+  },
+  {
+   "lat": 48.412752,
+   "lng": 23.074031,
+   "category": "camp",
+   "title": "Будинок для ночівлі",
+   "note": null
+  },
+  {
+   "lat": 48.433889,
+   "lng": 23.143333,
+   "category": "viewpoint",
+   "title": "Buzhora",
+   "note": "1 081 m"
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "drop.fill",
+   "title": "Water on route",
+   "subtitle": "2 mapped water point(s) near the track — treat before drinking.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Зачарований край озеро.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "PhotoDocumentalist",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B0%D1%87%D0%B0%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B9_%D0%BA%D1%80%D0%B0%D0%B9_%D0%BE%D0%B7%D0%B5%D1%80%D0%BE.jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/6/68/%D0%97%D0%B0%D1%87%D0%B0%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B9_%D0%BA%D1%80%D0%B0%D0%B9_%D0%BE%D0%B7%D0%B5%D1%80%D0%BE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/%D0%97%D0%B0%D1%87%D0%B0%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B9_%D0%BA%D1%80%D0%B0%D0%B9_%D0%BE%D0%B7%D0%B5%D1%80%D0%BE.jpg/500px-%D0%97%D0%B0%D1%87%D0%B0%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B9_%D0%BA%D1%80%D0%B0%D0%B9_%D0%BE%D0%B7%D0%B5%D1%80%D0%BE.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 3813,
+  "h": 2542,
+  "km": 0.0
+ }
+}

@@ -1,0 +1,508 @@
+{
+ "slug": "osm-3267682",
+ "route": {
+  "title": "Alta via dei Fassani",
+  "place": "DOLOMITES, ITALY",
+  "difficulty": "easy",
+  "transport": "foot",
+  "transport_label": "FOOT",
+  "distance_km": 4.0,
+  "ascent_m": 348,
+  "high_point_m": 2283,
+  "duration": "1.5 H",
+  "season": null,
+  "elevation_profile": [
+   0.16,
+   0.147,
+   0.137,
+   0.127,
+   0.126,
+   0.134,
+   0.152,
+   0.153,
+   0.138,
+   0.122,
+   0.11,
+   0.107,
+   0.097,
+   0.099,
+   0.104,
+   0.114,
+   0.1,
+   0.072,
+   0.04,
+   0.009,
+   0.0,
+   0.023,
+   0.052,
+   0.094,
+   0.146,
+   0.202,
+   0.249,
+   0.302,
+   0.354,
+   0.415,
+   0.462,
+   0.505,
+   0.542,
+   0.595,
+   0.657,
+   0.726,
+   0.815,
+   0.899,
+   0.967,
+   1.0
+  ],
+  "elevation_peak_label": "2283 M",
+  "coordinates": "46.4337° N, 11.6644° E",
+  "track_points": [
+   {
+    "lat": 46.433702,
+    "lng": 11.664369
+   },
+   {
+    "lat": 46.433625,
+    "lng": 11.663987
+   },
+   {
+    "lat": 46.433765,
+    "lng": 11.663403
+   },
+   {
+    "lat": 46.433834,
+    "lng": 11.662518
+   },
+   {
+    "lat": 46.433773,
+    "lng": 11.662245
+   },
+   {
+    "lat": 46.433416,
+    "lng": 11.661217
+   },
+   {
+    "lat": 46.432975,
+    "lng": 11.660568
+   },
+   {
+    "lat": 46.432576,
+    "lng": 11.659828
+   },
+   {
+    "lat": 46.432304,
+    "lng": 11.658933
+   },
+   {
+    "lat": 46.432277,
+    "lng": 11.658341
+   },
+   {
+    "lat": 46.431792,
+    "lng": 11.657496
+   },
+   {
+    "lat": 46.431617,
+    "lng": 11.656607
+   },
+   {
+    "lat": 46.431435,
+    "lng": 11.656246
+   },
+   {
+    "lat": 46.431427,
+    "lng": 11.655981
+   },
+   {
+    "lat": 46.431224,
+    "lng": 11.655588
+   },
+   {
+    "lat": 46.430846,
+    "lng": 11.655206
+   },
+   {
+    "lat": 46.430756,
+    "lng": 11.65495
+   },
+   {
+    "lat": 46.430566,
+    "lng": 11.654755
+   },
+   {
+    "lat": 46.430382,
+    "lng": 11.654256
+   },
+   {
+    "lat": 46.430418,
+    "lng": 11.65406
+   },
+   {
+    "lat": 46.430198,
+    "lng": 11.653734
+   },
+   {
+    "lat": 46.42991,
+    "lng": 11.653014
+   },
+   {
+    "lat": 46.429018,
+    "lng": 11.652501
+   },
+   {
+    "lat": 46.428877,
+    "lng": 11.652266
+   },
+   {
+    "lat": 46.428451,
+    "lng": 11.651991
+   },
+   {
+    "lat": 46.42815,
+    "lng": 11.651616
+   },
+   {
+    "lat": 46.427958,
+    "lng": 11.65124
+   },
+   {
+    "lat": 46.427907,
+    "lng": 11.650824
+   },
+   {
+    "lat": 46.427778,
+    "lng": 11.650659
+   },
+   {
+    "lat": 46.427651,
+    "lng": 11.650151
+   },
+   {
+    "lat": 46.427336,
+    "lng": 11.650025
+   },
+   {
+    "lat": 46.427031,
+    "lng": 11.64967
+   },
+   {
+    "lat": 46.426869,
+    "lng": 11.649271
+   },
+   {
+    "lat": 46.426516,
+    "lng": 11.648698
+   },
+   {
+    "lat": 46.426344,
+    "lng": 11.648088
+   },
+   {
+    "lat": 46.425694,
+    "lng": 11.646923
+   },
+   {
+    "lat": 46.425632,
+    "lng": 11.646659
+   },
+   {
+    "lat": 46.425689,
+    "lng": 11.646138
+   },
+   {
+    "lat": 46.425948,
+    "lng": 11.645602
+   },
+   {
+    "lat": 46.425681,
+    "lng": 11.645155
+   },
+   {
+    "lat": 46.425674,
+    "lng": 11.644652
+   },
+   {
+    "lat": 46.425551,
+    "lng": 11.644451
+   },
+   {
+    "lat": 46.425497,
+    "lng": 11.644531
+   },
+   {
+    "lat": 46.425424,
+    "lng": 11.64446
+   },
+   {
+    "lat": 46.425359,
+    "lng": 11.644562
+   },
+   {
+    "lat": 46.425155,
+    "lng": 11.64425
+   },
+   {
+    "lat": 46.42518,
+    "lng": 11.643915
+   },
+   {
+    "lat": 46.425083,
+    "lng": 11.643619
+   },
+   {
+    "lat": 46.425145,
+    "lng": 11.643375
+   },
+   {
+    "lat": 46.425057,
+    "lng": 11.643131
+   },
+   {
+    "lat": 46.424854,
+    "lng": 11.641762
+   },
+   {
+    "lat": 46.424758,
+    "lng": 11.641569
+   },
+   {
+    "lat": 46.424661,
+    "lng": 11.6409
+   },
+   {
+    "lat": 46.424317,
+    "lng": 11.640849
+   },
+   {
+    "lat": 46.423902,
+    "lng": 11.639568
+   },
+   {
+    "lat": 46.424499,
+    "lng": 11.638928
+   },
+   {
+    "lat": 46.424702,
+    "lng": 11.638498
+   },
+   {
+    "lat": 46.424589,
+    "lng": 11.638277
+   },
+   {
+    "lat": 46.424093,
+    "lng": 11.637953
+   },
+   {
+    "lat": 46.424299,
+    "lng": 11.637527
+   },
+   {
+    "lat": 46.42448,
+    "lng": 11.637323
+   },
+   {
+    "lat": 46.424358,
+    "lng": 11.637047
+   },
+   {
+    "lat": 46.424364,
+    "lng": 11.636426
+   },
+   {
+    "lat": 46.424485,
+    "lng": 11.636155
+   },
+   {
+    "lat": 46.424872,
+    "lng": 11.635787
+   },
+   {
+    "lat": 46.425185,
+    "lng": 11.635328
+   },
+   {
+    "lat": 46.425994,
+    "lng": 11.634885
+   },
+   {
+    "lat": 46.426051,
+    "lng": 11.634282
+   },
+   {
+    "lat": 46.425943,
+    "lng": 11.633847
+   },
+   {
+    "lat": 46.425375,
+    "lng": 11.632526
+   },
+   {
+    "lat": 46.424579,
+    "lng": 11.631484
+   },
+   {
+    "lat": 46.424236,
+    "lng": 11.631495
+   },
+   {
+    "lat": 46.424057,
+    "lng": 11.631397
+   },
+   {
+    "lat": 46.423949,
+    "lng": 11.63123
+   },
+   {
+    "lat": 46.423729,
+    "lng": 11.631134
+   },
+   {
+    "lat": 46.423443,
+    "lng": 11.631142
+   },
+   {
+    "lat": 46.422807,
+    "lng": 11.631456
+   },
+   {
+    "lat": 46.422326,
+    "lng": 11.631453
+   },
+   {
+    "lat": 46.421984,
+    "lng": 11.631179
+   },
+   {
+    "lat": 46.421115,
+    "lng": 11.630729
+   },
+   {
+    "lat": 46.421162,
+    "lng": 11.630501
+   },
+   {
+    "lat": 46.421129,
+    "lng": 11.630261
+   },
+   {
+    "lat": 46.420925,
+    "lng": 11.630402
+   },
+   {
+    "lat": 46.420718,
+    "lng": 11.6304
+   },
+   {
+    "lat": 46.420495,
+    "lng": 11.630579
+   },
+   {
+    "lat": 46.420076,
+    "lng": 11.630718
+   },
+   {
+    "lat": 46.41995,
+    "lng": 11.630689
+   },
+   {
+    "lat": 46.419932,
+    "lng": 11.630608
+   },
+   {
+    "lat": 46.420122,
+    "lng": 11.63032
+   },
+   {
+    "lat": 46.420076,
+    "lng": 11.630161
+   },
+   {
+    "lat": 46.419897,
+    "lng": 11.630091
+   }
+  ],
+  "description": "Alta via dei Fassani: a waymarked trail with red markings, maintained by Società degli Alpinisti Tridentini. 4.0 km one way, 348 m of ascent, highest point 2,283 m. OpenStreetMap rates the hardest part as mountain hiking (SAC T2). Mapped along the way: 3 huts or camp spots. Allow about 1.5 hours at a steady pace, and check conditions locally before you go.\n\nRoute data © OpenStreetMap contributors (ODbL). OSM relation/3267682.\nCover photo: Petr1888 / CC BY-SA 4.0 / Wikimedia Commons.",
+  "visibility": "public",
+  "status": "published"
+ },
+ "segments": [
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 0.44,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 1.76,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 0.54,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Track",
+   "distance_km": 0.47,
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "figure.hiking",
+   "name": "Footpath",
+   "distance_km": 0.78,
+   "tint": "#5FA777"
+  }
+ ],
+ "pois": [
+  {
+   "lat": 46.433734,
+   "lng": 11.661761,
+   "category": "camp",
+   "title": "Rifugio Negritella",
+   "note": "1 986 m"
+  },
+  {
+   "lat": 46.424533,
+   "lng": 11.636655,
+   "category": "camp",
+   "title": "Malga Vael",
+   "note": "2 028 m"
+  },
+  {
+   "lat": 46.420165,
+   "lng": 11.630119,
+   "category": "camp",
+   "title": "Rifugio Roda di Vael",
+   "note": "2 283 m"
+  }
+ ],
+ "requirements": [
+  {
+   "icon": "shoeprints.fill",
+   "title": "Sturdy hiking boots",
+   "subtitle": "OSM rates part of this trail mountain hiking (SAC T2+) — steep, partly exposed ground.",
+   "tint": "#5FA777"
+  },
+  {
+   "icon": "drop.fill",
+   "title": "Carry your water",
+   "subtitle": "No mapped spring or drinking water within 150 m of the track.",
+   "tint": "#3E92CC"
+  }
+ ],
+ "cover": {
+  "title": "File:Rotwandhütte in July 2015 01.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "Petr1888",
+  "page": "https://commons.wikimedia.org/wiki/File:Rotwandh%C3%BCtte_in_July_2015_01.jpg",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/2/28/Rotwandh%C3%BCtte_in_July_2015_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Rotwandh%C3%BCtte_in_July_2015_01.jpg/500px-Rotwandh%C3%BCtte_in_July_2015_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "w": 5472,
+  "h": 3648,
+  "km": 0.0
+ }
+}
