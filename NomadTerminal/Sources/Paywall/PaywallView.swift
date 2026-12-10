@@ -165,36 +165,39 @@ struct PaywallView: View {
                                 .padding(.top, 12)
                         }
 
-                        Button {
-                            Task { await manager.restore() }
-                        } label: {
-                            Text("Restore purchases")
-                                .font(NTFont.mono(10.5, .medium)).tracking(0.3)
-                                .foregroundStyle(NTColor.milk(0.55))
-                                .underline()
-                        }
-                        .buttonStyle(.plain)
-                        .frame(maxWidth: .infinity)
-                        .padding(.top, 8)
-
-                        // Real, required directly on the paywall for any
-                        // app offering a subscription (App Store Review
-                        // Guideline 3.1.2) — neither existed anywhere in
-                        // the app before this.
-                        HStack(spacing: 14) {
-                            Link(destination: LegalLinks.termsOfService) {
-                                Text("Terms of Service")
-                            }
-                            Text("·").foregroundStyle(NTColor.milk(0.3))
-                            Link(destination: LegalLinks.privacyPolicy) {
-                                Text("Privacy Policy")
-                            }
-                        }
-                        .font(NTFont.mono(10, .medium)).tracking(0.2)
-                        .foregroundStyle(NTColor.milk(0.4))
-                        .frame(maxWidth: .infinity)
-                        .padding(.top, 14)
                     }
+
+                    // Always here, products loaded or not: App Review must be able to
+                    // reach Restore, Terms and Privacy even when the store is unreachable.
+                    Button {
+                        Task { await manager.restore() }
+                    } label: {
+                        Text("Restore purchases")
+                            .font(NTFont.mono(10.5, .medium)).tracking(0.3)
+                            .foregroundStyle(NTColor.milk(0.55))
+                            .underline()
+                    }
+                    .buttonStyle(.plain)
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 8)
+
+                    // Real, required directly on the paywall for any
+                    // app offering a subscription (App Store Review
+                    // Guideline 3.1.2) — neither existed anywhere in
+                    // the app before this.
+                    HStack(spacing: 14) {
+                        Link(destination: LegalLinks.termsOfService) {
+                            Text("Terms of Use (EULA)")
+                        }
+                        Text("·").foregroundStyle(NTColor.milk(0.3))
+                        Link(destination: LegalLinks.privacyPolicy) {
+                            Text("Privacy Policy")
+                        }
+                    }
+                    .font(NTFont.mono(10, .medium)).tracking(0.2)
+                    .foregroundStyle(NTColor.milk(0.4))
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 14)
                 }
                 }
                 .frame(maxWidth: 560, alignment: .leading)
