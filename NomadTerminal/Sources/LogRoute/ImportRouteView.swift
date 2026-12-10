@@ -264,7 +264,7 @@ struct ImportRouteView: View {
             .clipShape(RoundedRectangle(cornerRadius: NTRadius.card, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: NTRadius.card, style: .continuous).stroke(NTColor.milk(0.14), lineWidth: 1))
             .onAppear {
-                previewViewport = Viewport.fitting(coordinates, padding: EdgeInsets(top: 24, leading: 24, bottom: 24, trailing: 24))
+                previewViewport = Viewport.fitting(coordinates, padding: EdgeInsets(top: 24, leading: 24, bottom: 24, trailing: 24), pitch: 0)
             }
 
             if let photoUploadError {

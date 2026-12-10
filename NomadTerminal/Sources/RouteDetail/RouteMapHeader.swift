@@ -142,6 +142,7 @@ struct RouteMapHeader: View {
 
     private var realMap: some View {
         Map(viewport: $viewport) {
+            NomadTerrain()
             if !segmentStretches.isEmpty {
                 RouteSegmentMapContent(stretches: segmentStretches, flowStep: flowStep)
             } else if line.count > 1 {

@@ -92,7 +92,7 @@ final class OfflineMapStore {
         let styles: [StyleURI] = [.standard, .standardSatellite]
         let descriptors = styles.map { style in
             offlineManager.createTilesetDescriptor(
-                for: TilesetDescriptorOptions(styleURI: style, zoomRange: zoomRange, tilesets: nil)
+                for: TilesetDescriptorOptions(styleURI: style, zoomRange: zoomRange, tilesets: [NomadMap.demTileset])
             )
         }
         guard let loadOptions = TileRegionLoadOptions(

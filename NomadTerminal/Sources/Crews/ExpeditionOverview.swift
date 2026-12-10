@@ -166,6 +166,7 @@ struct ExpeditionOverview: View {
         Button(action: onShowItinerary) {
             ZStack(alignment: .bottomLeading) {
                 Map(viewport: $viewport) {
+                    NomadTerrain()
                     ForEvery(itinerary.routes.filter { (lines[$0.routeId]?.count ?? 0) > 1 }) { item in
                         GeoJSONSource(id: "ov-\(item.id)").data(.geometry(.lineString(LineString(lines[item.routeId] ?? []))))
                         LineLayer(id: "ov-line-\(item.id)", source: "ov-\(item.id)")
@@ -212,8 +213,8 @@ struct ExpeditionOverview: View {
         let coords = lines.values.flatMap { $0 } + placedStops.map { CLLocationCoordinate2D(latitude: $0.lat!, longitude: $0.lng!) }
         guard let first = coords.first else { return }
         viewport = coords.count == 1
-            ? .camera(center: first, zoom: 12)
-            : .overview(geometry: MultiPoint(coords), geometryPadding: EdgeInsets(top: 28, leading: 28, bottom: 44, trailing: 28))
+            ? .camera(center: first, zoom: 12, pitch: NomadMap.pitch(NomadMap.prefers3D))
+            : .overview(geometry: MultiPoint(coords), pitch: NomadMap.pitch(NomadMap.prefers3D), geometryPadding: EdgeInsets(top: 28, leading: 28, bottom: 44, trailing: 28))
     }
 
     /// Each route's track, thinned to a few hundred points (it's a thumbnail).

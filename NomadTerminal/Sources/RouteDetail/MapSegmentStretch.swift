@@ -491,9 +491,10 @@ extension Viewport {
     /// several points auto-fit via Mapbox's own bounding-box math. Shared
     /// by the map header's first-appearance fly-in, the full map's initial
     /// framing, and the itinerary panel's "focus this leg" tap.
-    static func fitting(_ coordinates: [CLLocationCoordinate2D], padding: SwiftUI.EdgeInsets) -> Viewport {
+    static func fitting(_ coordinates: [CLLocationCoordinate2D], padding: SwiftUI.EdgeInsets,
+                        pitch: CGFloat = NomadMap.pitch(NomadMap.prefers3D)) -> Viewport {
         guard let first = coordinates.first else { return .styleDefault }
-        guard coordinates.count > 1 else { return .camera(center: first, zoom: 13) }
-        return .overview(geometry: Geometry.lineString(LineString(coordinates)), geometryPadding: padding)
+        guard coordinates.count > 1 else { return .camera(center: first, zoom: 13, pitch: pitch) }
+        return .overview(geometry: Geometry.lineString(LineString(coordinates)), pitch: pitch, geometryPadding: padding)
     }
 }
