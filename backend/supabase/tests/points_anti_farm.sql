@@ -32,16 +32,4 @@ update points_ledger set created_at = now() - interval '25 hours' where user_id 
 select award_points(:'a', 20, 'route_published', gen_random_uuid());
 select points_balance as next_day_EXPECT_82 from profiles where id = :'a';
 
-\echo === Pro for points: once per 30 days
-update profiles set points_balance = 1000 where id = :'a';
-select set_config('request.jwt.claim.sub', :'a', false); set role authenticated;
-select redeem_reward('pro_week');
-select redeem_reward('pro_month') as second_pro_EXPECT_ERROR;
-select redeem_reward('badge_early_nomad');
-reset role;
-select points_balance as after_redeem_EXPECT_770 from profiles where id = :'a';
-update points_ledger set created_at = now() - interval '31 days' where reason = 'redeemed_pro_week';
-select set_config('request.jwt.claim.sub', :'a', false); set role authenticated;
-select redeem_reward('pro_month');
-reset role;
-select points_balance as month_later_EXPECT_270 from profiles where id = :'a';
+-- Pro-for-points rules moved to points_pro_price.sql (20261209000001).

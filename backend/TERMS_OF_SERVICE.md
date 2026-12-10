@@ -47,7 +47,7 @@ Nomad's SOS screen opens a pre-filled text message addressed to your own emergen
 
 ## NomadPoints
 
-NomadPoints are a loyalty balance earned by contributing to the community. Points you earn on your own (for example publishing routes or reporting hazards) are limited per day; points from other people's likes, saves and follows are not. Points can be spent in the app on badges or a few days of Pro (at most once every 30 days). They have no cash value, can't be bought, transferred or sold, and may be adjusted or removed if earned through abuse. We may change or end rewards at any time.
+NomadPoints are a loyalty balance earned by contributing to the community. Points you earn on your own (for example publishing routes or reporting hazards) are limited per day; points from other people's likes, saves and follows are not, and a route earns comment points once per commenter. Points can be spent in the app on badges or a month of Pro (5000 points; available again 30 days after the previous points Pro ends). They have no cash value, can't be bought, transferred or sold, and may be adjusted or removed if earned through abuse. We may change or end rewards at any time.
 
 ## Subscriptions
 
