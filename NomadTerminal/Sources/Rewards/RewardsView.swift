@@ -204,7 +204,7 @@ struct RewardsView: View {
         } catch {
             let raw = "\(error)"
             if raw.contains("pro reward cooldown") {
-                showToast(String(localized: "Pro for points is once every 30 days."))
+                showToast(String(localized: "Pro for points opens again 30 days after the last one ends."))
             } else if raw.contains("insufficient points") {
                 showToast(String(localized: "Not enough points yet."))
             } else if raw.contains("already owned") {

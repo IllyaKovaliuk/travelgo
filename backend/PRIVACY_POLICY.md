@@ -32,7 +32,7 @@ You can browse the feed, search, open routes and view maps without an account. A
 
 **Content you create.** Routes, segments, requirements, points of interest, photos, comments, likes, saves, follows and routes you mark as completed are stored to power those features. Text you post is automatically checked against a list of offensive words before it is saved; the check runs on our server and nothing is kept from it.
 
-**NomadPoints.** We keep a ledger of the points you earn (for example when others like or save your routes, or when you publish a route or report a hazard) and spend (badges or a few days of Pro), so your balance is accurate.
+**NomadPoints.** We keep a ledger of the points you earn (for example when others like or save your routes, or when you publish a route or report a hazard) and spend (badges or a month of Pro), so your balance is accurate.
 
 **Blocking and reports.** If you block a user, we store that choice so their content stays hidden from you. They are not notified. If you report content, we store the report to review it.
 
