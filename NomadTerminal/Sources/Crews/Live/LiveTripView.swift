@@ -37,7 +37,7 @@ struct LiveTripView: View {
     @State private var camera: CameraMode = .overview
     @State private var resumeMode: CameraMode = .overview
     @State private var framed = false
-    @State private var is3D = false
+    @State private var is3D = NomadMap.prefers3D
     @State private var lastAutoFit = Date.distantPast
     @State private var mapHeight: CGFloat = 800
     @State private var motion = PinMotion()
@@ -49,6 +49,17 @@ struct LiveTripView: View {
     /// "Route started" toast after convoy → route.
     @State private var showRouteStarted = false
     @State private var showTurns = false
+    /// Navigator camera zoom bucket (by speed) while following.
+    @State private var followStep = 0
+    /// Height of the panels over the bottom of the map, so the navigator puts me above them.
+    @State private var bottomChrome: CGFloat = 280
+    /// The navigator view switches itself on once per phase: when I start moving in the
+    /// convoy, and when the route starts with me at it. After that it's the user's call.
+    @State private var autoNavConvoy = false
+    @State private var autoNavRoute = false
+    /// Bends of the planned route, for turn cards in route mode (a trail has no
+    /// instructions of its own).
+    @State private var routeTurns: [TrailTurn] = []
 
     private var me: UUID? { session.myId }
     private var isRoad: Bool { session.mode == .road }
@@ -66,6 +77,7 @@ struct LiveTripView: View {
 
             VStack(spacing: 10) {
                 hud
+                if pane == .map, camera == .follow { navCard }
                 if session.isSharing { sharingPill }
                 if showRouteStarted, pane == .map { routeStartedToast.transition(.move(edge: .top).combined(with: .opacity)) }
                 if pane == .map, let banner = currentBanner { bannerView(banner) }
@@ -82,8 +94,15 @@ struct LiveTripView: View {
 
             VStack(spacing: 10) {
                 Spacer()
-                bottomPanel
-                paneSwitch
+                VStack(spacing: 10) {
+                    bottomPanel
+                    paneSwitch
+                }
+                .onGeometryChange(for: CGFloat.self, of: { $0.size.height }) { h in
+                    guard abs(h - bottomChrome) > 24 else { return }
+                    bottomChrome = h
+                    if camera == .follow { viewport = followViewport }
+                }
             }
             .frame(maxWidth: sizeClass == .regular ? (pane == .map ? panelWidth : 720) : .infinity)
             .frame(maxWidth: .infinity, alignment: panelAlignment)
@@ -208,7 +227,8 @@ struct LiveTripView: View {
 
     private var mapLayer: some View {
         LiveCrewMap(session: session, motion: motion, puck: puck, viewport: $viewport, satellite: satellite,
-                    routeVisible: routeVisible, showsCarNumbers: isRoad, height: $mapHeight) { id in
+                    routeVisible: routeVisible, showsCarNumbers: isRoad, navigating: camera == .follow,
+                    height: $mapHeight) { id in
             selected = id
             focus(on: id)
         }
@@ -218,7 +238,7 @@ struct LiveTripView: View {
             refitIfNeeded()
         }
         .onChange(of: session.myLocation) { _, loc in
-            if let loc { puck.send(loc) }
+            if let loc { puck.send(loc); updateNavigator(loc) }
             if !framed, loc != nil { framed = true; setCamera(.overview, animation: .fly(duration: 1.2)) }
         }
         // A pan / pinch / rotate hands the map to the user; Recenter brings the camera back.
@@ -231,8 +251,14 @@ struct LiveTripView: View {
             motion.update(session.fixes)
             session.setViewingMap(true)
             routeVisible = session.mapMode == .route
+            routeTurns = TrailTurns.detect(session.routeLine)
         }
-        .onDisappear { session.setViewingMap(false) }
+        .onChange(of: session.routeLine.count) { _, _ in routeTurns = TrailTurns.detect(session.routeLine) }
+        .onChange(of: camera) { _, mode in UIApplication.shared.isIdleTimerDisabled = mode == .follow }
+        .onDisappear {
+            session.setViewingMap(false)
+            UIApplication.shared.isIdleTimerDisabled = false
+        }
     }
 
     // MARK: Camera
@@ -252,11 +278,51 @@ struct LiveTripView: View {
         }
     }
 
-    /// Me in the lower third, course-up while moving (north-up when standing still).
+    /// The navigator view: me in the lower part, course-up once there's a course (north-up
+    /// before the first one), tilted in 3D, zoomed out with speed.
     private var followViewport: Viewport {
-        let moving = (session.myLocation?.speed ?? 0) >= CourseFilter.minSpeed && puck.course != nil
-        return Viewport.followPuck(zoom: isRoad ? 15 : 16, bearing: moving ? .course : .constant(0), pitch: is3D ? 55 : 0)
-            .padding(.top, mapHeight * 0.38)
+        NavigatorCamera.viewport(zoomStep: followStep, bearing: puck.course != nil ? .course : .constant(0),
+                                 tilted: is3D, height: mapHeight, bottomInset: sizeClass == .regular ? 0 : bottomChrome + 8)
+    }
+
+    /// Re-aims the follow camera when the pace changes, and switches the navigator on by
+    /// itself the first time I'm clearly on the move in the convoy.
+    private func updateNavigator(_ loc: CLLocation) {
+        let step = NavigatorCamera.zoomStep(speed: loc.speed)
+        if camera == .follow, step != followStep {
+            followStep = step
+            withViewportAnimation(.default(maxDuration: 1)) { viewport = followViewport }
+        }
+        if session.mapMode == .convoy, !autoNavConvoy, camera == .overview, session.isSharing, loc.speed >= 3 {
+            autoNavConvoy = true
+            startNavigator()
+        }
+    }
+
+    private func startNavigator() {
+        followStep = NavigatorCamera.zoomStep(speed: session.myLocation?.speed ?? 0)
+        is3D = true
+        setCamera(.follow, animation: .default(maxDuration: 1.6))
+    }
+
+    /// Convoy: the next turn on the road to the start. Route: the next bend of the route,
+    /// once I'm on it.
+    @ViewBuilder
+    private var navCard: some View {
+        if session.mapMode == .convoy, let turn = session.nextTurn {
+            NavInstructionBanner(symbol: TurnIcon.symbol(turn.maneuver, turn.modifier),
+                                 distance: Geo.distanceLabel(turn.distance), title: turn.instruction, tint: NTColor.water)
+        } else if session.mapMode == .route, let here = session.myLocation?.coordinate,
+                  let p = Geo.project(here, onto: session.routeLine), p.off < 60 {
+            let total = session.plannedLength > 0 ? session.plannedLength : p.along
+            if let turn = TrailTurns.next(routeTurns, after: p.along), turn.along < total - 15 {
+                NavInstructionBanner(symbol: turn.symbol, distance: Geo.distanceLabel(turn.along - p.along), title: turn.instruction,
+                                     subtitle: String(localized: "\(Geo.distanceLabel(max(0, total - p.along))) to the finish"))
+            } else {
+                NavInstructionBanner(symbol: "flag.checkered", distance: Geo.distanceLabel(max(0, total - p.along)),
+                                     title: String(localized: "Finish"), tint: NTColor.sage)
+            }
+        }
     }
 
     /// The convoy (everyone with a recent position) — or, in route mode, the route.
@@ -292,6 +358,7 @@ struct LiveTripView: View {
 
     private func toggle3D() {
         is3D.toggle()
+        NomadMap.prefers3D = is3D
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
         setCamera(camera == .browsing ? resumeMode : camera, animation: .easeInOut(duration: 0.7))
     }
@@ -301,7 +368,15 @@ struct LiveTripView: View {
         routeVisible = false
         setCamera(.overview, animation: .fly(duration: 1.6))
         guard mode == .route else { return }
-        Task { try? await Task.sleep(for: .milliseconds(700)); routeVisible = true }
+        Task {
+            try? await Task.sleep(for: .milliseconds(700)); routeVisible = true
+            // Show the whole route for a moment, then — if I'm at it — go first-person.
+            try? await Task.sleep(for: .milliseconds(2500))
+            guard !autoNavRoute, camera == .overview, let here = session.myLocation?.coordinate,
+                  let p = Geo.project(here, onto: session.routeLine), p.off < LiveSession.trailheadRadius else { return }
+            autoNavRoute = true
+            startNavigator()
+        }
     }
 
     private var fitPadding: SwiftUI.EdgeInsets {
@@ -323,7 +398,7 @@ struct LiveTripView: View {
         VStack(alignment: .trailing, spacing: 10) {
             control("square.3.layers.3d", label: "Map style") { satellite.toggle() }
             Button(action: toggle3D) {
-                Text(is3D ? "2D" : "3D").font(NTFont.mono(12, .semibold)).foregroundStyle(NTColor.milk).frame(width: 44, height: 44)
+                Text(is3D ? "3D" : "2D").font(NTFont.mono(12, .semibold)).foregroundStyle(NTColor.milk).frame(width: 44, height: 44)
                     .background(Circle().fill(NTColor.pine.opacity(0.85))).overlay(Circle().stroke(NTColor.pineLine, lineWidth: 1))
             }
             .buttonStyle(.plain).accessibilityLabel(is3D ? "Flat map" : "3D map")
@@ -331,6 +406,7 @@ struct LiveTripView: View {
                     label: session.mapMode == .route ? "Show the route" : "Fit the crew", on: camera == .overview) { setCamera(.overview) }
             control(camera == .follow ? "location.north.line.fill" : "location.fill", label: "Follow me", on: camera == .follow) {
                 guard session.myLocation != nil else { return }
+                followStep = NavigatorCamera.zoomStep(speed: session.myLocation?.speed ?? 0)
                 setCamera(.follow)
             }
             .opacity(session.myLocation == nil ? 0.45 : 1)
@@ -856,6 +932,8 @@ private struct LiveCrewMap: View {
     let satellite: Bool
     let routeVisible: Bool
     let showsCarNumbers: Bool
+    /// Following me: the puck is the navigator arrow instead of the dot.
+    let navigating: Bool
     @Binding var height: CGFloat
     var onSelect: (UUID) -> Void
 
@@ -864,7 +942,12 @@ private struct LiveCrewMap: View {
     var body: some View {
         GeometryReader { geo in
             Map(viewport: $viewport) {
-                Puck2D(bearing: .course).showsAccuracyRing(true)
+                NomadTerrain()
+                if navigating && puck.course != nil {
+                    Puck2D(bearing: .course).topImage(NavigatorCamera.arrow).bearingImage(nil).shadowImage(nil)
+                } else {
+                    Puck2D(bearing: .course).showsAccuracyRing(true)
+                }
                 // Convoy: no line at all, just where we're heading.
                 if session.mapMode == .convoy, let start = session.trailhead {
                     MapViewAnnotation(coordinate: start) {

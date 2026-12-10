@@ -6,6 +6,9 @@ import SwiftUI
 /// hierarchy at all. See `VisitsMonitor.applicationDidLaunch()`.
 final class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        // Mapbox's anonymous usage telemetry off, before the first map exists: Nomad
+        // sends nothing it doesn't need (and the App Privacy label stays exact).
+        UserDefaults.standard.set(false, forKey: "MGLMapboxMetricsEnabled")
         Task { @MainActor in VisitsMonitor.shared.applicationDidLaunch() }
         LiveNotifications.shared.install()
         return true

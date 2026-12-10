@@ -6,7 +6,7 @@ These terms cover your use of Nomad (the app, we/us). Using the app, with or wit
 
 ## Accounts
 
-You can browse routes and maps without an account. To publish, comment, like, save, follow, join crews and trips, earn points or subscribe you need an account (email, Google or Apple). You are responsible for keeping your login secure. You must be 13 or older to use Nomad.
+You can browse routes and maps without an account. To publish, comment, like, save, follow, join crews and trips, earn points or subscribe to Crews Pro you need an account (email, Google or Apple). Nomad Pro can be bought without one. You are responsible for keeping your login secure. You must be 13 or older to use Nomad.
 
 ## Your content
 

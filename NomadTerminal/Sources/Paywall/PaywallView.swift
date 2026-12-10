@@ -165,36 +165,39 @@ struct PaywallView: View {
                                 .padding(.top, 12)
                         }
 
-                        Button {
-                            Task { await manager.restore() }
-                        } label: {
-                            Text("Restore purchases")
-                                .font(NTFont.mono(10.5, .medium)).tracking(0.3)
-                                .foregroundStyle(NTColor.milk(0.55))
-                                .underline()
-                        }
-                        .buttonStyle(.plain)
-                        .frame(maxWidth: .infinity)
-                        .padding(.top, 8)
-
-                        // Real, required directly on the paywall for any
-                        // app offering a subscription (App Store Review
-                        // Guideline 3.1.2) — neither existed anywhere in
-                        // the app before this.
-                        HStack(spacing: 14) {
-                            Link(destination: LegalLinks.termsOfService) {
-                                Text("Terms of Service")
-                            }
-                            Text("·").foregroundStyle(NTColor.milk(0.3))
-                            Link(destination: LegalLinks.privacyPolicy) {
-                                Text("Privacy Policy")
-                            }
-                        }
-                        .font(NTFont.mono(10, .medium)).tracking(0.2)
-                        .foregroundStyle(NTColor.milk(0.4))
-                        .frame(maxWidth: .infinity)
-                        .padding(.top, 14)
                     }
+
+                    // Always here, products loaded or not: App Review must be able to
+                    // reach Restore, Terms and Privacy even when the store is unreachable.
+                    Button {
+                        Task { await manager.restore() }
+                    } label: {
+                        Text("Restore purchases")
+                            .font(NTFont.mono(10.5, .medium)).tracking(0.3)
+                            .foregroundStyle(NTColor.milk(0.55))
+                            .underline()
+                    }
+                    .buttonStyle(.plain)
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 8)
+
+                    // Real, required directly on the paywall for any
+                    // app offering a subscription (App Store Review
+                    // Guideline 3.1.2) — neither existed anywhere in
+                    // the app before this.
+                    HStack(spacing: 14) {
+                        Link(destination: LegalLinks.termsOfService) {
+                            Text("Terms of Use (EULA)")
+                        }
+                        Text("·").foregroundStyle(NTColor.milk(0.3))
+                        Link(destination: LegalLinks.privacyPolicy) {
+                            Text("Privacy Policy")
+                        }
+                    }
+                    .font(NTFont.mono(10, .medium)).tracking(0.2)
+                    .foregroundStyle(NTColor.milk(0.4))
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 14)
                 }
                 }
                 .frame(maxWidth: 560, alignment: .leading)
@@ -217,7 +220,7 @@ struct PaywallView: View {
     }
 
     private var trialCopy: LocalizedStringKey {
-        if let p = selectedProduct, manager.trialOffer(for: p) != nil { return "Start 7-day free trial" }
+        if let p = selectedProduct, let offer = manager.trialOffer(for: p) { return "Start \(Self.trialDays(offer))-day free trial" }
         if plan == .crews && manager.isPro { return "Upgrade to Crews Pro" }
         return "Subscribe"
     }
@@ -247,14 +250,7 @@ struct PaywallView: View {
         }
         var parts: [String] = []
         if let offer = manager.trialOffer(for: product) {
-            let days: Int
-            switch offer.period.unit {
-            case .day: days = offer.period.value
-            case .week: days = offer.period.value * 7
-            case .month: days = offer.period.value * 30
-            case .year: days = offer.period.value * 365
-            @unknown default: days = offer.period.value
-            }
+            let days = Self.trialDays(offer)
             parts.append(String(localized: "\(days)-day free trial, then \(price)."))
         } else {
             parts.append(String(localized: "\(price)."))
@@ -267,9 +263,20 @@ struct PaywallView: View {
     private var renewalSuffix: String {
         guard let period = selectedProduct?.subscription?.subscriptionPeriod else { return "" }
         switch period.unit {
-        case .month: return "/mo"
-        case .year: return "/yr"
+        case .month: return String(localized: "/mo")
+        case .year: return String(localized: "/yr")
         default: return ""
+        }
+    }
+
+    /// The trial's real length, from the offer set in App Store Connect.
+    static func trialDays(_ offer: Product.SubscriptionOffer) -> Int {
+        switch offer.period.unit {
+        case .day: return offer.period.value
+        case .week: return offer.period.value * 7
+        case .month: return offer.period.value * 30
+        case .year: return offer.period.value * 365
+        @unknown default: return offer.period.value
         }
     }
 
@@ -323,8 +330,8 @@ struct PaywallView: View {
         let isAnnual = product.id == annualID
         return Button { selectedProductID = product.id } label: {
             VStack(alignment: .leading, spacing: 8) {
-                if manager.trialOffer(for: product) != nil {
-                    Text("7 DAYS FREE").font(NTFont.mono(9, .semibold)).tracking(0.4).foregroundStyle(NTColor.sage)
+                if let offer = manager.trialOffer(for: product) {
+                    Text("\(Self.trialDays(offer)) DAYS FREE").font(NTFont.mono(9, .semibold)).tracking(0.4).foregroundStyle(NTColor.sage)
                 }
                 if isAnnual, let percent = annualSavingsPercent {
                     Text("SAVE \(percent)%")

@@ -13,7 +13,7 @@ Need help with Nomad? Email **illyakovaliuk@gmail.com** and we'll reply as soon 
 
 ## Common questions
 
-**Do I need an account?** No. You can browse routes and maps without one. You'll be asked to sign in when you like, save, comment, publish, join a crew or subscribe.
+**Do I need an account?** No. You can browse routes and maps without one. You'll be asked to sign in when you like, save, comment, publish or join a crew. Nomad Pro can be bought without an account; Crews Pro needs one, because it covers your crew.
 
 **How do I delete my account?** Settings → Delete account. This permanently removes your profile, routes, photos, comments and points, and the files you uploaded.
 
@@ -33,7 +33,7 @@ SUPPORT_UK = """# Підтримка Nomad
 
 ## Часті запитання
 
-**Чи потрібен акаунт?** Ні. Маршрути й мапи можна переглядати без нього. Увійти буде запропоновано, коли ви захочете вподобати, зберегти, прокоментувати, опублікувати, приєднатися до команди чи оформити підписку.
+**Чи потрібен акаунт?** Ні. Маршрути й мапи можна переглядати без нього. Увійти буде запропоновано, коли ви захочете вподобати, зберегти, прокоментувати, опублікувати чи приєднатися до команди. Nomad Pro можна купити без акаунта; для Crews Pro він потрібен, бо підписка діє на всю команду.
 
 **Як видалити акаунт?** Налаштування → Видалити акаунт. Це остаточно видаляє ваш профіль, маршрути, фото, коментарі та бали, а також файли, які ви завантажили.
 

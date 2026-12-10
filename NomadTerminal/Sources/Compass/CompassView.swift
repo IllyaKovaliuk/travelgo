@@ -1,5 +1,6 @@
 import SwiftUI
 import CoreLocation
+import MapKit
 import MapboxMaps
 import Turf
 
@@ -62,13 +63,29 @@ struct CompassView: View {
     /// still reads as "a photo" rather than "a map." Both follow the puck
     /// and rotate with real device heading regardless; this only changes
     /// the look, same as Waze/Google Maps' own 2D/3D toggle.
-    @State private var is3DMap = true
+    @State private var is3DMap = NomadMap.prefers3D
     /// Bright vector map by default; satellite is an opt-in toggle.
     @State private var showSatellite = false
 
+    /// Navigator camera state: zoom bucket by speed, and course-up once moving (compass
+    /// heading-up when standing still). Changed only on the nav tick, so the camera
+    /// re-animates when the pace actually changes, not on every fix.
+    @State private var camZoomStep = 0
+    @State private var camCourseUp = false
+    @State private var mapHeight: CGFloat = 800
     private var followViewport: Viewport {
-        .followPuck(zoom: 17, bearing: .heading, pitch: is3DMap ? 40 : 0)
+        NavigatorCamera.viewport(zoomStep: camZoomStep, bearing: camCourseUp ? .course : .heading,
+                                 tilted: is3DMap, height: mapHeight, bottomInset: 340)
     }
+
+    /// Getting to the route vs. on it. Opening Navigate at home isn't "4 km off trail":
+    /// it's 4 km to the start. Guidance (turns, off-trail warnings) begins the moment
+    /// the user first reaches the line, then stays on.
+    enum NavPhase { case unknown, approach, guiding }
+    @State private var navPhase: NavPhase = .unknown
+    private let joinRouteM: Double = 40
+    @State private var turns: [TrailTurn] = []
+    @State private var announcedTurnAlong: Double?
     private var mapStyle: MapboxMaps.MapStyle {
         NomadMap.style(satellite: showSatellite)
     }
@@ -112,6 +129,7 @@ struct CompassView: View {
     private let breadcrumbMinMoveM: Double = 8
 
     enum TransientMessage: Equatable {
+        case onRoute
         case reachedWaypoint
         case routeComplete
     }
@@ -278,7 +296,10 @@ struct CompassView: View {
             displayRotation = needleRotation
             if hasRealTrack {
                 fullLine = LineString(trackPoints.map(\.coordinate))
+                turns = TrailTurns.detect(trackPoints.map(\.coordinate))
                 viewport = followViewport
+                // A navigator screen that goes dark mid-drive is useless.
+                UIApplication.shared.isIdleTimerDisabled = true
                 // Real Dynamic Island / Lock Screen presence for
                 // navigation, same as recording already gets — lock the
                 // phone or switch apps mid-hike and the real distance/ETA
@@ -290,6 +311,7 @@ struct CompassView: View {
         .onDisappear {
             tracker.stop()
             LiveActivityManager.shared.endNavigating()
+            UIApplication.shared.isIdleTimerDisabled = false
         }
         .task {
             // Polling, not `.onChange(of: tracker.currentLocation)` — a
@@ -388,7 +410,7 @@ struct CompassView: View {
                     UISelectionFeedbackGenerator().selectionChanged()
                     withAnimation(NTMotion.spring) { showMapMode.toggle() }
                     if showMapMode {
-                        withViewportAnimation(.easeOut(duration: 0.6)) {
+                        withViewportAnimation(.default(maxDuration: 0.8)) {
                             viewport = followViewport
                         }
                     }
@@ -448,8 +470,11 @@ struct CompassView: View {
     /// `recenterButton` below snaps it back.
     private var mapLayer: some View {
         Map(viewport: $viewport) {
-            Puck2D(bearing: .heading)
-                .pulsing(.default)
+            NomadTerrain()
+            Puck2D(bearing: camCourseUp ? .course : .heading)
+                .topImage(NavigatorCamera.arrow)
+                .bearingImage(nil)
+                .shadowImage(nil)
 
             if !segmentStretches.isEmpty {
                 RouteSegmentMapContent(stretches: segmentStretches, flowStep: 0)
@@ -566,6 +591,11 @@ struct CompassView: View {
             compass: CompassViewOptions(visibility: .hidden)
         ))
         .ignoresSafeArea()
+        .onGeometryChange(for: CGFloat.self, of: { $0.size.height }) { h in
+            guard abs(h - mapHeight) > 1 else { return }
+            mapHeight = h
+            if !viewport.isIdle { viewport = followViewport }
+        }
     }
 
     /// Off-trail warning (persists as long as the condition holds) and the
@@ -575,6 +605,7 @@ struct CompassView: View {
     @ViewBuilder
     private var banners: some View {
         VStack(spacing: 8) {
+            if isMapActive { navInstruction }
             if let offTrailMetersBanner {
                 HStack(spacing: 8) {
                     Image(systemName: "exclamationmark.triangle.fill")
@@ -592,6 +623,9 @@ struct CompassView: View {
             if let transientMessage {
                 HStack(spacing: 8) {
                     switch transientMessage {
+                    case .onRoute:
+                        Image(systemName: "location.north.line.fill")
+                        Text("On the route — guidance on")
                     case .reachedWaypoint:
                         Image(systemName: "checkmark.circle.fill")
                         Text("Waypoint reached")
@@ -612,6 +646,49 @@ struct CompassView: View {
         .padding(.top, 8)
         .animation(NTMotion.spring, value: offTrailMetersBanner)
         .animation(NTMotion.spring, value: transientMessage)
+        .animation(NTMotion.spring, value: navPhase)
+    }
+
+    /// The navigator card: on the way to the route, how far to the start (and Apple Maps
+    /// for the drive there); on the route, the next turn and how far it is — or the
+    /// finish, once no turn is left before it.
+    @ViewBuilder
+    private var navInstruction: some View {
+        switch navPhase {
+        case .approach:
+            if let here = tracker.currentLocation?.coordinate, let start = trackPoints.first?.coordinate {
+                NavInstructionBanner(
+                    symbol: "flag.fill",
+                    distance: Units.distance(meters: Geo.distance(here, start)),
+                    title: String(localized: "To the start of the route"),
+                    subtitle: String(localized: "Guidance starts when you reach the route"),
+                    actionTitle: "Directions",
+                    action: { directionsToStart(from: here, to: start) }
+                )
+                .transition(.move(edge: .top).combined(with: .opacity))
+            }
+        case .guiding where offTrailMetersBanner == nil && !hasArrived:
+            let turn = TrailTurns.next(turns, after: progressMeters)
+            if let turn, turn.along < routeTotalMeters - 15 {
+                NavInstructionBanner(symbol: turn.symbol, distance: Units.distance(meters: max(0, turn.along - progressMeters)),
+                                     title: turn.instruction,
+                                     subtitle: String(localized: "\(Units.distance(meters: remainingMeters)) to the finish"))
+                    .transition(.move(edge: .top).combined(with: .opacity))
+            } else {
+                NavInstructionBanner(symbol: "flag.checkered", distance: Units.distance(meters: remainingMeters),
+                                     title: String(localized: "Finish"), tint: NTColor.sage)
+                    .transition(.move(edge: .top).combined(with: .opacity))
+            }
+        default:
+            EmptyView()
+        }
+    }
+
+    private func directionsToStart(from here: CLLocationCoordinate2D, to start: CLLocationCoordinate2D) {
+        let item = MKMapItem(placemark: MKPlacemark(coordinate: start))
+        item.name = routeName ?? String(localized: "Start of the route")
+        let drive = Geo.distance(here, start) > 3_000
+        item.openInMaps(launchOptions: [MKLaunchOptionsDirectionsModeKey: drive ? MKLaunchOptionsDirectionsModeDriving : MKLaunchOptionsDirectionsModeWalking])
     }
 
     /// Same card `RouteFullMapView.poiCard` shows — icon, title, category,
@@ -684,7 +761,8 @@ struct CompassView: View {
             Button {
                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
                 is3DMap.toggle()
-                withViewportAnimation(.easeOut(duration: 0.5)) {
+                NomadMap.prefers3D = is3DMap
+                withViewportAnimation(.default(maxDuration: 0.8)) {
                     viewport = followViewport
                 }
             } label: {
@@ -700,7 +778,7 @@ struct CompassView: View {
 
             Button {
                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
-                withViewportAnimation(.easeOut(duration: 0.6)) {
+                withViewportAnimation(.default(maxDuration: 0.8)) {
                     viewport = followViewport
                 }
             } label: {
@@ -902,7 +980,28 @@ struct CompassView: View {
             breadcrumb.append(current)
         }
 
+        updateCamera()
+
         if let offTrailMeters {
+            switch navPhase {
+            case .unknown:
+                navPhase = offTrailMeters <= joinRouteM ? .guiding : .approach
+            case .approach where offTrailMeters <= joinRouteM:
+                navPhase = .guiding
+                UINotificationFeedbackGenerator().notificationOccurred(.success)
+                showTransient(.onRoute)
+                if !viewport.isIdle { withViewportAnimation(.default(maxDuration: 1.2)) { viewport = followViewport } }
+            default: break
+            }
+        }
+
+        if navPhase == .guiding, offTrailMetersBanner == nil, let turn = TrailTurns.next(turns, after: progressMeters),
+           turn.along - progressMeters < 35, announcedTurnAlong != turn.along {
+            announcedTurnAlong = turn.along
+            UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
+        }
+
+        if let offTrailMeters, navPhase == .guiding {
             if offTrailMeters > offTrailThresholdM {
                 if offTrailMetersBanner == nil {
                     UINotificationFeedbackGenerator().notificationOccurred(.warning)
@@ -933,6 +1032,19 @@ struct CompassView: View {
             showTransient(.routeComplete)
             RouteRepository.shared.logEvent("route_navigation_completed")
         }
+    }
+
+    /// Re-aims the navigator camera when the pace changes bucket or course-up flips —
+    /// only while it's following (a user who panned keeps their view until Recenter).
+    private func updateCamera() {
+        let speed = max(0, tracker.currentLocation?.speed ?? 0)
+        let step = NavigatorCamera.zoomStep(speed: speed)
+        let course = NavigatorCamera.usesCourse(speed: speed, wasUsing: camCourseUp)
+        guard step != camZoomStep || course != camCourseUp else { return }
+        camZoomStep = step
+        camCourseUp = course
+        guard isMapActive, !viewport.isIdle else { return }
+        withViewportAnimation(.default(maxDuration: 1)) { viewport = followViewport }
     }
 
     private func showTransient(_ message: TransientMessage) {

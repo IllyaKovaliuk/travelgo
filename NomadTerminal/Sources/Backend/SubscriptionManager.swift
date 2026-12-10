@@ -73,6 +73,8 @@ final class SubscriptionManager {
                     self.storeTier = .free
                     self.bonusProUntil = nil
                     self.recomputeIsPro()
+                    // A subscription bought as a guest on this device stays.
+                    await self.refreshEntitlements()
                 case .signedIn, .userUpdated:
                     // INITIAL_SESSION is handled by the launch task above.
                     self.bonusProUntil = nil
@@ -88,8 +90,11 @@ final class SubscriptionManager {
 
     /// Supabase user id of the signed-in account, used as the StoreKit
     /// `appAccountToken` so a subscription is tied to this account.
+    /// The signed-in account's id, stamped on purchases as `appAccountToken`. Nil for a
+    /// guest (an anonymous session's id would tie the purchase to a throwaway user).
     private func currentAccountToken() async -> UUID? {
-        (try? await supabase.auth.session)?.user.id
+        guard !AuthGate.shared.isGuest else { return nil }
+        return (try? await supabase.auth.session)?.user.id
     }
 
     /// Re-reads `profiles.bonus_pro_until` — call after redeeming a points
@@ -140,9 +145,11 @@ final class SubscriptionManager {
     /// Runs the native purchase sheet for a product and updates `isPro` on success.
     func purchase(_ product: Product) async {
         purchaseError = nil
-        // A subscription belongs to an account (appAccountToken, server-side
-        // entitlement), so a guest signs in first.
-        if AuthGate.shared.isGuest { AuthGate.shared.promptSignIn(); return }
+        // Nomad Pro unlocks on this device and needs no account (guideline 5.1.1(v)):
+        // a guest buys it as-is, and it's claimed by the first account that later
+        // signs in here. Crews Pro is what lifts a crew's limits on the server, so
+        // it belongs to an account — and crews themselves need one anyway.
+        if AuthGate.shared.isGuest && Self.crewsIDs.contains(product.id) { AuthGate.shared.promptSignIn(); return }
         do {
             var options: Set<Product.PurchaseOption> = []
             if let token = await currentAccountToken() { options.insert(.appAccountToken(token)) }
@@ -188,7 +195,10 @@ final class SubscriptionManager {
         var best: Tier = .free
         for await result in Transaction.currentEntitlements {
             guard case .verified(let transaction) = result else { continue }
-            guard transaction.revocationDate == nil, let token, transaction.appAccountToken == token else { continue }
+            // Bought by this account, or bought with no account (as a guest) on this
+            // device. The server lets one account claim a token-less subscription.
+            guard transaction.revocationDate == nil,
+                  transaction.appAccountToken == nil || transaction.appAccountToken == token else { continue }
             if Self.crewsIDs.contains(transaction.productID) { best = .crews }
             else if Self.proIDs.contains(transaction.productID) { best = max(best, .pro) }
             else { continue }
@@ -211,7 +221,8 @@ final class SubscriptionManager {
     /// Best effort: the app's own StoreKit check already unlocked this phone; this is what
     /// the server — and so the rest of the crew — goes by.
     private func sync(jws: String, id: UInt64) async {
-        guard !synced.contains(id), (try? await supabase.auth.session) != nil else { return }
+        // Never as a guest: an anonymous user would claim the subscription first.
+        guard !synced.contains(id), !AuthGate.shared.isGuest, (try? await supabase.auth.session) != nil else { return }
         struct Body: Encodable { let jws: String }
         do {
             try await supabase.functions.invoke("verify-subscription", options: FunctionInvokeOptions(body: Body(jws: jws)))

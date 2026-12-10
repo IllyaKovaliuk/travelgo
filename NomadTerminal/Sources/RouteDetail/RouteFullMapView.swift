@@ -32,6 +32,7 @@ struct RouteFullMapView: View {
     @State private var meteo: MeteoViewModel?
     @State private var showPaywall = false
     @State private var showSatellite = false
+    @State private var is3D = NomadMap.prefers3D
     @State private var viewport: Viewport
     @State private var hasFlownIn = false
     @State private var flowStep = 0
@@ -90,6 +91,7 @@ struct RouteFullMapView: View {
     var body: some View {
         ZStack(alignment: .bottom) {
             Map(viewport: $viewport) {
+                NomadTerrain()
                 // While Meteo-Terminal is open the route line itself becomes
                 // the weather-colored line (green / yellow / red), so the
                 // normal per-transport line steps aside.
@@ -285,6 +287,23 @@ struct RouteFullMapView: View {
                     .shadow(color: .black.opacity(0.2), radius: 6, y: 2)
             }
             .accessibilityLabel(showSatellite ? Text("Map") : Text("Satellite"))
+            .buttonStyle(.plain)
+            .padding(.leading, 10)
+
+            Button {
+                UIImpactFeedbackGenerator(style: .light).impactOccurred()
+                is3D.toggle()
+                NomadMap.prefers3D = is3D
+                withViewportAnimation(.easeInOut(duration: 0.8)) { viewport = focusTarget ?? fullRouteTarget }
+            } label: {
+                Text(is3D ? "3D" : "2D")
+                    .font(NTFont.mono(13, .semibold))
+                    .foregroundStyle(NTColor.ink)
+                    .frame(width: 42, height: 42)
+                    .background(Circle().fill(.white))
+                    .shadow(color: .black.opacity(0.2), radius: 6, y: 2)
+            }
+            .accessibilityLabel(is3D ? Text("Flat map") : Text("3D map"))
             .buttonStyle(.plain)
             .padding(.leading, 10)
 

@@ -140,7 +140,10 @@ extension VisitsMonitor: CLLocationManagerDelegate {
         Task { @MainActor in
             switch manager.authorizationStatus {
             case .authorizedWhenInUse:
-                manager.requestAlwaysAuthorization()
+                // Only for someone who switched Journal visit detection on —
+                // this callback also fires on every launch, and an unasked-for
+                // "Always" prompt is exactly what App Review rejects.
+                if AppPreferences.visitsMonitoringEnabled { manager.requestAlwaysAuthorization() }
             case .authorizedAlways:
                 if AppPreferences.visitsMonitoringEnabled {
                     manager.startMonitoringVisits()

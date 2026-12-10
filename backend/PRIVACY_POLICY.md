@@ -47,7 +47,7 @@ You can browse the feed, search, open routes and view maps without an account. A
 We don't run ads or use third-party advertising or tracking SDKs, and we don't sell your data. The services below process data only to provide the features named here:
 
 - **Supabase** (database, authentication, file storage), hosted in the EU. Processes account data, routes, photos, hazard reports, crews and trips, live location, points and the other data described above.
-- **Mapbox** provides the maps. To draw maps and download offline regions the app sends map requests that include the area being viewed, and Mapbox may receive limited device and usage telemetry under its own privacy policy.
+- **Mapbox** provides the maps. To draw maps and download offline regions the app sends map requests that include the area being viewed, Mapbox's optional usage telemetry is switched off in Nomad.
 - **Apple Weather (WeatherKit)** (weather forecasts). The Meteo feature and trip weather send a handful of coordinates along the route or trip you are viewing and no account information. To show ground elevation next to the forecast, the same coordinates are also sent to Mapbox.
 - **Apple and Google**, if you choose Sign in with Apple or Google, and Apple for subscriptions.
 

@@ -56,6 +56,844 @@
     " %lld%%" : {
 
 },
+    "%@ CARS · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ CARS · %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ АВТО · %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ COCHES · %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ AUTOS · %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ VOITURES · %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ AUTO · %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ AUT · %@"
+          }
+        }
+      }
+    },
+    "%@ to the finish" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ bis zum Ziel"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ to the finish"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ hasta el final"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ jusqu’à l’arrivée"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ all’arrivo"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ do mety"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ до фінішу"
+          }
+        }
+      }
+    },
+    "%lld DAYS FREE" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld TAGE GRATIS"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld DÍAS GRATIS"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld JOURS GRATUITS"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld GIORNI GRATIS"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld DNI ZA DARMO"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld ДНІВ БЕЗКОШТОВНО"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld DAYS FREE"
+          }
+        }
+      }
+    },
+    "/mo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/mo"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/міс"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/mes"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/Monat"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/mois"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/mese"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/mies."
+          }
+        }
+      }
+    },
+    "/yr" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/yr"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/рік"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/año"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/Jahr"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/an"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/anno"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/rok"
+          }
+        }
+      }
+    },
+    "Be the first to leave tips for this route." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sei der Erste, der Tipps zu dieser Route hinterlässt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Be the first to leave tips for this route."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sé el primero en dejar una reseña de esta ruta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sois le premier à laisser des infos sur cet itinéraire."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sii il primo a lasciare consigli su questo percorso."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bądź pierwszy, który zostawi wskazówki do tej trasy."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стань першим, хто залишить відгук про цей маршрут."
+          }
+        }
+      }
+    },
+    "Bear left" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leicht links halten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bear left"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantente a la izquierda"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serrez à gauche"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tieni la sinistra"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trzymaj się lewej"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тримайтеся ліворуч"
+          }
+        }
+      }
+    },
+    "Bear right" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leicht rechts halten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bear right"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantente a la derecha"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serrez à droite"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tieni la destra"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trzymaj się prawej"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тримайтеся праворуч"
+          }
+        }
+      }
+    },
+    "Guidance starts when you reach the route" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Führung beginnt, sobald du die Route erreichst"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guidance starts when you reach the route"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La guía empieza cuando llegues a la ruta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le guidage démarre dès que vous atteignez l’itinéraire"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La guida parte quando raggiungi il percorso"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prowadzenie zacznie się, gdy dotrzesz do trasy"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Навігація почнеться, щойно ви дійдете до маршруту"
+          }
+        }
+      }
+    },
+    "On the route — guidance on" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf der Route – Führung an"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On the route — guidance on"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En la ruta: guía activada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sur l’itinéraire — guidage activé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sul percorso — guida attiva"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na trasie — prowadzenie włączone"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ви на маршруті — ведемо"
+          }
+        }
+      }
+    },
+    "Sharp left" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scharf links"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sharp left"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giro cerrado a la izquierda"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Virage serré à gauche"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Svolta stretta a sinistra"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ostro w lewo"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Різко ліворуч"
+          }
+        }
+      }
+    },
+    "Sharp right" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scharf rechts"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sharp right"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giro cerrado a la derecha"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Virage serré à droite"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Svolta stretta a destra"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ostro w prawo"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Різко праворуч"
+          }
+        }
+      }
+    },
+    "Start %lld-day free trial" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Tage kostenlos testen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start %lld-day free trial"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar prueba gratuita de %lld días"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commencer l’essai gratuit de %lld jours"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inizia la prova gratuita di %lld giorni"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozpocznij %lld dni za darmo"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Почати %lld-денний безкоштовний період"
+          }
+        }
+      }
+    },
+    "Terms of Use (EULA)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terms of Use (EULA)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Умови використання (EULA)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Términos de uso (EULA)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutzungsbedingungen (EULA)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conditions d’utilisation (CLUF)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termini d’uso (EULA)"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warunki korzystania (EULA)"
+          }
+        }
+      }
+    },
+    "To the start of the route" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bis zum Start der Route"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To the start of the route"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hasta el inicio de la ruta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jusqu’au départ de l’itinéraire"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All’inizio del percorso"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do startu trasy"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "До старту маршруту"
+          }
+        }
+      }
+    },
+    "Turn back sharply" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spitzkehre"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn back sharply"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giro de vuelta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demi-tour"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tornante"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nawrót"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Розворот"
+          }
+        }
+      }
+    },
+    "Turn left" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Links abbiegen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn left"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gira a la izquierda"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tournez à gauche"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Svolta a sinistra"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skręć w lewo"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поверніть ліворуч"
+          }
+        }
+      }
+    },
+    "Turn right" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechts abbiegen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn right"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gira a la derecha"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tournez à droite"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Svolta a destra"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skręć w prawo"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поверніть праворуч"
+          }
+        }
+      }
+    },
     "–" : {
 
 },
@@ -89,6 +927,7 @@
 
 },
     "· %lld m" : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -105,6 +944,7 @@
       }
     },
     "· last seen %@ ago" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -168,6 +1008,7 @@
       }
     },
     "\"All\" still means routes near you — it needs your location and a real recorded track nearby. Check Wild for everything published so far." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -304,6 +1145,7 @@
       }
     },
     "%@ · %@ km" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -398,6 +1240,7 @@
       }
     },
     "%@ · %lld" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -432,6 +1275,7 @@
       }
     },
     "%@ · %lld ROUTES" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -478,6 +1322,7 @@
       }
     },
     "%@ · %lld routes" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -524,6 +1369,7 @@
       }
     },
     "%@ · +%lld NomadPoints" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -570,6 +1416,7 @@
       }
     },
     "%@ · 1 ROUTE" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -821,6 +1668,7 @@
       }
     },
     "%@ AWAY" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -901,6 +1749,7 @@
       }
     },
     "%@ becomes the trip's organizer." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -958,6 +1807,7 @@
       }
     },
     "%@ CARS · %@ KM" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1183,6 +2033,7 @@
       }
     },
     "%@ DONE" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1305,6 +2156,7 @@
       }
     },
     "%@ KM · " : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1641,6 +2493,7 @@
       }
     },
     "%@ needs help" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1815,6 +2668,7 @@
       }
     },
     "%@ OFF ROUTE" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1897,6 +2751,7 @@
       }
     },
     "%@ pinged you" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -2192,6 +3047,7 @@
       }
     },
     "%@ stopped · %lld min" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -2238,6 +3094,7 @@
       }
     },
     "%@ stopped %lld min · not responding" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -2284,6 +3141,7 @@
       }
     },
     "%@ stopped %lld min, not responding" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -2330,6 +3188,7 @@
       }
     },
     "%@ TO FINISH" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -2370,6 +3229,7 @@
       }
     },
     "%@ TO START" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -2410,6 +3270,7 @@
       }
     },
     "%@ TOTAL" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -2505,6 +3366,7 @@
 
 },
     "%lld %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -2539,6 +3401,7 @@
       }
     },
     "%lld / %lld" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -2951,6 +3814,7 @@
 
 },
     "%lld AHEAD · %lld DONE" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -2997,6 +3861,7 @@
       }
     },
     "%lld CARS" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3037,6 +3902,7 @@
       }
     },
     "%lld CARS · %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3083,6 +3949,7 @@
       }
     },
     "%lld CARS · %@ KM" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3270,6 +4137,7 @@
       }
     },
     "%lld CREWS · %lld TRIPS AHEAD" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3316,6 +4184,7 @@
       }
     },
     "%lld DAYS" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3356,6 +4225,7 @@
       }
     },
     "%lld going" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3466,6 +4336,7 @@
       }
     },
     "%lld IN THE CREW NOT YET" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3553,6 +4424,7 @@
       }
     },
     "%lld KM/H" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3640,6 +4512,7 @@
       }
     },
     "%lld LIVE" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3680,6 +4553,7 @@
       }
     },
     "%lld LOST SIGNAL" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3884,6 +4758,7 @@
       }
     },
     "%lld MIN ETA" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3924,6 +4799,7 @@
       }
     },
     "%lld OF %lld" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -3970,6 +4846,7 @@
       }
     },
     "%lld of %lld at the start" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4063,6 +4940,7 @@
       }
     },
     "%lld offers for points" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4150,6 +5028,7 @@
       }
     },
     "%lld ON THIS TRIP SEE IT" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4190,6 +5069,7 @@
       }
     },
     "%lld OPEN" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4230,6 +5110,7 @@
       }
     },
     "%lld PHOTOS" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4270,6 +5151,7 @@
       }
     },
     "%lld PINS DROPPED" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4310,6 +5192,7 @@
       }
     },
     "%lld open polls" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4491,6 +5374,7 @@
       }
     },
     "%lld waypoints → pins" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4578,6 +5462,7 @@
       }
     },
     "%lld STOPS" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4665,6 +5550,7 @@
       }
     },
     "%lld/%lld" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4699,6 +5585,7 @@
       }
     },
     "%lld/%lld VOTED" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4745,6 +5632,7 @@
       }
     },
     "%lld° / %lld°" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4864,6 +5752,7 @@
 
 },
     "↑ %lld M" : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -4953,6 +5842,7 @@
 
 },
     "+%lld more days" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -4993,6 +5883,7 @@
       }
     },
     "+50% NomadPoints for everyone who finishes a route on your trips" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -5040,6 +5931,7 @@
 
 },
     "★ HUT-TO-HUT" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -5080,6 +5972,7 @@
       }
     },
     "★ WEEKEND 4×4" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -5167,6 +6060,7 @@
       }
     },
     "1 PHOTO" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -5207,6 +6101,7 @@
       }
     },
     "1 PIN DROPPED" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -5294,6 +6189,7 @@
       }
     },
     "1 waypoint → pin" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -5888,46 +6784,6 @@
         }
       }
     },
-    "7 DAYS FREE" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "7 TAGE GRATIS"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "7 DÍAS GRATIS"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "7 JOURS GRATUITS"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "7 GIORNI GRATIS"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "7 DNI ZA DARMO"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "7 ДНІВ БЕЗКОШТОВНО"
-          }
-        }
-      }
-    },
     "100 KM FOOT" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6046,6 +6902,7 @@
       }
     },
     "A crew is a private circle for planning trips with your people. Shared routes, shared plan, offline for everyone." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -6227,6 +7084,7 @@
       }
     },
     "A like was removed" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -6314,6 +7172,7 @@
       }
     },
     "A route on the plan" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -6354,6 +7213,7 @@
       }
     },
     "A save was removed" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -6582,6 +7442,7 @@
       }
     },
     "Active — manage your plan" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -6857,6 +7718,7 @@
       }
     },
     "Add %lld" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -6897,6 +7759,7 @@
       }
     },
     "Add %lld to Day %lld" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -7601,6 +8464,7 @@
       }
     },
     "Add segments, gear, pins or a cover photo" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -7735,6 +8599,7 @@
       }
     },
     "Add the first route" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -7775,6 +8640,7 @@
       }
     },
     "Add to Day %lld" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -7862,6 +8728,7 @@
       }
     },
     "Add your photos" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -7902,6 +8769,7 @@
       }
     },
     "Added a cover photo" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -7942,6 +8810,7 @@
       }
     },
     "Added a segment" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -7982,6 +8851,7 @@
       }
     },
     "Added by %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -8022,6 +8892,7 @@
       }
     },
     "Added gear/requirement" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -8062,6 +8933,7 @@
       }
     },
     "Added to your profile and the leaderboard." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -8196,6 +9068,7 @@
       }
     },
     "ADMIN" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -8236,6 +9109,7 @@
       }
     },
     "Admin panel" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -8370,6 +9244,7 @@
       }
     },
     "AHEAD" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -8457,6 +9332,7 @@
       }
     },
     "All %lld polls in the itinerary" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -8638,6 +9514,7 @@
       }
     },
     "Already have an account?" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -8725,6 +9602,7 @@
       }
     },
     "ALT %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -8906,6 +9784,7 @@
       }
     },
     "Annual" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -9087,6 +9966,7 @@
       }
     },
     "ANYTHING" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -9224,6 +10104,7 @@
       }
     },
     "APPROXIMATE LOCATION" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -9358,6 +10239,7 @@
       }
     },
     "Ask the crew" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -9398,6 +10280,7 @@
       }
     },
     "Ask the crew…" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -9438,6 +10321,7 @@
       }
     },
     "AT %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -9525,6 +10409,7 @@
       }
     },
     "AT THE FINISH" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -9699,6 +10584,7 @@
       }
     },
     "Automatic" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -9786,6 +10672,7 @@
       }
     },
     "away" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -9826,6 +10713,7 @@
       }
     },
     "back" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -9960,6 +10848,7 @@
       }
     },
     "Back to convoy" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -10000,6 +10889,7 @@
       }
     },
     "Back to convoy?" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -10228,6 +11118,7 @@
       }
     },
     "BANNED" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -10268,6 +11159,7 @@
       }
     },
     "BATTERY" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -10308,6 +11200,7 @@
       }
     },
     "battery is low" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -10442,6 +11335,7 @@
       }
     },
     "Be the first — finish or publish a route to appear here." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -10498,53 +11392,6 @@
         }
       }
     },
-    "Be the first to leave beta for this route." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sei der Erste, der Beta für diese Route hinterlässt."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Be the first to leave beta for this route."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sé el primero en dejar una reseña de esta ruta."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sois le premier à laisser des infos sur cet itinéraire."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sii il primo a lasciare consigli su questo percorso."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bądź pierwszy, który zostawi wskazówki do tej trasy."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Стань першим, хто залишить відгук про цей маршрут."
-          }
-        }
-      }
-    },
     "BEARING %1$lld° %2$@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -10593,6 +11440,7 @@
       }
     },
     "Before you go" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -10633,6 +11481,7 @@
       }
     },
     "BEHIND" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -10673,6 +11522,7 @@
       }
     },
     "below the lead" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -11089,6 +11939,7 @@
       }
     },
     "Book" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -11411,6 +12262,7 @@
       }
     },
     "Call" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -11491,6 +12343,7 @@
       }
     },
     "Call %@, emergency services" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -11946,6 +12799,7 @@
       }
     },
     "Car %lld" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -11986,6 +12840,7 @@
       }
     },
     "CAR %lld · STOPPED %lld MIN" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -12079,6 +12934,7 @@
       }
     },
     "Cars ahead should" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -12119,6 +12975,7 @@
       }
     },
     "Cars behind should" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -12159,6 +13016,7 @@
       }
     },
     "Celsius (°C)" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -12340,6 +13198,7 @@
       }
     },
     "Change cover" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -12380,6 +13239,7 @@
       }
     },
     "Change photo" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -13031,6 +13891,7 @@
       }
     },
     "CLOSED" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -13071,6 +13932,7 @@
       }
     },
     "Closes" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -13111,6 +13973,7 @@
       }
     },
     "CLOSES %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -13473,6 +14336,7 @@
       }
     },
     "Content auto-hides once 3 different people report it. Reinstate anything that was flagged wrongly." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -14218,6 +15082,7 @@
       }
     },
     "Couldn't make an invite." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -14446,6 +15311,7 @@
       }
     },
     "Couldn't start sharing" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -14486,6 +15352,7 @@
       }
     },
     "Couldn't switch the map" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -14573,6 +15440,7 @@
       }
     },
     "Covers the whole crew — they don't need to pay" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -14754,6 +15622,7 @@
       }
     },
     "Create account" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -14794,6 +15663,7 @@
       }
     },
     "Create an account" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -15297,6 +16167,7 @@
       }
     },
     "CREW POLL" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -15401,6 +16272,7 @@
       "shouldTranslate" : false
     },
     "Crews Pro — everything in Pro for you, and no limits for your crew." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -15441,6 +16313,7 @@
       }
     },
     "CREWS" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -15528,6 +16401,7 @@
       }
     },
     "Crews of up to 50 people (6 on the free plan)" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -15709,6 +16583,7 @@
       }
     },
     "Custom alert rules come with Crews Pro. The default rules keep working." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -15843,6 +16718,7 @@
       }
     },
     "Dates set" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -16057,6 +16933,7 @@
       }
     },
     "DAY %lld" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -16097,6 +16974,7 @@
       }
     },
     "Day %lld of %lld" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -16190,6 +17068,7 @@
       }
     },
     "DAY TO GO" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -16230,6 +17109,7 @@
       }
     },
     "DAYS TO GO" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -17069,6 +17949,7 @@
       }
     },
     "Difficulty" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -17109,6 +17990,7 @@
       }
     },
     "Directions" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -17243,6 +18125,7 @@
       }
     },
     "Distance" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -17330,6 +18213,7 @@
       }
     },
     "DISTANCE (%@)" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -17417,6 +18301,7 @@
       }
     },
     "Distance & elevation" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -17739,6 +18624,7 @@
       }
     },
     "Draw on the map" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -17779,6 +18665,7 @@
       }
     },
     "Drop a pin" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -17866,6 +18753,7 @@
       }
     },
     "Dropped a pin" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -17976,6 +18864,7 @@
       }
     },
     "Each leg follows the real road or path between your taps." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -18204,6 +19093,7 @@
       }
     },
     "Edit" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -18244,6 +19134,7 @@
       }
     },
     "Edit crew" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -18284,6 +19175,7 @@
       }
     },
     "Edit name & cover" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -18364,6 +19256,7 @@
       }
     },
     "Edit route details" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -18820,6 +19713,7 @@
       }
     },
     "End convoy · Start route" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -19095,6 +19989,7 @@
       }
     },
     "ETA assumes ~%@ average" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -19135,6 +20030,7 @@
       }
     },
     "ETA assumes ~%@ average, including climbing" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -19554,6 +20450,7 @@
       }
     },
     "Everything in Pro for you — weather, offline maps, full itineraries" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -20184,6 +21081,7 @@
       }
     },
     "Finding you…" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -20224,6 +21122,7 @@
       }
     },
     "Finding your location…" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -20358,6 +21257,7 @@
       }
     },
     "Finish Recording" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -20485,6 +21385,7 @@
       }
     },
     "Finished a route" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -20619,6 +21520,7 @@
       }
     },
     "Fit the crew" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -20793,6 +21695,7 @@
       }
     },
     "Follow" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -20833,6 +21736,7 @@
       }
     },
     "Follow me" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -20913,6 +21817,7 @@
       }
     },
     "Follow someone from a route you like and their routes show up here." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -20953,6 +21858,7 @@
       }
     },
     "Followers" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -21228,6 +22134,7 @@
       }
     },
     "FREE · %lld/%lld PEOPLE · %lld/%lld TRIPS" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -21368,6 +22275,7 @@
       }
     },
     "Forecast" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -21408,6 +22316,7 @@
       }
     },
     "Free crews plan two trips at a time. Finish one, or get Crews Pro for unlimited trips." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -21448,6 +22357,7 @@
       }
     },
     "From" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -21535,6 +22445,7 @@
       }
     },
     "FROM THE START" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -21575,6 +22486,7 @@
       }
     },
     "Fahrenheit (°F)" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -21756,6 +22668,7 @@
       }
     },
     "Gained a follower" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -21984,6 +22897,7 @@
       }
     },
     "Get your\nbearings." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -22286,6 +23200,7 @@
       }
     },
     "GPS FIX %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -22326,6 +23241,7 @@
       }
     },
     "Going · %lld" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -22510,6 +23426,7 @@
       }
     },
     "group is spreading out" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -22550,6 +23467,7 @@
       }
     },
     "gusts %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -22637,6 +23555,7 @@
       }
     },
     "Guide" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -22677,6 +23596,7 @@
       }
     },
     "Gusts %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -22858,6 +23778,7 @@
       }
     },
     "Hand over & leave" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -23039,6 +23960,7 @@
       }
     },
     "Hand over the trip" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -23079,6 +24001,7 @@
       }
     },
     "Hand over this trip?" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -23119,6 +24042,7 @@
       }
     },
     "Hand the trip to someone else first." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -23253,6 +24177,7 @@
       }
     },
     "haven't voted" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -24139,6 +25064,7 @@
       }
     },
     "HOLD TO SEND" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -24414,6 +25340,7 @@
       }
     },
     "How it went, what's changed on the way." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -24454,6 +25381,7 @@
       }
     },
     "How you earn them" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -24715,6 +25643,7 @@
       }
     },
     "I'm going" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -24896,6 +25825,7 @@
       }
     },
     "Imperial" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -24936,6 +25866,7 @@
       }
     },
     "Imperial (mi, ft, °F)" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -25070,6 +26001,7 @@
       }
     },
     "IN %lld DAYS" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -25580,6 +26512,7 @@
       }
     },
     "is falling behind" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -25949,6 +26882,7 @@
       }
     },
     "Join the\nnomads." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -26318,6 +27252,7 @@
       }
     },
     "Kilometres" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -26358,6 +27293,7 @@
       }
     },
     "Kilometres (km, m, km/h)" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -26861,6 +27797,7 @@
       }
     },
     "LAST ALT" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -26901,6 +27838,7 @@
       }
     },
     "LAST FIX %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -26941,6 +27879,7 @@
       }
     },
     "LEAD" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -27075,6 +28014,7 @@
       }
     },
     "Leave a note for the author" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -27397,6 +28337,7 @@
       }
     },
     "LED BY %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -27437,6 +28378,7 @@
       }
     },
     "left the route" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -27752,6 +28694,7 @@
       }
     },
     "LIVE" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -27792,6 +28735,7 @@
       }
     },
     "LIVE GPS TRACK" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -27919,6 +28863,7 @@
       }
     },
     "Location · optional" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -28046,6 +28991,7 @@
       }
     },
     "Location access is off for Nomad. Turn it on in Settings to share your position." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -28220,6 +29166,7 @@
       }
     },
     "Location is off for Nomad" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -28260,6 +29207,7 @@
       }
     },
     "Location sharing paused" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -28441,6 +29389,7 @@
       }
     },
     "Log a route to see it here." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -28575,6 +29524,7 @@
       }
     },
     "Lost a follower" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -28615,6 +29565,7 @@
       }
     },
     "lost signal" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -28658,6 +29609,7 @@
 
 },
     "Lost signal · last seen %@ ago" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -29191,6 +30143,7 @@
       }
     },
     "MAP RENDERED WITH REAL GEODATA" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -29231,6 +30184,7 @@
       }
     },
     "Map style" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -29271,6 +30225,7 @@
       }
     },
     "MAPS %lld%%" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -29774,6 +30729,7 @@
       }
     },
     "Metric" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -29814,6 +30770,7 @@
       }
     },
     "Metric (km, m, °C)" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -29854,6 +30811,7 @@
       }
     },
     "Miles" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -29894,6 +30852,7 @@
       }
     },
     "Miles (mi, ft, mph)" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -30122,6 +31081,7 @@
       }
     },
     "Moderation" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -30209,6 +31169,7 @@
       }
     },
     "Monthly" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -30484,6 +31445,7 @@
       }
     },
     "MOVING" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -30524,6 +31486,7 @@
       }
     },
     "MOVING %@ KM/H WHEN SIGNAL DROPPED" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -30564,6 +31527,7 @@
       }
     },
     "MOVING %@ WHEN SIGNAL DROPPED" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -30604,6 +31568,7 @@
       }
     },
     "My location" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -30919,6 +31884,7 @@
       }
     },
     "Navigate in Maps" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -31053,6 +32019,7 @@
       }
     },
     "Near the start" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -31415,6 +32382,7 @@
       }
     },
     "New here?" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -31683,6 +32651,7 @@
       }
     },
     "NO ACTIVE ROUTE" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -31723,6 +32692,7 @@
       }
     },
     "No activity yet" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -31763,6 +32733,7 @@
       }
     },
     "NO ANSWER: YOUR CREW IS TOLD IN %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -31803,6 +32774,7 @@
       }
     },
     "No badges yet" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -31937,6 +32909,7 @@
       }
     },
     "NO CREWS YET" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -32299,6 +33272,7 @@
       }
     },
     "No home location set" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -32567,6 +33541,7 @@
       }
     },
     "NO POSITION" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -32607,6 +33582,7 @@
       }
     },
     "No public routes match “%@”." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -32647,6 +33623,7 @@
       }
     },
     "No public routes yet." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -32828,6 +33805,7 @@
       }
     },
     "No routes published" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -33190,6 +34168,7 @@
       }
     },
     "No votes — pick a winner" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -33230,6 +34209,7 @@
       }
     },
     "no votes yet" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -33599,6 +34579,7 @@
       }
     },
     "Nomad Stats" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -34025,6 +35006,7 @@
       }
     },
     "Not following anyone yet" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -34622,6 +35604,7 @@
       }
     },
     "Nothing left to decide" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -34662,6 +35645,7 @@
       }
     },
     "Nothing logged in this window" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -34702,6 +35686,7 @@
       }
     },
     "Nothing near you yet" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -35151,6 +36136,7 @@
       }
     },
     "OFF" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -35332,6 +36318,7 @@
       }
     },
     "Offers for NomadPoints" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -35419,6 +36406,7 @@
       }
     },
     "Offline maps" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -35506,6 +36494,7 @@
       }
     },
     "Offline on this phone · %lld of %lld routes" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -35646,6 +36635,7 @@
       }
     },
     "ON" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -35827,6 +36817,7 @@
       }
     },
     "On the way" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -35914,6 +36905,7 @@
       }
     },
     "One pays,\nthe whole crew rides." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -35954,6 +36946,7 @@
       }
     },
     "ONLY ORGANIZERS EDIT THE RULES." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -35994,6 +36987,7 @@
       }
     },
     "Only people going on this trip — never the whole crew, never anyone outside it." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -36080,6 +37074,7 @@
       }
     },
     "Only the %lld people going on %@ see where you are. Nobody else in the crew, nobody outside it." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -36173,6 +37168,7 @@
       }
     },
     "Only while the trip is on. Sharing stops by itself when it ends." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -36683,6 +37679,7 @@
       }
     },
     "Open the itinerary" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -36946,6 +37943,7 @@
       }
     },
     "Option %lld" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -37214,6 +38212,7 @@
       }
     },
     "ORGANIZERS EDIT · EVERYONE SEES THE SAME RULES." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -38090,6 +39089,7 @@
       }
     },
     "Pause/Resume Recording" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -38649,6 +39649,7 @@
       }
     },
     "Pick a region" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -38736,6 +39737,7 @@
       }
     },
     "Pick dates" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -38964,6 +39966,7 @@
       }
     },
     "Ping back" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -39004,6 +40007,7 @@
       }
     },
     "Pinged" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -39180,6 +40184,7 @@
       }
     },
     "Places" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -39455,6 +40460,7 @@
       }
     },
     "Poll" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -39495,6 +40501,7 @@
       }
     },
     "Post to %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -39535,6 +40542,7 @@
       }
     },
     "Posting…" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -39897,6 +40905,7 @@
       }
     },
     "Pro" : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -39914,6 +40923,7 @@
       "shouldTranslate" : false
     },
     "Pro features are unlocked, and your crews have no limits." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -40081,6 +41091,7 @@
       }
     },
     "Public" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -40121,6 +41132,7 @@
       }
     },
     "Publish a real recorded route" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -40161,6 +41173,7 @@
       }
     },
     "Publish a route or get a follower and it'll show up here." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -40295,6 +41308,7 @@
       }
     },
     "Publish routes and log distance to start earning them." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -40429,6 +41443,7 @@
       }
     },
     "Partner" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -40469,6 +41484,7 @@
       }
     },
     "Published a route" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -41019,6 +42035,7 @@
       }
     },
     "Recenter" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -41059,6 +42076,7 @@
       }
     },
     "Record it live" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -41240,6 +42258,7 @@
       }
     },
     "REDEEM" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -41280,6 +42299,7 @@
       }
     },
     "Redeem %@ for %lld pts?" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -41326,6 +42346,7 @@
       }
     },
     "Redeemed a reward" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -41594,6 +42615,7 @@
       }
     },
     "Regroup at %@ m" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -41634,6 +42656,7 @@
       }
     },
     "Regroup at %lld m" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -41909,6 +42932,7 @@
       }
     },
     "Remove location" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -41996,6 +43020,7 @@
       }
     },
     "Rental" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -42083,6 +43108,7 @@
       }
     },
     "Report comment" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -43063,6 +44089,7 @@
       }
     },
     "Riding with %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -43385,6 +44412,7 @@
       }
     },
     "Route complete" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -43834,6 +44862,7 @@
       }
     },
     "ROUTES" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -44550,6 +45579,7 @@
       }
     },
     "SAVED OFFLINE" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -44684,6 +45714,7 @@
       }
     },
     "Search a place" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -44724,6 +45755,7 @@
       }
     },
     "Search or pick a category" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -44806,6 +45838,7 @@
       }
     },
     "Search public routes" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -44893,6 +45926,7 @@
       }
     },
     "Search routes, regions…" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -45403,6 +46437,7 @@
       }
     },
     "Send to convoy" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -45443,6 +46478,7 @@
       }
     },
     "Sending…" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -45483,6 +46519,7 @@
       }
     },
     "SENT" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -45570,6 +46607,7 @@
       }
     },
     "Set one in Edit Profile to see your regional ranking." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -45932,6 +46970,7 @@
       }
     },
     "Sharing is a separate choice you make on the next screen." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -45972,6 +47011,7 @@
       }
     },
     "SHARING PAUSED" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -46012,6 +47052,7 @@
       }
     },
     "SHARING YOUR LOCATION" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -46193,6 +47234,7 @@
       }
     },
     "Show all %lld" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -46233,6 +47275,7 @@
       }
     },
     "Show less" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -46320,6 +47363,7 @@
       }
     },
     "Show the route" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -46407,6 +47451,7 @@
       }
     },
     "Sign in" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -46917,6 +47962,7 @@
       }
     },
     "Someone commented on your route" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -46957,6 +48003,7 @@
       }
     },
     "Someone else likes or saves your route" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -46997,6 +48044,7 @@
       }
     },
     "Someone liked your route" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -47037,6 +48085,7 @@
       }
     },
     "Someone new follows you" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -47077,6 +48126,7 @@
       }
     },
     "Someone saved your route" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -47544,6 +48594,7 @@
       }
     },
     "SPREAD %@ · ↕ %@ M" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -47590,6 +48641,7 @@
       }
     },
     "SPREAD %@ · ↕ %lld M" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -47725,53 +48777,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Початок"
-          }
-        }
-      }
-    },
-    "Start 7-day free trial" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "7 Tage kostenlos testen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start 7-day free trial"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Iniciar prueba gratuita de 7 días"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Commencer l’essai gratuit de 7 jours"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inizia la prova gratuita di 7 giorni"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rozpocznij 7 dni za darmo"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Почати 7-денний безкоштовний період"
           }
         }
       }
@@ -47918,6 +48923,7 @@
       }
     },
     "Start of the route" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -47958,6 +48964,7 @@
       }
     },
     "START OF THE ROUTE" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -47998,6 +49005,7 @@
       }
     },
     "Start route" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -48085,6 +49093,7 @@
       }
     },
     "Start the route for everyone?" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -48142,6 +49151,7 @@
       }
     },
     "Starting…" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -48182,6 +49192,7 @@
       }
     },
     "Starts on everyone's phone." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -48262,6 +49273,7 @@
       }
     },
     "Starts tracking your walk on the route." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -48772,6 +49784,7 @@
       }
     },
     "stopped" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -48812,6 +49825,7 @@
       }
     },
     "STOPPED %lld MIN" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -48899,6 +49913,7 @@
       }
     },
     "STOPS" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -49033,6 +50048,7 @@
       }
     },
     "Straight lines — only for open ground with no path." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -49496,6 +50512,7 @@
       }
     },
     "Suggest dates" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -49536,6 +50553,7 @@
       }
     },
     "Suggest other dates" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -49576,6 +50594,7 @@
       }
     },
     "SUPER" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -49710,6 +50729,7 @@
       }
     },
     "SWEEP · LAST" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -49750,6 +50770,7 @@
       }
     },
     "Switch to map view" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -49790,6 +50811,7 @@
       }
     },
     "Switch to satellite view" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -50122,6 +51144,7 @@
       }
     },
     "Temperature" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -50585,6 +51608,7 @@
       }
     },
     "the organizer" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -50625,6 +51649,7 @@
       }
     },
     "The organizer" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -50665,6 +51690,7 @@
       }
     },
     "The organizer starts the trip. You choose separately whether to share your position." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -50705,6 +51731,7 @@
       }
     },
     "The plan" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -50839,6 +51866,7 @@
       }
     },
     "The route" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -50896,6 +51924,7 @@
       }
     },
     "The route has started: %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -50936,6 +51965,7 @@
       }
     },
     "The route has started." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -51096,6 +52126,7 @@
       }
     },
     "The trip is handed to another organizer. Your shared position is deleted." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -51223,6 +52254,7 @@
       }
     },
     "Then you leave the trip." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -51357,6 +52389,7 @@
       }
     },
     "They show up on the route for the next people." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -51491,6 +52524,7 @@
       }
     },
     "This crew is full. Its owner can make room for up to 50 people with Crews Pro." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -52048,6 +53082,7 @@
       }
     },
     "This route was already credited on this trip." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -52088,6 +53123,7 @@
       }
     },
     "This trip is already over." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -52316,6 +53352,7 @@
       }
     },
     "TIME" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -52450,6 +53487,7 @@
       }
     },
     "To" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -52657,6 +53695,7 @@
       }
     },
     "TODAY" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -52885,6 +53924,7 @@
       }
     },
     "Transfer" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -52925,6 +53965,7 @@
       }
     },
     "Transport" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -53153,6 +54194,7 @@
       }
     },
     "TRIP POLLS" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -53515,6 +54557,7 @@
       }
     },
     "Turn back · %lld min" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -53689,6 +54732,7 @@
       }
     },
     "turnaround time" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -53729,6 +54773,7 @@
       }
     },
     "Turns" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -54098,6 +55143,7 @@
       }
     },
     "Unlimited trips at once (2 on the free plan)" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -54326,6 +55372,7 @@
       }
     },
     "UP TO EASY" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -54366,6 +55413,7 @@
       }
     },
     "UP TO MODERATE" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -54540,6 +55588,7 @@
       }
     },
     "Upgrade to Crews Pro" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -54674,6 +55723,7 @@
       }
     },
     "Use my location" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -54714,6 +55764,7 @@
       }
     },
     "Use these dates" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -55588,6 +56639,7 @@
       }
     },
     "Vote" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -55628,6 +56680,7 @@
       }
     },
     "Voted" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -55832,6 +56885,7 @@
       }
     },
     "WAITING" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -56241,6 +57295,7 @@
       }
     },
     "WAYPOINT %lld OF %lld" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -56569,6 +57624,7 @@
       }
     },
     "Website" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -56609,6 +57665,7 @@
       }
     },
     "Weekend Nomads" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -56924,6 +57981,7 @@
       }
     },
     "When do we go?" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -57105,6 +58163,7 @@
       }
     },
     "Where do we go?" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -57145,6 +58204,7 @@
       }
     },
     "Which way?" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -57279,6 +58339,7 @@
       }
     },
     "Why are you reporting this comment?" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -57366,6 +58427,7 @@
       }
     },
     "Why are you reporting this photo?" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -58374,6 +59436,7 @@
       }
     },
     "You haven't said you're going" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -58414,6 +59477,7 @@
       }
     },
     "you haven't yet" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -58638,6 +59702,7 @@
       }
     },
     "YOU'RE AT THE START" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -58678,6 +59743,7 @@
       }
     },
     "You're at the start of the route. %@ starts it for everyone." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -58718,6 +59784,7 @@
       }
     },
     "You're at the start of the route. Open the map to start it for everyone." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -58805,6 +59872,7 @@
       }
     },
     "You're going" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -58892,6 +59960,7 @@
       }
     },
     "You're on Crews Pro." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -59026,6 +60095,7 @@
       }
     },
     "You're sharing your location" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -59113,6 +60183,7 @@
       }
     },
     "You've been stopped a while, away from the group. Your crew is told in 5 min unless you answer." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -59195,6 +60266,7 @@
       }
     },
     "You've been stopped for %lld min, away from the group." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -59658,6 +60730,7 @@
       }
     },
     "Your own alert rules for the crew — how far behind, how long stopped" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -59698,6 +60771,7 @@
       }
     },
     "Your shared position is deleted. You can join again while the trip isn't over." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -59738,6 +60812,7 @@
       }
     },
     "Your streak, km logged and recent activity." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -59848,6 +60923,7 @@
       }
     },
     "Download over Wi-Fi only" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -59888,6 +60964,7 @@
       }
     },
     "NO HOME SET" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -59928,6 +61005,7 @@
       }
     },
     "No routes yet" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -59968,6 +61046,7 @@
       }
     },
     "Routes load when you're back online. Routes you saved for offline stay in Saved." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -60008,6 +61087,7 @@
       }
     },
     "Be the first: record or draw a route and publish it." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -60048,6 +61128,7 @@
       }
     },
     "GUSTS" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -60088,6 +61169,7 @@
       }
     },
     "Not enough points yet." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -60128,6 +61210,7 @@
       }
     },
     "You already have this." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -60168,6 +61251,7 @@
       }
     },
     "Couldn't redeem — try again." : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -60248,6 +61332,7 @@
       }
     },
     "Redeemed — %@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -60288,17 +61373,18 @@
       }
     },
     "Meteo-Terminal — weather timeline, storm risk on the route and the best time to leave" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Meteo-Terminal — weather timeline, storm risk on the route and the best time to leave"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Meteo-Terminal — Wetterverlauf, Sturmrisiko auf der Route und die beste Startzeit"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meteo-Terminal — weather timeline, storm risk on the route and the best time to leave"
           }
         },
         "es" : {
@@ -60335,16 +61421,16 @@
     },
     "Plan the departure and see storm zones on your route." : {
       "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plan the departure and see storm zones on your route."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Plane den Aufbruch und sieh Sturmzonen auf deiner Route."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan the departure and see storm zones on your route."
           }
         },
         "es" : {
@@ -60380,29 +61466,24 @@
       }
     },
     "Help & FAQ" : {
+      "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilfe & FAQ"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Help & FAQ"
           }
         },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Допомога і FAQ"
-          }
-        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ayuda y preguntas frecuentes"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hilfe & FAQ"
           }
         },
         "fr" : {
@@ -60422,33 +61503,34 @@
             "state" : "translated",
             "value" : "Pomoc i FAQ"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Допомога і FAQ"
+          }
         }
       }
     },
     "Contact support" : {
+      "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Support kontaktieren"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Contact support"
           }
         },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Написати в підтримку"
-          }
-        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Contactar con soporte"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Support kontaktieren"
           }
         },
         "fr" : {
@@ -60468,33 +61550,34 @@
             "state" : "translated",
             "value" : "Kontakt z pomocą"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Написати в підтримку"
+          }
         }
       }
     },
     "Manage subscription" : {
+      "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abo verwalten"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Manage subscription"
           }
         },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Керувати підпискою"
-          }
-        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gestionar suscripción"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abo verwalten"
           }
         },
         "fr" : {
@@ -60514,33 +61597,33 @@
             "state" : "translated",
             "value" : "Zarządzaj subskrypcją"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Керувати підпискою"
+          }
         }
       }
     },
     "This permanently removes your profile, routes, photos, and comments. It can't be undone.\n\nYour Nomad subscription is billed by Apple and is not cancelled when you delete your account. Cancel it first in Manage subscription." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das entfernt dein Profil, deine Routen, Fotos und Kommentare endgültig. Es kann nicht rückgängig gemacht werden.\n\nDein Nomad-Abo wird von Apple abgerechnet und beim Löschen des Kontos nicht gekündigt. Kündige es zuerst unter „Abo verwalten“."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "This permanently removes your profile, routes, photos, and comments. It can't be undone.\n\nYour Nomad subscription is billed by Apple and is not cancelled when you delete your account. Cancel it first in Manage subscription."
           }
         },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Це назавжди видалить ваш профіль, маршрути, фото і коментарі. Це неможливо скасувати.\n\nПідписку Nomad списує Apple, і вона не скасовується разом з акаунтом. Спершу скасуйте її в «Керувати підпискою»."
-          }
-        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esto elimina permanentemente tu perfil, rutas, fotos y comentarios. No se puede deshacer.\n\nTu suscripción a Nomad la cobra Apple y no se cancela al eliminar la cuenta. Cancélala primero en Gestionar suscripción."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Das entfernt dein Profil, deine Routen, Fotos und Kommentare endgültig. Es kann nicht rückgängig gemacht werden.\n\nDein Nomad-Abo wird von Apple abgerechnet und beim Löschen des Kontos nicht gekündigt. Kündige es zuerst unter „Abo verwalten“."
           }
         },
         "fr" : {
@@ -60560,33 +61643,34 @@
             "state" : "translated",
             "value" : "To trwale usunie Twój profil, trasy, zdjęcia i komentarze. Nie można tego cofnąć.\n\nSubskrypcję Nomad rozlicza Apple i nie jest ona anulowana po usunięciu konta. Najpierw anuluj ją w Zarządzaj subskrypcją."
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Це назавжди видалить ваш профіль, маршрути, фото і коментарі. Це неможливо скасувати.\n\nПідписку Nomad списує Apple, і вона не скасовується разом з акаунтом. Спершу скасуйте її в «Керувати підпискою»."
+          }
         }
       }
     },
     "That text contains language that isn't allowed on Nomad. Please rephrase it." : {
+      "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Text enthält Sprache, die auf Nomad nicht erlaubt ist. Bitte formuliere ihn um."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "That text contains language that isn't allowed on Nomad. Please rephrase it."
           }
         },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "У тексті є слова, які не дозволені в Nomad. Будь ласка, перефразуйте."
-          }
-        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ese texto contiene lenguaje que no está permitido en Nomad. Por favor, reformúlalo."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dieser Text enthält Sprache, die auf Nomad nicht erlaubt ist. Bitte formuliere ihn um."
           }
         },
         "fr" : {
@@ -60606,33 +61690,34 @@
             "state" : "translated",
             "value" : "Ten tekst zawiera słowa niedozwolone w Nomad. Sformułuj go inaczej."
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У тексті є слова, які не дозволені в Nomad. Будь ласка, перефразуйте."
+          }
         }
       }
     },
     "Couldn't post comment" : {
+      "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kommentar konnte nicht gesendet werden"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Couldn't post comment"
           }
         },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Не вдалося надіслати коментар"
-          }
-        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo publicar el comentario"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kommentar konnte nicht gesendet werden"
           }
         },
         "fr" : {
@@ -60652,33 +61737,34 @@
             "state" : "translated",
             "value" : "Nie udało się dodać komentarza"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося надіслати коментар"
+          }
         }
       }
     },
     "Couldn't publish — check your connection and try again." : {
+      "extractionState" : "stale",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veröffentlichen fehlgeschlagen – prüfe deine Verbindung und versuche es erneut."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Couldn't publish — check your connection and try again."
           }
         },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Не вдалося опублікувати — перевірте з'єднання і спробуйте ще раз."
-          }
-        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudo publicar: comprueba tu conexión e inténtalo de nuevo."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Veröffentlichen fehlgeschlagen – prüfe deine Verbindung und versuche es erneut."
           }
         },
         "fr" : {
@@ -60698,27 +61784,34 @@
             "state" : "translated",
             "value" : "Nie udało się opublikować — sprawdź połączenie i spróbuj ponownie."
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося опублікувати — перевірте з'єднання і спробуйте ще раз."
+          }
         }
       }
     },
     "Sign in to do that." : {
+      "extractionState" : "stale",
       "localizations" : {
-        "uk" : {
+        "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Увійдіть, щоб це зробити."
+            "value" : "Melde dich dafür an."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in to do that."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Inicia sesión para hacerlo."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Melde dich dafür an."
           }
         },
         "fr" : {
@@ -60739,32 +61832,33 @@
             "value" : "Zaloguj się, aby to zrobić."
           }
         },
-        "en" : {
+        "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sign in to do that."
+            "value" : "Увійдіть, щоб це зробити."
           }
         }
       }
     },
     "Sign in or create account" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "uk" : {
+        "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Увійти або створити акаунт"
+            "value" : "Anmelden oder Konto erstellen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in or create account"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Inicia sesión o crea una cuenta"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Anmelden oder Konto erstellen"
           }
         },
         "fr" : {
@@ -60785,32 +61879,33 @@
             "value" : "Zaloguj się lub załóż konto"
           }
         },
-        "en" : {
+        "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sign in or create account"
+            "value" : "Увійти або створити акаунт"
           }
         }
       }
     },
     "Travel with your crew" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "uk" : {
+        "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Подорожуйте з командою"
+            "value" : "Reise mit deiner Crew"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Travel with your crew"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Viaja con tu equipo"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reise mit deiner Crew"
           }
         },
         "fr" : {
@@ -60831,32 +61926,33 @@
             "value" : "Podróżuj ze swoją ekipą"
           }
         },
-        "en" : {
+        "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Travel with your crew"
+            "value" : "Подорожуйте з командою"
           }
         }
       }
     },
     "Create a crew, plan trips together and share live location on the road. Sign in to start." : {
+      "extractionState" : "stale",
       "localizations" : {
-        "uk" : {
+        "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Створіть команду, плануйте поїздки разом і діліться геолокацією в дорозі. Увійдіть, щоб почати."
+            "value" : "Gründe eine Crew, plant Reisen gemeinsam und teilt unterwegs euren Standort. Melde dich an, um loszulegen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create a crew, plan trips together and share live location on the road. Sign in to start."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Crea un equipo, planificad viajes juntos y compartid la ubicación en ruta. Inicia sesión para empezar."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gründe eine Crew, plant Reisen gemeinsam und teilt unterwegs euren Standort. Melde dich an, um loszulegen."
           }
         },
         "fr" : {
@@ -60877,32 +61973,33 @@
             "value" : "Załóż ekipę, planujcie wyjazdy razem i udostępniajcie lokalizację w trasie. Zaloguj się, aby zacząć."
           }
         },
-        "en" : {
+        "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Create a crew, plan trips together and share live location on the road. Sign in to start."
+            "value" : "Створіть команду, плануйте поїздки разом і діліться геолокацією в дорозі. Увійдіть, щоб почати."
           }
         }
       }
     },
     "Your expeditions" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "uk" : {
+        "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ваші експедиції"
+            "value" : "Deine Expeditionen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your expeditions"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tus expediciones"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deine Expeditionen"
           }
         },
         "fr" : {
@@ -60923,32 +62020,33 @@
             "value" : "Twoje wyprawy"
           }
         },
-        "en" : {
+        "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your expeditions"
+            "value" : "Ваші експедиції"
           }
         }
       }
     },
     "Plan multi-day trips with stops, routes and readiness checks. Sign in to start." : {
+      "extractionState" : "stale",
       "localizations" : {
-        "uk" : {
+        "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Плануйте багатоденні поїздки із зупинками, маршрутами і перевіркою готовності. Увійдіть, щоб почати."
+            "value" : "Plane mehrtägige Reisen mit Stopps, Routen und Checklisten. Melde dich an, um loszulegen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan multi-day trips with stops, routes and readiness checks. Sign in to start."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Planifica viajes de varios días con paradas, rutas y comprobaciones. Inicia sesión para empezar."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plane mehrtägige Reisen mit Stopps, Routen und Checklisten. Melde dich an, um loszulegen."
           }
         },
         "fr" : {
@@ -60969,32 +62067,33 @@
             "value" : "Planuj kilkudniowe wyprawy z postojami, trasami i listą gotowości. Zaloguj się, aby zacząć."
           }
         },
-        "en" : {
+        "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Plan multi-day trips with stops, routes and readiness checks. Sign in to start."
+            "value" : "Плануйте багатоденні поїздки із зупинками, маршрутами і перевіркою готовності. Увійдіть, щоб почати."
           }
         }
       }
     },
     "Your journal" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "uk" : {
+        "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ваш журнал"
+            "value" : "Dein Journal"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your journal"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tu diario"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dein Journal"
           }
         },
         "fr" : {
@@ -61015,32 +62114,33 @@
             "value" : "Twój dziennik"
           }
         },
-        "en" : {
+        "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your journal"
+            "value" : "Ваш журнал"
           }
         }
       }
     },
     "Save routes, publish your own, earn points and keep your history across devices. Sign in to start." : {
+      "extractionState" : "stale",
       "localizations" : {
-        "uk" : {
+        "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Зберігайте маршрути, публікуйте свої, отримуйте бали і майте історію на всіх пристроях. Увійдіть, щоб почати."
+            "value" : "Speichere Routen, veröffentliche eigene, sammle Punkte und behalte deinen Verlauf auf allen Geräten. Melde dich an, um loszulegen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save routes, publish your own, earn points and keep your history across devices. Sign in to start."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Guarda rutas, publica las tuyas, gana puntos y conserva tu historial en todos tus dispositivos. Inicia sesión para empezar."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Speichere Routen, veröffentliche eigene, sammle Punkte und behalte deinen Verlauf auf allen Geräten. Melde dich an, um loszulegen."
           }
         },
         "fr" : {
@@ -61061,38 +62161,32 @@
             "value" : "Zapisuj trasy, publikuj własne, zbieraj punkty i miej historię na wszystkich urządzeniach. Zaloguj się, aby zacząć."
           }
         },
-        "en" : {
+        "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Save routes, publish your own, earn points and keep your history across devices. Sign in to start."
+            "value" : "Зберігайте маршрути, публікуйте свої, отримуйте бали і майте історію на всіх пристроях. Увійдіть, щоб почати."
           }
         }
       }
     },
     "Send" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senden"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Send"
           }
         },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Надіслати"
-          }
-        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enviar"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Senden"
           }
         },
         "fr" : {
@@ -61112,33 +62206,33 @@
             "state" : "translated",
             "value" : "Wyślij"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Надіслати"
+          }
         }
       }
     },
     "Share" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teilen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Share"
           }
         },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Поділитися"
-          }
-        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Compartir"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Teilen"
           }
         },
         "fr" : {
@@ -61158,33 +62252,33 @@
             "state" : "translated",
             "value" : "Udostępnij"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поділитися"
+          }
         }
       }
     },
     "Undo" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rückgängig"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Undo"
           }
         },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Скасувати дію"
-          }
-        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deshacer"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rückgängig"
           }
         },
         "fr" : {
@@ -61204,33 +62298,33 @@
             "state" : "translated",
             "value" : "Cofnij"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скасувати дію"
+          }
         }
       }
     },
     "Center on my location" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf meinen Standort zentrieren"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Center on my location"
           }
         },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Показати моє місцезнаходження"
-          }
-        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Centrar en mi ubicación"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Auf meinen Standort zentrieren"
           }
         },
         "fr" : {
@@ -61250,33 +62344,33 @@
             "state" : "translated",
             "value" : "Wyśrodkuj na mojej lokalizacji"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показати моє місцезнаходження"
+          }
         }
       }
     },
     "Satellite" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satellit"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Satellite"
           }
         },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Супутник"
-          }
-        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Satélite"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Satellit"
           }
         },
         "fr" : {
@@ -61296,33 +62390,33 @@
             "state" : "translated",
             "value" : "Satelita"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Супутник"
+          }
         }
       }
     },
     "Add a pin" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pin hinzufügen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Add a pin"
           }
         },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Додати мітку"
-          }
-        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Añadir un punto"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pin hinzufügen"
           }
         },
         "fr" : {
@@ -61342,33 +62436,33 @@
             "state" : "translated",
             "value" : "Dodaj pinezkę"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Додати мітку"
+          }
         }
       }
     },
     "Pick a region on the map" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Region auf der Karte wählen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pick a region on the map"
           }
         },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Обрати регіон на мапі"
-          }
-        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elegir una región en el mapa"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Region auf der Karte wählen"
           }
         },
         "fr" : {
@@ -61388,33 +62482,33 @@
             "state" : "translated",
             "value" : "Wybierz region na mapie"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обрати регіон на мапі"
+          }
         }
       }
     },
     "Compass" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kompass"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Compass"
           }
         },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Компас"
-          }
-        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Brújula"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kompass"
           }
         },
         "fr" : {
@@ -61434,33 +62528,33 @@
             "state" : "translated",
             "value" : "Kompas"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Компас"
+          }
         }
       }
     },
     "Delete contact" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontakt löschen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Delete contact"
           }
         },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Видалити контакт"
-          }
-        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eliminar contacto"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kontakt löschen"
           }
         },
         "fr" : {
@@ -61480,33 +62574,33 @@
             "state" : "translated",
             "value" : "Usuń kontakt"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Видалити контакт"
+          }
         }
       }
     },
     "Show waypoints" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wegpunkte zeigen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Show waypoints"
           }
         },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Показати точки"
-          }
-        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar puntos"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wegpunkte zeigen"
           }
         },
         "fr" : {
@@ -61526,33 +62620,33 @@
             "state" : "translated",
             "value" : "Pokaż punkty"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показати точки"
+          }
         }
       }
     },
     "Hide waypoints" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wegpunkte ausblenden"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hide waypoints"
           }
         },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Сховати точки"
-          }
-        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ocultar puntos"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wegpunkte ausblenden"
           }
         },
         "fr" : {
@@ -61572,33 +62666,33 @@
             "state" : "translated",
             "value" : "Ukryj punkty"
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сховати точки"
+          }
         }
       }
     },
     "Data sources" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenquellen"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Data sources"
           }
         },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Джерела даних"
-          }
-        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fuentes de datos"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Datenquellen"
           }
         },
         "fr" : {
@@ -61617,6 +62711,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Źródła danych"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Джерела даних"
           }
         }
       }

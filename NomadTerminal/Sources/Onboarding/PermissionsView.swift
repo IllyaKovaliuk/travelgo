@@ -76,6 +76,8 @@ struct PermissionsView: View {
         .onChange(of: location.status) { _, status in
             if status != .notDetermined { advance() }
         }
+        // Already answered (e.g. onboarding shown again): nothing to ask, move on.
+        .onAppear { if location.status != .notDetermined { advance() } }
     }
 
     private func advance() {
