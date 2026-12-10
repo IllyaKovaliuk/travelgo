@@ -41000,47 +41000,6 @@
         }
       }
     },
-    "Pro for points is once every 30 days." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro gegen Punkte gibt es einmal alle 30 Tage."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro con puntos: una vez cada 30 días."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro contre des points : une fois tous les 30 jours."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro con i punti: una volta ogni 30 giorni."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro za punkty — raz na 30 dni."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pro за бали — не частіше ніж раз на 30 днів."
-          }
-        }
-      }
-    },
     "Pro for points opens again 30 days after the last one ends." : {
       "localizations" : {
         "en" : {
