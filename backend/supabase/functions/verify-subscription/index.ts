@@ -21,7 +21,7 @@ const TIERS: Record<string, "pro" | "crews"> = {
   "io.nomadterminal.pro.monthly": "pro",
   "io.nomadterminal.pro.annual": "pro",
   "io.nomadterminal.crews.monthly": "crews",
-  "io.nomadterminal.crews.annual": "crews",
+  "io.nomadterminal.crews.yearly": "crews",
 };
 // https://www.apple.com/certificateauthority/AppleRootCA-G3.cer
 // SHA-256 63:34:3A:BF:B8:9A:6A:03:EB:B5:7E:9B:3F:5F:A7:BE:7C:4F:5C:75:6F:30:17:B3:A8:C4:88:C3:65:3E:91:79

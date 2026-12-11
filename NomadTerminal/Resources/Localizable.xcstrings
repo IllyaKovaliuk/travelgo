@@ -16400,47 +16400,6 @@
         }
       }
     },
-    "Crews of up to 50 people (6 on the free plan)" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Crews mit bis zu 50 Personen (6 im kostenlosen Plan)"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Grupos de hasta 50 personas (6 en el plan gratis)"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Équipes jusqu’à 50 personnes (6 avec l’offre gratuite)"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Crew fino a 50 persone (6 nel piano gratuito)"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ekipy do 50 osób (6 w planie darmowym)"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Команди до 50 людей (6 на безкоштовному плані)"
-          }
-        }
-      }
-    },
     "Cross now or commit to waiting it out — don't split the difference. If the crossing was fine on the way in and looks worse now, assume it'll keep rising." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -22311,47 +22270,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Прогноз"
-          }
-        }
-      }
-    },
-    "Free crews plan two trips at a time. Finish one, or get Crews Pro for unlimited trips." : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kostenlose Crews planen zwei Touren gleichzeitig. Beende eine oder hol dir Crews Pro für unbegrenzte Touren."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Los grupos gratis planean dos viajes a la vez. Termina uno o hazte Crews Pro para viajes ilimitados."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les équipes gratuites planifient deux voyages à la fois. Termines-en un ou passe à Crews Pro pour des voyages illimités."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le crew gratuite pianificano due viaggi alla volta. Concludine uno o passa a Crews Pro per viaggi illimitati."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Darmowe ekipy planują dwa wyjazdy naraz. Zakończ jeden albo weź Crews Pro dla nielimitowanych wyjazdów."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Безкоштовна команда планує дві поїздки одночасно. Заверши одну або візьми Crews Pro для безлімітних поїздок."
           }
         }
       }
@@ -55142,47 +55060,6 @@
         }
       }
     },
-    "Unlimited trips at once (2 on the free plan)" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unbegrenzt viele Touren gleichzeitig (2 im kostenlosen Plan)"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Viajes ilimitados a la vez (2 en el plan gratis)"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voyages illimités en même temps (2 avec l’offre gratuite)"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Viaggi illimitati in contemporanea (2 nel piano gratuito)"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nielimitowane wyjazdy naraz (2 w planie darmowym)"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Безліміт поїздок одночасно (2 на безкоштовному плані)"
-          }
-        }
-      }
-    },
     "Unlock the full leg-by-leg breakdown with Pro" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -60353,53 +60230,6 @@
         }
       }
     },
-    "You've reached the limit of crews you can own." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Du hast das Limit an Crews erreicht, die du besitzen kannst."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You've reached the limit of crews you can own."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Has alcanzado el límite de equipos que puedes poseer."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu as atteint la limite d’équipes que tu peux posséder."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hai raggiunto il limite di crew che puoi possedere."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Osiągnąłeś limit ekip, które możesz posiadać."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ви досягли ліміту команд, якими можна володіти."
-          }
-        }
-      }
-    },
     "You've reached today's limit of 5 hazard reports." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -62763,6 +62593,236 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pro za punkty będzie znów dostępne 30 dni po zakończeniu poprzedniego."
+          }
+        }
+      }
+    },
+    "The free plan includes one crew of your own. Crews Pro lets you run more — joining other crews is always free." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The free plan includes one crew of your own. Crews Pro lets you run more — joining other crews is always free."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Безкоштовний план — це одна власна команда. З Crews Pro можна вести кілька, а приєднуватися до чужих команд завжди безкоштовно."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El plan gratuito incluye un grupo propio. Con Crews Pro puedes llevar más; unirte a otros grupos siempre es gratis."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der kostenlose Plan umfasst eine eigene Crew. Mit Crews Pro kannst du mehrere führen – anderen Crews beizutreten ist immer kostenlos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'offre gratuite comprend un groupe à vous. Avec Crews Pro, gérez-en plusieurs — rejoindre d'autres groupes reste toujours gratuit."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il piano gratuito include una crew tua. Con Crews Pro puoi gestirne di più: unirti ad altre crew è sempre gratis."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Darmowy plan obejmuje jedną własną ekipę. Z Crews Pro możesz prowadzić więcej — dołączanie do innych ekip jest zawsze darmowe."
+          }
+        }
+      }
+    },
+    "Run several crews of your own (1 on the free plan)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Run several crews of your own (1 on the free plan)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кілька власних команд (1 на безкоштовному плані)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Varios grupos propios (1 en el plan gratuito)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehrere eigene Crews (1 im kostenlosen Plan)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plusieurs groupes à vous (1 avec l'offre gratuite)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Più crew tue (1 nel piano gratuito)"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kilka własnych ekip (1 w darmowym planie)"
+          }
+        }
+      }
+    },
+    "Crews of up to 50 people (5 on the free plan)" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Команди до 50 людей (5 на безкоштовному плані)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grupos de hasta 50 personas (5 en el plan gratuito)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crews mit bis zu 50 Personen (5 im kostenlosen Plan)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Groupes jusqu'à 50 personnes (5 avec l'offre gratuite)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crew fino a 50 persone (5 nel piano gratuito)"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ekipy do 50 osób (5 w darmowym planie)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crews of up to 50 people (5 on the free plan)"
+          }
+        }
+      }
+    },
+    "Unlimited trips at once (1 on the free plan)" : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Необмежено поїздок одночасно (1 на безкоштовному плані)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viajes ilimitados a la vez (1 en el plan gratuito)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unbegrenzt viele Trips gleichzeitig (1 im kostenlosen Plan)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sorties illimitées en même temps (1 avec l'offre gratuite)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viaggi illimitati in contemporanea (1 nel piano gratuito)"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nielimitowane wyjazdy naraz (1 w darmowym planie)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlimited trips at once (1 on the free plan)"
+          }
+        }
+      }
+    },
+    "Free crews plan one trip at a time. Finish it, or get Crews Pro for unlimited trips." : {
+      "localizations" : {
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Безкоштовна команда планує одну поїздку за раз. Завершіть її або оформіть Crews Pro для необмежених поїздок."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los grupos gratuitos planean un viaje a la vez. Termínalo o hazte Crews Pro para viajes ilimitados."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kostenlose Crews planen einen Trip gleichzeitig. Schließt ihn ab oder holt Crews Pro für unbegrenzte Trips."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les groupes gratuits préparent une sortie à la fois. Terminez-la ou passez à Crews Pro pour des sorties illimitées."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le crew gratuite pianificano un viaggio alla volta. Concludilo o passa a Crews Pro per viaggi illimitati."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Darmowe ekipy planują jeden wyjazd naraz. Zakończcie go albo weźcie Crews Pro, by mieć nielimitowane wyjazdy."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free crews plan one trip at a time. Finish it, or get Crews Pro for unlimited trips."
           }
         }
       }

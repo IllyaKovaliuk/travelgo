@@ -19,7 +19,7 @@ final class SubscriptionManager {
     static let monthlyID = "io.nomadterminal.pro.monthly"
     static let annualID = "io.nomadterminal.pro.annual"
     static let crewsMonthlyID = "io.nomadterminal.crews.monthly"
-    static let crewsAnnualID = "io.nomadterminal.crews.annual"
+    static let crewsAnnualID = "io.nomadterminal.crews.yearly"
     static let proIDs: Set<String> = [monthlyID, annualID]
     static let crewsIDs: Set<String> = [crewsMonthlyID, crewsAnnualID]
     static let productIDs = [monthlyID, annualID, crewsMonthlyID, crewsAnnualID]
