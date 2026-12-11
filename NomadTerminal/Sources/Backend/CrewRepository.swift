@@ -25,7 +25,7 @@ final class CrewRepository {
             case .crewFull: return String(localized: "This crew is full. Its owner can make room for up to 50 people with Crews Pro.")
             case .tripLimit: return String(localized: "Free crews plan two trips at a time. Finish one, or get Crews Pro for unlimited trips.")
             case .crewsProRequired: return String(localized: "Custom alert rules come with Crews Pro. The default rules keep working.")
-            case .crewLimit: return String(localized: "You've reached the limit of crews you can own.")
+            case .crewLimit: return String(localized: "The free plan includes one crew of your own. Crews Pro lets you run more — joining other crews is always free.")
             case .transferFirst: return String(localized: "Hand over ownership before leaving.")
             case .notAllowed: return String(localized: "You don't have permission to do that.")
             case .routeUnavailable: return String(localized: "That route isn't available to add.")

@@ -151,7 +151,7 @@
               "locale" : "en_US"
             }
           ],
-          "productID" : "io.nomadterminal.crews.annual",
+          "productID" : "io.nomadterminal.crews.yearly",
           "recurringSubscriptionPeriod" : "P1Y",
           "referenceName" : "Crews Pro Annual",
           "subscriptionGroupID" : "9F3CF0D4-BDE6-4259-AFC7-BA0E40C1ECB8",

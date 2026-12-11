@@ -17,6 +17,7 @@ struct CreateCrewView: View {
     @State private var coverData: Data?
     @State private var isSaving = false
     @State private var errorMessage: String?
+    @State private var showPaywall = false
 
     private var trimmed: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
 
@@ -101,6 +102,9 @@ struct CreateCrewView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbarColorScheme(ThemeManager.shared.colorScheme, for: .navigationBar)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
+            .fullScreenCover(isPresented: $showPaywall) {
+                PaywallView(initialPlan: .crews, onClose: { showPaywall = false })
+            }
             .onChange(of: pickerItem) { _, item in
                 guard let item else { return }
                 Task { await loadCover(item) }
@@ -141,6 +145,9 @@ struct CreateCrewView: View {
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
                 dismiss()
                 onCreated(id)
+            } catch let error as CrewRepository.CrewError where error == .crewLimit && !SubscriptionManager.shared.isCrewsPro {
+                // The free plan owns one crew: more is what Crews Pro is for.
+                showPaywall = true
             } catch {
                 errorMessage = error.userMessage
             }

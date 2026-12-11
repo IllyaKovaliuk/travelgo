@@ -87,6 +87,7 @@ struct PaywallView: View {
                     VStack(alignment: .leading, spacing: 13) {
                         if plan == .crews {
                             feature("Everything in Pro for you — weather, offline maps, full itineraries")
+                            feature("Run several crews of your own (1 on the free plan)")
                             feature("Crews of up to 50 people (6 on the free plan)")
                             feature("Unlimited trips at once (2 on the free plan)")
                             feature("Your own alert rules for the crew — how far behind, how long stopped")
