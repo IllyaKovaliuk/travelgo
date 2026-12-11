@@ -27,3 +27,27 @@ update subscriptions set expires_at = now() - interval '1 minute' where user_id 
 select set_config('request.jwt.claim.sub', :'b', false); set role authenticated;
 select create_crew('B4') as after_expiry_EXPECT_ERROR;
 select count(*) as b_keeps_existing_EXPECT_3 from crews where owner_id = :'b';
+
+\echo === free limits: 5 people, 1 open trip
+\set c '33333333-3333-3333-3333-333333333333'
+reset role;
+insert into auth.users(id,email) values (:'c','c@x');
+insert into auth.users(id,email) select ('0000000' || g || '-0000-0000-0000-000000000000')::uuid, 'u'||g||'@x' from generate_series(1,6) g;
+update profiles set display_name = 'Real Person';
+create table ctx(k text primary key, v text); grant all on ctx to authenticated;
+select set_config('request.jwt.claim.sub', :'c', false); set role authenticated;
+insert into ctx select 'crew', create_crew('Car')::text;
+insert into ctx select 'code', code from create_crew_invite_v2((select v::uuid from ctx where k='crew'), 7);
+select member_limit as lim_EXPECT_5, open_trip_limit as trips_EXPECT_1 from crew_plan((select v::uuid from ctx where k='crew'));
+select create_expedition('T1', (select v::uuid from ctx where k='crew')) is not null as t1_EXPECT_t;
+select create_expedition('T2', (select v::uuid from ctx where k='crew')) as t2_EXPECT_ERROR_trip_limit;
+reset role;
+do $$ declare i int; begin
+  for i in 1..5 loop
+    perform set_config('request.jwt.claim.sub', '0000000' || i || '-0000-0000-0000-000000000000', false);
+    execute 'set role authenticated';
+    begin perform join_crew_by_code((select v from ctx where k='code')); exception when others then raise notice 'join % -> %', i, sqlerrm; end;
+    execute 'reset role';
+  end loop;
+end $$;
+select count(*) as members_EXPECT_5 from crew_members where crew_id = (select v::uuid from ctx where k='crew');
